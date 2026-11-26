@@ -9,7 +9,7 @@ the shelf holds the pieces; Lean is the judge.**
 | Named | **Proof-Cairn-Shelf**, 2026-11-26 (working name: Proof Shelf) |
 | Idea | Timothy Wesley Stone Underwood ([@Wesleystone88](https://github.com/Wesleystone88)) |
 | Framework written by | Claude (Anthropic; Claude Opus 5.5), with Timothy Wesley Stone Underwood |
-| Status | Framework, plus a tested local MVP (stage 1). Not yet tried on the real RH export. |
+| Status | Framework, a tested local MVP (stage 1) and path receipts on Lean export fixtures (stage 2). Not yet tried on the real RH export. |
 | License | MIT |
 
 ## The name
@@ -99,6 +99,35 @@ python -I tools/shelf.py --store _shelf demo-s2 --contributor you --machine your
 
 If your `demo-s2` answer hash is `3fe4b7653c216e2eec658c2652a7ccc81fd3af0350cedef5b95a37839636245c`,
 your machine produced the same bytes. Please open an issue with your result either way.
+
+## Stage 2: path receipts on a Lean export (2026-11-26)
+
+[STAGE2.md](STAGE2.md) has the plan and its expectations, written before anything ran.
+
+**The idea:** in a Lean kernel export, "declaration X opens field F" is backed by a
+**breadcrumb trail**. That is the short list of export lines leading from X's line down to
+the spot where the field is taken out of the structure, plus the lines that spell out the
+names. A checker reads only those lines, by byte position, and checks that each crumb points
+to the next.
+
+Tested on export-audit's hand-built exports:
+- **7 of 7 results came out as pre-registered**, on two machines
+  ([results/stage2-results.md](results/stage2-results.md),
+  [results/stage2-results-pc.md](results/stage2-results-pc.md)).
+- **Trails are short.** Each was 11–12 lines, and checking two receipts read 7 of 29 pages.
+- **Forgeries are caught.** All five kinds of forged trail were rejected: a renamed
+  declaration, a dropped crumb, a crumb pointing elsewhere, a statement trail claimed as a
+  proof, and the wrong field.
+- **It agrees with an independent tool.** The new tool (`tools/lean_ops.py`) gives the same
+  labels as export-audit, and they share no code.
+- **A known limit, with its fix.** A trail through an id defined twice in the file fools the
+  trail checker. A whole-file "no id twice" check (`duplicate_ids`) catches it. That check is
+  an absence answer the receipts rest on, so on a real export it would need two runs that
+  agree.
+
+```
+python -I tests/run_stage2.py
+```
 
 ## What's next (v0.1)
 
