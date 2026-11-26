@@ -1,0 +1,4 @@
+# Keep every file's bytes exactly as committed on every OS.
+# Fingerprints are computed on exact bytes, so line-ending conversion
+# (for example LF -> CRLF on Windows checkouts) would change them.
+* -text

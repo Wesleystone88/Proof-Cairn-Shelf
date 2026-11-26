@@ -8,7 +8,7 @@ the shelf holds the pieces; Lean is the judge.**
 | Idea dated | **2026-11-26** |
 | Idea | Timothy Wesley Stone Underwood ([@Wesleystone88](https://github.com/Wesleystone88)) |
 | Framework written by | Claude (Anthropic; Claude Opus 5.5), with Timothy Wesley Stone Underwood |
-| Status | **Framework only.** Nothing is built yet. |
+| Status | Framework, plus a tested local MVP (stage 1). Not yet tried on the real RH export. |
 | License | MIT |
 
 ## The problem
@@ -58,6 +58,32 @@ flowchart TB
 - the v0.1 experiment;
 - the pre-registered falsifiers;
 - the prior art.
+
+## Local MVP: stage 1 (built 2026-11-26)
+
+Before touching the 61 GB export, the bookkeeping was tested on tiny files.
+[MVP.md](MVP.md) is the spec, by Timothy with GPT, with Claude's revision notes at the end.
+
+- **20 of 20 acceptance tests pass, plus 4 extra checks**, on two machines:
+  [results/mvp-results.md](results/mvp-results.md) (cloud workspace) and
+  [results/mvp-results-pc.md](results/mvp-results-pc.md) (a Linux VM on Timothy's PC).
+  The first run failed one test, and the fix is logged in
+  [results/mvp-history.md](results/mvp-history.md).
+- **Cheap receipts work.** Checking two receipts in a 50,000-line file read **2 of 159
+  pages**, because every page has its own fingerprint.
+- **The same absence answer came out byte for byte on both machines**
+  ([results/cross-machine-s2.md](results/cross-machine-s2.md)). The same operator ran
+  both, so it is labelled cross-machine, not REPLICATED.
+
+Run it yourself. It uses the Python standard library only, with no network and no Lean:
+
+```
+python -I tests/run_all.py
+python -I tools/shelf.py --store _shelf demo-s2 --contributor you --machine your-label
+```
+
+If your `demo-s2` answer hash is `3fe4b7653c216e2eec658c2652a7ccc81fd3af0350cedef5b95a37839636245c`,
+your machine produced the same bytes. Please open an issue with your result either way.
 
 ## What's next (v0.1)
 
