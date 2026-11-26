@@ -1,6 +1,7 @@
 <!-- Credit header added 2026-11-26; the spec text below it is unchanged. -->
 | | |
 |---|---|
+| Project | Proof-Cairn-Shelf (working name when this spec was written: Proof Shelf) |
 | Spec written by | Timothy Wesley Stone Underwood, with GPT (OpenAI) |
 | Date | 2026-11-26 |
 | Revision 1 | Claude (Anthropic; Claude Opus 5.5), 2026-11-26: see "Revision notes" at the end. The original text is kept as written. |

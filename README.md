@@ -1,4 +1,4 @@
-# Proof Shelf
+# Proof-Cairn-Shelf
 
 **A shared, checkable workshop for huge formal proofs. Bring your compute;
 the shelf holds the pieces; Lean is the judge.**
@@ -6,10 +6,23 @@ the shelf holds the pieces; Lean is the judge.**
 | | |
 |---|---|
 | Idea dated | **2026-11-26** |
+| Named | **Proof-Cairn-Shelf**, 2026-11-26 (working name: Proof Shelf) |
 | Idea | Timothy Wesley Stone Underwood ([@Wesleystone88](https://github.com/Wesleystone88)) |
 | Framework written by | Claude (Anthropic; Claude Opus 5.5), with Timothy Wesley Stone Underwood |
 | Status | Framework, plus a tested local MVP (stage 1). Not yet tried on the real RH export. |
 | License | MIT |
+
+## The name
+
+A **cairn** is a pile of stones built by many travelers, one stone each. Nobody owns it,
+anyone can add to it, and it shows the next person the way. The **shelf** is where the
+pieces are held. Together: everyone adds a piece, and the pieces stay where anyone can
+find and check them.
+
+The project was written under the working name "Proof Shelf". Code identifiers and
+fixture labels (`proof-shelf-mvp stage1`, `proof-shelf fixtures/mvp v1`) keep that name on
+purpose: they are part of existing fingerprints, and renaming the project must not change
+any piece's fingerprint (FRAMEWORK.md, P1).
 
 ## The problem
 
@@ -64,16 +77,18 @@ flowchart TB
 Before touching the 61 GB export, the bookkeeping was tested on tiny files.
 [MVP.md](MVP.md) is the spec, by Timothy with GPT, with Claude's revision notes at the end.
 
-- **20 of 20 acceptance tests pass, plus 4 extra checks**, on two machines:
-  [results/mvp-results.md](results/mvp-results.md) (cloud workspace) and
-  [results/mvp-results-pc.md](results/mvp-results-pc.md) (a Linux VM on Timothy's PC).
+- **20 of 20 acceptance tests pass, plus 4 extra checks**, on three machines:
+  [results/mvp-results.md](results/mvp-results.md) (cloud workspace, Linux),
+  [results/mvp-results-pc.md](results/mvp-results-pc.md) (a Linux VM on Timothy's PC) and
+  [results/mvp-results-windows.md](results/mvp-results-windows.md) (native Windows).
   The first run failed one test, and the fix is logged in
   [results/mvp-history.md](results/mvp-history.md).
 - **Cheap receipts work.** Checking two receipts in a 50,000-line file read **2 of 159
   pages**, because every page has its own fingerprint.
-- **The same absence answer came out byte for byte on both machines**
-  ([results/cross-machine-s2.md](results/cross-machine-s2.md)). The same operator ran
-  both, so it is labelled cross-machine, not REPLICATED.
+- **The same absence answer came out byte for byte on all three machines**,
+  Linux and Windows ([results/cross-machine-s2.md](results/cross-machine-s2.md)). The
+  Windows result matched the hash written down before it ran. The same operator ran
+  every run, so it is labelled cross-machine, not REPLICATED.
 
 Run it yourself. It uses the Python standard library only, with no network and no Lean:
 

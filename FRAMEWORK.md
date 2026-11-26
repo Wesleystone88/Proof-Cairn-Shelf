@@ -1,3 +1,5 @@
+> **Name:** this project is **Proof-Cairn-Shelf** (named 2026-11-26, the same day as the idea). The text below was written under the working name "Proof Shelf" and is kept as written. See Addendum 1 at the end.
+
 # Proof Shelf: a shared, checkable workshop for huge formal proofs
 
 **Framework, version 0.1 (idea stage, nothing built)**
@@ -675,3 +677,56 @@ file.
 - The Network Structure of Mathlib (MathlibGraph): <https://arxiv.org/abs/2604.24797>
 - TheoremGraph: <https://arxiv.org/abs/2606.25363>
 - export-audit: <https://github.com/Wesleystone88/My-RH-proof/tree/main/tools/export-audit>
+
+---
+
+## Addendum 1 (2026-11-26, later the same day)
+
+Written by Claude after the local MVP was built. Apart from the name note at the top, the sections above are unchanged.
+
+### Name
+
+**Proof-Cairn-Shelf**, chosen by Timothy Wesley Stone Underwood.
+- A cairn is a pile of stones built by many travelers, one stone each. Nobody owns it, and
+  it marks the way for the next person.
+- The shelf is where the pieces are held.
+
+Code identifiers and fixture labels keep the working name `proof-shelf`, because they are
+part of existing pieces' fingerprints (P1).
+
+### Prior art found after §15 was written
+
+| System | What it did | Difference |
+|---|---|---|
+| **Barnraising** (MIT PDOS, early 2000s) | Cooperative web caching; its SSL-splitting work served data securely from untrusted caches | The same worry about untrusted holders, but for web content, not proofs or verification levels |
+| **Project Bayanihan** (MIT, 1998) | Volunteer computing over the web, named for community cooperation like barn raising | General computing; no Lean judge, no receipt/absence split |
+
+Sources:
+- <https://pdos.csail.mit.edu/archive/barnraising>
+- <https://groups.csail.mit.edu/cag/bayanihan/>
+
+### Corrections learned from building the local MVP
+
+These come from MVP.md's revision notes, R1–R14.
+
+- **§5.2 mixes two things in the answer manifest.** It puts the canonical result next to
+  run details (`made_by`, `made_on`, `machine_note`) and stores a `level`. In the built
+  version:
+  - an **answer** record holds only the canonical result and its receipts;
+  - who ran it, where and when goes in a separate **run** record;
+  - levels are **worked out from the records, never stored** (MVP R9, R10).
+- **Receipts give a byte offset and length.** Line numbers are kept for people to read, but
+  finding line N needs a scan from the start (MVP R1).
+- **P1 gains page fingerprints.** A large payload is stored as fixed-size pages plus a page
+  table, and the page table's hash is the payload's identity. A checker verifies only the
+  pages it reads: two receipts in a 50,000-line file read 2 of 159 pages (MVP R2).
+- **§14's script name changed.** It names the helper script `tools/shelf_check.py`; the
+  built tool is `tools/shelf.py` (MVP R14).
+
+### Status at the time of this addendum
+
+- **Tests:** local MVP stage 1 passes all 24 tests on three machines: cloud Linux, a Linux
+  VM and native Windows.
+- **Cross-machine answer:** the S2 absence answer matched byte for byte on all three.
+  That is labelled cross-machine, same operator, not REPLICATED.
+- **Still outstanding from §14:** a second person's run, and the real RH export.
