@@ -1,0 +1,15 @@
+{
+  "answer": "3fe4b7653c216e2eec658c2652a7ccc81fd3af0350cedef5b95a37839636245c",
+  "answer_bytes": "{\"kind\":\"answer\",\"question\":\"e803535cd5cddcd6831842d4b0e78f5eab7648f5d93ad7518b9bb1ca6d21651c\",\"receipts\":[],\"result\":\"absent\",\"schema\":1}",
+  "controls_passed": true,
+  "fixture_pages": "a9faa4c3a2bf270dad75232e71a2dba1763682d49a353d92a3fd4aa3145930d4",
+  "machine": {
+    "label": "timmy-pc-windows",
+    "os": "Windows 10",
+    "python": "3.10.6"
+  },
+  "question": "e803535cd5cddcd6831842d4b0e78f5eab7648f5d93ad7518b9bb1ca6d21651c",
+  "run": "52a51d846ec3281520450f92239d90caa2a8e15468a71c6162b76de32c823fc6",
+  "status": "completed",
+  "tool": "e105bcc7bbb837ba79cb990557955098a9144baf732cc1da1c086b623f984775"
+}
