@@ -1,0 +1,11 @@
+Proof-Cairn-Shelf
+Copyright 2026 Timothy Wesley Stone Underwood
+
+The idea, the name and the design of Proof-Cairn-Shelf are by Timothy Wesley
+Stone Underwood (https://github.com/Wesleystone88), dated 2026-11-26.
+Its code and text were written with Claude (Anthropic), and the
+samples/proof-engine write-up and prototype with GPT (OpenAI).
+
+This product includes an example export made with lean4export
+(https://github.com/leanprover/lean4export), licensed under Apache-2.0;
+see fixtures/lean4export-example/.

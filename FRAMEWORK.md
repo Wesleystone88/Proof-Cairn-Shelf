@@ -10,7 +10,7 @@
 | Idea | Timothy Wesley Stone Underwood ([@Wesleystone88](https://github.com/Wesleystone88)) |
 | Framework written by | Claude (Anthropic; model Claude Opus 5.5), with Timothy Wesley Stone Underwood |
 | Status | Framework only. No code, no server, no shelf exists yet. |
-| License | MIT (see `LICENSE`) |
+| License | Apache-2.0 from 2026-11-27 (see `LICENSE` and `NOTICE`); earlier versions MIT |
 
 ---
 

@@ -9,8 +9,8 @@ the shelf holds the pieces; Lean is the judge.**
 | Named | **Proof-Cairn-Shelf**, 2026-11-26 (working name: Proof Shelf) |
 | Idea | Timothy Wesley Stone Underwood ([@Wesleystone88](https://github.com/Wesleystone88)) |
 | Framework written by | Claude (Anthropic; Claude Opus 5.5), with Timothy Wesley Stone Underwood |
-| Status | Framework, local MVP (stage 1), path receipts (stage 2), full-size tools (stage 3): first real-export run done, 32 of 32 field answers matched. Stage 3b (id order, defined before use) is next. |
-| License | MIT |
+| Status | Framework, local MVP (stage 1), path receipts (stage 2), full-size tools (stage 3: 32 of 32 field answers matched on the real RH export), stage 3b (every id in order, nothing used before it is defined, confirmed by two tools). Blind round 1: our commitments published. Next: stage 4, speed ([STAGE4.md](STAGE4.md)). |
+| License | Apache-2.0 from 2026-11-27 (see [License](#license)); earlier versions MIT |
 
 ## The name
 
@@ -176,7 +176,7 @@ python -I tests/run_stage3.py
 
 [STAGE3B.md](STAGE3B.md) is the plan, written before its real-export run.
 
-**The likely cause of stage 3's one failed expectation is the checker, not the file.**
+**Stage 3's one failed expectation was caused by the checker, not the file (confirmed below).**
 lean4export numbers expressions from 0, but the checker started from "largest so far = 0",
 so expression 0 looked out of order. Both tools are fixed.
 
@@ -189,8 +189,18 @@ tools check it with different methods: `tools/order_check.py` and
 - **7 of 7 engineering tests pass**
   ([results/stage3b-results.md](results/stage3b-results.md)). That includes lean4export's
   own example output.
-- **Next:** the real-export run, then **the blind round** with an outsider
-  ([OUTSIDER.md](OUTSIDER.md)).
+- **The real-export run: every expectation held**
+  ([results/stage3b-order.md](results/stage3b-order.md)). Two tools agreed byte for byte:
+  - 1,065,214,335 expressions numbered from 0, with no gaps and none out of order;
+  - 14,065,150 names and 21,604 levels numbered from 1;
+  - 0 forward references among 2.2 billion checked.
+
+  Stage 3's one failed expectation was the checker's starting value, not the file.
+- **Blind round 1:** our 45 salted commitments are published
+  ([results/blind-round-1.json](results/blind-round-1.json)). An outsider is needed:
+  see [OUTSIDER.md](OUTSIDER.md).
+- **Next: stage 4, speed.** Read the export once into a checked index, then answer from it in
+  minutes ([STAGE4.md](STAGE4.md)).
 
 ```
 python -I tests/run_stage3b.py
@@ -225,10 +235,25 @@ Open an issue if you:
 The idea is Timothy Wesley Stone Underwood's. The framework text was drafted
 by Claude, an AI model made by Anthropic, in conversation with him, and he
 reviewed it. Claude is credited as co-author here and on the commits.
-Copyright is held by Timothy, because an AI can't hold copyright under current
-US Copyright Office practice.
+Copyright is held by Timothy, because under current US Copyright Office
+guidance an AI can't be an author.
 
 Related work by the same author:
 [My-RH-proof](https://github.com/Wesleystone88/My-RH-proof) and its
 [export-audit](https://github.com/Wesleystone88/My-RH-proof/tree/main/tools/export-audit)
 tool, which is meant to be the first tool on the shelf.
+
+## License
+
+From 2026-11-27 the shelf is licensed under the **Apache License 2.0**
+([LICENSE](LICENSE)), the same license Lean and Mathlib use. Anyone may use,
+change and share it, including commercially. Anyone who passes it on must
+keep the [NOTICE](NOTICE) file, which carries the credit, and must mark the
+files they changed.
+
+Versions up to commit `c42bca6` were released under the MIT License, and
+those copies stay MIT.
+
+Ideas that are written down but not yet shown are dated in
+[ideas/LEDGER.md](ideas/LEDGER.md) by their fingerprint only; see
+[ideas/README.md](ideas/README.md).
