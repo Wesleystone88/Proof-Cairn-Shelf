@@ -1,0 +1,2145 @@
+{
+ "all_expectations_held": false,
+ "batch": {
+  "batch": "d2375545-24ad-4a81-93be-9e2e81aab0f3",
+  "seconds": 2911.7,
+  "stats": {
+   "bytes": 61570595788,
+   "fallback_lines": 27330,
+   "lines": 1080769508,
+   "marked_expressions": 80959,
+   "pages": 14680,
+   "random_page_reads": 164,
+   "seconds": 2902.0,
+   "version": "lean_stream stage3"
+  }
+ },
+ "blind_round_questions": 45,
+ "contributor": "timmy",
+ "forgeries_on_real_receipts": {
+  "field": {
+   "field": "cols",
+   "idx": 2,
+   "own_structs": [
+    "Formalism.L2.LinkedFamilyData",
+    "Formalism.L2.TiedDataSAlt",
+    "GlobalTheory.Mem.Top.Bl.DivT"
+   ],
+   "struct": "Formalism.L2.TiedDataSAlt"
+  },
+  "results": {
+   "dropped crumb": {
+    "outcome": "reject",
+    "why": "trail breaks between 22088552 and 22088550"
+   },
+   "renamed declaration": {
+    "outcome": "reject",
+    "why": "declaration is Formalism.IndefR.pwOf_alt, not Formalism.IndefR.pwOf_alt_forged"
+   }
+  }
+ },
+ "ingest": {
+  "bytes": 61570595788,
+  "lines": 1080769508,
+  "manifest": "2b3cd655eee73fd6e2072777125ae8776dfeac9c0b9ff48feac50dc17808a069",
+  "page_size": 4194304,
+  "page_table": "c2ce6c33c2abe02ac83304ba1603c2eb175d445b6f4c1a170266c444a7dc6f36",
+  "pages": 14680,
+  "reader": "zstandard module",
+  "seconds": 811.8,
+  "sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e"
+ },
+ "machine": "timmy-pc-windows",
+ "preflight": {
+  "free_gb": 263.4,
+  "need_gb": 20,
+  "os": "Windows 10",
+  "python": "3.10.6",
+  "zst_reader": "zstandard module"
+ },
+ "questions": [
+  {
+   "answer": "1a6a1c610a37e84dddd47c8be8d16d3f8d48092b50aa9cba3702602ebee30b9b",
+   "controls": [],
+   "expected_source": "notes/anygeometry-export-scan.md (25 Nov) and notes/export-side-questions.md (26 Nov), same file",
+   "n": 0,
+   "op": "survey",
+   "params": {},
+   "question": "59636662850336e38120f6a3d86d0969fdd5050a5babdb76d7d3c74ae4f4e6ab",
+   "run": "c1ea919a755b69ca3bbdabd7dcd557650962ece95c2c13b726741b3a5b36c47a",
+   "status": "completed",
+   "value": {
+    "by_kind": {
+     "axiom": 3,
+     "def": 214241,
+     "inductive": 7969,
+     "opaque": 91,
+     "quot": 4,
+     "thm": 1246110
+    },
+    "bytes": 61570595788,
+    "declarations": 1468418,
+    "lines": 1080769508
+   },
+   "value_sha256": "1e707f37c4ea29ccfda5ca81fa21be8474b6d59f881006b4373856a4b5d9e60b",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "e6a53fa28540da5037d4d6e4813ed44a3438a7e1ef9e701ef42b0176d7d449de",
+   "controls": [],
+   "expected": {
+    "duplicate_count": 0,
+    "duplicates": [],
+    "monotonic": {
+     "ie": true,
+     "il": true,
+     "in": true
+    }
+   },
+   "expected_source": "lean4export emits children before parents; never checked for the whole file before",
+   "n": 1,
+   "op": "duplicate_ids",
+   "params": {},
+   "question": "0bb6bbaa1a14be8ded5b867ec69e4f6b8b2e04405a91a46f6823161a496f1f5c",
+   "run": "9743661817a36ea04e60c5338cc3579ec20a1425a90e9e2115917fdcb7a16147",
+   "status": "completed",
+   "value": {
+    "duplicate_count": 0,
+    "duplicates": [],
+    "monotonic": {
+     "ie": false,
+     "il": true,
+     "in": true
+    }
+   },
+   "value_sha256": "971ed379811330eadbb375e1b3baf6cb24645b48b2ae0f1814a8ec9db0ced847",
+   "verdict": "MISMATCH"
+  },
+  {
+   "answer": "f08992bf97969435428126412a1aca0ac1f04e596a348155fce914a4aebf0749",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 2,
+   "op": "field_openings",
+   "params": {
+    "field": "host",
+    "idx": 0,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "f76faae1bd840ca620a1d5f55354a36f3bc27440d2036e571314b6a034f29304",
+   "receipt_check": {
+    "lines_in_receipts": 551,
+    "outcome": "accept",
+    "pages_read": 17,
+    "pages_total": 14680,
+    "receipts": 9
+   },
+   "run": "5ce7c0f37442d35f7056275c02b88536493c581854a84812af865c7a0bbb539c",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.L2.HostDatumWithTies",
+     "GlobalTheory.HostDatumExists.exists_hostDatum_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.bWit_zsc_F0_heq_F0K_of_sc_eq",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.Mem.Top.Bl.zscale_f0_of_witness_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.host",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.pieces"
+    ]
+   },
+   "value_sha256": "fba62ce278a102ca9be06be23bd47370c41a11a73ecfba5e1be397cb8221516c",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "2b6978e08a94300c4468bcb63808986330a1f5ef4ba5d5e825319f26248568ff",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 3,
+   "op": "field_openings",
+   "params": {
+    "field": "#1",
+    "idx": 1,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "9a8269eb909cc52bafabfe94d28cb0156c40c66e88849f50e37b7404d09b9ccf",
+   "receipt_check": {
+    "lines_in_receipts": 0,
+    "outcome": "accept",
+    "pages_read": 0,
+    "pages_total": 14680,
+    "receipts": 0
+   },
+   "run": "02f8bb328ea0c73dcf7ab7ac168c800e0881a7f4388cb2525341314c1a244532",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "5a3ee4c0edc7a0596812a04f5209a3c1e35345b58824729aded5202d4ad47053",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 4,
+   "op": "field_openings",
+   "params": {
+    "field": "cols",
+    "idx": 2,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "8ea9f296d3b010ed5a7c78e4a50c7a17ecc1967971530cc6248e363e58baeb0c",
+   "receipt_check": {
+    "lines_in_receipts": 15434,
+    "outcome": "accept",
+    "pages_read": 151,
+    "pages_total": 14680,
+    "receipts": 233
+   },
+   "run": "c2b74f027e1406506b6a6fd2ec9b3bd20ade585e4991f167902dbd3bc5fee1c9",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.IndefR.pwOf_alt",
+     "Formalism.L2.DIV.SlopeMaxB.colTies_of_sel_alt",
+     "Formalism.L2.JointsSAlt",
+     "Formalism.L2.Rows.LowerMapTieTwAlt",
+     "Formalism.L2.Rows.RowPinMinAlt",
+     "Formalism.L2.Rows.RowSideDeterminedAlt",
+     "Formalism.L2.SG.JoinSI.IndefiniteRealisationJoin",
+     "Formalism.L2.SG.JoinSI.IndefiniteRealisationJoin.toJoinAt",
+     "Formalism.L2.SG.JoinSI.adm13_of_transported_join",
+     "Formalism.L2.SG.JoinSI.colJoinS_of_spectral_ties_real",
+     "Formalism.L2.SG.SpectralTiesReal.STiesRAlt",
+     "Formalism.L2.TiedDataSKAlt",
+     "Formalism.L2.TiedDataSKAlt.casesOn",
+     "Formalism.MainNotions.Ext.Lw.rankTiesF_of_C2S_alt",
+     "GlobalTheory.AdForm.TwStdAlt",
+     "GlobalTheory.AdForm.clsPinD_of_famCol_of_trueW",
+     "GlobalTheory.BaseChain.com_is_alt",
+     "GlobalTheory.BaseChain.lastStep_integrableOn_alt",
+     "GlobalTheory.BaseChain.stage_y_is",
+     "GlobalTheory.BaseChain.stepX_weil_vec_alt",
+     "GlobalTheory.BaseChain.stepY_integrable_and_eq_alt",
+     "GlobalTheory.BaseChain.stepY_thetaFun_isItW_alt",
+     "GlobalTheory.BaseChain.stepY_weil_vec_alt",
+     "GlobalTheory.ClassSumPinLink.pIota_classSumPin_alt",
+     "GlobalTheory.ColMatchFam.col_level_match_fam_alt",
+     "GlobalTheory.ColRows.rowsU_of_colPins_alt",
+     "GlobalTheory.CongFlag.resS_eq_of_flag_alt",
+     "GlobalTheory.Core.LevLow.levelPrime_lower_at_points_alt",
+     "GlobalTheory.Core.Mi.SpanX.itSpans_pk_alt",
+     "GlobalTheory.Core.Mi.SpanY.itSpans_pk_alt",
+     "GlobalTheory.Core.Mi.idE_levelMatch_of_bwit_alt",
+     "GlobalTheory.Div.PgTie.pgEq_of_linked_alt",
+     "GlobalTheory.Fam.BaseLevel.levG_base_of_bWit_alt",
+     "GlobalTheory.Fam.GeometricFamily.Is",
+     "GlobalTheory.Fam.IsFam.main_alt_alt",
+     "GlobalTheory.Fam.KomExist.exists_compactOpen_alt",
+     "GlobalTheory.Fam.LevelCondition",
+     "GlobalTheory.Fam.LiftSide.exists_characters_is_and_same_of_pkHyp",
+     "GlobalTheory.Fam.LiftVol.liftS_pt_eq_cI_smul_io",
+     "GlobalTheory.Fam.LiftVol.lift_levelP_alt",
+     "GlobalTheory.Fam.LinkedPins.realPins_of_seeAt_alt",
+     "GlobalTheory.Fam.LinkedPins.realisation_normalisation_of_bundle_witness",
+     "GlobalTheory.Fam.MemberCount.rankMu_of_bundle_alt",
+     "GlobalTheory.Fam.MemberFrame.admissible_ranks_of_mass_alt",
+     "GlobalTheory.Fam.MidLoc.mid_locFac_alt",
+     "GlobalTheory.Fam.PlaceInj.under_injective_alt",
+     "GlobalTheory.Fam.PtRowsAt.realPins_of_bWit'",
+     "GlobalTheory.Fam.PtRowsAt.seeEx_and_joinSI_nonempty_of_bWit",
+     "GlobalTheory.Fam.PtRowsAt.see_join_alt",
+     "GlobalTheory.Fam.RatDec.exists_yRat_alt",
+     "GlobalTheory.Fam.ReadsCoefficients",
+     "GlobalTheory.Fam.ValidRealPackage",
+     "GlobalTheory.Fam.ValidRealPackage.casesOn",
+     "GlobalTheory.Fam.WeilTup.weilOK_fam_alt",
+     "GlobalTheory.Fam.chi_compat_pk_alt",
+     "GlobalTheory.Fam.colsStd_of_bWit_alt",
+     "GlobalTheory.Fam.commOf_is_of_geoMeas_of_coords_is",
+     "GlobalTheory.Fam.kom_weil_unram_alt",
+     "GlobalTheory.Fam.lattice_eq_base_off_twist_alt",
+     "GlobalTheory.Fam.level_character_matches_witness_alt_bis",
+     "GlobalTheory.Fam.liftS_ptT_eq_cI_smul_ioT",
+     "GlobalTheory.Fam.mem_Q_packB_iff_mem_QE_of_bWit",
+     "GlobalTheory.Fam.pg_qAll_under_inj_alt",
+     "GlobalTheory.Fam.pkHyp_of_real_alt",
+     "GlobalTheory.Fam.realAt_cols_alt",
+     "GlobalTheory.Fam.sdY_frames_alt",
+     "GlobalTheory.Fam.trueD_of_truePack_alt",
+     "GlobalTheory.Fam.truePack_of_bWit_alt",
+     "GlobalTheory.Fam.xi_chrEq_cols_alt",
+     "GlobalTheory.Fam.zero_forms_alt",
+     "GlobalTheory.FamChars.eta_unr_alt",
+     "GlobalTheory.FamChars.weilOK_of_rank_one_gram",
+     "GlobalTheory.FamPlaced.placedP_of_allTrue",
+     "GlobalTheory.FamSplit.split_datum_alt",
+     "GlobalTheory.FamTrace.AtG.mem_Uloc_badG_alt",
+     "GlobalTheory.FamTrace.LatFwd.lattice_forward_preserves_base_alt",
+     "GlobalTheory.FamTrace.RedAt.inJ_red_alt",
+     "GlobalTheory.FamTrace.Rows.main_alt_alt",
+     "GlobalTheory.FamTrace.TraceFwd.traceAtG_of_mem_alt",
+     "GlobalTheory.FamTrace.bc_prV_mem_Uloc_off_alt",
+     "GlobalTheory.FamTrace.keepsPairs_of_mem_level_alt",
+     "GlobalTheory.FamTrace.lastRow_cong_of_keepsPairs_alt",
+     "GlobalTheory.FamTrace.uloc_T_of_inLevG_alt",
+     "GlobalTheory.FamTraceChiCol.ColRead.colLam_read_alt",
+     "GlobalTheory.FamTraceChiCol.frame_close_alt",
+     "GlobalTheory.FamTraceChiColChar.psi_uniformizer_eq_psi_zero_alt",
+     "GlobalTheory.Fc.JoinLinked.join_linked_realization_alt",
+     "GlobalTheory.Fc.JoinLinked.selJ_of_bWit",
+     "GlobalTheory.Fc.TieOfLink.nonempty_tie_of_wit",
+     "GlobalTheory.FinPl.AwayLevel.mem_levelVL_base_alt",
+     "GlobalTheory.FockVecSum.fockVec_eq_sum_alt",
+     "GlobalTheory.GeoExists.core_data_of_point",
+     "GlobalTheory.GeoExists.isSelfDualC_lambdaX_of_pkHyp",
+     "GlobalTheory.GoodFix.e_zero_theta_descent_eval_alt_bis",
+     "GlobalTheory.LevZero.StabMatch.exists_center_stab_at_of_transport_correction",
+     "GlobalTheory.LevZeroChr.rowChi_conj_of_mem_alt",
+     "GlobalTheory.LevZeroChr.row_character_eq_extension_alt",
+     "GlobalTheory.LevZeroMem.conj_mem_K_two_alt",
+     "GlobalTheory.LevZeroMem.mem_K_two_iff_of_family_character",
+     "GlobalTheory.LevZeroMem.mem_rowJ_iff_rTup_alt",
+     "GlobalTheory.LowJoin.exists_quadratic_extension_readsLow",
+     "GlobalTheory.MeasCommon.measures_common_alt",
+     "GlobalTheory.Mem.Col2.LowerTie.lowerMap_tieTw_alt",
+     "GlobalTheory.Mem.JPin.seeEx_joinPin_alt",
+     "GlobalTheory.Mem.JointsTrue.joints_of_standard_character",
+     "GlobalTheory.Mem.KJoinLat.joinSI_nonempty_and_V0_spans",
+     "GlobalTheory.Mem.KJoinLat.join_subspace_real_data_lattice_alt",
+     "GlobalTheory.Mem.R3.LinkLev.tS_fin_conj_match_alt",
+     "GlobalTheory.Mem.R3.RecInAt.recIn_parts_exists_alt",
+     "GlobalTheory.Mem.R3.SelAll.bwit_exists_alt",
+     "GlobalTheory.Mem.R3.SelRealIn.realIn_exists_alt",
+     "GlobalTheory.Mem.R3.SelRowPin.selected_lower_map_third_stage_alt",
+     "GlobalTheory.Mem.R3.SelSideW.selected_side_realization_alt",
+     "GlobalTheory.Mem.R3.SelectionPairing.ev_at_join_pinned",
+     "GlobalTheory.Mem.R3.SelectionPairing.exists_selection_pair_local_langlands_alt",
+     "GlobalTheory.Mem.R3.lower_map_sharp_ambient_tie_alt",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_1",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_10",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_11",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_12",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_13",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_14",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_15",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_16",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_17",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_2",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_3",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_4",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_7",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_8",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_9",
+     "GlobalTheory.Mem.Top.Bl.BundleWitness",
+     "GlobalTheory.Mem.Top.Bl.BundleWitness.casesOn",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.bWit_zsc_F0_heq_F0K_of_sc_eq",
+     "GlobalTheory.Mem.Top.Bl.bwit_cf_eq_alt",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.Mem.Top.Bl.weight_one_places_finite_of_witness",
+     "GlobalTheory.Mem.Top.Bl.zscale_f0_of_witness_alt",
+     "GlobalTheory.MemberRanks.admissible_ranks_at_member_alt",
+     "GlobalTheory.MiS.HypothesisAtPackage",
+     "GlobalTheory.MiTop.BottomData.Pin",
+     "GlobalTheory.MiTop.CenIsom.ipC_colDictL_eq_sum_inner_shP",
+     "GlobalTheory.MiTop.CenIsom.ipC_colDictL_rtr_eq",
+     "GlobalTheory.MiTop.IsColumnForm",
+     "GlobalTheory.MiTop.IsTranslate'",
+     "GlobalTheory.MiTop.LocalBottomCompatibility",
+     "GlobalTheory.MiTop.PairingL2.pwOf_op_ramCrd_eq_puFun",
+     "GlobalTheory.MiTop.anchor_pairs_alt",
+     "GlobalTheory.MiTop.botRel_of_pin_of_mem_center",
+     "GlobalTheory.MiTop.centralRatio_red_eq_one_alt",
+     "GlobalTheory.MiTop.descent_eV_mem_level_alt",
+     "GlobalTheory.MiTop.exists_botDat_pin_of_placed_of_framed",
+     "GlobalTheory.MiTop.exists_isAt_alt",
+     "GlobalTheory.MiTop.exists_isShift_of_center_alt",
+     "GlobalTheory.MiTop.exists_linear_isometry_colForm_rTrans_of_pin",
+     "GlobalTheory.MiTop.famAllQ_of_allTrue_alt",
+     "GlobalTheory.MiTop.formsAtZero",
+     "GlobalTheory.MiTop.line_ideal_at_own_prime_alt",
+     "GlobalTheory.MiTop.linkTail_of_topReadAt_alt",
+     "GlobalTheory.MiTop.matching_coset_alt",
+     "GlobalTheory.MiTop.miStar2_at_realisation_alt",
+     "GlobalTheory.MidDat.moved_datum_prod_alt",
+     "GlobalTheory.MidVacLat.main_alt_alt",
+     "GlobalTheory.MuUnrOff.mu_charUnramAt_alt",
+     "GlobalTheory.OffTrace.embA_moves_off_level_iff_alt",
+     "GlobalTheory.PkFrame.pk_frame_places_alt",
+     "GlobalTheory.PkPlaces.pk_places_alt",
+     "GlobalTheory.PlugPt.pin_pt_of_bundle_witness",
+     "GlobalTheory.QVecJoin.qVec_pinTup_alt",
+     "GlobalTheory.SDLatY.exists_selfDual_latY_alt",
+     "GlobalTheory.StepLevelP.ioX_levChi_alt",
+     "GlobalTheory.StepLevelP.io_levChi_alt",
+     "GlobalTheory.StepMove.fock_vac_moved_alt",
+     "GlobalTheory.TopConv.top_comb_alt",
+     "GlobalTheory.TopDatumTheta.chS_eq_chrStep_fst",
+     "GlobalTheory.TopLevelP.vector_of_mem_cxp",
+     "GlobalTheory.TopMove.fock_vac_moved_top_alt",
+     "GlobalTheory.TopStep.ioXT_levelP_alt",
+     "GlobalTheory.TopVac.moved_vacuum_alt",
+     "GlobalTheory.TopVal.Inj.eq_zero_of_isRes_pkAt_eq_zero",
+     "GlobalTheory.TopVal.LevTw.levChi_of_bWit_alt",
+     "GlobalTheory.TopVal.LevTw.levIs_of_bWit_alt",
+     "GlobalTheory.TopVal.LevTw.levRead_packB_of_bWit",
+     "GlobalTheory.TopVal.TwSet.data_of_bWit_alt",
+     "GlobalTheory.TopVal.TwSet.levS_iff_cls_alt",
+     "GlobalTheory.TopVal.exists_read_at_pack_b_of_b_wit",
+     "GlobalTheory.TopVal.pkVal_of_bWit_alt",
+     "GlobalTheory.TopVal.reads_of_pairVal",
+     "GlobalTheory.TopVal.reads_pk_alt",
+     "GlobalTheory.TraceAtG.levAtG_embA_iff_alt",
+     "GlobalTheory.TupChars.charUnramAt_eta",
+     "GlobalTheory.TupChars.charUnramAt_xi_under",
+     "GlobalTheory.TupChars.under_ne_alt",
+     "GlobalTheory.TupRoot.weil_tuple_root_alt",
+     "GlobalTheory.XGeoPlace.exists_index_place_eq_of_readsStd_of_mem",
+     "GlobalTheory.exact_ranks_along_tied_family_alt",
+     "GlobalTheory.levelPrime_not_mem_places_alt",
+     "GlobalTheory.tuplePlace_under_notMem_tP_alt"
+    ],
+    "statement_only": [
+     "Formalism.L2.SG.JoinSI.IndefiniteRealisationJoin.pairTie",
+     "Formalism.L2.SG.SpectralTiesReal.STiesRAlt.bij",
+     "Formalism.L2.SG.SpectralTiesReal.STiesRAlt.colPin",
+     "Formalism.L2.SG.SpectralTiesReal.STiesRAlt.into",
+     "Formalism.L2.SG.SpectralTiesReal.STiesRAlt.lev",
+     "Formalism.L2.SG.SpectralTiesReal.STiesRAlt.tr",
+     "GlobalTheory.Fam.GeometricFamily.Is.bot",
+     "GlobalTheory.Fam.ValidRealPackage.std",
+     "GlobalTheory.Mem.Top.Bl.BundleWitness.s",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.cols",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.full",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.tw",
+     "GlobalTheory.MiTop.BottomData.Pin.adapted",
+     "GlobalTheory.MiTop.BottomData.Pin.h0",
+     "GlobalTheory.MiTop.LocalBottomCompatibility.adapted",
+     "GlobalTheory.T.central_adapted_element_property_alt",
+     "GlobalTheory.T.central_adapted_element_value_alt",
+     "GlobalTheory.T.characters_match_bundle_alt",
+     "GlobalTheory.T.exists_central_stab_of_transport_correction",
+     "GlobalTheory.T.exists_selected_realization_alt",
+     "GlobalTheory.T.idE_and_levelMatch_of_bWit",
+     "GlobalTheory.T.join_subspace_real_data_exists_alt",
+     "GlobalTheory.T.level_character_twisted_class_alt",
+     "GlobalTheory.T.level_group_reference_tuple_alt",
+     "GlobalTheory.T.level_trace_adapted_translate_alt",
+     "GlobalTheory.T.line_vector_bessel_existence_alt",
+     "GlobalTheory.T.mem_level_iff_twisted_class_alt",
+     "GlobalTheory.T.selected_lower_map_holds_alt",
+     "GlobalTheory.T.selected_realization_geometric_alt",
+     "GlobalTheory.T.selected_realization_side_alt",
+     "GlobalTheory.T.selected_side_realization_holds_alt"
+    ]
+   },
+   "value_sha256": "14b15cba7dfa3691795d5d6a8b2ad509a8684a96a28cc0f62ca0e773a1f78b2f",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "4e7be3997b186280715b01d8db3953c43bf4680e29a6fa697a8dbde758ce464e",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 5,
+   "op": "field_openings",
+   "params": {
+    "field": "full",
+    "idx": 3,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "ff86066ea62cc214ef129b3bc847a0d1b188c9c58f8e201af561894f1619257a",
+   "receipt_check": {
+    "lines_in_receipts": 471,
+    "outcome": "accept",
+    "pages_read": 14,
+    "pages_total": 14680,
+    "receipts": 7
+   },
+   "run": "bb2f37d2381d5ddfd59d1ddbfc8cdbb57300f736e35a49bd3d449200c7048f9c",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.L2.JointsSAlt",
+     "GlobalTheory.Mem.JointsTrue.joints_of_standard_character",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.full"
+    ]
+   },
+   "value_sha256": "3b282c81f54a237f8ece86361e6fdc7447e81bb4b98b91af34274af4609799ca",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "e602bc9a5723665a165d896347523b137242c6344a4b369f32799b0336bfc437",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 6,
+   "op": "field_openings",
+   "params": {
+    "field": "#4",
+    "idx": 4,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "ef81cd47317629a5bac72fcb27c00c2dc592c531fe31aedb4c5782d81914a43a",
+   "receipt_check": {
+    "lines_in_receipts": 0,
+    "outcome": "accept",
+    "pages_read": 0,
+    "pages_total": 14680,
+    "receipts": 0
+   },
+   "run": "0dd6f3ac7aba23f47ca301205c018439bebdcbb69643c40552644fc8b212eabe",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "03ad494ace00fb5a500ef49a69944b7baf60157328966f57c0e0d43d83b25aff",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 7,
+   "op": "field_openings",
+   "params": {
+    "field": "provA",
+    "idx": 5,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "040a783e09e11560949caa7bf0b1e16c7ce52874d9184f44a3c2a29a77febc1b",
+   "receipt_check": {
+    "lines_in_receipts": 1281,
+    "outcome": "accept",
+    "pages_read": 28,
+    "pages_total": 14680,
+    "receipts": 20
+   },
+   "run": "9eeceaeece5d43493c21a519f0559be47cc0ec3256c91121f216fa1cbfabfcce",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.IndefR.IndefiniteRealisation",
+     "Formalism.L2.JointsSAlt",
+     "Formalism.L2.RecTAlt",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.exists_frame",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.psiChoice",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.valLL0",
+     "GlobalTheory.Mem.JointsTrue.joints_of_standard_character",
+     "GlobalTheory.Mem.R3.RealInAlt",
+     "GlobalTheory.Mem.R3.SelRealIn.psi_eq_theta_psi_of_recPin",
+     "GlobalTheory.Mem.R3.SelRealIn.realIn_exists_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_recPinE_alt",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.Top.link_alt_alt_bis",
+     "GlobalTheory.exact_ranks_along_tied_family_alt"
+    ],
+    "statement_only": [
+     "Formalism.IndefR.IndefiniteRealisation.psiPin",
+     "GlobalTheory.Mem.R3.RealInAlt.psiPin",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.theta"
+    ]
+   },
+   "value_sha256": "edd52a637077b0ccaeb16ed208cb0daac5210acce955256006b5fe965be4e19b",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "1fd2ee76249e71bc8d95d651a043aa4cfc5c1fde0f58ce363bcbc7422ad3a296",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 8,
+   "op": "field_openings",
+   "params": {
+    "field": "theta",
+    "idx": 6,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "26459709b95f29fedba4118a5e98e15f98f1f169b4a957fce3ace906488d2818",
+   "receipt_check": {
+    "lines_in_receipts": 1261,
+    "outcome": "accept",
+    "pages_read": 28,
+    "pages_total": 14680,
+    "receipts": 20
+   },
+   "run": "5e3044114adeb54bb4b1d7142b8641030aedf3d9b3c09000d993d7f98df87c7c",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.IndefR.IndefiniteRealisation",
+     "Formalism.L2.JointsSAlt",
+     "Formalism.L2.RecTAlt",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.exists_frame",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.psiChoice",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.valLL0",
+     "GlobalTheory.Mem.JointsTrue.joints_of_standard_character",
+     "GlobalTheory.Mem.R3.RealInAlt",
+     "GlobalTheory.Mem.R3.SelRealIn.psi_eq_theta_psi_of_recPin",
+     "GlobalTheory.Mem.R3.SelRealIn.realIn_exists_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_recPinE_alt",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.Top.link_alt_alt_bis",
+     "GlobalTheory.exact_ranks_along_tied_family_alt"
+    ],
+    "statement_only": [
+     "Formalism.IndefR.IndefiniteRealisation.psiPin",
+     "GlobalTheory.Mem.R3.RealInAlt.psiPin",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.theta"
+    ]
+   },
+   "value_sha256": "edd52a637077b0ccaeb16ed208cb0daac5210acce955256006b5fe965be4e19b",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "0fad6856ac818ee8091fd2718004109414ac22dc3cc14270327c3a6de2438053",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 9,
+   "op": "field_openings",
+   "params": {
+    "field": "twIn",
+    "idx": 7,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "b30b15264e436a32772f7464151fa76549a660809d64944937640e0cdbeac746",
+   "receipt_check": {
+    "lines_in_receipts": 4737,
+    "outcome": "accept",
+    "pages_read": 65,
+    "pages_total": 14680,
+    "receipts": 73
+   },
+   "run": "aa1eef89f36e692a78ddecac43c5294b8f6ab8070f5e6af1ce895411d22dc1ca",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.IndefR.IndefiniteRealisationCompatible",
+     "Formalism.IndefR.IndefiniteRealisationNormalisation",
+     "Formalism.IndefR.IndefiniteRealisationRecursion",
+     "Formalism.L2.HostDatumWithTies",
+     "Formalism.L2.JointsSAlt",
+     "Formalism.L2.Rows.LowerMapTieTwAlt",
+     "Formalism.L2.TiedDataSKAlt",
+     "Formalism.L2.TiedDataSKAlt.casesOn",
+     "GlobalTheory.AdForm.TwStdAlt",
+     "GlobalTheory.AdForm.clsPinD_of_famCol_of_trueW",
+     "GlobalTheory.BigOn.Exp.lowAt_holds_alt",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.exists_frame",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.psiChoice",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.valLL0",
+     "GlobalTheory.ColRows.rowsU_of_colPins_alt",
+     "GlobalTheory.Fam.LevelCondition",
+     "GlobalTheory.Fam.LinkedPins.realPins_of_seeAt_alt",
+     "GlobalTheory.Fam.LinkedPins.realisation_normalisation_of_bundle_witness",
+     "GlobalTheory.Fam.ReadsCoefficients",
+     "GlobalTheory.Fam.colsStd_of_bWit_alt",
+     "GlobalTheory.Fam.zero_forms_alt",
+     "GlobalTheory.Fc.TieOfLink.hasTie_of_linked",
+     "GlobalTheory.Fc.TieOfLink.nonempty_tie_of_wit",
+     "GlobalTheory.HostDatumExists.exists_hostDatum_alt",
+     "GlobalTheory.Mem.Col2.LowerTie.lowerMap_tieTw_alt",
+     "GlobalTheory.Mem.JointsTrue.joints_of_standard_character",
+     "GlobalTheory.Mem.R3.RecInAt.recIn_parts_exists_alt",
+     "GlobalTheory.Mem.R3.RecPinsTie.main_alt_alt",
+     "GlobalTheory.Mem.R3.RecursiveInput",
+     "GlobalTheory.Mem.R3.SelRowPin.selected_lower_map_third_stage_alt",
+     "GlobalTheory.Mem.R3.realPins_realTOf_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.bWit_zsc_F0_heq_F0K_of_sc_eq",
+     "GlobalTheory.Mem.Top.Bl.bwit_cf_eq_alt",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses",
+     "GlobalTheory.Mem.Top.Bl.locPin_level_character_of_bWit",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.Mem.Top.Bl.zscale_f0_of_witness_alt",
+     "GlobalTheory.MiTop.linkTail_of_topReadAt_alt",
+     "GlobalTheory.PlugPt.pin_pt_of_bundle_witness",
+     "GlobalTheory.RowPlacementReal.placement_of_realisation_alt",
+     "GlobalTheory.Top.Irr.closed_linkIRR_of_join_count",
+     "GlobalTheory.Top.closed_linkEta_of_duty",
+     "GlobalTheory.TopVal.LevTw.levChi_of_bWit_alt",
+     "GlobalTheory.TopVal.LevTw.levIs_of_bWit_alt",
+     "GlobalTheory.TopVal.TwSet.levS_iff_cls_alt",
+     "GlobalTheory.TopVal.exists_read_at_pack_b_of_b_wit",
+     "GlobalTheory.TopVal.reads_of_pairVal",
+     "GlobalTheory.passIn3_at_realT_alt"
+    ],
+    "statement_only": [
+     "Formalism.IndefR.IndefiniteRealisationNormalisation.cfEq",
+     "Formalism.IndefR.IndefiniteRealisationRecursion.tpEq",
+     "GlobalTheory.Mem.R3.RecursiveInput.tpEq",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.chiD",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.chr",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.cover",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.dt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.exp",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.gal",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.nn",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.pieces",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.plB",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.thetaChr",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.tw",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.twE",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.twF",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.twGood",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.types",
+     "GlobalTheory.T.bWit_C_eq_cf_of_sc_eq",
+     "GlobalTheory.T.level_character_twisted_class_alt",
+     "GlobalTheory.T.local_level_character_pin_of_witness",
+     "GlobalTheory.T.mem_level_iff_twisted_class_alt",
+     "GlobalTheory.T.recursion_local_row_condition_alt"
+    ]
+   },
+   "value_sha256": "19febf2015f066876e3e943ce890606f9d34891eeff3ee728f1870292e6999e6",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "130f6106f834c9246074cb4341299f8434c83a9b2b8e328329e6fbc210b6d369",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 10,
+   "op": "field_openings",
+   "params": {
+    "field": "n",
+    "idx": 8,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "76ceba74c30b5f7bf58f5971342ee9f3c5502deaf82f4146d37def3ce2e448a0",
+   "receipt_check": {
+    "lines_in_receipts": 4587,
+    "outcome": "accept",
+    "pages_read": 65,
+    "pages_total": 14680,
+    "receipts": 71
+   },
+   "run": "34b23caad803c0fa4f5e482e442882c6a095575d65355e6208e7d94642b43953",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.IndefR.IndefiniteRealisationCompatible",
+     "Formalism.IndefR.IndefiniteRealisationNormalisation",
+     "Formalism.IndefR.IndefiniteRealisationRecursion",
+     "Formalism.L2.HostDatumWithTies",
+     "Formalism.L2.JointsSAlt",
+     "Formalism.L2.Rows.LowerMapTieTwAlt",
+     "Formalism.L2.TiedDataSKAlt",
+     "Formalism.L2.TiedDataSKAlt.casesOn",
+     "GlobalTheory.AdForm.TwStdAlt",
+     "GlobalTheory.AdForm.clsPinD_of_famCol_of_trueW",
+     "GlobalTheory.BigOn.Exp.lowAt_holds_alt",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.exists_frame",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.psiChoice",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.valLL0",
+     "GlobalTheory.ColRows.rowsU_of_colPins_alt",
+     "GlobalTheory.Fam.LevelCondition",
+     "GlobalTheory.Fam.LinkedPins.realPins_of_seeAt_alt",
+     "GlobalTheory.Fam.LinkedPins.realisation_normalisation_of_bundle_witness",
+     "GlobalTheory.Fam.ReadsCoefficients",
+     "GlobalTheory.Fam.colsStd_of_bWit_alt",
+     "GlobalTheory.Fam.zero_forms_alt",
+     "GlobalTheory.Fc.TieOfLink.hasTie_of_linked",
+     "GlobalTheory.Fc.TieOfLink.nonempty_tie_of_wit",
+     "GlobalTheory.HostDatumExists.exists_hostDatum_alt",
+     "GlobalTheory.Mem.Col2.LowerTie.lowerMap_tieTw_alt",
+     "GlobalTheory.Mem.JointsTrue.joints_of_standard_character",
+     "GlobalTheory.Mem.R3.RecInAt.recIn_parts_exists_alt",
+     "GlobalTheory.Mem.R3.RecPinsTie.main_alt_alt",
+     "GlobalTheory.Mem.R3.RecursiveInput",
+     "GlobalTheory.Mem.R3.SelRowPin.selected_lower_map_third_stage_alt",
+     "GlobalTheory.Mem.R3.realPins_realTOf_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.bWit_zsc_F0_heq_F0K_of_sc_eq",
+     "GlobalTheory.Mem.Top.Bl.bwit_cf_eq_alt",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses",
+     "GlobalTheory.Mem.Top.Bl.locPin_level_character_of_bWit",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.Mem.Top.Bl.zscale_f0_of_witness_alt",
+     "GlobalTheory.MiTop.linkTail_of_topReadAt_alt",
+     "GlobalTheory.PlugPt.pin_pt_of_bundle_witness",
+     "GlobalTheory.RowPlacementReal.placement_of_realisation_alt",
+     "GlobalTheory.Top.Irr.closed_linkIRR_of_join_count",
+     "GlobalTheory.Top.closed_linkEta_of_duty",
+     "GlobalTheory.TopVal.LevTw.levChi_of_bWit_alt",
+     "GlobalTheory.TopVal.LevTw.levIs_of_bWit_alt",
+     "GlobalTheory.TopVal.TwSet.levS_iff_cls_alt",
+     "GlobalTheory.TopVal.exists_read_at_pack_b_of_b_wit",
+     "GlobalTheory.TopVal.reads_of_pairVal",
+     "GlobalTheory.passIn3_at_realT_alt"
+    ],
+    "statement_only": [
+     "Formalism.IndefR.IndefiniteRealisationNormalisation.cfEq",
+     "Formalism.IndefR.IndefiniteRealisationRecursion.tpEq",
+     "GlobalTheory.Mem.R3.RecursiveInput.tpEq",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.chiD",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.chr",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.cover",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.dt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.exp",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.gal",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.nn",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.pieces",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.plB",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.thetaChr",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.tw",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.twF",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.types",
+     "GlobalTheory.T.bWit_C_eq_cf_of_sc_eq",
+     "GlobalTheory.T.level_character_twisted_class_alt",
+     "GlobalTheory.T.local_level_character_pin_of_witness",
+     "GlobalTheory.T.mem_level_iff_twisted_class_alt",
+     "GlobalTheory.T.recursion_local_row_condition_alt"
+    ]
+   },
+   "value_sha256": "57f79e31486561f8fbdf0aa7118523de9976d66890f1a81e8d4901f291a7f52d",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "c6d0329b0d69bd76ffffbdb241480ff8832a493bc2145532c1139ce184c1b929",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 11,
+   "op": "field_openings",
+   "params": {
+    "field": "#9",
+    "idx": 9,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "1b1f7e6a30872f3aed90c924f776c6e5b40bec5bf73c80e45c2f4b5521ff58c2",
+   "receipt_check": {
+    "lines_in_receipts": 0,
+    "outcome": "accept",
+    "pages_read": 0,
+    "pages_total": 14680,
+    "receipts": 0
+   },
+   "run": "8219b2dbb32519eec401427dc46151a05dd3cfb45a6cc56dc35dcb7546552e7f",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "26a5d4e4b398e6497161bacbfda7478c9e8bdab39adfd6b6aa28f8eb96b197c3",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 12,
+   "op": "field_openings",
+   "params": {
+    "field": "thetaChr",
+    "idx": 10,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "44ba5a811e05d8da4c1a8dd74eaf254a6805c0d3e5f3b3d3081a4f53297d95ce",
+   "receipt_check": {
+    "lines_in_receipts": 327,
+    "outcome": "accept",
+    "pages_read": 11,
+    "pages_total": 14680,
+    "receipts": 4
+   },
+   "run": "e0dde1c79b7d6c95f8a1f6cb5f03a75f3d9372b9729f221fba2e0b52b76d4adb",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.thetaChr"
+    ]
+   },
+   "value_sha256": "ff1908d4328d6e0649608b9e65a9b065a9d7b553894e63d62b613d51ec9f8635",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "c9a4d02ee42c0788e1170968797ea2ebf3fc3522e1fc9056fc36dc7f2a83a09c",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 13,
+   "op": "field_openings",
+   "params": {
+    "field": "chrVal",
+    "idx": 11,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "c9fa06ef69f125d9eee085d771765c2f4da8f1ce213f30311dc9a98eb4adeafe",
+   "receipt_check": {
+    "lines_in_receipts": 54,
+    "outcome": "accept",
+    "pages_read": 8,
+    "pages_total": 14680,
+    "receipts": 1
+   },
+   "run": "e34327b5e61a945c5b97ae981b4d11781b669dc7e61d8dfc2b171199f8f53cad",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.valLL0"
+    ],
+    "statement_only": []
+   },
+   "value_sha256": "c4c25dbb709bc61338e3cf081f57d1335555390493692f9da53b5796ece573c7",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "6e17d060705e4639e639f20cb757c9b3f6fbe06ad51442cf4a6f1a546718a2e1",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 14,
+   "op": "field_openings",
+   "params": {
+    "field": "chrDt",
+    "idx": 12,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "e0dbe1885765515a7f8ddb6443347fba7d553a04fbf5ecca53096eda95734ba1",
+   "receipt_check": {
+    "lines_in_receipts": 454,
+    "outcome": "accept",
+    "pages_read": 14,
+    "pages_total": 14680,
+    "receipts": 6
+   },
+   "run": "b31026193953189865153c528fd159ce7ff08eb6254b5916e9dc03210f2c98ea",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.L2.JointsSAlt",
+     "GlobalTheory.Mem.JointsTrue.joints_of_standard_character",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.dt"
+    ]
+   },
+   "value_sha256": "bbdea26da7b9d004ab23a198ddffc74bb06467acfc7d4920ad381caab533eeda",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "286b9693dfa50995b88a697b98d8ac7798e4a452f30c7f57f2636aeea462ee10",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 15,
+   "op": "field_openings",
+   "params": {
+    "field": "#13",
+    "idx": 13,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "4d8963e2298ea9c6552a8a515e4e1ce6ed032237a18bcad71ab907a531715c79",
+   "receipt_check": {
+    "lines_in_receipts": 0,
+    "outcome": "accept",
+    "pages_read": 0,
+    "pages_total": 14680,
+    "receipts": 0
+   },
+   "run": "a9dc40f91b69fc96b03ac4ffb14b75c16c32d10d588210876212b310de4167c5",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "9dfe17462c6e47f44f6e2cd907c1f43941725fa22a4bc810ab98a21fa3366102",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 16,
+   "op": "field_openings",
+   "params": {
+    "field": "#14",
+    "idx": 14,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "66586d4c6663dad37c9c13edb52d6669bbc4935eb4d903df779683c07925b82f",
+   "receipt_check": {
+    "lines_in_receipts": 0,
+    "outcome": "accept",
+    "pages_read": 0,
+    "pages_total": 14680,
+    "receipts": 0
+   },
+   "run": "e5d22d9a33b7e08e123d9d4dddbb7065aec772d4ff2bad74bb09f610d8dfc3b1",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "c555577202bfcb867a2bd99e40e4191361c684af909a8a15dacdced8b6018327",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 17,
+   "op": "field_openings",
+   "params": {
+    "field": "chrPsi",
+    "idx": 15,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "2cbfab875e717b9e5d3c37fa97a5f5a90074de3d90af156241b180206f075e51",
+   "receipt_check": {
+    "lines_in_receipts": 55,
+    "outcome": "accept",
+    "pages_read": 8,
+    "pages_total": 14680,
+    "receipts": 1
+   },
+   "run": "ecbd9e8b33bde8dd2cbe1ae596526fee5cfbaac9de6a3591e16ffba94381e816",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.psiChoice"
+    ],
+    "statement_only": []
+   },
+   "value_sha256": "391b2f41f3418723247a774aa5ae3033df8e28d193076829f7b5bae860895159",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "5164eb34cdf685eca4bfd7adc1c6e6f16af6c563a41fb2052ad45e7eb92726aa",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 18,
+   "op": "field_openings",
+   "params": {
+    "field": "#16",
+    "idx": 16,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "ff9137d674f4ae75cdee9dde49909ef406ba4119c8a2d14d4fa11801ec4aceee",
+   "receipt_check": {
+    "lines_in_receipts": 0,
+    "outcome": "accept",
+    "pages_read": 0,
+    "pages_total": 14680,
+    "receipts": 0
+   },
+   "run": "ffbf98384f84fd1909cf7b2dcce95ab7808c26cf45e97115d81e005abf82331f",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "f281ae3c4c152eed2178421c602a60f1785d3b873b1911e47f1e1b8926e75b9e",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 19,
+   "op": "field_openings",
+   "params": {
+    "field": "what₂",
+    "idx": 17,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "30b4fd3ddaa96ce241f68851b664711ab7c67b7f070367f44f659df4d83c3e3a",
+   "receipt_check": {
+    "lines_in_receipts": 569,
+    "outcome": "accept",
+    "pages_read": 17,
+    "pages_total": 14680,
+    "receipts": 8
+   },
+   "run": "37801e7cb3b0a1308c4f132984e52fc8d4c65e5ba0387100fbe657ce455136f3",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.L2.HostDatumWithTies",
+     "GlobalTheory.HostDatumExists.exists_hostDatum_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.bWit_zsc_F0_heq_F0K_of_sc_eq",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.Mem.Top.Bl.zscale_f0_of_witness_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.pieces"
+    ]
+   },
+   "value_sha256": "6cfe5cc1a71ba4d37b3475b1d7a0ef9dc3a7cec36166319a61805e97e30b8ca2",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "b3273d3af02df19a089ed7b07ff9c29c3fbc4a3d2ec45fb9a2116a4a5d5f291d",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 20,
+   "op": "field_openings",
+   "params": {
+    "field": "inK",
+    "idx": 18,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "cba11eb9ec28a1032884c006c54f43ed370ea27685eb3ffea753c2496838ed66",
+   "receipt_check": {
+    "lines_in_receipts": 377,
+    "outcome": "accept",
+    "pages_read": 11,
+    "pages_total": 14680,
+    "receipts": 5
+   },
+   "run": "89a69a65af8d760afab622957f1ef08070df233a64679e8edfbaa3f828180fe7",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.geo",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.inK"
+    ]
+   },
+   "value_sha256": "c81d4d3e73486eaae228485c9c1fdbc220a53ef50d17d0306cb965f7e85d38b7",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "c48ac282512c4c57611cecbf3908a82f1094ae69dde556a5fd4f6dab022e9a63",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 21,
+   "op": "field_openings",
+   "params": {
+    "field": "geo",
+    "idx": 19,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "66869a1115c732e4126d40eaa904c0b5b2c795050f174fe4f39d5df74b842b87",
+   "receipt_check": {
+    "lines_in_receipts": 339,
+    "outcome": "accept",
+    "pages_read": 11,
+    "pages_total": 14680,
+    "receipts": 4
+   },
+   "run": "0146c4a8ce71cd9eb711f83df8545fd8a9e0dd1c2662865b7f255d8719393b21",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.geo"
+    ]
+   },
+   "value_sha256": "91d72df8d156489b770a006f3a68bbe321e8d5934239608b324386c3e669cd3c",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "8dd1deae2ae1ef472f54206e135c5a93cfeb163324917282647d1f5986290ee3",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 22,
+   "op": "field_openings",
+   "params": {
+    "field": "tw",
+    "idx": 20,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "4764097667ba336f31d0f8cadfdf1624b044b3f091c02f15f8e67ccae52e1f3f",
+   "receipt_check": {
+    "lines_in_receipts": 1870,
+    "outcome": "accept",
+    "pages_read": 33,
+    "pages_total": 14680,
+    "receipts": 25
+   },
+   "run": "3c79aa7651c6dec5924d37f47c449604ae7441f74cdfed9d9ca1fbd397b7c044",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.L2.Rows.LowerMapTieTwAlt",
+     "Formalism.L2.TiedDataSKAlt",
+     "Formalism.L2.TiedDataSKAlt.casesOn",
+     "GlobalTheory.AdForm.TwStdAlt",
+     "GlobalTheory.AdForm.clsPinD_of_famCol_of_trueW",
+     "GlobalTheory.ColRows.rowsU_of_colPins_alt",
+     "GlobalTheory.Fam.LevelCondition",
+     "GlobalTheory.Fam.ReadsCoefficients",
+     "GlobalTheory.Fam.colsStd_of_bWit_alt",
+     "GlobalTheory.Fam.zero_forms_alt",
+     "GlobalTheory.Mem.Col2.LowerTie.lowerMap_tieTw_alt",
+     "GlobalTheory.Mem.R3.SelRowPin.selected_lower_map_third_stage_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.MiTop.linkTail_of_topReadAt_alt",
+     "GlobalTheory.TopVal.LevTw.levChi_of_bWit_alt",
+     "GlobalTheory.TopVal.LevTw.levIs_of_bWit_alt",
+     "GlobalTheory.TopVal.TwSet.levS_iff_cls_alt",
+     "GlobalTheory.TopVal.exists_read_at_pack_b_of_b_wit",
+     "GlobalTheory.TopVal.reads_of_pairVal"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.tw",
+     "GlobalTheory.T.level_character_twisted_class_alt",
+     "GlobalTheory.T.mem_level_iff_twisted_class_alt"
+    ]
+   },
+   "value_sha256": "63e7e954143aca85de642bf3b9a3a29a9a328fdc3f012f968c61a64269e69c71",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "fbe7a6b2321ccb01ac3ba236e1c0694aea28098f9c5229cc511f303f23a51519",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 23,
+   "op": "field_openings",
+   "params": {
+    "field": "#21",
+    "idx": 21,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "0ca48d4e1335dc00e9bb25ef4a90f931de23d7783c9cdc786c83495335e51614",
+   "receipt_check": {
+    "lines_in_receipts": 0,
+    "outcome": "accept",
+    "pages_read": 0,
+    "pages_total": 14680,
+    "receipts": 0
+   },
+   "run": "98df564e41ac3468dc6aa79b98861316c7ebdfaf3a6e0779c32edec9190fc9f9",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "683c72d076aa481465ef2d0ac09970940c797028fb8a8d111910589e1320cd34",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 24,
+   "op": "field_openings",
+   "params": {
+    "field": "g",
+    "idx": 22,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "0dd65fefbef28e5898e33dda0aa7e55634e15a6ca4da794358629f4f6141123c",
+   "receipt_check": {
+    "lines_in_receipts": 349,
+    "outcome": "accept",
+    "pages_read": 12,
+    "pages_total": 14680,
+    "receipts": 5
+   },
+   "run": "ee5441e20a2e53171999cebe1ac28f5ad7e7c18d5b6eb3120a4d3c3ae88dfbfe",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.L2.gTiedF_of_C2S_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.g"
+    ]
+   },
+   "value_sha256": "09d9230ff29d19efdfc549f728a31ad42e3ff93bfed81d44e4e9129f73fd5be4",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "cc1d44014f997ebf35daa34f13a65665f28f3a1843e96dcf46685bb4a9e7d8a3",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 25,
+   "op": "field_openings",
+   "params": {
+    "field": "#23",
+    "idx": 23,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "5940f194842adf3b95323c70f28c1100e7b2109d5c03558ba99ab93db06904a9",
+   "receipt_check": {
+    "lines_in_receipts": 0,
+    "outcome": "accept",
+    "pages_read": 0,
+    "pages_total": 14680,
+    "receipts": 0
+   },
+   "run": "2ae76449e7b0b65236109ba65b69827f333f6c1b1aabba91063b1ebad74cb670",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "28c37bceded752eae3259b3a843e2d8a1e977df44c1150612d59a659c8b7816e",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 26,
+   "op": "field_openings",
+   "params": {
+    "field": "#24",
+    "idx": 24,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "Formalism.L2.TiedDataSAlt"
+   },
+   "question": "7c8dd31f86dfb1574836251c8ba553ec3f13bcc629a9c016cf3b25b9e8aabc3d",
+   "receipt_check": {
+    "lines_in_receipts": 0,
+    "outcome": "accept",
+    "pages_read": 0,
+    "pages_total": 14680,
+    "receipts": 0
+   },
+   "run": "13f410d8e05c3e8cb81727a5132202f9ac16e932715fbb95b13f75f4307b1594",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "0a18fbdf553209eea8e53f674d7b652b4ef04d0873bfaaa7f6e45e14eb54a953",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 27,
+   "op": "field_openings",
+   "params": {
+    "field": "Qp",
+    "idx": 0,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "GlobalTheory.Mem.Top.Bl.DivT"
+   },
+   "question": "446b664cb3b908c3cc55e161d3c2cd9ecd39cd9ab76c671b2425fe211822a380",
+   "receipt_check": {
+    "lines_in_receipts": 734,
+    "outcome": "accept",
+    "pages_read": 15,
+    "pages_total": 14680,
+    "receipts": 5
+   },
+   "run": "77af8be5f8d4c0334320adaf5e8cbbcfa807c3da4a89e17d1dc98f155781c329",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.CoreAsm.stepW_core",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_kerTie",
+     "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv",
+     "GlobalTheory.Mem.Top.Bl.ze_u_prm_of_extension_with_law",
+     "GlobalTheory.Svd.Part.ofBuilt._proof_3"
+    ],
+    "statement_only": []
+   },
+   "value_sha256": "e87f066df6c3d4ad6473a5e562d04070e00f4dce0db1092d541a71a5ce18c69c",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "3bbe32d1a7aa642904b8e0b15ae246680c889295586609822ccd93a8b39b38b3",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 28,
+   "op": "field_openings",
+   "params": {
+    "field": "chr",
+    "idx": 1,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "GlobalTheory.Mem.Top.Bl.DivT"
+   },
+   "question": "92cfa232b1a5cfea4a519164c294ecba0b320bad02bf52cbdc672f46af5bdf01",
+   "receipt_check": {
+    "lines_in_receipts": 100,
+    "outcome": "accept",
+    "pages_read": 8,
+    "pages_total": 14680,
+    "receipts": 2
+   },
+   "run": "923b39d0c426318b2b83bac1071869bfe8844d6a2b08398596f3a060540844a7",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses"
+    ],
+    "statement_only": []
+   },
+   "value_sha256": "31266bec2652309ada2e4dcdf02d345e5a1da3262f2022daad23104bf6b32205",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "f386ca0161eb4edc8f33308c8dab4158254e558ac01c19bc210ef6cdb0dd4786",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 29,
+   "op": "field_openings",
+   "params": {
+    "field": "loc",
+    "idx": 2,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "GlobalTheory.Mem.Top.Bl.DivT"
+   },
+   "question": "5e0327fef2565b44a110092d7769cb90d5c071dcb95af59db9ee08e3340df351",
+   "receipt_check": {
+    "lines_in_receipts": 50,
+    "outcome": "accept",
+    "pages_read": 7,
+    "pages_total": 14680,
+    "receipts": 1
+   },
+   "run": "c25f6803cd028778e5ac37391478ffb0896fd757597fb3b23bb5144621f8b8e4",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+    ],
+    "statement_only": []
+   },
+   "value_sha256": "5122832a9b9d2e53c148e0ef5ae8b6c474dcc03140ac7b0ce6f84501fc41ecf6",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "4c5529b65261d1ef2f9f9d043a02045c6ec8f74e6ea2a3323b75cd9dd3ed9e59",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 30,
+   "op": "field_openings",
+   "params": {
+    "field": "inK",
+    "idx": 3,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "GlobalTheory.Mem.Top.Bl.DivT"
+   },
+   "question": "28b9966c8736e802b8ab1e7fd315f01f44db1328a92f40bee9dc2d3394a2c86e",
+   "receipt_check": {
+    "lines_in_receipts": 312,
+    "outcome": "accept",
+    "pages_read": 10,
+    "pages_total": 14680,
+    "receipts": 5
+   },
+   "run": "ecb1c7b9de12e41457d86130ba42ea7a27514d5d0845ec6cb0aa45a26e1ec8e2",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.geo",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.inK"
+    ]
+   },
+   "value_sha256": "37dd6b912fb0ac7d60e2c74a8e37493aa4f25228ac524e411e562c52af432186",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "14fa65a3e6ec1ff276de16d2d48a801c2cfc51b0cd355e12d17975dcb0bee52b",
+   "controls": [
+    [
+     "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     true
+    ],
+    [
+     "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     true
+    ]
+   ],
+   "expected_source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)",
+   "n": 31,
+   "op": "field_openings",
+   "params": {
+    "field": "geo",
+    "idx": 4,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ],
+    "struct": "GlobalTheory.Mem.Top.Bl.DivT"
+   },
+   "question": "58c782282d576a81ddbb50c73f911480fd370ad5e9d4ed48d59251106f54f4ad",
+   "receipt_check": {
+    "lines_in_receipts": 273,
+    "outcome": "accept",
+    "pages_read": 10,
+    "pages_total": 14680,
+    "receipts": 4
+   },
+   "run": "3881bfbcd9cd7783466f3e5c94a1876729468fa0b85d1d92428780043e2adbb4",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.geo"
+    ]
+   },
+   "value_sha256": "d7c343b6b8c015239d5db0279aef71c088e7979d9a3589d2fa2b22cae20bc2ee",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "9255aaca0ccb07900d72c46a584b476fb1eedcfea49703974c02188f718a4ebc",
+   "controls": [],
+   "expected_source": "notes/anygeometry-export-scan.md (25 Nov, older scanner: mentions anywhere, no proof/statement split); split from reading the source",
+   "n": 32,
+   "op": "field_openings",
+   "params": {
+    "field": "geo",
+    "idx": 0,
+    "own_structs": [
+     "GlobalTheory.Mem.Top.Bl.OAt"
+    ],
+    "struct": "GlobalTheory.Mem.Top.Bl.OAt"
+   },
+   "question": "794a15dc613ffa60c2bcebc14e9b8f132666c63edd340e900e0e86211445be17",
+   "receipt_check": {
+    "lines_in_receipts": 458,
+    "outcome": "accept",
+    "pages_read": 7,
+    "pages_total": 14680,
+    "receipts": 2
+   },
+   "run": "2958cd95fa5e828c0bdd7f623151bf5ec7333dfac04cf5ed8c3ad36e28aad978",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.OxMove.oAt_setDiv",
+     "GlobalTheory.Mem.Top.Closing.divEx_geoCl"
+    ],
+    "statement_only": []
+   },
+   "value_sha256": "8e6b4d1765d5115d3bc9d575f51da1b7a12749914cad3a04f585174a87136ba3",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "fcc2a6068cfd70e70cdc73c3d84cf022bc07b0b66a828de0dc3802ebc29cd9cb",
+   "controls": [],
+   "expected_source": "notes/anygeometry-export-scan.md (25 Nov, older scanner: mentions anywhere, no proof/statement split); split from reading the source",
+   "n": 33,
+   "op": "field_openings",
+   "params": {
+    "field": "lam",
+    "idx": 1,
+    "own_structs": [
+     "GlobalTheory.Mem.Top.Bl.OAt"
+    ],
+    "struct": "GlobalTheory.Mem.Top.Bl.OAt"
+   },
+   "question": "e476ab00519b4061a6b0eac77057a3cb518d99c2a1e5bf235991351498777c4a",
+   "receipt_check": {
+    "lines_in_receipts": 513,
+    "outcome": "accept",
+    "pages_read": 9,
+    "pages_total": 14680,
+    "receipts": 3
+   },
+   "run": "b5f176fa4bed4dc5cab8db67327f9d4097b20f621761961ef7f7e514c0c15bde",
+   "status": "completed",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.OxMove.oAt_setDiv",
+     "GlobalTheory.Mem.Top.Closing.divEx_geoCl",
+     "GlobalTheory.T.parameter_of_discrete_series_ray_alt"
+    ],
+    "statement_only": []
+   },
+   "value_sha256": "2b5e45c952d7540f75d6dbf78bdeb46c8a3f4f312af4487bae6fd698b51a1321",
+   "verdict": "MATCH"
+  },
+  {
+   "answer": "26a7779828813d9f0b7781cb0b2188bb4bb2fbe4ede51d6f92a4aa9cc68f38c9",
+   "controls": [],
+   "expected_source": "sets up the blind round (STAGE3.md section 5); no expectation",
+   "n": 34,
+   "op": "struct_fields",
+   "params": {
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "3c880266e3a2c92bdb18d3a85080ad825099f68be2b29612b146c5b68249ccf3",
+   "run": "d52573116474d453f91db2219eaaa674f92d1f332e11aa83634d82280ccbb1c4",
+   "status": "completed",
+   "value": {
+    "fields": {
+     "chiD": 11,
+     "chr": 7,
+     "cols": 1,
+     "cover": 14,
+     "dt": 17,
+     "exp": 10,
+     "full": 2,
+     "g": 3,
+     "gal": 8,
+     "geo": 20,
+     "host": 0,
+     "inK": 19,
+     "nn": 9,
+     "pieces": 18,
+     "plB": 15,
+     "theta": 4,
+     "thetaChr": 16,
+     "tw": 21,
+     "twE": 5,
+     "twF": 12,
+     "twGood": 6,
+     "types": 13
+    },
+    "numFields": 22
+   },
+   "value_sha256": "45f35829dd648054247262a9c2b754cbcbf0a25e4ad62aaa0ae9b7aca5613bbf",
+   "verdict": "RECORDED"
+  },
+  {
+   "answer": "be67d3ce53b4e507902f5b4d85067037a41310247538b0e0760b3718d1825216",
+   "controls": [],
+   "expected_source": "sets up the blind round (STAGE3.md section 5); no expectation",
+   "n": 35,
+   "op": "struct_fields",
+   "params": {
+    "struct": "Formalism.L2.JointsSAlt"
+   },
+   "question": "9fd69078ab1a1f571d6b469efd3b2bc4a92f24d97efc7074ffaf1a8674e3a17d",
+   "run": "e674d3c55882bc8206b4a79c482b05b6ee1d2d1974f46966031d4f8bc6876603",
+   "status": "completed",
+   "value": {
+    "fields": {},
+    "numFields": 5
+   },
+   "value_sha256": "a47cf3aefad18683ea15604f2d9b213fb56439dd091a355c3dcfbdad9c0215be",
+   "verdict": "RECORDED"
+  },
+  {
+   "answer": "fd1599ae06d58a3d93729ab61e42461ea28d5f40d2769f9d41aac2e3571daa6e",
+   "controls": [],
+   "expected_source": "sets up the blind round (STAGE3.md section 5); no expectation",
+   "n": 36,
+   "op": "struct_fields",
+   "params": {
+    "struct": "Formalism.L2.HostDatumWithTies"
+   },
+   "question": "82b25758b353748796eb2c1343981cc7a27a09dbf34b14959a997f45d2f31516",
+   "run": "4906c0eff4edcd8e7f39d3535fa0c054e4ba0f17f40eabe5cbd809899bd3b396",
+   "status": "completed",
+   "value": {
+    "fields": {
+     "d3b": 0
+    },
+    "numFields": 11
+   },
+   "value_sha256": "32b6fc8c702a8940aa157794d216fc351e854b168409e438fb9233b4e6b90563",
+   "verdict": "RECORDED"
+  },
+  {
+   "answer": "baeefc34773bd81398c9c024a27bfda48d5e3c5c88ba8d591ca4779e74642b91",
+   "controls": [],
+   "expected_source": "sets up the blind round (STAGE3.md section 5); no expectation",
+   "n": 37,
+   "op": "struct_fields",
+   "params": {
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "404b9e6410d06cbf5ee5fc9c82d848556282a0690a1b11398d00e152c9303fa6",
+   "run": "0f509b76d9e2563fcd1c2aca2ebe90403a055b85768d2fe0c0e4346d76685b6e",
+   "status": "completed",
+   "value": {
+    "fields": {
+     "a": 1,
+     "ax": 2,
+     "cW": 12,
+     "colPins": 15,
+     "d3b": 13,
+     "eF": 8,
+     "fi": 9,
+     "parts": 11,
+     "pt": 6,
+     "recPin": 4,
+     "s": 5,
+     "side": 14,
+     "sx": 7,
+     "uS": 10,
+     "x": 0,
+     "y": 3
+    },
+    "numFields": 16
+   },
+   "value_sha256": "68677c0dd37b36afa8b9452f7835fc7156b7d7eafb7163a78b14accbe2711471",
+   "verdict": "RECORDED"
+  },
+  {
+   "answer": "09f7885bab10fa9aa4e709f1213e2b5f1bb1d90f2adfa1db6c16d87d70c24031",
+   "controls": [],
+   "expected_source": "sets up the blind round (STAGE3.md section 5); no expectation",
+   "n": 38,
+   "op": "struct_fields",
+   "params": {
+    "struct": "GlobalTheory.MiTop.BottomData.Pin"
+   },
+   "question": "84487f38d50840718f94bb6206420765d1eccd76c92d842c89d252fe0e2c77ae",
+   "run": "1ebdbca558e824da495e0e1fd9e599e431e2580d5055ada53668f7e8da87916d",
+   "status": "completed",
+   "value": {
+    "fields": {
+     "adapted": 0,
+     "cen": 3,
+     "eq": 5,
+     "fin": 2,
+     "h0": 1,
+     "lev": 4
+    },
+    "numFields": 6
+   },
+   "value_sha256": "dcb0b54e795c2a03e66e56427839f9dd48bd4b7dd0cc16e7b90026c2590509a4",
+   "verdict": "RECORDED"
+  }
+ ],
+ "seconds_total": 3742.5,
+ "spec": {
+  "path": "questions/stage3-rh.json",
+  "sha256": "d6e1a89f38d34c5c5170f62669e2e91b4f3fe8ce10aee2ca62a9cd856066df62"
+ },
+ "started_utc": "2026-11-27",
+ "title": "Stage 3: the real RH export"
+}

@@ -1,0 +1,507 @@
+{
+ "export": {
+  "compressed_bytes": 7699933588,
+  "compressed_sha256": "61a8938ad5f5e57397c1c0e3b954916af546d9004ade01c3555744a681b05381",
+  "uncompressed_sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e",
+  "url": "https://math.mit.edu/~drew/grh/solution.ndjson.zst"
+ },
+ "questions": [
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "host",
+    "idx": 0,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "cols",
+    "idx": 1,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "full",
+    "idx": 2,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "g",
+    "idx": 3,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "theta",
+    "idx": 4,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "twE",
+    "idx": 5,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "twGood",
+    "idx": 6,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "chr",
+    "idx": 7,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "gal",
+    "idx": 8,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "nn",
+    "idx": 9,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "exp",
+    "idx": 10,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "chiD",
+    "idx": 11,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "twF",
+    "idx": 12,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "types",
+    "idx": 13,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "cover",
+    "idx": 14,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "plB",
+    "idx": 15,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "thetaChr",
+    "idx": 16,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "dt",
+    "idx": 17,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "pieces",
+    "idx": 18,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "inK",
+    "idx": 19,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "geo",
+    "idx": 20,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "tw",
+    "idx": 21,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "d3b",
+    "idx": 0,
+    "struct": "Formalism.L2.HostDatumWithTies"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "x",
+    "idx": 0,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "a",
+    "idx": 1,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "ax",
+    "idx": 2,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "y",
+    "idx": 3,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "recPin",
+    "idx": 4,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "s",
+    "idx": 5,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "pt",
+    "idx": 6,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "sx",
+    "idx": 7,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "eF",
+    "idx": 8,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "fi",
+    "idx": 9,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "uS",
+    "idx": 10,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "parts",
+    "idx": 11,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "cW",
+    "idx": 12,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "d3b",
+    "idx": 13,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "side",
+    "idx": 14,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "colPins",
+    "idx": 15,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "adapted",
+    "idx": 0,
+    "struct": "GlobalTheory.MiTop.BottomData.Pin"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "h0",
+    "idx": 1,
+    "struct": "GlobalTheory.MiTop.BottomData.Pin"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "fin",
+    "idx": 2,
+    "struct": "GlobalTheory.MiTop.BottomData.Pin"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "cen",
+    "idx": 3,
+    "struct": "GlobalTheory.MiTop.BottomData.Pin"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "lev",
+    "idx": 4,
+    "struct": "GlobalTheory.MiTop.BottomData.Pin"
+   }
+  },
+  {
+   "answer_kind": "receipt",
+   "controls": [],
+   "expected_rule": "declarations outside the structure whose proof or statement opens the field (blind round 1)",
+   "op": "field_openings",
+   "params": {
+    "field": "eq",
+    "idx": 5,
+    "struct": "GlobalTheory.MiTop.BottomData.Pin"
+   }
+  }
+ ],
+ "source_revision": "homeowmorphism/riemann-hypothesis-original@4e8bb36; export by Andrew Sutherland",
+ "title": "Blind round 1 (built from stage-3 struct_fields answers)"
+}
