@@ -1,0 +1,27 @@
+declarations by kind: {'inductive': 4, 'def': 11, 'thm': 1} total 16
+
+two_plus_three: thm on line 419; statement root = expression 306; proof root = expression 309
+bricks (expression lines) under the statement: 11
+bricks under the proof: 9
+
+The statement, brick by brick (L = line number in the export):
+L415 ie306: apply ... to ...  (app)
+  L413 ie304: apply ... to ...  (app)
+    L407 ie298: apply ... to ...  (app)
+      L406 ie297: the constant `Eq`  (const)
+      L66 ie43: the constant `N`  (const)
+    L412 ie303: apply ... to ...  (app)
+      L410 ie301: apply ... to ...  (app)
+        L408 ie299: the constant `add`  (const)
+        L409 ie300: the constant `two`  (const)
+      L411 ie302: the constant `three`  (const)
+  L414 ie305: the constant `five`  (const)
+
+Raw lines for the first few bricks:
+  410 {"app":{"arg":300,"fn":299},"ie":301}
+  411 {"const":{"name":82,"us":[]},"ie":302}
+  412 {"app":{"arg":302,"fn":301},"ie":303}
+  413 {"app":{"arg":303,"fn":298},"ie":304}
+  414 {"const":{"name":83,"us":[]},"ie":305}
+  415 {"app":{"arg":305,"fn":304},"ie":306}
+  419 (the declaration line itself): {"thm": {"name": 85, "type": 306}}

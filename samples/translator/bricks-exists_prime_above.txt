@@ -1,0 +1,40 @@
+declarations by kind: {'inductive': 30, 'def': 177, 'thm': 140, 'axiom': 3, 'quot': 4} total 354
+own (Sample.*) declarations: 8 ['Sample.IsPrime', 'Sample.dvd_fact', 'Sample.exists_prime_above', 'Sample.exists_prime_dvd', 'Sample.fact', 'Sample.fact._f', 'Sample.fact.match_1', 'Sample.fact_pos']
+
+Sample.exists_prime_above: thm on line 14961; statement root = expression 12185; proof root = expression 12327
+bricks (expression lines) under the statement: 19
+bricks under the proof: 270
+
+The statement, brick by brick (L = line number in the export):
+L14812 ie12185: for all `n` of type ...  (forallE)
+  L7 ie1: the constant `Nat`  (const)
+  L14811 ie12184: apply ... to ...  (app)
+    L933 ie704: apply ... to ...  (app)
+      L932 ie703: the constant `Exists`  (const)
+      L7 ie1: the constant `Nat`  (const)
+    L14810 ie12183: function of `p`  (lam)
+      L7 ie1: the constant `Nat`  (const)
+      L14809 ie12182: apply ... to ...  (app)
+        L14808 ie12181: apply ... to ...  (app)
+          L109 ie74: the constant `And`  (const)
+          L4382 ie3562: apply ... to ...  (app)
+            L4381 ie3561: apply ... to ...  (app)
+              L2457 ie1995: apply ... to ...  (app)
+                L2455 ie1993: apply ... to ...  (app)
+                  L2454 ie1992: the constant `LT.lt`  (const)
+                  L7 ie1: the constant `Nat`  (const)
+                L2456 ie1994: the constant `instLTNat`  (const)
+              L27 ie12: bound variable #1 = `n`  (bvar)
+            L18 ie5: bound variable #0 = `p`  (bvar)
+        L11479 ie9225: apply ... to ...  (app)
+          L11478 ie9224: the constant `Sample.IsPrime`  (const)
+          L18 ie5: bound variable #0 = `p`  (bvar)
+
+Raw lines for the first few bricks:
+  11479 {"app":{"arg":5,"fn":9224},"ie":9225}
+  14808 {"app":{"arg":3562,"fn":74},"ie":12181}
+  14809 {"app":{"arg":9225,"fn":12181},"ie":12182}
+  14810 {"ie":12183,"lam":{"binderInfo":"default","body":12182,"name":14,"type":1}}
+  14811 {"app":{"arg":12183,"fn":704},"ie":12184}
+  14812 {"forallE":{"binderInfo":"default","body":12184,"name":4,"type":1},"ie":12185}
+  14961 (the declaration line itself): {"thm": {"name": 2253, "type": 12185}}
