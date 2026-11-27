@@ -1,0 +1,2770 @@
+{
+ "title": "Stage 3: the real RH export",
+ "written": "2026-11-26 (night), before any stage-3 run on the real export",
+ "export": {
+  "url": "https://math.mit.edu/~drew/grh/solution.ndjson.zst",
+  "compressed_sha256": "61a8938ad5f5e57397c1c0e3b954916af546d9004ade01c3555744a681b05381",
+  "uncompressed_sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e",
+  "compressed_bytes": 7699933588
+ },
+ "source_revision": "homeowmorphism/riemann-hypothesis-original@4e8bb36; export by Andrew Sutherland",
+ "questions": [
+  {
+   "op": "survey",
+   "params": {},
+   "answer_kind": "derived",
+   "expected_rule": "counts of lines and declarations by kind",
+   "controls": []
+  },
+  {
+   "op": "duplicate_ids",
+   "params": {},
+   "answer_kind": "absence",
+   "expected_rule": "ids defined on more than one line; whether ids increase",
+   "controls": []
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "host",
+    "idx": 0,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "#1",
+    "idx": 1,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "cols",
+    "idx": 2,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "full",
+    "idx": 3,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "#4",
+    "idx": 4,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "provA",
+    "idx": 5,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "theta",
+    "idx": 6,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "twIn",
+    "idx": 7,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "n",
+    "idx": 8,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "#9",
+    "idx": 9,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "thetaChr",
+    "idx": 10,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "chrVal",
+    "idx": 11,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "chrDt",
+    "idx": 12,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "#13",
+    "idx": 13,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "#14",
+    "idx": 14,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "chrPsi",
+    "idx": 15,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "#16",
+    "idx": 16,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "what₂",
+    "idx": 17,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "inK",
+    "idx": 18,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "geo",
+    "idx": 19,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "tw",
+    "idx": 20,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "#21",
+    "idx": 21,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "g",
+    "idx": 22,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "#23",
+    "idx": 23,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "Formalism.L2.TiedDataSAlt",
+    "field": "#24",
+    "idx": 24,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+    "field": "Qp",
+    "idx": 0,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+    "field": "chr",
+    "idx": 1,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+    "field": "loc",
+    "idx": 2,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+    "field": "inK",
+    "idx": 3,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+    "field": "geo",
+    "idx": 4,
+    "own_structs": [
+     "Formalism.L2.LinkedFamilyData",
+     "Formalism.L2.TiedDataSAlt",
+     "GlobalTheory.Mem.Top.Bl.DivT"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside Formalism.L2.LinkedFamilyData, Formalism.L2.TiedDataSAlt, GlobalTheory.Mem.Top.Bl.DivT whose proof (value) or statement (type) opens the field; one breadcrumb trail each",
+   "controls": [
+    {
+     "name": "positive: DivT.loc is opened in exactly divT_setDiv (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+      "field": "loc",
+      "idx": 2,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [
+        "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+       ],
+       "statement_only": []
+      }
+     }
+    },
+    {
+     "name": "negative: TiedDataSAlt field #1 is opened nowhere (export-audit, 26 Nov)",
+     "type": "invoke",
+     "params": {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "field": "#1",
+      "idx": 1,
+      "own_structs": [
+       "Formalism.L2.LinkedFamilyData",
+       "Formalism.L2.TiedDataSAlt",
+       "GlobalTheory.Mem.Top.Bl.DivT"
+      ]
+     },
+     "expect": {
+      "value": {
+       "opened_in_proof": [],
+       "statement_only": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "GlobalTheory.Mem.Top.Bl.OAt",
+    "field": "geo",
+    "idx": 0,
+    "own_structs": [
+     "GlobalTheory.Mem.Top.Bl.OAt"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside OAt whose proof or statement opens the field; one breadcrumb trail each",
+   "controls": []
+  },
+  {
+   "op": "field_openings",
+   "params": {
+    "struct": "GlobalTheory.Mem.Top.Bl.OAt",
+    "field": "lam",
+    "idx": 1,
+    "own_structs": [
+     "GlobalTheory.Mem.Top.Bl.OAt"
+    ]
+   },
+   "answer_kind": "receipt",
+   "expected_rule": "declarations outside OAt whose proof or statement opens the field; one breadcrumb trail each",
+   "controls": []
+  },
+  {
+   "op": "struct_fields",
+   "params": {
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "answer_kind": "derived",
+   "expected_rule": "fields named by accessors in the export, and the constructor's field count",
+   "controls": []
+  },
+  {
+   "op": "struct_fields",
+   "params": {
+    "struct": "Formalism.L2.JointsSAlt"
+   },
+   "answer_kind": "derived",
+   "expected_rule": "fields named by accessors in the export, and the constructor's field count",
+   "controls": []
+  },
+  {
+   "op": "struct_fields",
+   "params": {
+    "struct": "Formalism.L2.HostDatumWithTies"
+   },
+   "answer_kind": "derived",
+   "expected_rule": "fields named by accessors in the export, and the constructor's field count",
+   "controls": []
+  },
+  {
+   "op": "struct_fields",
+   "params": {
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "answer_kind": "derived",
+   "expected_rule": "fields named by accessors in the export, and the constructor's field count",
+   "controls": []
+  },
+  {
+   "op": "struct_fields",
+   "params": {
+    "struct": "GlobalTheory.MiTop.BottomData.Pin"
+   },
+   "answer_kind": "derived",
+   "expected_rule": "fields named by accessors in the export, and the constructor's field count",
+   "controls": []
+  }
+ ],
+ "expected": [
+  {
+   "kind": "exact",
+   "value": {
+    "bytes": null,
+    "lines": 1080769508,
+    "declarations": 1468418,
+    "by_kind": {
+     "axiom": 3,
+     "def": 214241,
+     "inductive": 7969,
+     "opaque": 91,
+     "quot": 4,
+     "thm": 1246110
+    }
+   },
+   "source": "notes/anygeometry-export-scan.md (25 Nov) and notes/export-side-questions.md (26 Nov), same file"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "duplicate_count": 0,
+    "duplicates": [],
+    "monotonic": {
+     "ie": true,
+     "il": true,
+     "in": true
+    }
+   },
+   "source": "lean4export emits children before parents; never checked for the whole file before"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.L2.HostDatumWithTies",
+     "GlobalTheory.HostDatumExists.exists_hostDatum_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.bWit_zsc_F0_heq_F0K_of_sc_eq",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.Mem.Top.Bl.zscale_f0_of_witness_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.host",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.pieces"
+    ]
+   },
+   "value_sha256": "fba62ce278a102ca9be06be23bd47370c41a11a73ecfba5e1be397cb8221516c",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.IndefR.pwOf_alt",
+     "Formalism.L2.DIV.SlopeMaxB.colTies_of_sel_alt",
+     "Formalism.L2.JointsSAlt",
+     "Formalism.L2.Rows.LowerMapTieTwAlt",
+     "Formalism.L2.Rows.RowPinMinAlt",
+     "Formalism.L2.Rows.RowSideDeterminedAlt",
+     "Formalism.L2.SG.JoinSI.IndefiniteRealisationJoin",
+     "Formalism.L2.SG.JoinSI.IndefiniteRealisationJoin.toJoinAt",
+     "Formalism.L2.SG.JoinSI.adm13_of_transported_join",
+     "Formalism.L2.SG.JoinSI.colJoinS_of_spectral_ties_real",
+     "Formalism.L2.SG.SpectralTiesReal.STiesRAlt",
+     "Formalism.L2.TiedDataSKAlt",
+     "Formalism.L2.TiedDataSKAlt.casesOn",
+     "Formalism.MainNotions.Ext.Lw.rankTiesF_of_C2S_alt",
+     "GlobalTheory.AdForm.TwStdAlt",
+     "GlobalTheory.AdForm.clsPinD_of_famCol_of_trueW",
+     "GlobalTheory.BaseChain.com_is_alt",
+     "GlobalTheory.BaseChain.lastStep_integrableOn_alt",
+     "GlobalTheory.BaseChain.stage_y_is",
+     "GlobalTheory.BaseChain.stepX_weil_vec_alt",
+     "GlobalTheory.BaseChain.stepY_integrable_and_eq_alt",
+     "GlobalTheory.BaseChain.stepY_thetaFun_isItW_alt",
+     "GlobalTheory.BaseChain.stepY_weil_vec_alt",
+     "GlobalTheory.ClassSumPinLink.pIota_classSumPin_alt",
+     "GlobalTheory.ColMatchFam.col_level_match_fam_alt",
+     "GlobalTheory.ColRows.rowsU_of_colPins_alt",
+     "GlobalTheory.CongFlag.resS_eq_of_flag_alt",
+     "GlobalTheory.Core.LevLow.levelPrime_lower_at_points_alt",
+     "GlobalTheory.Core.Mi.SpanX.itSpans_pk_alt",
+     "GlobalTheory.Core.Mi.SpanY.itSpans_pk_alt",
+     "GlobalTheory.Core.Mi.idE_levelMatch_of_bwit_alt",
+     "GlobalTheory.Div.PgTie.pgEq_of_linked_alt",
+     "GlobalTheory.Fam.BaseLevel.levG_base_of_bWit_alt",
+     "GlobalTheory.Fam.GeometricFamily.Is",
+     "GlobalTheory.Fam.IsFam.main_alt_alt",
+     "GlobalTheory.Fam.KomExist.exists_compactOpen_alt",
+     "GlobalTheory.Fam.LevelCondition",
+     "GlobalTheory.Fam.LiftSide.exists_characters_is_and_same_of_pkHyp",
+     "GlobalTheory.Fam.LiftVol.liftS_pt_eq_cI_smul_io",
+     "GlobalTheory.Fam.LiftVol.lift_levelP_alt",
+     "GlobalTheory.Fam.LinkedPins.realPins_of_seeAt_alt",
+     "GlobalTheory.Fam.LinkedPins.realisation_normalisation_of_bundle_witness",
+     "GlobalTheory.Fam.MemberCount.rankMu_of_bundle_alt",
+     "GlobalTheory.Fam.MemberFrame.admissible_ranks_of_mass_alt",
+     "GlobalTheory.Fam.MidLoc.mid_locFac_alt",
+     "GlobalTheory.Fam.PlaceInj.under_injective_alt",
+     "GlobalTheory.Fam.PtRowsAt.realPins_of_bWit'",
+     "GlobalTheory.Fam.PtRowsAt.seeEx_and_joinSI_nonempty_of_bWit",
+     "GlobalTheory.Fam.PtRowsAt.see_join_alt",
+     "GlobalTheory.Fam.RatDec.exists_yRat_alt",
+     "GlobalTheory.Fam.ReadsCoefficients",
+     "GlobalTheory.Fam.ValidRealPackage",
+     "GlobalTheory.Fam.ValidRealPackage.casesOn",
+     "GlobalTheory.Fam.WeilTup.weilOK_fam_alt",
+     "GlobalTheory.Fam.chi_compat_pk_alt",
+     "GlobalTheory.Fam.colsStd_of_bWit_alt",
+     "GlobalTheory.Fam.commOf_is_of_geoMeas_of_coords_is",
+     "GlobalTheory.Fam.kom_weil_unram_alt",
+     "GlobalTheory.Fam.lattice_eq_base_off_twist_alt",
+     "GlobalTheory.Fam.level_character_matches_witness_alt_bis",
+     "GlobalTheory.Fam.liftS_ptT_eq_cI_smul_ioT",
+     "GlobalTheory.Fam.mem_Q_packB_iff_mem_QE_of_bWit",
+     "GlobalTheory.Fam.pg_qAll_under_inj_alt",
+     "GlobalTheory.Fam.pkHyp_of_real_alt",
+     "GlobalTheory.Fam.realAt_cols_alt",
+     "GlobalTheory.Fam.sdY_frames_alt",
+     "GlobalTheory.Fam.trueD_of_truePack_alt",
+     "GlobalTheory.Fam.truePack_of_bWit_alt",
+     "GlobalTheory.Fam.xi_chrEq_cols_alt",
+     "GlobalTheory.Fam.zero_forms_alt",
+     "GlobalTheory.FamChars.eta_unr_alt",
+     "GlobalTheory.FamChars.weilOK_of_rank_one_gram",
+     "GlobalTheory.FamPlaced.placedP_of_allTrue",
+     "GlobalTheory.FamSplit.split_datum_alt",
+     "GlobalTheory.FamTrace.AtG.mem_Uloc_badG_alt",
+     "GlobalTheory.FamTrace.LatFwd.lattice_forward_preserves_base_alt",
+     "GlobalTheory.FamTrace.RedAt.inJ_red_alt",
+     "GlobalTheory.FamTrace.Rows.main_alt_alt",
+     "GlobalTheory.FamTrace.TraceFwd.traceAtG_of_mem_alt",
+     "GlobalTheory.FamTrace.bc_prV_mem_Uloc_off_alt",
+     "GlobalTheory.FamTrace.keepsPairs_of_mem_level_alt",
+     "GlobalTheory.FamTrace.lastRow_cong_of_keepsPairs_alt",
+     "GlobalTheory.FamTrace.uloc_T_of_inLevG_alt",
+     "GlobalTheory.FamTraceChiCol.ColRead.colLam_read_alt",
+     "GlobalTheory.FamTraceChiCol.frame_close_alt",
+     "GlobalTheory.FamTraceChiColChar.psi_uniformizer_eq_psi_zero_alt",
+     "GlobalTheory.Fc.JoinLinked.join_linked_realization_alt",
+     "GlobalTheory.Fc.JoinLinked.selJ_of_bWit",
+     "GlobalTheory.Fc.TieOfLink.nonempty_tie_of_wit",
+     "GlobalTheory.FinPl.AwayLevel.mem_levelVL_base_alt",
+     "GlobalTheory.FockVecSum.fockVec_eq_sum_alt",
+     "GlobalTheory.GeoExists.core_data_of_point",
+     "GlobalTheory.GeoExists.isSelfDualC_lambdaX_of_pkHyp",
+     "GlobalTheory.GoodFix.e_zero_theta_descent_eval_alt_bis",
+     "GlobalTheory.LevZero.StabMatch.exists_center_stab_at_of_transport_correction",
+     "GlobalTheory.LevZeroChr.rowChi_conj_of_mem_alt",
+     "GlobalTheory.LevZeroChr.row_character_eq_extension_alt",
+     "GlobalTheory.LevZeroMem.conj_mem_K_two_alt",
+     "GlobalTheory.LevZeroMem.mem_K_two_iff_of_family_character",
+     "GlobalTheory.LevZeroMem.mem_rowJ_iff_rTup_alt",
+     "GlobalTheory.LowJoin.exists_quadratic_extension_readsLow",
+     "GlobalTheory.MeasCommon.measures_common_alt",
+     "GlobalTheory.Mem.Col2.LowerTie.lowerMap_tieTw_alt",
+     "GlobalTheory.Mem.JPin.seeEx_joinPin_alt",
+     "GlobalTheory.Mem.JointsTrue.joints_of_standard_character",
+     "GlobalTheory.Mem.KJoinLat.joinSI_nonempty_and_V0_spans",
+     "GlobalTheory.Mem.KJoinLat.join_subspace_real_data_lattice_alt",
+     "GlobalTheory.Mem.R3.LinkLev.tS_fin_conj_match_alt",
+     "GlobalTheory.Mem.R3.RecInAt.recIn_parts_exists_alt",
+     "GlobalTheory.Mem.R3.SelAll.bwit_exists_alt",
+     "GlobalTheory.Mem.R3.SelRealIn.realIn_exists_alt",
+     "GlobalTheory.Mem.R3.SelRowPin.selected_lower_map_third_stage_alt",
+     "GlobalTheory.Mem.R3.SelSideW.selected_side_realization_alt",
+     "GlobalTheory.Mem.R3.SelectionPairing.ev_at_join_pinned",
+     "GlobalTheory.Mem.R3.SelectionPairing.exists_selection_pair_local_langlands_alt",
+     "GlobalTheory.Mem.R3.lower_map_sharp_ambient_tie_alt",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_1",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_10",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_11",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_12",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_13",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_14",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_15",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_16",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_17",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_2",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_3",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_4",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_7",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_8",
+     "GlobalTheory.Mem.SRe.SRest.toRealSpectralMatching._proof_9",
+     "GlobalTheory.Mem.Top.Bl.BundleWitness",
+     "GlobalTheory.Mem.Top.Bl.BundleWitness.casesOn",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.bWit_zsc_F0_heq_F0K_of_sc_eq",
+     "GlobalTheory.Mem.Top.Bl.bwit_cf_eq_alt",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.Mem.Top.Bl.weight_one_places_finite_of_witness",
+     "GlobalTheory.Mem.Top.Bl.zscale_f0_of_witness_alt",
+     "GlobalTheory.MemberRanks.admissible_ranks_at_member_alt",
+     "GlobalTheory.MiS.HypothesisAtPackage",
+     "GlobalTheory.MiTop.BottomData.Pin",
+     "GlobalTheory.MiTop.CenIsom.ipC_colDictL_eq_sum_inner_shP",
+     "GlobalTheory.MiTop.CenIsom.ipC_colDictL_rtr_eq",
+     "GlobalTheory.MiTop.IsColumnForm",
+     "GlobalTheory.MiTop.IsTranslate'",
+     "GlobalTheory.MiTop.LocalBottomCompatibility",
+     "GlobalTheory.MiTop.PairingL2.pwOf_op_ramCrd_eq_puFun",
+     "GlobalTheory.MiTop.anchor_pairs_alt",
+     "GlobalTheory.MiTop.botRel_of_pin_of_mem_center",
+     "GlobalTheory.MiTop.centralRatio_red_eq_one_alt",
+     "GlobalTheory.MiTop.descent_eV_mem_level_alt",
+     "GlobalTheory.MiTop.exists_botDat_pin_of_placed_of_framed",
+     "GlobalTheory.MiTop.exists_isAt_alt",
+     "GlobalTheory.MiTop.exists_isShift_of_center_alt",
+     "GlobalTheory.MiTop.exists_linear_isometry_colForm_rTrans_of_pin",
+     "GlobalTheory.MiTop.famAllQ_of_allTrue_alt",
+     "GlobalTheory.MiTop.formsAtZero",
+     "GlobalTheory.MiTop.line_ideal_at_own_prime_alt",
+     "GlobalTheory.MiTop.linkTail_of_topReadAt_alt",
+     "GlobalTheory.MiTop.matching_coset_alt",
+     "GlobalTheory.MiTop.miStar2_at_realisation_alt",
+     "GlobalTheory.MidDat.moved_datum_prod_alt",
+     "GlobalTheory.MidVacLat.main_alt_alt",
+     "GlobalTheory.MuUnrOff.mu_charUnramAt_alt",
+     "GlobalTheory.OffTrace.embA_moves_off_level_iff_alt",
+     "GlobalTheory.PkFrame.pk_frame_places_alt",
+     "GlobalTheory.PkPlaces.pk_places_alt",
+     "GlobalTheory.PlugPt.pin_pt_of_bundle_witness",
+     "GlobalTheory.QVecJoin.qVec_pinTup_alt",
+     "GlobalTheory.SDLatY.exists_selfDual_latY_alt",
+     "GlobalTheory.StepLevelP.ioX_levChi_alt",
+     "GlobalTheory.StepLevelP.io_levChi_alt",
+     "GlobalTheory.StepMove.fock_vac_moved_alt",
+     "GlobalTheory.TopConv.top_comb_alt",
+     "GlobalTheory.TopDatumTheta.chS_eq_chrStep_fst",
+     "GlobalTheory.TopLevelP.vector_of_mem_cxp",
+     "GlobalTheory.TopMove.fock_vac_moved_top_alt",
+     "GlobalTheory.TopStep.ioXT_levelP_alt",
+     "GlobalTheory.TopVac.moved_vacuum_alt",
+     "GlobalTheory.TopVal.Inj.eq_zero_of_isRes_pkAt_eq_zero",
+     "GlobalTheory.TopVal.LevTw.levChi_of_bWit_alt",
+     "GlobalTheory.TopVal.LevTw.levIs_of_bWit_alt",
+     "GlobalTheory.TopVal.LevTw.levRead_packB_of_bWit",
+     "GlobalTheory.TopVal.TwSet.data_of_bWit_alt",
+     "GlobalTheory.TopVal.TwSet.levS_iff_cls_alt",
+     "GlobalTheory.TopVal.exists_read_at_pack_b_of_b_wit",
+     "GlobalTheory.TopVal.pkVal_of_bWit_alt",
+     "GlobalTheory.TopVal.reads_of_pairVal",
+     "GlobalTheory.TopVal.reads_pk_alt",
+     "GlobalTheory.TraceAtG.levAtG_embA_iff_alt",
+     "GlobalTheory.TupChars.charUnramAt_eta",
+     "GlobalTheory.TupChars.charUnramAt_xi_under",
+     "GlobalTheory.TupChars.under_ne_alt",
+     "GlobalTheory.TupRoot.weil_tuple_root_alt",
+     "GlobalTheory.XGeoPlace.exists_index_place_eq_of_readsStd_of_mem",
+     "GlobalTheory.exact_ranks_along_tied_family_alt",
+     "GlobalTheory.levelPrime_not_mem_places_alt",
+     "GlobalTheory.tuplePlace_under_notMem_tP_alt"
+    ],
+    "statement_only": [
+     "Formalism.L2.SG.JoinSI.IndefiniteRealisationJoin.pairTie",
+     "Formalism.L2.SG.SpectralTiesReal.STiesRAlt.bij",
+     "Formalism.L2.SG.SpectralTiesReal.STiesRAlt.colPin",
+     "Formalism.L2.SG.SpectralTiesReal.STiesRAlt.into",
+     "Formalism.L2.SG.SpectralTiesReal.STiesRAlt.lev",
+     "Formalism.L2.SG.SpectralTiesReal.STiesRAlt.tr",
+     "GlobalTheory.Fam.GeometricFamily.Is.bot",
+     "GlobalTheory.Fam.ValidRealPackage.std",
+     "GlobalTheory.Mem.Top.Bl.BundleWitness.s",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.cols",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.full",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.tw",
+     "GlobalTheory.MiTop.BottomData.Pin.adapted",
+     "GlobalTheory.MiTop.BottomData.Pin.h0",
+     "GlobalTheory.MiTop.LocalBottomCompatibility.adapted",
+     "GlobalTheory.T.central_adapted_element_property_alt",
+     "GlobalTheory.T.central_adapted_element_value_alt",
+     "GlobalTheory.T.characters_match_bundle_alt",
+     "GlobalTheory.T.exists_central_stab_of_transport_correction",
+     "GlobalTheory.T.exists_selected_realization_alt",
+     "GlobalTheory.T.idE_and_levelMatch_of_bWit",
+     "GlobalTheory.T.join_subspace_real_data_exists_alt",
+     "GlobalTheory.T.level_character_twisted_class_alt",
+     "GlobalTheory.T.level_group_reference_tuple_alt",
+     "GlobalTheory.T.level_trace_adapted_translate_alt",
+     "GlobalTheory.T.line_vector_bessel_existence_alt",
+     "GlobalTheory.T.mem_level_iff_twisted_class_alt",
+     "GlobalTheory.T.selected_lower_map_holds_alt",
+     "GlobalTheory.T.selected_realization_geometric_alt",
+     "GlobalTheory.T.selected_realization_side_alt",
+     "GlobalTheory.T.selected_side_realization_holds_alt"
+    ]
+   },
+   "value_sha256": "14b15cba7dfa3691795d5d6a8b2ad509a8684a96a28cc0f62ca0e773a1f78b2f",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.L2.JointsSAlt",
+     "GlobalTheory.Mem.JointsTrue.joints_of_standard_character",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.full"
+    ]
+   },
+   "value_sha256": "3b282c81f54a237f8ece86361e6fdc7447e81bb4b98b91af34274af4609799ca",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.IndefR.IndefiniteRealisation",
+     "Formalism.L2.JointsSAlt",
+     "Formalism.L2.RecTAlt",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.exists_frame",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.psiChoice",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.valLL0",
+     "GlobalTheory.Mem.JointsTrue.joints_of_standard_character",
+     "GlobalTheory.Mem.R3.RealInAlt",
+     "GlobalTheory.Mem.R3.SelRealIn.psi_eq_theta_psi_of_recPin",
+     "GlobalTheory.Mem.R3.SelRealIn.realIn_exists_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_recPinE_alt",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.Top.link_alt_alt_bis",
+     "GlobalTheory.exact_ranks_along_tied_family_alt"
+    ],
+    "statement_only": [
+     "Formalism.IndefR.IndefiniteRealisation.psiPin",
+     "GlobalTheory.Mem.R3.RealInAlt.psiPin",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.theta"
+    ]
+   },
+   "value_sha256": "edd52a637077b0ccaeb16ed208cb0daac5210acce955256006b5fe965be4e19b",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.IndefR.IndefiniteRealisation",
+     "Formalism.L2.JointsSAlt",
+     "Formalism.L2.RecTAlt",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.exists_frame",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.psiChoice",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.valLL0",
+     "GlobalTheory.Mem.JointsTrue.joints_of_standard_character",
+     "GlobalTheory.Mem.R3.RealInAlt",
+     "GlobalTheory.Mem.R3.SelRealIn.psi_eq_theta_psi_of_recPin",
+     "GlobalTheory.Mem.R3.SelRealIn.realIn_exists_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_recPinE_alt",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.Top.link_alt_alt_bis",
+     "GlobalTheory.exact_ranks_along_tied_family_alt"
+    ],
+    "statement_only": [
+     "Formalism.IndefR.IndefiniteRealisation.psiPin",
+     "GlobalTheory.Mem.R3.RealInAlt.psiPin",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.theta"
+    ]
+   },
+   "value_sha256": "edd52a637077b0ccaeb16ed208cb0daac5210acce955256006b5fe965be4e19b",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.IndefR.IndefiniteRealisationCompatible",
+     "Formalism.IndefR.IndefiniteRealisationNormalisation",
+     "Formalism.IndefR.IndefiniteRealisationRecursion",
+     "Formalism.L2.HostDatumWithTies",
+     "Formalism.L2.JointsSAlt",
+     "Formalism.L2.Rows.LowerMapTieTwAlt",
+     "Formalism.L2.TiedDataSKAlt",
+     "Formalism.L2.TiedDataSKAlt.casesOn",
+     "GlobalTheory.AdForm.TwStdAlt",
+     "GlobalTheory.AdForm.clsPinD_of_famCol_of_trueW",
+     "GlobalTheory.BigOn.Exp.lowAt_holds_alt",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.exists_frame",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.psiChoice",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.valLL0",
+     "GlobalTheory.ColRows.rowsU_of_colPins_alt",
+     "GlobalTheory.Fam.LevelCondition",
+     "GlobalTheory.Fam.LinkedPins.realPins_of_seeAt_alt",
+     "GlobalTheory.Fam.LinkedPins.realisation_normalisation_of_bundle_witness",
+     "GlobalTheory.Fam.ReadsCoefficients",
+     "GlobalTheory.Fam.colsStd_of_bWit_alt",
+     "GlobalTheory.Fam.zero_forms_alt",
+     "GlobalTheory.Fc.TieOfLink.hasTie_of_linked",
+     "GlobalTheory.Fc.TieOfLink.nonempty_tie_of_wit",
+     "GlobalTheory.HostDatumExists.exists_hostDatum_alt",
+     "GlobalTheory.Mem.Col2.LowerTie.lowerMap_tieTw_alt",
+     "GlobalTheory.Mem.JointsTrue.joints_of_standard_character",
+     "GlobalTheory.Mem.R3.RecInAt.recIn_parts_exists_alt",
+     "GlobalTheory.Mem.R3.RecPinsTie.main_alt_alt",
+     "GlobalTheory.Mem.R3.RecursiveInput",
+     "GlobalTheory.Mem.R3.SelRowPin.selected_lower_map_third_stage_alt",
+     "GlobalTheory.Mem.R3.realPins_realTOf_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.bWit_zsc_F0_heq_F0K_of_sc_eq",
+     "GlobalTheory.Mem.Top.Bl.bwit_cf_eq_alt",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses",
+     "GlobalTheory.Mem.Top.Bl.locPin_level_character_of_bWit",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.Mem.Top.Bl.zscale_f0_of_witness_alt",
+     "GlobalTheory.MiTop.linkTail_of_topReadAt_alt",
+     "GlobalTheory.PlugPt.pin_pt_of_bundle_witness",
+     "GlobalTheory.RowPlacementReal.placement_of_realisation_alt",
+     "GlobalTheory.Top.Irr.closed_linkIRR_of_join_count",
+     "GlobalTheory.Top.closed_linkEta_of_duty",
+     "GlobalTheory.TopVal.LevTw.levChi_of_bWit_alt",
+     "GlobalTheory.TopVal.LevTw.levIs_of_bWit_alt",
+     "GlobalTheory.TopVal.TwSet.levS_iff_cls_alt",
+     "GlobalTheory.TopVal.exists_read_at_pack_b_of_b_wit",
+     "GlobalTheory.TopVal.reads_of_pairVal",
+     "GlobalTheory.passIn3_at_realT_alt"
+    ],
+    "statement_only": [
+     "Formalism.IndefR.IndefiniteRealisationNormalisation.cfEq",
+     "Formalism.IndefR.IndefiniteRealisationRecursion.tpEq",
+     "GlobalTheory.Mem.R3.RecursiveInput.tpEq",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.chiD",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.chr",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.cover",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.dt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.exp",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.gal",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.nn",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.pieces",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.plB",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.thetaChr",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.tw",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.twE",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.twF",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.twGood",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.types",
+     "GlobalTheory.T.bWit_C_eq_cf_of_sc_eq",
+     "GlobalTheory.T.level_character_twisted_class_alt",
+     "GlobalTheory.T.local_level_character_pin_of_witness",
+     "GlobalTheory.T.mem_level_iff_twisted_class_alt",
+     "GlobalTheory.T.recursion_local_row_condition_alt"
+    ]
+   },
+   "value_sha256": "19febf2015f066876e3e943ce890606f9d34891eeff3ee728f1870292e6999e6",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.IndefR.IndefiniteRealisationCompatible",
+     "Formalism.IndefR.IndefiniteRealisationNormalisation",
+     "Formalism.IndefR.IndefiniteRealisationRecursion",
+     "Formalism.L2.HostDatumWithTies",
+     "Formalism.L2.JointsSAlt",
+     "Formalism.L2.Rows.LowerMapTieTwAlt",
+     "Formalism.L2.TiedDataSKAlt",
+     "Formalism.L2.TiedDataSKAlt.casesOn",
+     "GlobalTheory.AdForm.TwStdAlt",
+     "GlobalTheory.AdForm.clsPinD_of_famCol_of_trueW",
+     "GlobalTheory.BigOn.Exp.lowAt_holds_alt",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.exists_frame",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.psiChoice",
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.valLL0",
+     "GlobalTheory.ColRows.rowsU_of_colPins_alt",
+     "GlobalTheory.Fam.LevelCondition",
+     "GlobalTheory.Fam.LinkedPins.realPins_of_seeAt_alt",
+     "GlobalTheory.Fam.LinkedPins.realisation_normalisation_of_bundle_witness",
+     "GlobalTheory.Fam.ReadsCoefficients",
+     "GlobalTheory.Fam.colsStd_of_bWit_alt",
+     "GlobalTheory.Fam.zero_forms_alt",
+     "GlobalTheory.Fc.TieOfLink.hasTie_of_linked",
+     "GlobalTheory.Fc.TieOfLink.nonempty_tie_of_wit",
+     "GlobalTheory.HostDatumExists.exists_hostDatum_alt",
+     "GlobalTheory.Mem.Col2.LowerTie.lowerMap_tieTw_alt",
+     "GlobalTheory.Mem.JointsTrue.joints_of_standard_character",
+     "GlobalTheory.Mem.R3.RecInAt.recIn_parts_exists_alt",
+     "GlobalTheory.Mem.R3.RecPinsTie.main_alt_alt",
+     "GlobalTheory.Mem.R3.RecursiveInput",
+     "GlobalTheory.Mem.R3.SelRowPin.selected_lower_map_third_stage_alt",
+     "GlobalTheory.Mem.R3.realPins_realTOf_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.bWit_zsc_F0_heq_F0K_of_sc_eq",
+     "GlobalTheory.Mem.Top.Bl.bwit_cf_eq_alt",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses",
+     "GlobalTheory.Mem.Top.Bl.locPin_level_character_of_bWit",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.Mem.Top.Bl.zscale_f0_of_witness_alt",
+     "GlobalTheory.MiTop.linkTail_of_topReadAt_alt",
+     "GlobalTheory.PlugPt.pin_pt_of_bundle_witness",
+     "GlobalTheory.RowPlacementReal.placement_of_realisation_alt",
+     "GlobalTheory.Top.Irr.closed_linkIRR_of_join_count",
+     "GlobalTheory.Top.closed_linkEta_of_duty",
+     "GlobalTheory.TopVal.LevTw.levChi_of_bWit_alt",
+     "GlobalTheory.TopVal.LevTw.levIs_of_bWit_alt",
+     "GlobalTheory.TopVal.TwSet.levS_iff_cls_alt",
+     "GlobalTheory.TopVal.exists_read_at_pack_b_of_b_wit",
+     "GlobalTheory.TopVal.reads_of_pairVal",
+     "GlobalTheory.passIn3_at_realT_alt"
+    ],
+    "statement_only": [
+     "Formalism.IndefR.IndefiniteRealisationNormalisation.cfEq",
+     "Formalism.IndefR.IndefiniteRealisationRecursion.tpEq",
+     "GlobalTheory.Mem.R3.RecursiveInput.tpEq",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.chiD",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.chr",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.cover",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.dt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.exp",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.gal",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.nn",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.pieces",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.plB",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.thetaChr",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.tw",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.twF",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.types",
+     "GlobalTheory.T.bWit_C_eq_cf_of_sc_eq",
+     "GlobalTheory.T.level_character_twisted_class_alt",
+     "GlobalTheory.T.local_level_character_pin_of_witness",
+     "GlobalTheory.T.mem_level_iff_twisted_class_alt",
+     "GlobalTheory.T.recursion_local_row_condition_alt"
+    ]
+   },
+   "value_sha256": "57f79e31486561f8fbdf0aa7118523de9976d66890f1a81e8d4901f291a7f52d",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.thetaChr"
+    ]
+   },
+   "value_sha256": "ff1908d4328d6e0649608b9e65a9b065a9d7b553894e63d62b613d51ec9f8635",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.valLL0"
+    ],
+    "statement_only": []
+   },
+   "value_sha256": "c4c25dbb709bc61338e3cf081f57d1335555390493692f9da53b5796ece573c7",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.L2.JointsSAlt",
+     "GlobalTheory.Mem.JointsTrue.joints_of_standard_character",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.dt"
+    ]
+   },
+   "value_sha256": "bbdea26da7b9d004ab23a198ddffc74bb06467acfc7d4920ad381caab533eeda",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.BigTop.PtAt.RealisedCondition.psiChoice"
+    ],
+    "statement_only": []
+   },
+   "value_sha256": "391b2f41f3418723247a774aa5ae3033df8e28d193076829f7b5bae860895159",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.L2.HostDatumWithTies",
+     "GlobalTheory.HostDatumExists.exists_hostDatum_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.bWit_zsc_F0_heq_F0K_of_sc_eq",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.Mem.Top.Bl.zscale_f0_of_witness_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.pieces"
+    ]
+   },
+   "value_sha256": "6cfe5cc1a71ba4d37b3475b1d7a0ef9dc3a7cec36166319a61805e97e30b8ca2",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.geo",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.inK"
+    ]
+   },
+   "value_sha256": "c81d4d3e73486eaae228485c9c1fdbc220a53ef50d17d0306cb965f7e85d38b7",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.geo"
+    ]
+   },
+   "value_sha256": "91d72df8d156489b770a006f3a68bbe321e8d5934239608b324386c3e669cd3c",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.L2.Rows.LowerMapTieTwAlt",
+     "Formalism.L2.TiedDataSKAlt",
+     "Formalism.L2.TiedDataSKAlt.casesOn",
+     "GlobalTheory.AdForm.TwStdAlt",
+     "GlobalTheory.AdForm.clsPinD_of_famCol_of_trueW",
+     "GlobalTheory.ColRows.rowsU_of_colPins_alt",
+     "GlobalTheory.Fam.LevelCondition",
+     "GlobalTheory.Fam.ReadsCoefficients",
+     "GlobalTheory.Fam.colsStd_of_bWit_alt",
+     "GlobalTheory.Fam.zero_forms_alt",
+     "GlobalTheory.Mem.Col2.LowerTie.lowerMap_tieTw_alt",
+     "GlobalTheory.Mem.R3.SelRowPin.selected_lower_map_third_stage_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+     "GlobalTheory.MiTop.linkTail_of_topReadAt_alt",
+     "GlobalTheory.TopVal.LevTw.levChi_of_bWit_alt",
+     "GlobalTheory.TopVal.LevTw.levIs_of_bWit_alt",
+     "GlobalTheory.TopVal.TwSet.levS_iff_cls_alt",
+     "GlobalTheory.TopVal.exists_read_at_pack_b_of_b_wit",
+     "GlobalTheory.TopVal.reads_of_pairVal"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.tw",
+     "GlobalTheory.T.level_character_twisted_class_alt",
+     "GlobalTheory.T.mem_level_iff_twisted_class_alt"
+    ]
+   },
+   "value_sha256": "63e7e954143aca85de642bf3b9a3a29a9a328fdc3f012f968c61a64269e69c71",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "Formalism.L2.gTiedF_of_C2S_alt",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.g"
+    ]
+   },
+   "value_sha256": "09d9230ff29d19efdfc549f728a31ad42e3ff93bfed81d44e4e9129f73fd5be4",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [],
+    "statement_only": []
+   },
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.CoreAsm.stepW_core",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_kerTie",
+     "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv",
+     "GlobalTheory.Mem.Top.Bl.ze_u_prm_of_extension_with_law",
+     "GlobalTheory.Svd.Part.ofBuilt._proof_3"
+    ],
+    "statement_only": []
+   },
+   "value_sha256": "e87f066df6c3d4ad6473a5e562d04070e00f4dce0db1092d541a71a5ce18c69c",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv",
+     "GlobalTheory.Mem.Top.Bl.exists_kernel_spectral_data_at_witnesses"
+    ],
+    "statement_only": []
+   },
+   "value_sha256": "31266bec2652309ada2e4dcdf02d345e5a1da3262f2022daad23104bf6b32205",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+    ],
+    "statement_only": []
+   },
+   "value_sha256": "5122832a9b9d2e53c148e0ef5ae8b6c474dcc03140ac7b0ce6f84501fc41ecf6",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.geo",
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.inK"
+    ]
+   },
+   "value_sha256": "37dd6b912fb0ac7d60e2c74a8e37493aa4f25228ac524e411e562c52af432186",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "exact",
+   "value": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible",
+     "GlobalTheory.Mem.Top.Bl.WPt.exists_pinned_spectral_data_compatible",
+     "GlobalTheory.Mem.Top.Bl.WitTr.divT_setDiv"
+    ],
+    "statement_only": [
+     "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible.geo"
+    ]
+   },
+   "value_sha256": "d7c343b6b8c015239d5db0279aef71c088e7979d9a3589d2fa2b22cae20bc2ee",
+   "source": "export-audit v2 via results/export-names/scan_export.py (My-RH-proof 6050213, results/export-names/scan.json sha256 53ab0214...)"
+  },
+  {
+   "kind": "union",
+   "union": [
+    "GlobalTheory.Mem.OxMove.oAt_setDiv",
+    "GlobalTheory.Mem.Top.Closing.divEx_geoCl"
+   ],
+   "split_expected": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.OxMove.oAt_setDiv",
+     "GlobalTheory.Mem.Top.Closing.divEx_geoCl"
+    ],
+    "statement_only": []
+   },
+   "source": "notes/anygeometry-export-scan.md (25 Nov, older scanner: mentions anywhere, no proof/statement split); split from reading the source"
+  },
+  {
+   "kind": "union",
+   "union": [
+    "GlobalTheory.Mem.OxMove.oAt_setDiv",
+    "GlobalTheory.Mem.Top.Closing.divEx_geoCl",
+    "GlobalTheory.T.parameter_of_discrete_series_ray_alt"
+   ],
+   "split_expected": {
+    "opened_in_proof": [
+     "GlobalTheory.Mem.OxMove.oAt_setDiv",
+     "GlobalTheory.Mem.Top.Closing.divEx_geoCl",
+     "GlobalTheory.T.parameter_of_discrete_series_ray_alt"
+    ],
+    "statement_only": []
+   },
+   "source": "notes/anygeometry-export-scan.md (25 Nov, older scanner: mentions anywhere, no proof/statement split); split from reading the source"
+  },
+  {
+   "kind": "record_only",
+   "note": "sets up the blind round (STAGE3.md section 5); no expectation"
+  },
+  {
+   "kind": "record_only",
+   "note": "sets up the blind round (STAGE3.md section 5); no expectation"
+  },
+  {
+   "kind": "record_only",
+   "note": "sets up the blind round (STAGE3.md section 5); no expectation"
+  },
+  {
+   "kind": "record_only",
+   "note": "sets up the blind round (STAGE3.md section 5); no expectation"
+  },
+  {
+   "kind": "record_only",
+   "note": "sets up the blind round (STAGE3.md section 5); no expectation"
+  }
+ ]
+}

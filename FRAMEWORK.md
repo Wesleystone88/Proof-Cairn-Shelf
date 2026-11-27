@@ -730,3 +730,67 @@ These come from MVP.md's revision notes, R1–R14.
 - **Cross-machine answer:** the S2 absence answer matched byte for byte on all three.
   That is labelled cross-machine, same operator, not REPLICATED.
 - **Still outstanding from §14:** a second person's run, and the real RH export.
+
+---
+
+## Addendum 2 (2026-11-26, night): two decisions by Timothy
+
+Recorded by Claude at Timothy's request; the decisions and their reasons are his. The
+sections above are unchanged.
+
+### Decision 1: REPLICATED needs a different tool AND an outsider
+
+Timothy, answering "who checks the checkers?": *"it needs verification. So it should be
+both a different tool an a outsider verifying."*
+
+Each half closes a different hole:
+- **A different tool** catches a bug that two honest runs of the same program would share.
+- **An outsider** catches one person faking both runs.
+
+Contributor names are claims the shelf can't prove, so the round is also run **blind**:
+1. The outsider gets the question, never the first answer.
+2. Each side publishes a **salted commitment** to its answer's value hash before seeing
+   the other's. The salt stops anyone guessing a small answer, like "opened nowhere", by
+   hashing the few possibilities.
+3. Both sides reveal, and the commitments are checked.
+
+So §8.2's REPLICATED now means:
+- at least two runs with byte-identical canonical answers;
+- passing controls;
+- made by **different people** using **different tools**;
+- with each side **committed blind** before the reveal.
+
+Anything less stays labelled as what it is: SINGLE-RUN, MATCH (same operator), or
+cross-tool MATCH (same operator, different tool). The stage-3 tools implement this:
+`tools/shelf_stream.py` (`commit`, `verify-commit`), `tools/serious_test.py` (the blind
+pass) and OUTSIDER.md.
+
+### Decision 2: the crowd already exists; the shelf gives it somewhere to land
+
+Timothy, on why anyone would bring compute: *"why is everyone bringing compute now? We
+all jump on rh with ai an alot did not even knowing ai at all."*
+
+Motivation is not the missing piece. When the RH formalization appeared, many people
+turned up within days, many of them using AI for the first time, and all of them already
+spending their own compute. What's missing is a place for that work to land:
+- Today it scatters into one-off scripts, screenshots, PDFs and threads, and nobody can
+  tell what was checked.
+- On the shelf, each contribution is a stone in the cairn, with the contributor's name on
+  it and an honest label for how well it has been checked.
+- A newcomer's first run counts too, as SINGLE-RUN, until an outsider with another tool
+  backs it up.
+
+The labels do the sorting, so nobody has to be kept out.
+
+### Stage 3, built the same night (see STAGE3.md)
+
+The shelf now works at full size:
+- a packed store and one-pass ingest from `.zst`;
+- many questions in one streaming pass;
+- breadcrumb receipts that cover structures and recursor rules;
+- a second "no id twice" tool;
+- an adapter for comparing against export-audit;
+- the serious-test script with its pre-registered real-export questions
+  (`questions/stage3-rh.json`).
+
+The first real-export run is the next step.

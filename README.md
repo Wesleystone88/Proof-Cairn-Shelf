@@ -9,7 +9,7 @@ the shelf holds the pieces; Lean is the judge.**
 | Named | **Proof-Cairn-Shelf**, 2026-11-26 (working name: Proof Shelf) |
 | Idea | Timothy Wesley Stone Underwood ([@Wesleystone88](https://github.com/Wesleystone88)) |
 | Framework written by | Claude (Anthropic; Claude Opus 5.5), with Timothy Wesley Stone Underwood |
-| Status | Framework, a tested local MVP (stage 1) and path receipts on Lean export fixtures (stage 2). Not yet tried on the real RH export. |
+| Status | Framework, local MVP (stage 1), path receipts (stage 2), full-size tools tested on synthetic exports (stage 3). The real-export run is next. |
 | License | MIT |
 
 ## The name
@@ -129,6 +129,36 @@ Tested on export-audit's hand-built exports:
 python -I tests/run_stage2.py
 ```
 
+## Stage 3: the shelf at full size (2026-11-26, night)
+
+[STAGE3.md](STAGE3.md) is the plan. The real-export expectations were written before
+any real-export run.
+
+**What was built:** a compressed page store, one-pass ingest of the 61.5 GB export, a
+streaming tool that answers dozens of questions in one pass, a receipt checker for files
+of any size, a second "no id twice" tool written in awk, an adapter for comparing against
+export-audit, and `tools/serious_test.py`, which runs the whole real test with one
+command.
+
+**Tested on synthetic exports in the real format:**
+- **13 of 13 tests pass**
+  ([results/stage3-results.md](results/stage3-results.md)).
+- **Exact answers.** Every answer matches the known truth, and every receipt checks out.
+- **Agreement with export-audit.** The new tool agrees with export-audit on every
+  opening. The only difference is a naming quirk that export-audit's 26 Nov wrapper
+  already fixes.
+- **Forgeries.** Forged receipts are rejected.
+- **Speed.** The projected full-export pass is about 49 minutes, against 153 for the old
+  pipe-bound scan.
+
+**Next:** [the serious test on the real export](STAGE3.md#4-pre-registration-the-real-rh-export-written-before-the-run),
+which checks 30 field answers against export-audit's published ones. After that comes
+**the blind round** with an outsider ([OUTSIDER.md](OUTSIDER.md)).
+
+```
+python -I tests/run_stage3.py
+```
+
 ## What's next (v0.1)
 
 v0.1 is one small experiment, with no server:
@@ -143,6 +173,8 @@ If both pass, the core bet holds and the next steps start. If not, the
 falsifiers in FRAMEWORK.md §16 say what that means.
 
 ## Taking part
+
+Want to be the outsider in a blind round? Read [OUTSIDER.md](OUTSIDER.md).
 
 Open an issue if you:
 - know of a system that already does this (falsifier F1: we would rather
