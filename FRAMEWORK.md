@@ -794,3 +794,260 @@ The shelf now works at full size:
   (`questions/stage3-rh.json`).
 
 The first real-export run is the next step.
+
+---
+
+## Addendum 3 (2026-11-27, morning): the reductor and the translator, two ideas by Timothy
+
+Recorded by Claude at Timothy's request. The ideas and the quoted words are his, dated
+27 November 2026. The sections above are unchanged.
+
+### The reductor (planned as stage 4)
+
+Timothy: *"a reductor... since everything gets mapped... keeps track of the stuff that could
+be bumped from it... As we tag an mark we could keep track of a reduced version."*
+
+**The picture.** Start at the headline theorem and trace backwards: what it uses, what those
+use, and so on, like tracing a family tree from the youngest generation back. Anything the
+trace never reaches can be cut, and what's left is the reduced proof.
+
+**How it works on the shelf:**
+
+1. **One backward sweep.** If every id is defined before it is used, which stage 3b checks
+   on the real export, then walking the file from the end towards the start finds every
+   ancestor in a single pass.
+2. **Two kinds of "not needed":**
+   - **Never reached.** This is dead code, and it can be cut.
+   - **Reached but only carried along.** Examples are hypotheses taken and never used, or
+     fields never opened. These can't simply be deleted, because other pieces still point
+     at them. The reductor **tags** them, and removing them means rewriting proofs.
+3. **The cut proves itself.** The reduced payload goes on the shelf as a new payload,
+   recorded as *derived from* the original by a named tool. An independent kernel checker
+   then re-checks it. If the reduced payload still checks, states the same theorem and uses
+   the same axioms, the reduction is proven safe. The receipt is the kernel itself.
+4. **Repeat.** Timothy: *"searched it, cut... searched again found more reductions."*
+   - Cutting what is never reached is exact, so it is finished in one pass.
+   - Further rounds come from the tags: someone rewrites the source, the project is rebuilt
+     and exported again, and the export is reduced and re-checked.
+   - Each round is a stone on the cairn: how big the proof still is, with receipts.
+5. **Separate the library from the proof's own pieces.** Mathlib and Lean's core are reached,
+   but they are trusted library. The list that matters to a human reader is the project's
+   **own** declarations that are still reached.
+
+**First measurement.** Of the export's 1,468,418 declarations, how many are reachable from
+the headline theorem, and how many of those are the project's own? Part of what can be cut
+may already be missing from the export: if it was exported from the theorem's dependencies
+only, the savings are in the source repository instead.
+
+### The translator (later, and a bigger tool)
+
+Timothy: *"a bigger tool idea though is something that translate this line of lean here
+means 3x2= 6"*. The goal is *"a very finite list of lines... that we can translate the lean
+from."*
+
+- **Meaning lives in a declaration, not a line.** One line of the export is one node of an
+  expression tree ("apply this to that"), so on its own it means very little. The
+  translator works one declaration at a time, on the reduced list. It goes from Lean's own
+  printed statement, to standard maths notation, to plain words.
+- **Translations are answers like any other, so they get labels.**
+  - A machine draft is SINGLE-RUN.
+  - A person who checks it against the Lean statement raises its label.
+  - Two translations that disagree are DISPUTED.
+  - A translation is never called verified just because the Lean is.
+- **What it serves.** The readable core of a huge proof, which is what mathematicians want
+  out of the formal one.
+
+### The checked sidecar (added the same day, late morning)
+
+Timothy, on where translation belongs: *"mathlib is where the real translation should be...
+something that keeps the exact translation/equation everything meaningful an load bearing
+to carry along side."*
+
+**How a library like Mathlib carries meaning today:**
+- names (`Nat.add_comm` reads as "adding natural numbers commutes");
+- written descriptions (docstrings) and the headers at the top of each file;
+- notation;
+- a documentation website;
+- lists that map textbook theorems to their Lean names.
+
+All of it is hand-written, and **Lean checks none of it**. A description can be wrong or go
+out of date without anything noticing.
+
+**The idea.** Every declaration gets a **sidecar** that travels *beside* the library, not
+inside it, holding:
+
+| Field | What it holds |
+|---|---|
+| translation | maths notation and plain words, definitions first |
+| conventions | what the statement leans on, e.g. whole numbers only, x/0 = 0, Mathlib's value for ζ(1) |
+| load-bearing | which hypotheses and fields the proof actually uses (what export-audit and pass-through audits measure) |
+| examples | concrete cases checked by the kernel |
+| round trip | the English written back into Lean and proven equivalent, where possible |
+| label | DRAFT, EXAMPLES CHECKED, ROUND-TRIP CHECKED, REVIEWED or REFUTED |
+| pin | the **statement fingerprint** and the library commit |
+
+**The pin is what makes it "exact".** The statement fingerprint is the SHA-256 of the
+statement's tree with names written out, not export line numbers. If the statement ever
+changes, the fingerprint changes, and the translation turns **stale by itself**. Load-bearing
+information is about the proof, so it would be pinned to the proof as well.
+`samples/translator/fingerprint.py` computes it, and two checks were run on 27 November:
+- the same statement gives the same fingerprint from two different exports;
+- changing the statement changes the fingerprint.
+
+**Size.** Timothy expects the sidecar could double or triple the data. That's fine, because
+it lives alongside and doesn't bloat the library. Start with definitions, since meaning flows
+from them, and with famous theorems.
+
+**Sample 0** (`samples/translator/sample0-two-plus-three/`): 2 + 3 = 5 built from nothing.
+- It shows how the checker works it out, one bead at a time.
+- It uses no axioms at all, and a wrong claim is rejected.
+- Its export is 419 lines and 16 declarations, half of them machinery Lean generates.
+- It includes one sidecar entry filled in by hand.
+
+**Status.** An idea, part of the translator. It comes after stage 3b, the blind round and a
+second, non-RH proof.
+
+---
+
+## Addendum 4 (2026-11-27, morning): "Mathematics Before Verification", an idea by Timothy (written up with GPT)
+
+Recorded by Claude at Timothy's request. The idea is Timothy's. Its write-up
+(*Mathematics Before Verification*, research draft version 0.1, 27 November 2026) and the
+prototype were written by **Timothy with GPT**. They are filed unchanged in
+`samples/proof-engine/`. Timothy's framing: *"its a
+idea... im not saying this is right or exact but what if.."* **Status: an idea. Nothing has
+been built on it yet.**
+
+### The idea in one picture
+
+The translator (Addendum 3) runs **backwards**: it starts from finished Lean and works out
+what it means. This idea runs **forwards**: you write the maths step by step, and each step
+carries its own Lean check ticket. The readable proof and the Lean come out of **one shared
+record** at the same time, so nothing has to be translated afterwards. The two are halves
+of one bridge: backwards for giant existing proofs such as RH, forwards for new ones.
+
+From the write-up: a proof node is Pᵢ = (Γᵢ, Sᵢ, Rᵢ, Dᵢ, Cᵢ). That is a context, a
+statement, a rule, the earlier steps it depends on, and a certificate or "pending". Each
+node's obligation is Γᵢ, {Sⱼ : j ∈ Dᵢ} ⊢ Sᵢ, checked by Lean. *"An AI may propose a
+transformation, but it cannot insert a certified result merely by producing plausible
+code."*
+
+### How it fits the shelf
+
+- **It's the shelf's own kind of record.** A node is a statement, a rule (tool), its
+  dependencies (hashes) and a status. The status stays pending until a checker accepts it,
+  and failed obligations stay visible and can't be built on. The shelf already works this
+  way, so it could be where such records live, with the same labels.
+- **It enforces hidden conventions while the proof is built.** The prototype refuses "cancel
+  a" unless "a ≠ 0" is on the record (with a = 0, x = 2, y = 7 as the counterexample).
+  Translator sample 1 had to *discover* conventions like that afterwards: whole numbers
+  only, 0! = 1, 1 is not prime.
+- **It has a ready-made first benchmark.** The write-up's list includes "prove infinitude
+  of primes", and translator sample 1 (`samples/translator/`) is exactly that, written by
+  hand. Can the engine produce the same record and Lean?
+
+### What was checked on 27 November
+
+- `python demo.py` reproduces the prototype's `Generated.lean` and `proof.md` byte for byte,
+  and rejects the cancellation that has no assumption, as the write-up says. The run was
+  on Python 3 with SymPy 1.14.0.
+- The generated Lean has **not** been compiled. It needs Mathlib, which wasn't available.
+
+### The hard parts (honest)
+
+1. **Algebra is the easy zone.** "Subtract b from both sides" is a rewrite. "Take a prime
+   factor of n! + 1" is a whole theorem, with a "there exists" and a choice inside it.
+   Quantifiers, induction and limits are where a registry of rules could grow until it is
+   re-inventing Lean's tactics. The real test is whether the record stays readable at
+   Euclid's level, not at a + b = c.
+2. **Semantic alignment** (the write-up's own §12). SymPy and Lean disagree at the edges.
+   SymPy simplifies x/x to 1 without asking; Lean defines x/0 = 0, so x/x = 1 only when
+   x ≠ 0. The typed record has to be in charge, not SymPy. The round-trip check from
+   translator sample 1 (write the claim back into Lean and have the kernel prove it
+   equivalent) is one concrete tool.
+3. **Prior art to compare against before claiming novelty** (the write-up's §11 asks for
+   this too):
+   - **Lean Blueprint:** human-written LaTeX linked to Lean declarations, with a
+     dependency graph coloured by formalization status; big formalization projects use it.
+   - **Isabelle/Isar:** readable structured proofs.
+   - **Naproche:** checks proofs written in controlled natural language.
+   - **Verbose Lean:** near-English Lean for teaching.
+
+   The candidate new part is the combination: one typed record that generates both sides,
+   a certificate per step, and AI proposals held as pending.
+
+### When
+
+After stage 3b and the blind round, so it doesn't pull focus from the shelf. The first
+step would be to compile the generated Lean against a pinned Mathlib. The second would be
+Euclid as benchmark #1.
+
+---
+
+## Addendum 5 (2026-11-27, morning): Intake, the shelf's front door, an idea by Timothy
+
+Recorded by Claude at Timothy's request. The idea is Timothy's: *"so many people make these
+different lean pieces we should make a layer like Intake that allows bridging pieces into
+the shelf."* **Status: an idea. Nothing has been built on it yet**, except the one adapter
+noted below.
+
+### Why
+
+People aren't going to rewrite their tools for the shelf. In a single week of RH work the
+outside pieces included:
+- Sutherland's export and its published hashes;
+- export-audit's field scans;
+- meta-codex's `#audit_*` reports;
+- a red team's hundreds of receipts;
+- checker reports from leanchecker and lean4lean.
+
+"Bring your compute" only works if the shelf takes that work **as it already is**.
+
+### The picture
+
+A loading dock. Every package gets scanned, labelled with where it came from, and sorted
+before it goes on the shelf. Nothing gets opened up and repacked, and nothing gets trusted
+just because it arrived.
+
+### What Intake does with each piece
+
+1. **Fingerprint it and record where it came from:** who made it, the link, the commit or
+   release.
+2. **Pin what it's about:** which proof (export hash or source commit), and which Lean and
+   Mathlib versions. Pieces about different versions are never compared as if they were the
+   same thing. The red team's "4.35.0 rejection" was exactly that kind of mix-up: a Lean
+   release quirk, not the RH proof.
+3. **Convert it with an adapter**, one per format, into the shelf's canonical answer shape.
+   The adapter is named and fingerprinted like any other tool. The first adapter already
+   exists: `tools/adapters/export_audit_result.py` (stage 3).
+4. **Keep the original bytes untouched** beside the converted answer, so anyone can check
+   that the adapter didn't change anything.
+5. **Label it IMPORTED.** Someone claims this, and the shelf hasn't checked it. **Intake
+   never raises trust.** Only the shelf's own checks do: re-runs, breadcrumb receipts and
+   the blind round (Addendum 2).
+
+A sketch of one intake record:
+
+| Field | Example |
+|---|---|
+| source | who, link, commit or release |
+| original | sha256 of the bytes as received |
+| about | export sha256 or source commit; Lean and Mathlib pins |
+| adapter | name and sha256 of the converter used |
+| definition | what this tool means by its words, e.g. "opened = `proj` or accessor; `rec`/`casesOn` not counted" |
+| answer | sha256 of the converted canonical answer |
+| label | IMPORTED, until a shelf check says more |
+
+### The hard part: definitions, not formats
+
+Different tools use the same word for different things. For "opened", export-audit doesn't
+count `rec`/`casesOn` and meta-codex does. So every adapter has to record the tool's
+**definition** along with its numbers. Otherwise two answers look like they disagree when
+they're really answering different questions. When the definitions match and the answers
+still differ, the shelf shows it honestly as DISPUTED.
+
+### When
+
+Alongside the first blind round. If Jacky is the outsider, his meta-codex output needs
+exactly this: a second adapter, with its definition written down before the reveal. Intake
+gets built for a real use, not as a separate project.
