@@ -1,0 +1,127 @@
+{
+ "all_expectations_held": true,
+ "awk": {
+  "awk": "C:\\Program Files\\Git\\usr\\bin\\awk.EXE",
+  "error": null,
+  "seconds": 8621.3
+ },
+ "batch": {
+  "batch": "55b58249-db6c-4f4c-a69e-7284983c3c96",
+  "seconds": 3540.9,
+  "stats": {
+   "bytes": 61570595788,
+   "generic_lines": 10783492,
+   "lines": 1080769508,
+   "pages": 14680,
+   "seconds": 3540.7,
+   "version": "order_check stage3b"
+  }
+ },
+ "contributor": "timmy",
+ "derived_checks": [
+  {
+   "actual": 1079301089,
+   "check": "lines defining an id = all lines - 1 meta line - declarations",
+   "expected": 1079301089,
+   "ok": true
+  },
+  {
+   "actual": 1065214334,
+   "check": "ie: dense, so last = first + count - 1",
+   "expected": 1065214334,
+   "ok": true
+  },
+  {
+   "actual": 21604,
+   "check": "il: dense, so last = first + count - 1",
+   "expected": 21604,
+   "ok": true
+  },
+  {
+   "actual": 14065150,
+   "check": "in: dense, so last = first + count - 1",
+   "expected": 14065150,
+   "ok": true
+  }
+ ],
+ "ingest": {
+  "bytes": 61570595788,
+  "lines": 1080769508,
+  "page_table": "c2ce6c33c2abe02ac83304ba1603c2eb175d445b6f4c1a170266c444a7dc6f36",
+  "pages": 14680,
+  "reused": true,
+  "sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e"
+ },
+ "machine": "timmy-pc-windows",
+ "os": "Windows 10",
+ "python": "3.10.6",
+ "questions": [
+  {
+   "awk": "BYTE-IDENTICAL",
+   "expected_source": "lean4export Export.lean getIdx: each part is written before the thing made from it, and a new id is the size of the id table at that moment, so ids count up by one with no gaps; expressions start at 0, names and levels at 1 (0 is the empty name / level zero). Its own example Nat.add_succ.ndjson starts with {\"ie\":0,...}.",
+   "n": 0,
+   "op": "id_order",
+   "question": "9ed2c1d9f7cb262e7d3ca8821dd77cdad7b2a5caa246f266e12cdbee9ccd0859",
+   "run": "13167ee312b74efb55de1b5e38914479b1bad80f3811d0ec1bcbc593c681998d",
+   "status": "completed",
+   "value": {
+    "examples": [],
+    "ie": {
+     "count": 1065214335,
+     "dense": true,
+     "first": 0,
+     "last": 1065214334,
+     "out_of_order": 0
+    },
+    "il": {
+     "count": 21604,
+     "dense": true,
+     "first": 1,
+     "last": 21604,
+     "out_of_order": 0
+    },
+    "in": {
+     "count": 14065150,
+     "dense": true,
+     "first": 1,
+     "last": 14065150,
+     "out_of_order": 0
+    }
+   },
+   "value_sha256": "43f8ea350f602b4436e4784b1fb7fd4c301dc4d178f1c5f37f7d541cbb4861b4",
+   "verdict": "MATCH"
+  },
+  {
+   "awk": "BYTE-IDENTICAL",
+   "expected_source": "lean4export Export.lean getIdx: each part is written before the thing made from it, and a new id is the size of the id table at that moment, so ids count up by one with no gaps; expressions start at 0, names and levels at 1 (0 is the empty name / level zero). Its own example Nat.add_succ.ndjson starts with {\"ie\":0,...}.",
+   "n": 1,
+   "op": "defined_before_use",
+   "question": "67bed5aee2dadb30c5c78d7601f6c68ac4d6f79fa9cc7fb2ea7f0b640bbe7cfd",
+   "run": "31099b177e93fa9efc5be513d558dd7f99231b735d1eeed2f32f765523fb0831",
+   "status": "completed",
+   "value": {
+    "checked": {
+     "ie": 2131242100,
+     "il": 2301801,
+     "in": 93190960
+    },
+    "examples": [],
+    "forward": {
+     "ie": 0,
+     "il": 0,
+     "in": 0
+    },
+    "unknown_keys": []
+   },
+   "value_sha256": "e3c4cb972285b0e98972b1f4f4c9f120655b7511ea3e19db50ea74538315236d",
+   "verdict": "MATCH"
+  }
+ ],
+ "seconds_total": 8621.4,
+ "spec": {
+  "path": "questions/stage3b-order.json",
+  "sha256": "8c28d6c458ce3923bd6489eefb0edcc4f8598796e82767d053d6baa462e90521"
+ },
+ "started_utc": "2026-11-27",
+ "title": "Stage 3b: id order and defined-before-use on the real RH export"
+}
