@@ -49,7 +49,7 @@ import time
 import zlib
 from array import array
 
-VERSION = "lean_stream stage3"
+VERSION = "lean_stream stage3 (id order fix)"
 CHILD_KEYS = {"app": ("fn", "arg"), "lam": ("type", "body"), "forallE": ("type", "body"),
               "letE": ("type", "value", "body"), "proj": ("struct",), "mdata": ("expr",)}
 
@@ -171,7 +171,8 @@ class Scan:
         # survey / dup state
         self.lines = 0
         self.by_kind = {}
-        self.last_id = {"ie": 0, "in": 0, "il": 0}
+        # -1, not 0: lean4export numbers expressions from 0 (names and levels from 1)
+        self.last_id = {"ie": -1, "in": -1, "il": -1}
         self.monotonic = {"ie": True, "in": True, "il": True}
         self.bitmaps = {"ie": bytearray(), "in": bytearray(), "il": bytearray()}
         self.dups = []

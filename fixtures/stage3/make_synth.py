@@ -34,10 +34,10 @@ def dumps(obj):
 
 
 class Gen:
-    def __init__(self, seed):
+    def __init__(self, seed, first_ie=1):
         self.r = random.Random(seed)
         self.out = []
-        self.ie = 0
+        self.ie = first_ie - 1    # lean4export numbers expressions from 0
         self.inn = 0
         self.il = 0
         self.fullnames = {0: ""}
@@ -238,8 +238,8 @@ class Gen:
         return e
 
 
-def build(decls=2000, seed=1, forge_dup=False):
-    g = Gen(seed)
+def build(decls=2000, seed=1, forge_dup=False, first_ie=1):
+    g = Gen(seed, first_ie)
     g.emit({"meta": {"exporter": {"name": "make_synth", "version": "1"},
                      "format": {"version": "3.1.0"}, "lean": {"githash": "", "version": ""}}})
     syn = g.name(0, "Syn")

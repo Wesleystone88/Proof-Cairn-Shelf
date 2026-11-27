@@ -24,7 +24,9 @@
     }
     if (k != "") {
         id = id + 0
-        if (id <= last[k]) {
+        # the first id of a kind is never "out of order": lean4export numbers
+        # expressions from 0 (names and levels from 1)
+        if ((k in last) && id <= last[k]) {
             bad[k] = 1
             if (shown < 20) { print "not increasing: " k " " id " after " last[k] > "/dev/stderr"; shown++ }
         } else {

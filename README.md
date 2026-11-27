@@ -9,7 +9,7 @@ the shelf holds the pieces; Lean is the judge.**
 | Named | **Proof-Cairn-Shelf**, 2026-11-26 (working name: Proof Shelf) |
 | Idea | Timothy Wesley Stone Underwood ([@Wesleystone88](https://github.com/Wesleystone88)) |
 | Framework written by | Claude (Anthropic; Claude Opus 5.5), with Timothy Wesley Stone Underwood |
-| Status | Framework, local MVP (stage 1), path receipts (stage 2), full-size tools tested on synthetic exports (stage 3). The real-export run is next. |
+| Status | Framework, local MVP (stage 1), path receipts (stage 2), full-size tools (stage 3): first real-export run done, 32 of 32 field answers matched. Stage 3b (id order, defined before use) is next. |
 | License | MIT |
 
 ## The name
@@ -151,12 +151,49 @@ command.
 - **Speed.** The projected full-export pass is about 49 minutes, against 153 for the old
   pipe-bound scan.
 
-**Next:** [the serious test on the real export](STAGE3.md#4-pre-registration-the-real-rh-export-written-before-the-run),
-which checks 30 field answers against export-audit's published ones. After that comes
-**the blind round** with an outsider ([OUTSIDER.md](OUTSIDER.md)).
-
 ```
 python -I tests/run_stage3.py
+```
+
+### The first run on the real RH export (2026-11-27)
+
+[results/stage3-rh.md](results/stage3-rh.md) has the full results.
+
+**Setup:**
+- **Right file.** The 61.5 GB export's hash matched the published one.
+- **Time.** Ingest took 13.5 minutes, and one pass for all 39 questions took 48.5 minutes.
+
+**Results:**
+- **Fields.** **All 32 field answers matched**: 30 byte for byte against export-audit, and
+  2 against the earlier scanner.
+- **Receipts.** **Every breadcrumb receipt checked out**, reading at most about 1% of the
+  file per field.
+- **Forgeries.** Both receipts forged from real data were rejected.
+- **The one failed expectation.** No id is defined twice, but expression ids were
+  reported as "not increasing".
+
+## Stage 3b: id order, and defined before use (2026-11-27)
+
+[STAGE3B.md](STAGE3B.md) is the plan, written before its real-export run.
+
+**The likely cause of stage 3's one failed expectation is the checker, not the file.**
+lean4export numbers expressions from 0, but the checker started from "largest so far = 0",
+so expression 0 looked out of order. Both tools are fixed.
+
+**What stage 3b checks.** Every id in the real export is in order, and everything is
+defined before it is used. That is the assumption every streaming answer rests on. Two
+tools check it with different methods: `tools/order_check.py` and
+`tools/alt/ordercheck.awk`.
+
+**Results so far:**
+- **7 of 7 engineering tests pass**
+  ([results/stage3b-results.md](results/stage3b-results.md)). That includes lean4export's
+  own example output.
+- **Next:** the real-export run, then **the blind round** with an outsider
+  ([OUTSIDER.md](OUTSIDER.md)).
+
+```
+python -I tests/run_stage3b.py
 ```
 
 ## What's next (v0.1)
