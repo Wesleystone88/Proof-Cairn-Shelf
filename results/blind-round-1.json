@@ -1,0 +1,413 @@
+{
+ "commitments": [
+  {
+   "commitment": "abfd05858ac9a8178a4ab0f34979d2436c5476d4d5cd3593ff9386aa3f4f177f",
+   "params": {
+    "field": "host",
+    "idx": 0,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "6b12a2195bb32277aff93b974daa24bf9a54c02060174c823fa6918d3eaf0d22"
+  },
+  {
+   "commitment": "6046ff080a1455d6c590ca4ef47cafc7d26bea6ce83236597e9b0198a5ecac26",
+   "params": {
+    "field": "cols",
+    "idx": 1,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "c6301bbef711daddc371934f8ac3a45b3785c4dc448b911605ddcffca576f62a"
+  },
+  {
+   "commitment": "f237e3ca52ffb7471db435a7a9dcd6777fb98a6972c52b51f10d84881e9e55c6",
+   "params": {
+    "field": "full",
+    "idx": 2,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "edad21b34cbec620ca6f1fc64de93749932a36e488c56e5f0bd62555215e6ade"
+  },
+  {
+   "commitment": "c815210179329db460d7e82ee2a1e93c21cb94cbdee36416b5542d66185b3bee",
+   "params": {
+    "field": "g",
+    "idx": 3,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "850cb22cf894fda29c6306f4fc7d440e74ccfbf830d8d2f7ed58198730870389"
+  },
+  {
+   "commitment": "8840af4229ebdf6722e77efbfa698cf474cadc2fb94260e23fab4adcdd06fc7e",
+   "params": {
+    "field": "theta",
+    "idx": 4,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "4d19c210e5cce03fe03929bf699383fe831205c561d5848a9811e8d1885772e1"
+  },
+  {
+   "commitment": "d676fe05170ba6e3af05fead0a5f1bc84878c0abff1f85639eae26b4595e8d0e",
+   "params": {
+    "field": "twE",
+    "idx": 5,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "3cd336032472cf989293dad21446e71c73c4780feeb50c48424aad4be7272538"
+  },
+  {
+   "commitment": "e091de9e7af311320d36d0eb8318422823b403242a316ee85d105b0ccfc2b39b",
+   "params": {
+    "field": "twGood",
+    "idx": 6,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "72bd053ed03cfeb47721bd960e88a2179b33f7dc90ff3452f510e2b1cb6ea543"
+  },
+  {
+   "commitment": "cb0819069eeb282162b339ed4f5ec8d691f77553883dc1feabef7ddb03ba2a92",
+   "params": {
+    "field": "chr",
+    "idx": 7,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "2e012f03a685a742e2462ccdd2e37a47037d74ce467accd6f1071d10410e5d2a"
+  },
+  {
+   "commitment": "6e282ef1f2f89302d87c856cbe24fecaa6fb635def076b4caefa17b4c8e0a029",
+   "params": {
+    "field": "gal",
+    "idx": 8,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "39f16995e5e3b600a128f3ddc0d465cc72a5967c9a94ec65f022a64c3ff811f3"
+  },
+  {
+   "commitment": "7e302578bffae26c64ea8870e30831e0415201f48060b2975afb383abcf48c6f",
+   "params": {
+    "field": "nn",
+    "idx": 9,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "9482d54e95583d77db746be4669ae045677cb9396c82a84f389f93927c1a3b1c"
+  },
+  {
+   "commitment": "0ee09119b69ce2af119a7c648b832ce5a7140cd30c6bf41bab301bde58d5b0f7",
+   "params": {
+    "field": "exp",
+    "idx": 10,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "b919e61286442e30f1ac94523fd6e191f631518cdccd2f5e32c32114a99ff8d9"
+  },
+  {
+   "commitment": "ccc7837c21d9d8d6f38fa4f48c8cc87d67f98657dee228bc8c358674fb27524b",
+   "params": {
+    "field": "chiD",
+    "idx": 11,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "d96318967da3b1d2375cac1920c6aea4969cf8f74c90609a17de964f30566dc0"
+  },
+  {
+   "commitment": "8965eaebc7e62867488e3e1971aa4c56c15f7b968214182e2922bb272f6027ce",
+   "params": {
+    "field": "twF",
+    "idx": 12,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "3994df412e3a9e41913a3c7c05b5462fe018c02eb312f52fafa208875b7311f6"
+  },
+  {
+   "commitment": "9af62d4135325666df3199203baf08401a210a4b5319c37ebc25bd9daaacbd65",
+   "params": {
+    "field": "types",
+    "idx": 13,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "36f4b3810403849e2db78529f8edff6d70c2926f43cccdcf325412534e85ce1e"
+  },
+  {
+   "commitment": "04e47d86dda6d00c09b57945636e3ae8dc4223a9937152971e7b0b79bef7dbd4",
+   "params": {
+    "field": "cover",
+    "idx": 14,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "783dcc6a3bb6ff9faecf3fb4c500d5807ad78c73fdb9aa90fae16d520b028142"
+  },
+  {
+   "commitment": "de47adc5592287b4d4cd0e99702f808e42c67412640aa8c48346f8cc55bed736",
+   "params": {
+    "field": "plB",
+    "idx": 15,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "d515774edba189360a0cf820199ede7d6af49bc2f91b06f9988f359092b39fe7"
+  },
+  {
+   "commitment": "2bb881612e0f207cd79fa52e57edec51f2006419873d1ab7abf9970b1ac3a789",
+   "params": {
+    "field": "thetaChr",
+    "idx": 16,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "f678df5ff4ecf5a31c88c588e9f5c5913554d18e319df62daba27a247840924a"
+  },
+  {
+   "commitment": "ebb172d6e90999a54236078fb4307239f429599e09dc189c69fca13dacb2100c",
+   "params": {
+    "field": "dt",
+    "idx": 17,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "ec78d8c08e49f6ea38025d2eb8705ed4ec9c32080311f5ee494e45b3b462f237"
+  },
+  {
+   "commitment": "67fde716225339a2ebb573c3c9c6ecbed010d02829130eca7b58d5b5b0442ca9",
+   "params": {
+    "field": "pieces",
+    "idx": 18,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "94c3066a954402ec25752065c0d1b153c2b4eb65d659097978278d6c90af8881"
+  },
+  {
+   "commitment": "e5ea56a68c950bf28abefcf2df9a27c4d9ce93ca0d8ed42eb119ff097434d4a1",
+   "params": {
+    "field": "inK",
+    "idx": 19,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "c28ec149e98ff50268e726b22ae6b94e5a58cbc57c74631aeee4f9c6ec7e2833"
+  },
+  {
+   "commitment": "3667821c9b3f5817d69fa5671e18fef71e6afeae9d636f269e3c72a872377c4c",
+   "params": {
+    "field": "geo",
+    "idx": 20,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "4a481be7f2259b88362ff66b9da5d3997571be852794c261ad2fae2875261296"
+  },
+  {
+   "commitment": "e1e366dfac0846fa7b08c57ad7ccd7de461d794f88a5a1c198e419758a469610",
+   "params": {
+    "field": "tw",
+    "idx": 21,
+    "struct": "GlobalTheory.Mem.Top.Bl.SpectralDataCompatible"
+   },
+   "question": "08f1a5dccecf89067c14699b515d212714323a079e0d23ad77b2b082005140a0"
+  },
+  {
+   "commitment": "b1d6ac2ade27bf930946735c70fb40721e8d1221be1cfa1df895763c53ee133c",
+   "params": {
+    "field": "d3b",
+    "idx": 0,
+    "struct": "Formalism.L2.HostDatumWithTies"
+   },
+   "question": "cea08b2a3e6b78b985ce00c50a66a3ec0f512625136a647d183137d690c28144"
+  },
+  {
+   "commitment": "3cb4147e49d16f1d9be6c4dab3fde0096cc41cb578e1cc70a0e9b78739a3d659",
+   "params": {
+    "field": "x",
+    "idx": 0,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "d3c241adf87707918cec9299878a41d0a904ec62a2a12c8348277f8e7d7266bf"
+  },
+  {
+   "commitment": "b3485f5e0e32d2319267b0483b9633e7b00154d6dfacc390c6d61be5df6e78a3",
+   "params": {
+    "field": "a",
+    "idx": 1,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "d43c9d1e69298b3dc668028e17d6f4f95648deee8646db5a68b672aa592b81a1"
+  },
+  {
+   "commitment": "3d5294cedef7c50f6a7decd23dc87aab1368b4915c5fe0a312457e8558571382",
+   "params": {
+    "field": "ax",
+    "idx": 2,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "126f5530c098afbd8be20128002f2e27469d20e16bfefbb3026452df71c84e17"
+  },
+  {
+   "commitment": "f5c32f6e018309e9c4a55c434eeb9b4e824e12c10e4f537a31717f6fb04021c3",
+   "params": {
+    "field": "y",
+    "idx": 3,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "0bc7fb4e30a20049fbb93a2a8c6212b1d1a594edcb88287ecabe24994d33d2a7"
+  },
+  {
+   "commitment": "1fee7279e8e56d5f0a4236f6a82468f5572247299cbee6742d2f7f8ecc41621c",
+   "params": {
+    "field": "recPin",
+    "idx": 4,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "d4d373abe0aab0c6cd904dd744e8774562c06620db690ca2d612f6e9ecd22e54"
+  },
+  {
+   "commitment": "d4c2b22f3e37b57b8e5ce4916fa1c17c4ca25b8a720c78cfe2e55da811c91d93",
+   "params": {
+    "field": "s",
+    "idx": 5,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "10634b088866424b06779fe69ecaab0051d09728f9be90789bf7c91e60d41f78"
+  },
+  {
+   "commitment": "ceabbd38508e19652c9570287a94492a4f8b05867a978fc8a8ad16d6ca70d1b0",
+   "params": {
+    "field": "pt",
+    "idx": 6,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "0b2ba7528a771af7f481fa0bfa2f6ba3385dde0e2670a87b76f3a782484cbf1d"
+  },
+  {
+   "commitment": "aa192d649060e9b0e95b05815d2eeca21efee82892790e5dc676047afae95a57",
+   "params": {
+    "field": "sx",
+    "idx": 7,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "b733cd06a694a9eae7bb9f56fdddfc446c4be024e37469c495c0a1fbec74f1cd"
+  },
+  {
+   "commitment": "d8fd09131c5e6ab0151d60b3212fe4a1c6cb6acf1a28f968c773402b9b9b3317",
+   "params": {
+    "field": "eF",
+    "idx": 8,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "aa4158e605f47ea82e8cd788739facc5429cc1669fdf1b336ca76d615d2fdf47"
+  },
+  {
+   "commitment": "2b95adcbe4fd2f12b0f6486001161c30440c21825958772e0b0721cd85455962",
+   "params": {
+    "field": "fi",
+    "idx": 9,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "c576e5e5ea8c22c9a7ce85b2667f8797696bf45d4866e7545cf0840213a37b2a"
+  },
+  {
+   "commitment": "c02451869dbcc6f311460250b1fb178ff2b7b1108bae73e082505372a535a92e",
+   "params": {
+    "field": "uS",
+    "idx": 10,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "6896bf8589a3fcd60196fa31941f427206c0372ae43444d3d59f1089cf0fdfa7"
+  },
+  {
+   "commitment": "eb0c2c3ef8cf95e6ae68abf7842d5a72280fef7e943e82c4877939e4f268346e",
+   "params": {
+    "field": "parts",
+    "idx": 11,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "eb7ce763d4da30c602ade133e0650da65f9c68231608d28a5599b8d7d20f321f"
+  },
+  {
+   "commitment": "e33dba9bbd150db973c76a0f257e647a0d1120615123b8f6e0b2c3b0a76dfc70",
+   "params": {
+    "field": "cW",
+    "idx": 12,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "f2c12dfb8d2b46c1406785df84a725a6f7d53d1d8b315bae12e5e71d4f1d74cc"
+  },
+  {
+   "commitment": "6e07675b966c6a9d5b87a04b427abf5cbaf72f8aba13d466851038f63305047c",
+   "params": {
+    "field": "d3b",
+    "idx": 13,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "d6d3480d2094b09a71ae990f09c7b2914b61b01f7e61b54cb5d311829aecbcd8"
+  },
+  {
+   "commitment": "ea5612f165f4bd8dd92364c0fb4d70e47ee28066b315c2ec5b8ccc7012735539",
+   "params": {
+    "field": "side",
+    "idx": 14,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "cd4be24f5a63a13210926175c0445f80bae1a617552c06e3ed4d2ae25dfe9fea"
+  },
+  {
+   "commitment": "89412233dc53390814c8cab4606efd190913f3f531fc06cb182af3cd705d6f37",
+   "params": {
+    "field": "colPins",
+    "idx": 15,
+    "struct": "GlobalTheory.Mem.Top.Bl.BundleWitness"
+   },
+   "question": "57d2eb8d0d63d9d27e573fd02f90250df175689c4c8019580965207aaa5e2639"
+  },
+  {
+   "commitment": "ed94292e54bf66d3182b105c6202e55a67fcea79c65f023e7db9186a586e9575",
+   "params": {
+    "field": "adapted",
+    "idx": 0,
+    "struct": "GlobalTheory.MiTop.BottomData.Pin"
+   },
+   "question": "5dedfa57c60eefc4e0b0ab7f41fe7dbcaf3461d65142f9b3b7a68fd5085d13fa"
+  },
+  {
+   "commitment": "ef3c8f5e8517a117ac7260d4c4890f07d4e53720e3a1b18725ffed9f75efd752",
+   "params": {
+    "field": "h0",
+    "idx": 1,
+    "struct": "GlobalTheory.MiTop.BottomData.Pin"
+   },
+   "question": "8e41d12328b237573f939fe4dd0ed2421d47c2acd2d7a9037d432195bc5e584b"
+  },
+  {
+   "commitment": "2a2adc4a4d462ff71d61308c1422da08fe2a5b811c521315bc3fc750b873a307",
+   "params": {
+    "field": "fin",
+    "idx": 2,
+    "struct": "GlobalTheory.MiTop.BottomData.Pin"
+   },
+   "question": "fcf8756234d7c135cc9e9f514c053d88a2c798e5d616c626e06145b2624174b4"
+  },
+  {
+   "commitment": "ed30d86bd9af9fc8a1e26c0aaefb1f56293c5133ce4f69929813637de96dad8b",
+   "params": {
+    "field": "cen",
+    "idx": 3,
+    "struct": "GlobalTheory.MiTop.BottomData.Pin"
+   },
+   "question": "e43fb58ea9d25568e68d8bba22b94de8acba07acee0eb3a70c435b824346d72b"
+  },
+  {
+   "commitment": "20032ad3a3e695c3bd904a725b759d3e55c02fad6dac8aed4c50262c67c5936b",
+   "params": {
+    "field": "lev",
+    "idx": 4,
+    "struct": "GlobalTheory.MiTop.BottomData.Pin"
+   },
+   "question": "147706436a06cac37494810f5fd24149abd96c2fa4a15d2f1aa222061b24709e"
+  },
+  {
+   "commitment": "8f995d9bef1bdf700b9c1ef845f25ca324ffda8efc2576b69f7ff8f431146248",
+   "params": {
+    "field": "eq",
+    "idx": 5,
+    "struct": "GlobalTheory.MiTop.BottomData.Pin"
+   },
+   "question": "8e027f8c76b271e8352f89cae7e36948fddffd74696e91291a60f0b003b4f083"
+  }
+ ],
+ "how_to_verify": "see OUTSIDER.md; salts are revealed after outsiders commit",
+ "page_table": "c2ce6c33c2abe02ac83304ba1603c2eb175d445b6f4c1a170266c444a7dc6f36",
+ "payload_sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e",
+ "round": "Blind round 1 (built from stage-3 struct_fields answers)"
+}
