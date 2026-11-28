@@ -1,0 +1,55 @@
+{
+ "machine": "timmy-pc-windows",
+ "python": "3.10.6",
+ "system": "Windows 10",
+ "when_utc": "2026-11-28 03:50 UTC",
+ "sample": {
+  "pages": 50,
+  "of_pages": 14680,
+  "bytes": 209715162,
+  "lines": 3875904,
+  "packed_shelf": true
+ },
+ "line_kinds": {
+  "expression": 3609864,
+  "name": 227897,
+  "level": 1441,
+  "declaration": 36701,
+  "meta": 1
+ },
+ "fast_path_misses": 1593,
+ "seconds": {
+  "read": 0.412,
+  "unpack": 0.512,
+  "check": 0.391,
+  "split": 0.483,
+  "parse": 8.73,
+  "pack": 2.873
+ },
+ "share_percent": {
+  "read": 3.1,
+  "unpack": 3.8,
+  "check": 2.9,
+  "split": 3.6,
+  "parse": 65.1,
+  "pack": 21.4
+ },
+ "per_line_microseconds": {
+  "read": 0.106,
+  "unpack": 0.132,
+  "check": 0.101,
+  "split": 0.125,
+  "parse": 2.252,
+  "pack": 0.741
+ },
+ "projected_whole_file_minutes": {
+  "read": 2.0,
+  "unpack": 2.5,
+  "check": 1.9,
+  "split": 2.4,
+  "parse": 42.7,
+  "pack": 14.1
+ },
+ "projected_belt_total_minutes": 65.6,
+ "note": "Projections scale the sample by bytes. The first pages may not be typical of the whole file (for example, more names early on)."
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Stage 4: the real RH export through the Python reference builder (pcs-index/1)",
+  "written": "2026-11-27, before the run; not to be edited after it",
+  "order_note": "STAGE4.md puts the compiled builder (step 3) before the real export (step 4). The reference builder's real run comes first so the night is used; the compiled builder must later reproduce this run's fingerprint.",
+  "spec": {"path": "INDEX.md", "sha256": "61bfd39143afe2cf5a0e2f36cabeff7c6ede5bc32149bf25cd50e555a7828885"},
+  "export": {
+    "uncompressed_sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e",
+    "bytes": 61570595788,
+    "lines": 1080769508,
+    "page_table": "c2ce6c33c2abe02ac83304ba1603c2eb175d445b6f4c1a170266c444a7dc6f36"
+  },
+  "expect": {
+    "builds": "the builder reads every line and writes a complete index (MANIFEST.json written); no line is refused",
+    "counts": {"expr": 1065214335, "name": 14065151, "level": 21605, "decl": 1468418},
+    "file_bytes": {
+      "expr.rows": 13847786355,
+      "name.rows": 182846963,
+      "name.off": 112521216,
+      "name.line": 56260604,
+      "level.rows": 194445,
+      "level.line": 86420,
+      "decl.rows": 36710450,
+      "decl.off": 11747352,
+      "linepos.u64": 2110888
+    },
+    "verify": "every file matches MANIFEST.json when re-read from disk",
+    "rebuilt_sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e",
+    "rebuilt_bytes": 61570595788,
+    "exceptions": 0,
+    "exceptions_note": "Expected 0, but this is the least certain expectation: it assumes Lean escapes strings exactly as Python's json does. A non-zero count does not make the index wrong (exception lines are kept exactly); it is recorded and explained."
+  },
+  "regression": {
+    "from": {"path": "results/stage3-rh.json", "sha256": "13a38b3d9f052efcba9f9d20ea6493fc6490348fe8ea552f76a8a443866f7045"},
+    "questions": "the survey and all 32 field_openings questions of stage 3, with their own params (own_structs included)",
+    "compare": "each value's SHA-256 (canonical JSON) must equal stage 3's value_sha256",
+    "not_compared": "receipts: this run checks values only; receipts from the index are a later step"
+  },
+  "not_run": "the 45 blind-round questions: their answers stay private until the reveal, and this run neither computes nor publishes them"
+}

@@ -168,15 +168,27 @@ class Index:
     def name_parent(self, i):
         return self.name(i)[1]
 
+    def find_names(self, fulls):
+        """{full dotted name: name id} for those of `fulls` the export has, in one scan."""
+        want = {}
+        for full in fulls:
+            want.setdefault(full.rsplit(".", 1)[-1].encode("utf-8"), set()).add(full)
+        found = {}
+        off, dat = self.f["name.off"], self.f["name.dat"]
+        offs = memoryview(off).cast("Q") if len(off) else []
+        for i in range(1, self.counts["name"]):
+            s, e = offs[i], offs[i + 1]
+            if s != e:
+                part = bytes(dat[s:e])
+                if part in want:
+                    full = self.name_full(i)
+                    if full in want[part]:
+                        found.setdefault(full, i)
+        return found
+
     def find_name(self, full):
         """Name id of a full dotted name, or None."""
-        last = full.rsplit(".", 1)[-1].encode("utf-8")
-        off, dat = self.f["name.off"], self.f["name.dat"]
-        for i in range(1, self.counts["name"]):
-            s, e = U64.unpack_from(off, 8 * i)[0], U64.unpack_from(off, 8 * i + 8)[0]
-            if e - s == len(last) and dat[s:e] == last and self.name_full(i) == full:
-                return i
-        return None
+        return self.find_names([full]).get(full)
 
     def level(self, i):
         return LEVEL.unpack_from(self.f["level.rows"], 9 * i)
@@ -316,11 +328,13 @@ class Index:
         if stop == L and (eid != self.counts["expr"] or j != len(lines)):
             raise BadIndex("the tables do not account for every line exactly once")
 
-    def regen(self, write):
+    def regen(self, write, progress=None):
         """Rebuild the whole export through write(bytes); returns (sha256, bytes)."""
         h, n, buf = hashlib.sha256(), 0, []
         size = 0
-        for line in self.iter_lines():
+        for k, line in enumerate(self.iter_lines()):
+            if progress and k % 100000000 == 0 and k:
+                progress("  rebuilt %d lines" % k)
             buf.append(line)
             buf.append(b"\n")
             size += len(line) + 1
@@ -355,29 +369,38 @@ class Index:
         return {"by_kind": dict(sorted(by.items())), "bytes": self.source["bytes"],
                 "declarations": self.counts["decl"], "lines": self.source["lines"]}
 
-    def field_openings(self, questions):
+    def field_openings(self, questions, progress=None):
         """questions: [{"struct", "field", "idx", "own_structs"?}]. Returns one
         {"opened_in_proof": [...], "statement_only": [...]} per question, with
         stage 3's rule (lean_stream.py, OUTSIDER.md section 3)."""
         proj_bits, const_bits, own_bits, accessor_of = {}, {}, {}, {}
+        wanted = set()
+        for q in questions:
+            wanted.add(q["struct"])
+            if not q["field"].startswith("#"):
+                wanted.add(q["struct"] + "." + q["field"])
+            wanted.update(q.get("own_structs", [q["struct"]]))
+        ids = self.find_names(wanted)
         for t, q in enumerate(questions):
             bit = 1 << t
-            sid = self.find_name(q["struct"])
+            sid = ids.get(q["struct"])
             if sid is not None:
                 key = (sid, int(q["idx"]))
                 proj_bits[key] = proj_bits.get(key, 0) | bit
             if not q["field"].startswith("#"):
-                aid = self.find_name(q["struct"] + "." + q["field"])
+                aid = ids.get(q["struct"] + "." + q["field"])
                 accessor_of[bit] = aid
                 if aid is not None:
                     const_bits[aid] = const_bits.get(aid, 0) | bit
             for o in q.get("own_structs", [q["struct"]]):
-                oid = self.find_name(o)
+                oid = ids.get(o)
                 if oid is not None:
                     own_bits[oid] = own_bits.get(oid, 0) | bit
         marks = {}
         get = marks.get
         for i, (code, a, b, c) in enumerate(EXPR.iter_unpack(self.f["expr.rows"])):
+            if progress and i % 100000000 == 0 and i:
+                progress("  swept %d expressions" % i)
             kind = code & 15
             m = 0
             if kind == 3 or kind == 4 or kind == 5:
