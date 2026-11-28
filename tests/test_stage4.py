@@ -7,6 +7,7 @@ tests/run_stage4.py, which writes results/stage4-results.md.
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -15,6 +16,8 @@ import unittest
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 sys.path.insert(0, os.path.join(REPO, "fixtures", "stage3"))
+sys.path.insert(0, os.path.join(REPO, "fixtures", "stage4"))
+import erratum1 as E1                  # noqa: E402
 import index_build as IB               # noqa: E402
 import index_read as IR                # noqa: E402
 import lean_ops as LO                  # noqa: E402
@@ -384,6 +387,33 @@ class Stage4(Base):
         self.assertIsNotNone(caught)
         self.assertIn("expr.rows", caught)
         self.assertIsNotNone(caught2)
+
+    def test_H10_erratum_1(self):
+        """INDEX-ERRATA.md: the six probes, other places the rules apply, near misses."""
+        def rule_of(why):
+            m = re.search(r"\bR[1-5]\b", why or "")
+            return m.group(0) if m else None
+
+        rows, wrong = [], []
+        for k, (label, data, rule) in enumerate(E1.SIX + E1.MORE):
+            why = self.refused(data, "e%d" % k)
+            if rule_of(why) != rule:
+                wrong.append((label, why))
+            if k < len(E1.SIX):
+                rows.append("%s: %s" % (label, why or "ACCEPTED"))
+        built = 0
+        for k, (label, data) in enumerate(E1.STILL_BUILDS):
+            why = self.refused(data, "ok%d" % k)
+            built += why is None
+            if why is not None:
+                wrong.append((label, why))
+        refusals = E1.SIX + E1.MORE
+        right = len(refusals) - sum(label in dict(wrong) for label, _, _ in refusals)
+        note("H10", "erratum 1: each of the six probes, and every other listed place, is refused "
+                    "under its rule; near misses still build",
+             "%d of %d refusal cases and %d of %d near misses as expected. %s" % (
+                 right, len(refusals), built, len(E1.STILL_BUILDS), " | ".join(rows)))
+        self.assertEqual(wrong, [])
 
 
 if __name__ == "__main__":

@@ -17,7 +17,7 @@ import test_stage4  # noqa: E402
 
 NAMES = {"H1": "Spec frozen", "H2": "Lossless rebuild", "H3": "Same bytes every way",
          "H4": "Field answers", "H5": "Survey", "H6": "Line positions", "H7": "Refusals",
-         "H8": "Exceptions keep it exact", "H9": "Tampering caught"}
+         "H8": "Exceptions keep it exact", "H9": "Tampering caught", "H10": "Erratum 1"}
 
 
 def sha(p):
@@ -36,7 +36,7 @@ def main():
     ids = sorted(NAMES, key=lambda t: int(t[1:]))
     n_pass = sum(1 for t in ids if t not in failed and t not in skipped)
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    files = ["INDEX.md", "tools/index_build.py", "tools/index_read.py", "tests/test_stage4.py",
+    files = ["INDEX.md", "INDEX-ERRATA.md", "fixtures/stage4/erratum1.py", "tools/index_build.py", "tools/index_read.py", "tests/test_stage4.py",
              "tools/lean_stream.py", "tools/lean_ops.py", "tools/shelf_stream.py",
              "fixtures/stage3/make_synth.py", "samples/translator/euclid-cone.ndjson",
              "samples/translator/sample0-two-plus-three/two_plus_three.ndjson",
@@ -49,7 +49,7 @@ def main():
                                               platform.python_version()),
              "| Result | **%d of %d passed, %d skipped, %d failed** |" % (
                  n_pass, len(ids), len(skipped), len(failed)), "",
-             "Spec: `INDEX.md`. Exact files (sha256):", ""]
+             "Spec: `INDEX.md` and `INDEX-ERRATA.md`. Exact files (sha256):", ""]
     lines += ["- `%s` `%s`" % (f, sha(f)) for f in files if os.path.exists(os.path.join(REPO, f))]
     lines += ["", "| ID | Test | Expected | Actual | Result |", "|---|---|---|---|---|"]
     for t in ids:

@@ -3,7 +3,8 @@
 
 Reads a lean4export 3.1.x export ONCE and writes the index exactly as INDEX.md
 lays it out: tables of numbers where expression 12,345 is row 12,345, plus
-everything needed to rebuild the export byte for byte.
+everything needed to rebuild the export byte for byte. It also follows
+INDEX-ERRATA.md.
 
     python -I tools/index_build.py --export FILE --out DIR
     python -I tools/index_build.py --store ROOT --pages PAGE_TABLE --out DIR
@@ -30,7 +31,7 @@ import time
 import zlib
 
 FORMAT = "pcs-index/1"
-VERSION = "index_build.py 1 (Python reference)"
+VERSION = "index_build.py 2 (Python reference, erratum 1)"
 NONE = 0xFFFFFFFF
 STEP = 4096
 CHUNK = 8 << 20
@@ -91,6 +92,8 @@ F_NSTR = re.compile(rb'\{"in":' + D + rb',"str":\{"pre":' + D +
                     rb',"str":"([^"\\\x00-\x1f]*)"\}\}').fullmatch
 F_NNUM = re.compile(rb'\{"in":' + D + rb',"num":\{"i":' + D + rb',"pre":' + D + rb"\}\}").fullmatch
 DIGITS = re.compile(r"[0-9]+").fullmatch
+SURROGATE = re.compile("[\ud800-\udfff]").search
+BOM = b"\xef\xbb\xbf"
 
 
 class Refused(Exception):
@@ -109,6 +112,56 @@ def isint(x):
 def need(cond, why):
     if not cond:
         raise Refused(why)
+
+
+def refs(*xs):
+    """Erratum 1: no reference may equal the NONE marker."""
+    if NONE in xs:
+        raise Refused("R5: a reference equals 0xFFFFFFFF, the NONE marker")
+
+
+# ------------------------------------------------------------------- JSON
+
+def _pairs(pairs):
+    d = dict(pairs)
+    if len(d) != len(pairs):
+        raise Refused("R3: an object repeats a key")
+    return d
+
+
+def _non_integer(text):
+    raise Refused("R3: a non-integer number")
+
+
+def _not_json(text):
+    raise ValueError(text)                          # NaN and Infinity
+
+
+DECODER = json.JSONDecoder(object_pairs_hook=_pairs, parse_float=_non_integer,
+                           parse_constant=_not_json)
+
+
+def parse(line, rule):
+    """One line's JSON, read strictly (INDEX-ERRATA.md, erratum 1). `rule` is the
+    rule broken by a line that is not JSON in UTF-8."""
+    if line.startswith(BOM):
+        raise Refused(rule + ": a byte order mark")
+    try:
+        obj = DECODER.decode(line.decode("utf-8"))
+    except ValueError:
+        raise Refused(rule + ": not JSON in UTF-8")
+    if b"\\u" in line:                              # only an escape can make a surrogate
+        todo = [obj]
+        while todo:
+            x = todo.pop()
+            if isinstance(x, str):
+                need(not SURROGATE(x), "R3: a lone surrogate in a string")
+            elif isinstance(x, dict):
+                todo.extend(x.keys())
+                todo.extend(x.values())
+            elif isinstance(x, list):
+                todo.extend(x)
+    return obj
 
 
 # ------------------------------------------------------------------ input
@@ -301,10 +354,7 @@ class Builder:
 
     # ----------------------------------------------------------- meta
     def on_meta(self, line):
-        try:
-            obj = json.loads(line)
-        except ValueError:
-            raise Refused("R1: line 0 is not JSON")
+        obj = parse(line, "R1")
         need(isinstance(obj, dict) and list(obj) == ["meta"], "R1: line 0 is not the meta line")
         ver = (((obj["meta"] or {}).get("format") or {}).get("version")
                if isinstance(obj["meta"], dict) else None)
@@ -314,10 +364,7 @@ class Builder:
 
     # ------------------------------------------------------ generic
     def generic(self, no, line):
-        try:
-            obj = json.loads(line)
-        except ValueError:
-            raise Refused("R3: not JSON")
+        obj = parse(line, "R3")
         need(isinstance(obj, dict), "R3: not a JSON object")
         if len(obj) == 1 and next(iter(obj)) in DECL_CODE:
             return self.on_decl(no, line)          # kept as its exact bytes, never an exception
@@ -421,11 +468,16 @@ class Builder:
 
     def put_expr(self, ie, kind, flags, a, b, c):
         self.next_id("expr", ie, 0)
+        if kind == K_PROJ:
+            refs(a, c)                              # b is the field index
+        elif kind != K_BVAR:                        # a bvar's a is an index
+            refs(a, b, c)
         self.expr.add(ROW_EXPR.pack(kind + 16 * flags, a, b, c))
         self.n["expr"] += 1
 
     def put_const(self, ie, name, us):
         self.next_id("expr", ie, 0)
+        refs(name, *us)
         self.expr.add(ROW_EXPR.pack(K_CONST, name, self.n["us"], len(us)))
         for u in us:
             self.us.add(U32.pack(u))
@@ -434,6 +486,7 @@ class Builder:
 
     def put_let(self, ie, ty, val, body, name, nondep):
         self.next_id("expr", ie, 0)
+        refs(ty, val, body, name)
         self.expr.add(ROW_EXPR.pack(K_LET + 16 * (1 if nondep else 0), ty, val, self.n["let"]))
         self.let.add(ROW_LET.pack(body, name))
         self.n["let"] += 1
@@ -443,6 +496,7 @@ class Builder:
         self.next_id("expr", ie, 0)
         k = self.blob.count
         if kind == K_MDATA:
+            refs(a)
             self.expr.add(ROW_EXPR.pack(kind, a, k, 0))
         else:
             self.expr.add(ROW_EXPR.pack(kind, k, 0, 0))
@@ -451,6 +505,7 @@ class Builder:
 
     def put_name(self, i, kind, pre, num, s, no):
         self.next_id("name", i, 1)
+        refs(pre)
         self.name.add(ROW_NAME.pack(kind, pre, num))
         self.names.add(s)
         self.name_line.add(U32.pack(no))
@@ -458,16 +513,14 @@ class Builder:
 
     def put_level(self, i, kind, a, b, no):
         self.next_id("level", i, 1)
+        refs(a, b)
         self.level.add(ROW_LEVEL.pack(kind, a, b))
         self.level_line.add(U32.pack(no))
         self.n["level"] += 1
 
     # ------------------------------------------------------ declarations
     def on_decl(self, no, line):
-        try:
-            obj = json.loads(line)
-        except ValueError:
-            raise Refused("R3: not JSON")
+        obj = parse(line, "R3")
         need(isinstance(obj, dict) and len(obj) == 1, "R3: a declaration line needs one key")
         (kind,) = obj
         need(kind in DECL_CODE, "R3: unknown declaration kind %r" % kind)
@@ -490,7 +543,9 @@ class Builder:
                         for r in x["rules"]:
                             need(isinstance(r, dict) and set(r) == RULE_KEYS
                                  and all(isint(r[k]) for k in RULE_KEYS), "R3: bad recursor rule")
+                            refs(r["ctor"], r["rhs"])
                             rules.append((rec_row, r["ctor"], r["nfields"], r["rhs"]))
+                    refs(x["name"], x["type"])
                     consts.append((x["name"], role, x["type"]))
             need(v["types"], "R3: an inductive block with no types")
             name, ty, val = v["types"][0]["name"], v["types"][0]["type"], NONE
@@ -499,6 +554,9 @@ class Builder:
             name, ty = v["name"], v["type"]
             val = v["value"] if "value" in v else NONE
             need(isint(val), "R3: bad declaration value")
+            refs(name, ty)
+            if "value" in v:
+                refs(val)
             consts.append((name, 0, ty))
         d = self.n["decl"]
         self.decl.add(ROW_DECL.pack(DECL_CODE[kind], name, ty, val, no, first_const, first_rule))

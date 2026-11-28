@@ -26,6 +26,8 @@ written.
 
 ## How independent it is
 
+In one line: the compiled builder was written from INDEX.md first, but not clean-room (that session had seen the reference builder's outer loop, not its parsing or packing). The erratum 1 changes were made later with both builders open.
+
 The builder was written from `INDEX.md`. `tools/index_build.py` and
 `tools/index_read.py` were not opened while writing it, and
 `tests/test_stage4.py` was read only after it was written.

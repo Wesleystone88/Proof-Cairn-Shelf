@@ -14,7 +14,9 @@ REQUIRED (the exit code depends on these):
   B. the same through shelf pages: Python reads the store, the compiled builder
      reads tools/shelf_cat.py on stdin;
   C. every refusal control of the stage-4 tests: both refuse, same rule;
-  D. a non-empty output folder: both refuse.
+  D. a non-empty output folder: both refuse;
+  E. erratum 1 (INDEX-ERRATA.md): both refuse each of the six probes, and every
+     other listed place, under the same rule; near misses build identically.
 PROBES (reported, not counted): inputs where INDEX.md leaves a choice open.
 """
 import hashlib
@@ -30,7 +32,9 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 sys.path.insert(0, os.path.join(REPO, "fixtures", "stage3"))
 sys.path.insert(0, os.path.join(REPO, "tools", "index_build_c"))
+sys.path.insert(0, os.path.join(REPO, "fixtures", "stage4"))
 import build as CB           # noqa: E402
+import erratum1 as E1          # noqa: E402
 import index_build as IB     # noqa: E402
 import make_synth            # noqa: E402
 import shelf_stream as SS    # noqa: E402
@@ -95,7 +99,7 @@ def every_kind():
     lines.append(canon({"opaque": dict(base, all=[1], isUnsafe=False, value=5)}))
     lines.append(canon({"axiom": dict(base, isUnsafe=False)}))
     lines.append(canon({"quot": dict(base, kind="type")}))
-    lines.append(b'{"thm": {"value": 1, "type": 2, "name": 3, "levelParams": [1.5], "all": []}}')
+    lines.append(b'{"thm": {"value": 1, "type": 2, "name": 3, "levelParams": ["x"], "all": []}}')
 
     def typ(name, t):
         return {"all": [1], "ctors": [2], "isRec": False, "isReflexive": False, "isUnsafe": False,
@@ -182,14 +186,10 @@ def probes():
         ("format version 3.1 (no third part)", b'{"meta":{"format":{"version":"3.1"}}}\n'),
         ("format version 3.10.0", b'{"meta":{"format":{"version":"3.10.0"}}}\n'),
         ("meta key on a later line with another key", one(b'{"bvar":0,"ie":0,"meta":1}')),
-        ("repeated key, expression", one(b'{"bvar":0,"bvar":1,"ie":0}')),
-        ("repeated key, declaration", one(thm % b'1,"name":2')),
-        ("mdata data holds 1.5", one(b'{"ie":0,"mdata":{"data":{"a":1.5},"expr":0}}')),
         ("mdata data is a list", one(b'{"ie":0,"mdata":{"data":[],"expr":0}}')),
         ("negative reference", one(b'{"bvar":-1,"ie":0}')),
         ("reference -0", one(b'{"bvar":-0,"ie":0}')),
         ("reference 1.0", one(b'{"bvar":1.0,"ie":0}')),
-        ("name reference equal to NONE", one(thm % b"4294967295")),
         ("numeric name part 2^64", one(b'{"in":1,"num":{"i":18446744073709551616,"pre":0}}')),
         ("id 2^64", one(b'{"bvar":0,"ie":18446744073709551616}')),
         ("wrong id and number too big", one(b'{"bvar":4294967296,"ie":5}')),
@@ -200,7 +200,6 @@ def probes():
         ("natVal with a sign", one(b'{"ie":0,"natVal":"-1"}')),
         ("natVal with leading zeros", one(b'{"ie":0,"natVal":"007"}')),
         ("natVal with non-ASCII digits", one('{"ie":0,"natVal":"٣"}'.encode("utf-8"))),
-        ("lone surrogate in a string", one(b'{"ie":0,"strVal":"\\ud800"}')),
         ("invalid UTF-8", one(b'{"ie":0,"strVal":"\xff"}')),
         ("max with three levels", one(b'{"il":1,"max":[0,0,0]}')),
         ("unknown binderInfo", one(b'{"ie":0,"lam":{"binderInfo":"x","body":0,"name":0,"type":0}}')),
@@ -212,7 +211,6 @@ def probes():
         ("escaped slash", one(b'{"ie":0,"strVal":"\\/"}')),
         ("uppercase hex escape", one(b'{"ie":0,"strVal":"\\u001F"}')),
         ("-0 inside mdata data", one(b'{"ie":0,"mdata":{"data":{"a":-0},"expr":0}}')),
-        ("byte order mark", b"\xef\xbb\xbf" + META + b"\n"),
     ]
 
 
@@ -351,6 +349,21 @@ def main():
         os.makedirs(empty)
         k = run_compiled(exe, empty, path=p)[0]
         check("compiled builder accepts an empty folder", k == "built", k)
+
+        print("E. erratum 1: the six probes, then the other places, then near misses")
+        for label, data, rule in E1.SIX + E1.MORE:
+            p, a, b = source(data), folder(), folder()
+            ka, va = run_python(a, path=p)
+            kb, vb = run_compiled(exe, b, path=p)
+            ok = (ka == kb == "refused" and rule_of(va) == rule_of(vb) == rule
+                  and not os.path.exists(os.path.join(b, "MANIFEST.json")))
+            check(label, ok, "python %s; compiled %s" % (describe(ka, va), describe(kb, vb)))
+        for label, data in E1.STILL_BUILDS:
+            p, a, b = source(data), folder(), folder()
+            ka, va = run_python(a, path=p)
+            kb, vb = run_compiled(exe, b, path=p)
+            ok = ka == kb == "built" and va == vb and not differences(a, b)
+            check("builds: " + label, ok, "python %s; compiled %s" % (describe(ka, va), describe(kb, vb)))
 
         print("PROBES (not counted): where INDEX.md leaves a choice")
         differing = 0

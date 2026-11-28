@@ -1,8 +1,9 @@
 /* Proof-Cairn-Shelf: compiled index builder, format pcs-index/1.
  *
- * Written from INDEX.md only, as a second builder independent of the Python
- * reference. Where INDEX.md leaves a choice open, the choice made here is
- * marked "CHOICE" and listed in results/stage4-compiled-notes.md.
+ * First written from INDEX.md only, as a second builder beside the Python
+ * reference (not clean-room; see results/stage4-compiled-notes.md). Where
+ * INDEX.md leaves a choice open, the choice made here is marked "CHOICE", or is
+ * settled by INDEX-ERRATA.md.
  *
  * Usage:   pcs-build --out FOLDER [--expect-sha256 HEX] (EXPORT | -)
  *          "-" reads the export from stdin (for example from tools/shelf_cat.py).
@@ -64,7 +65,7 @@ static void stdin_binary(void) {}
 static long long now_s(void) { return time(NULL); }
 #endif
 
-#define VERSION "pcs_build.c 1"
+#define VERSION "pcs_build.c 2 (erratum 1)"
 #define NONE 0xFFFFFFFFu
 
 /* ---------------------------------------------------------------- messages */
@@ -285,7 +286,7 @@ static void out_close(void) {
 
 /* -------------------------------------------------------------------- JSON */
 
-enum { J_NULL, J_FALSE, J_TRUE, J_INT, J_FLOAT, J_STR, J_ARR, J_OBJ };
+enum { J_NULL, J_FALSE, J_TRUE, J_INT, J_STR, J_ARR, J_OBJ };
 
 typedef struct {
     int type, first, next, count;
@@ -396,12 +397,12 @@ static void parse_string(const u8 **s, size_t *n) {
         case 'u': {
             u32 v = read_u4();
             if (v >= 0xD800 && v <= 0xDBFF) {
-                if (jend - jp < 6 || jp[0] != '\\' || jp[1] != 'u') bad_json("a lone surrogate escape");
+                if (jend - jp < 6 || jp[0] != '\\' || jp[1] != 'u') refuse(3, "a lone surrogate");
                 jp += 2;
                 u32 w = read_u4();
-                if (w < 0xDC00 || w > 0xDFFF) bad_json("a lone surrogate escape");
+                if (w < 0xDC00 || w > 0xDFFF) refuse(3, "a lone surrogate");
                 v = 0x10000 + ((v - 0xD800) << 10) + (w - 0xDC00);
-            } else if (v >= 0xDC00 && v <= 0xDFFF) bad_json("a lone surrogate escape"); /* CHOICE */
+            } else if (v >= 0xDC00 && v <= 0xDFFF) refuse(3, "a lone surrogate"); /* erratum 1 */
             utf8_put(v);
             break;
         }
@@ -419,6 +420,7 @@ static int same(const u8 *a, size_t an, const u8 *b, size_t bn) {
 }
 
 static int parse_value(void);
+static void check_duplicate_keys(int v);
 
 static int parse_container(int is_obj) {
     int self = new_node(is_obj ? J_OBJ : J_ARR), last = -1;
@@ -450,6 +452,7 @@ static int parse_container(int is_obj) {
         if (*jp == close) { jp++; break; }
         bad_json("not valid JSON: ',' was due");
     }
+    if (is_obj) check_duplicate_keys(self);
     jdepth--;
     return self;
 }
@@ -473,25 +476,26 @@ static int parse_value(void) {
     if (jend - jp >= 5 && !memcmp(jp, "false", 5)) { jp += 5; return new_node(J_FALSE); }
     if (jend - jp >= 4 && !memcmp(jp, "null", 4)) { jp += 4; return new_node(J_NULL); }
     const u8 *start = jp;
-    int type = J_INT;
+    int integral = 1;
     if (*jp == '-') jp++;
     if (jp >= jend || !is_digit(*jp)) bad_json("not valid JSON");
     if (*jp == '0') jp++;
     else while (jp < jend && is_digit(*jp)) jp++;
     if (jp < jend && *jp == '.') {
-        type = J_FLOAT;
+        integral = 0;
         jp++;
         if (jp >= jend || !is_digit(*jp)) bad_json("not valid JSON: bad fraction");
         while (jp < jend && is_digit(*jp)) jp++;
     }
     if (jp < jend && (*jp == 'e' || *jp == 'E')) {
-        type = J_FLOAT;
+        integral = 0;
         jp++;
         if (jp < jend && (*jp == '+' || *jp == '-')) jp++;
         if (jp >= jend || !is_digit(*jp)) bad_json("not valid JSON: bad exponent");
         while (jp < jend && is_digit(*jp)) jp++;
     }
-    int v = new_node(type);
+    if (!integral) refuse(3, "a non-integer number"); /* erratum 1 */
+    int v = new_node(J_INT);
     nodes[v].s = start;
     nodes[v].n = (size_t)(jp - start);
     return v;
@@ -522,16 +526,14 @@ static int *sorted_children(int v) {
     return a;
 }
 
-/* CHOICE: an object with a repeated key is refused. */
-static void check_duplicate_keys(void) {
-    for (int v = 0; v < nnodes; v++) {
-        if (nodes[v].type != J_OBJ || nodes[v].count < 2) continue;
-        int *a = sorted_children(v);
-        for (int i = 1; i < nodes[v].count; i++)
-            if (same(nodes[a[i]].key, nodes[a[i]].kn, nodes[a[i - 1]].key, nodes[a[i - 1]].kn))
-                refuse(g_line == 0 ? 1 : 3, "an object repeats a key");
-        free(a);
-    }
+/* Erratum 1: an object with a repeated key is refused, on any line. */
+static void check_duplicate_keys(int v) {
+    if (nodes[v].count < 2) return;
+    int *a = sorted_children(v);
+    for (int i = 1; i < nodes[v].count; i++)
+        if (same(nodes[a[i]].key, nodes[a[i]].kn, nodes[a[i - 1]].key, nodes[a[i - 1]].kn))
+            refuse(3, "an object repeats a key");
+    free(a);
 }
 
 static int parse_line(const u8 *line, size_t n) {
@@ -545,10 +547,10 @@ static int parse_line(const u8 *line, size_t n) {
     jdepth = 0;
     jp = line;
     jend = line + n;
+    if (n >= 3 && !memcmp(line, "\xef\xbb\xbf", 3)) bad_json("a byte order mark"); /* erratum 1 */
     int root = parse_value();
     ws();
     if (jp != jend) bad_json("not valid JSON: text after the object");
-    check_duplicate_keys();
     return root;
 }
 
@@ -585,9 +587,6 @@ static void canon(Buf *b, int v) {
         if (x->n == 2 && x->s[0] == '-' && x->s[1] == '0') buf_ch(b, '0');
         else buf_add(b, x->s, x->n);
         break;
-    case J_FLOAT:
-        /* CHOICE: INDEX.md gives no canonical form for non-integers. */
-        refuse(3, "a non-integer number has no canonical form in INDEX.md");
     case J_STR: canon_string(b, x->s, x->n); break;
     case J_ARR:
         buf_ch(b, '[');
@@ -663,6 +662,13 @@ static u64 fit(int v, u64 max) {
     return x;
 }
 static u32 f32(int v) { return (u32)fit(v, 0xFFFFFFFFull); }
+
+/* A reference: as f32, but never the NONE marker (erratum 1). */
+static u32 fref(int v) {
+    u32 x = f32(v);
+    if (x == NONE) refuse(5, "a reference equals 0xFFFFFFFF, the NONE marker");
+    return x;
+}
 
 static u32 as_count(u64 v) {
     if (v > 0xFFFFFFFFull) refuse(5, "a count does not fit its field");
@@ -794,15 +800,18 @@ static void expression(int root, int id) {
     if (n_expr > 0xFFFFFFFEull) refuse(5, "too many expressions");
 
     switch (kind) {
-    case 0: case 1:
-        a = f32(body);
+    case 0:
+        a = f32(body); /* an index, not a reference */
+        break;
+    case 1:
+        a = fref(body);
         break;
     case 2: {
-        a = f32(x);
+        a = fref(x);
         b = as_count(n_us);
         u64 k = 0;
         for (int i = nodes[y].first; i >= 0; i = nodes[i].next) {
-            put_u32(F_US, f32(i));
+            put_u32(F_US, fref(i));
             k++;
         }
         n_us += k;
@@ -811,24 +820,29 @@ static void expression(int root, int id) {
         break;
     }
     case 3:
-        a = f32(x);
-        b = f32(y);
+        a = fref(x);
+        b = fref(y);
         break;
-    case 4: case 5: case 7:
-        a = f32(x);
-        b = f32(y);
-        c = f32(z);
+    case 4: case 5:
+        a = fref(x);
+        b = fref(y);
+        c = fref(z);
+        break;
+    case 7:
+        a = fref(x);
+        b = f32(y); /* the field index, not a reference */
+        c = fref(z);
         break;
     case 6:
-        a = f32(x);
-        b = f32(y);
+        a = fref(x);
+        b = fref(y);
         c = as_count(n_let);
-        put_u32(F_LET, f32(z));
-        put_u32(F_LET, f32(w));
+        put_u32(F_LET, fref(z));
+        put_u32(F_LET, fref(w));
         n_let++;
         break;
     case 8:
-        a = f32(x);
+        a = fref(x);
         b = as_count(n_blob);
         blobbuf.n = 0;
         canon(&blobbuf, y);
@@ -863,7 +877,7 @@ static void name_line(int root, int id) {
     }
     check_id(id, n_name);
     if (n_name > 0xFFFFFFFEull) refuse(5, "too many names");
-    u32 p = f32(pre);
+    u32 p = fref(pre);
     u64 num = is_str ? 0 : fit(part, ~0ull);
     put_u8(F_NAME_ROWS, is_str ? 1 : 2);
     put_u32(F_NAME_ROWS, p);
@@ -893,7 +907,7 @@ static void level_line(int root, int id) {
     } else refuse(3, "unknown level kind");
     check_id(id, n_level);
     if (n_level > 0xFFFFFFFEull) refuse(5, "too many levels");
-    u32 a = f32(x), b = y < 0 ? 0 : f32(y);
+    u32 a = fref(x), b = y < 0 ? 0 : fref(y);
     put_u8(F_LEVEL_ROWS, kind);
     put_u32(F_LEVEL_ROWS, a);
     put_u32(F_LEVEL_ROWS, b);
@@ -914,10 +928,10 @@ static const char *DECL_SHAPE[5] = {
 #define REC_KEYS "all isUnsafe k levelParams name numIndices numMinors numMotives numParams rules type"
 
 static void const_row(int name, u32 role, int type) {
-    put_u32(F_CONST, f32(name));
+    put_u32(F_CONST, fref(name));
     put_u32(F_CONST, as_count(n_decl));
     put_u8(F_CONST, role);
-    put_u32(F_CONST, f32(type));
+    put_u32(F_CONST, fref(type));
     n_const++;
     as_count(n_const);
 }
@@ -944,7 +958,7 @@ static void declaration(int body, u32 kind, const u8 *line, size_t n) {
         exact(body, DECL_SHAPE[kind], "a declaration does not have exactly its keys");
         int name = integer(get(body, "name")), type = integer(get(body, "type"));
         int value = kind < 3 ? integer(get(body, "value")) : -1;
-        u32 nm = f32(name), ty = f32(type), va = value < 0 ? NONE : f32(value);
+        u32 nm = fref(name), ty = fref(type), va = value < 0 ? NONE : fref(value);
         const_row(name, 0, type);
         decl_row(kind, nm, ty, va, first_const, first_rule, line, n);
         return;
@@ -977,7 +991,7 @@ static void declaration(int body, u32 kind, const u8 *line, size_t n) {
         }
     }
     int first = nodes[types].first;
-    u32 nm = f32(get(first, "name")), ty = f32(get(first, "type"));
+    u32 nm = fref(get(first, "name")), ty = fref(get(first, "type"));
     for (int t = nodes[types].first; t >= 0; t = nodes[t].next) const_row(get(t, "name"), 1, get(t, "type"));
     for (int t = nodes[ctors].first; t >= 0; t = nodes[t].next) const_row(get(t, "name"), 2, get(t, "type"));
     for (int t = nodes[recs].first; t >= 0; t = nodes[t].next) {
@@ -986,9 +1000,9 @@ static void declaration(int body, u32 kind, const u8 *line, size_t n) {
         int rules = get(t, "rules");
         for (int r = nodes[rules].first; r >= 0; r = nodes[r].next) {
             put_u32(F_RULE, rec_row);
-            put_u32(F_RULE, f32(get(r, "ctor")));
+            put_u32(F_RULE, fref(get(r, "ctor")));
             put_u32(F_RULE, f32(get(r, "nfields")));
-            put_u32(F_RULE, f32(get(r, "rhs")));
+            put_u32(F_RULE, fref(get(r, "rhs")));
             n_rule++;
             as_count(n_rule);
         }
