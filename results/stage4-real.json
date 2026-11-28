@@ -1,0 +1,407 @@
+{
+ "run_by": "timmy",
+ "machine": "timmy-pc-windows",
+ "python": "3.10.6",
+ "started_utc": "2026-11-28 03:51 UTC",
+ "spec": {
+  "path": "questions/stage4-real.json",
+  "sha256": "f3f99ae8067b03efa1db5b3e845da5432aea95805c50979f17c73b79d46bc88a"
+ },
+ "index_folder": "D:/rh-index-pcs1",
+ "steps": [
+  {
+   "step": "preflight",
+   "expected": "spec, stage-3 answers and stored export are the pre-registered ones; at least 20 GB free for the index and 25 GB on C:",
+   "actual": {
+    "index drive free": "247.4 GB free (need 20)",
+    "C: free": "61.9 GB free (need 25)"
+   },
+   "result": "MATCH",
+   "seconds": null
+  },
+  {
+   "step": "build",
+   "expected": "the builder reads every line and writes a complete index (MANIFEST.json written); no line is refused",
+   "actual": "index 5a4ed377f562862271d3628ad5d7ac5f7b1e7c9e2d22821e25efca322f59fc54",
+   "result": "MATCH",
+   "seconds": 3724.9
+  },
+  {
+   "step": "verify",
+   "expected": "every file matches MANIFEST.json when re-read from disk",
+   "actual": "all 21 files match",
+   "result": "MATCH",
+   "seconds": 35.2
+  },
+  {
+   "step": "counts",
+   "expected": {
+    "expr": 1065214335,
+    "name": 14065151,
+    "level": 21605,
+    "decl": 1468418
+   },
+   "actual": {
+    "expr": 1065214335,
+    "name": 14065151,
+    "level": 21605,
+    "decl": 1468418
+   },
+   "result": "MATCH",
+   "seconds": null
+  },
+  {
+   "step": "fixed file sizes",
+   "expected": {
+    "expr.rows": 13847786355,
+    "name.rows": 182846963,
+    "name.off": 112521216,
+    "name.line": 56260604,
+    "level.rows": 194445,
+    "level.line": 86420,
+    "decl.rows": 36710450,
+    "decl.off": 11747352,
+    "linepos.u64": 2110888
+   },
+   "actual": {
+    "expr.rows": 13847786355,
+    "name.rows": 182846963,
+    "name.off": 112521216,
+    "name.line": 56260604,
+    "level.rows": 194445,
+    "level.line": 86420,
+    "decl.rows": 36710450,
+    "decl.off": 11747352,
+    "linepos.u64": 2110888
+   },
+   "result": "MATCH",
+   "seconds": null
+  },
+  {
+   "step": "other file sizes",
+   "expected": "measured, not predicted",
+   "actual": {
+    "blob.dat": 811139,
+    "blob.off": 218648,
+    "const.rows": 19301529,
+    "decl.dat": 147754939,
+    "exc.dat": 0,
+    "exc.line": 0,
+    "exc.off": 8,
+    "header.json": 530,
+    "let.rows": 18076976,
+    "name.dat": 75421437,
+    "rule.rows": 133520,
+    "us.u32": 9042336
+   },
+   "result": "INFO",
+   "seconds": null
+  },
+  {
+   "step": "exception lines",
+   "expected": 0,
+   "actual": 0,
+   "result": "MATCH",
+   "seconds": null
+  },
+  {
+   "step": "rebuilt export",
+   "expected": {
+    "sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e",
+    "bytes": 61570595788
+   },
+   "actual": {
+    "sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e",
+    "bytes": 61570595788
+   },
+   "result": "MATCH",
+   "seconds": 1676.9
+  },
+  {
+   "step": "survey from the index",
+   "expected": "1e707f37c4ea29ccfda5ca81fa21be8474b6d59f881006b4373856a4b5d9e60b",
+   "actual": "1e707f37c4ea29ccfda5ca81fa21be8474b6d59f881006b4373856a4b5d9e60b",
+   "result": "MATCH",
+   "seconds": 0.6
+  },
+  {
+   "step": "32 stage-3 field answers from the index",
+   "expected": "every value SHA-256 equals stage 3's",
+   "actual": "32 of 32 equal (one sweep for all)",
+   "result": "MATCH",
+   "seconds": 399.5
+  }
+ ],
+ "result": "every expectation held",
+ "fingerprint": "5a4ed377f562862271d3628ad5d7ac5f7b1e7c9e2d22821e25efca322f59fc54",
+ "field_answers": [
+  {
+   "n": 2,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "host",
+   "value_sha256": "fba62ce278a102ca9be06be23bd47370c41a11a73ecfba5e1be397cb8221516c",
+   "stage3": "fba62ce278a102ca9be06be23bd47370c41a11a73ecfba5e1be397cb8221516c",
+   "match": true
+  },
+  {
+   "n": 3,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "#1",
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "stage3": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "match": true
+  },
+  {
+   "n": 4,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "cols",
+   "value_sha256": "14b15cba7dfa3691795d5d6a8b2ad509a8684a96a28cc0f62ca0e773a1f78b2f",
+   "stage3": "14b15cba7dfa3691795d5d6a8b2ad509a8684a96a28cc0f62ca0e773a1f78b2f",
+   "match": true
+  },
+  {
+   "n": 5,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "full",
+   "value_sha256": "3b282c81f54a237f8ece86361e6fdc7447e81bb4b98b91af34274af4609799ca",
+   "stage3": "3b282c81f54a237f8ece86361e6fdc7447e81bb4b98b91af34274af4609799ca",
+   "match": true
+  },
+  {
+   "n": 6,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "#4",
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "stage3": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "match": true
+  },
+  {
+   "n": 7,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "provA",
+   "value_sha256": "edd52a637077b0ccaeb16ed208cb0daac5210acce955256006b5fe965be4e19b",
+   "stage3": "edd52a637077b0ccaeb16ed208cb0daac5210acce955256006b5fe965be4e19b",
+   "match": true
+  },
+  {
+   "n": 8,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "theta",
+   "value_sha256": "edd52a637077b0ccaeb16ed208cb0daac5210acce955256006b5fe965be4e19b",
+   "stage3": "edd52a637077b0ccaeb16ed208cb0daac5210acce955256006b5fe965be4e19b",
+   "match": true
+  },
+  {
+   "n": 9,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "twIn",
+   "value_sha256": "19febf2015f066876e3e943ce890606f9d34891eeff3ee728f1870292e6999e6",
+   "stage3": "19febf2015f066876e3e943ce890606f9d34891eeff3ee728f1870292e6999e6",
+   "match": true
+  },
+  {
+   "n": 10,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "n",
+   "value_sha256": "57f79e31486561f8fbdf0aa7118523de9976d66890f1a81e8d4901f291a7f52d",
+   "stage3": "57f79e31486561f8fbdf0aa7118523de9976d66890f1a81e8d4901f291a7f52d",
+   "match": true
+  },
+  {
+   "n": 11,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "#9",
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "stage3": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "match": true
+  },
+  {
+   "n": 12,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "thetaChr",
+   "value_sha256": "ff1908d4328d6e0649608b9e65a9b065a9d7b553894e63d62b613d51ec9f8635",
+   "stage3": "ff1908d4328d6e0649608b9e65a9b065a9d7b553894e63d62b613d51ec9f8635",
+   "match": true
+  },
+  {
+   "n": 13,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "chrVal",
+   "value_sha256": "c4c25dbb709bc61338e3cf081f57d1335555390493692f9da53b5796ece573c7",
+   "stage3": "c4c25dbb709bc61338e3cf081f57d1335555390493692f9da53b5796ece573c7",
+   "match": true
+  },
+  {
+   "n": 14,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "chrDt",
+   "value_sha256": "bbdea26da7b9d004ab23a198ddffc74bb06467acfc7d4920ad381caab533eeda",
+   "stage3": "bbdea26da7b9d004ab23a198ddffc74bb06467acfc7d4920ad381caab533eeda",
+   "match": true
+  },
+  {
+   "n": 15,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "#13",
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "stage3": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "match": true
+  },
+  {
+   "n": 16,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "#14",
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "stage3": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "match": true
+  },
+  {
+   "n": 17,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "chrPsi",
+   "value_sha256": "391b2f41f3418723247a774aa5ae3033df8e28d193076829f7b5bae860895159",
+   "stage3": "391b2f41f3418723247a774aa5ae3033df8e28d193076829f7b5bae860895159",
+   "match": true
+  },
+  {
+   "n": 18,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "#16",
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "stage3": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "match": true
+  },
+  {
+   "n": 19,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "what₂",
+   "value_sha256": "6cfe5cc1a71ba4d37b3475b1d7a0ef9dc3a7cec36166319a61805e97e30b8ca2",
+   "stage3": "6cfe5cc1a71ba4d37b3475b1d7a0ef9dc3a7cec36166319a61805e97e30b8ca2",
+   "match": true
+  },
+  {
+   "n": 20,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "inK",
+   "value_sha256": "c81d4d3e73486eaae228485c9c1fdbc220a53ef50d17d0306cb965f7e85d38b7",
+   "stage3": "c81d4d3e73486eaae228485c9c1fdbc220a53ef50d17d0306cb965f7e85d38b7",
+   "match": true
+  },
+  {
+   "n": 21,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "geo",
+   "value_sha256": "91d72df8d156489b770a006f3a68bbe321e8d5934239608b324386c3e669cd3c",
+   "stage3": "91d72df8d156489b770a006f3a68bbe321e8d5934239608b324386c3e669cd3c",
+   "match": true
+  },
+  {
+   "n": 22,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "tw",
+   "value_sha256": "63e7e954143aca85de642bf3b9a3a29a9a328fdc3f012f968c61a64269e69c71",
+   "stage3": "63e7e954143aca85de642bf3b9a3a29a9a328fdc3f012f968c61a64269e69c71",
+   "match": true
+  },
+  {
+   "n": 23,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "#21",
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "stage3": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "match": true
+  },
+  {
+   "n": 24,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "g",
+   "value_sha256": "09d9230ff29d19efdfc549f728a31ad42e3ff93bfed81d44e4e9129f73fd5be4",
+   "stage3": "09d9230ff29d19efdfc549f728a31ad42e3ff93bfed81d44e4e9129f73fd5be4",
+   "match": true
+  },
+  {
+   "n": 25,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "#23",
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "stage3": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "match": true
+  },
+  {
+   "n": 26,
+   "struct": "Formalism.L2.TiedDataSAlt",
+   "field": "#24",
+   "value_sha256": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "stage3": "7663184f597dd304643d864b1ba7fb4cd8b4e1239a58b3f588dc3590eaec4176",
+   "match": true
+  },
+  {
+   "n": 27,
+   "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+   "field": "Qp",
+   "value_sha256": "e87f066df6c3d4ad6473a5e562d04070e00f4dce0db1092d541a71a5ce18c69c",
+   "stage3": "e87f066df6c3d4ad6473a5e562d04070e00f4dce0db1092d541a71a5ce18c69c",
+   "match": true
+  },
+  {
+   "n": 28,
+   "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+   "field": "chr",
+   "value_sha256": "31266bec2652309ada2e4dcdf02d345e5a1da3262f2022daad23104bf6b32205",
+   "stage3": "31266bec2652309ada2e4dcdf02d345e5a1da3262f2022daad23104bf6b32205",
+   "match": true
+  },
+  {
+   "n": 29,
+   "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+   "field": "loc",
+   "value_sha256": "5122832a9b9d2e53c148e0ef5ae8b6c474dcc03140ac7b0ce6f84501fc41ecf6",
+   "stage3": "5122832a9b9d2e53c148e0ef5ae8b6c474dcc03140ac7b0ce6f84501fc41ecf6",
+   "match": true
+  },
+  {
+   "n": 30,
+   "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+   "field": "inK",
+   "value_sha256": "37dd6b912fb0ac7d60e2c74a8e37493aa4f25228ac524e411e562c52af432186",
+   "stage3": "37dd6b912fb0ac7d60e2c74a8e37493aa4f25228ac524e411e562c52af432186",
+   "match": true
+  },
+  {
+   "n": 31,
+   "struct": "GlobalTheory.Mem.Top.Bl.DivT",
+   "field": "geo",
+   "value_sha256": "d7c343b6b8c015239d5db0279aef71c088e7979d9a3589d2fa2b22cae20bc2ee",
+   "stage3": "d7c343b6b8c015239d5db0279aef71c088e7979d9a3589d2fa2b22cae20bc2ee",
+   "match": true
+  },
+  {
+   "n": 32,
+   "struct": "GlobalTheory.Mem.Top.Bl.OAt",
+   "field": "geo",
+   "value_sha256": "8e6b4d1765d5115d3bc9d575f51da1b7a12749914cad3a04f585174a87136ba3",
+   "stage3": "8e6b4d1765d5115d3bc9d575f51da1b7a12749914cad3a04f585174a87136ba3",
+   "match": true
+  },
+  {
+   "n": 33,
+   "struct": "GlobalTheory.Mem.Top.Bl.OAt",
+   "field": "lam",
+   "value_sha256": "2b5e45c952d7540f75d6dbf78bdeb46c8a3f4f312af4487bae6fd698b51a1321",
+   "stage3": "2b5e45c952d7540f75d6dbf78bdeb46c8a3f4f312af4487bae6fd698b51a1321",
+   "match": true
+  }
+ ],
+ "build_record": {
+  "builder": "index_build.py 1 (Python reference)",
+  "fingerprint": "5a4ed377f562862271d3628ad5d7ac5f7b1e7c9e2d22821e25efca322f59fc54",
+  "input": {
+   "pages": 14680,
+   "store_page_table": "c2ce6c33c2abe02ac83304ba1603c2eb175d445b6f4c1a170266c444a7dc6f36"
+  },
+  "machine": "Windows 10",
+  "python": "3.10.6",
+  "seconds": 3724.9
+ },
+ "seconds_total": 5838.5
+}
