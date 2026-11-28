@@ -9,7 +9,7 @@ the shelf holds the pieces; Lean is the judge.**
 | Named | **Proof-Cairn-Shelf**, 2026-11-26 (working name: Proof Shelf) |
 | Idea | Timothy Wesley Stone Underwood ([@Wesleystone88](https://github.com/Wesleystone88)) |
 | Framework written by | Claude (Anthropic; Claude Opus 5.5), with Timothy Wesley Stone Underwood |
-| Status | Framework, local MVP (stage 1), path receipts (stage 2), full-size tools (stage 3: 32 of 32 field answers matched on the real RH export), stage 3b (every id in order, nothing used before it is defined, confirmed by two tools). Blind round 1: our commitments published. Next: stage 4, speed ([STAGE4.md](STAGE4.md)). |
+| Status | Framework, local MVP (stage 1), path receipts (stage 2), full-size tools (stage 3: 32 of 32 field answers matched on the real RH export), stage 3b (every id in order, nothing used before it is defined, confirmed by two tools). Blind round 1: our commitments published. Stage 4 started: the index layout and its reference builder ([INDEX.md](INDEX.md)). |
 | License | Apache-2.0 from 2026-11-27 (see [License](#license)); earlier versions MIT |
 
 ## The name
@@ -204,6 +204,31 @@ tools check it with different methods: `tools/order_check.py` and
 
 ```
 python -I tests/run_stage3b.py
+```
+
+## Stage 4: read once, answer fast (started 2026-11-27)
+
+[STAGE4.md](STAGE4.md) is the plan. Steps 1 and 2 are done:
+
+1. **The layout, written first:** [INDEX.md](INDEX.md), format `pcs-index/1`. The export becomes
+   tables of numbers (expression 12,345 is row 12,345). It keeps every link, and it keeps
+   enough to **rebuild the export byte for byte**, which gives one strong whole-file check.
+   The index's fingerprint is the SHA-256 of its `MANIFEST.json`, so two builders agree exactly
+   when their fingerprints match.
+2. **The Python reference builder** (`tools/index_build.py`) and a reader written from the
+   spec alone (`tools/index_read.py`). **9 of 9 tests pass**
+   ([results/stage4-results.md](results/stage4-results.md)):
+   - every sample and synthetic export rebuilds byte for byte;
+   - the fingerprint is the same from the file and from shelf pages of any size;
+   - field answers equal the generator's truth and stage 3's `lean_stream.py`;
+   - every broken input is refused with the rule it breaks.
+
+Next: a compiled builder written separately from INDEX.md, which must give the same
+fingerprints. Then the real export: write its expectations down, build, and rebuild it to
+the export's own SHA-256.
+
+```
+python -I tests/run_stage4.py
 ```
 
 ## What's next (v0.1)
