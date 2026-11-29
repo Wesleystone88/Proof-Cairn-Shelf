@@ -1,0 +1,22 @@
+{
+  "title": "Stage 4: the real RH export through the compiled builder (pcs-index/1)",
+  "written": "2026-11-29, before the run; not to be edited after it",
+  "follows": {"path": "questions/stage4-real.json", "note": "that run's order_note: the compiled builder must later reproduce the reference run's fingerprint"},
+  "spec": {"path": "INDEX.md", "sha256": "61bfd39143afe2cf5a0e2f36cabeff7c6ede5bc32149bf25cd50e555a7828885"},
+  "errata": {"path": "INDEX-ERRATA.md", "sha256": "5f685d40e7020e4cb9806580a3468dc6445fa3999a73aee5d0129f1d66a3a987"},
+  "builder": {"path": "tools/index_build_c/pcs_build.c", "sha256": "bc21ff4012dee70e557a463fd59f60bf3e0a9ed362977e73971e2d0be13aceff", "build": "python tools/index_build_c/build.py"},
+  "feeder": {"path": "tools/shelf_cat.py", "sha256": "1e3b4ad92ee4d3e7030b09f39753975650e96e63d0861c3fa665db5cb2d975ce"},
+  "export": {
+    "uncompressed_sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e",
+    "bytes": 61570595788,
+    "lines": 1080769508,
+    "page_table": "c2ce6c33c2abe02ac83304ba1603c2eb175d445b6f4c1a170266c444a7dc6f36"
+  },
+  "command": "python -I tools/shelf_cat.py --store D:/rh-shelf --pages <page_table> | pcs-build --out D:/rh-index-pcs1-compiled --expect-sha256 <uncompressed_sha256> -",
+  "expect": {
+    "builds": "0 refused lines: both programs exit 0 and MANIFEST.json is written",
+    "verify": "every file matches the new MANIFEST.json when re-read from disk",
+    "fingerprint": "5a4ed377f562862271d3628ad5d7ac5f7b1e7c9e2d22821e25efca322f59fc54"
+  },
+  "timing": "measured, not predicted. The PC is in use (gaming) and the builder runs at below-normal priority, so timings are rough."
+}

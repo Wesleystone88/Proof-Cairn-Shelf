@@ -1,5 +1,7 @@
 # Stage 4 step 3: the compiled builder, and where INDEX.md was unclear
 
+**The table of differences below is superseded by erratum 1 ([INDEX-ERRATA.md](../INDEX-ERRATA.md)).**
+
 2026-11-28, `timmy-pc-windows`. Small inputs only. No run on the real export, and
 `D:\rh-index-pcs1` was not touched.
 
