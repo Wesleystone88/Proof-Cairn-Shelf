@@ -10,7 +10,19 @@ the shelf holds the pieces; Lean is the judge.**
 | Idea | Timothy Wesley Stone Underwood ([@Wesleystone88](https://github.com/Wesleystone88)) |
 | Framework written by | Claude (Anthropic; Claude Opus 5.5), with Timothy Wesley Stone Underwood |
 | Status | Framework, local MVP (stage 1), path receipts (stage 2), full-size tools (stage 3: 32 of 32 field answers matched on the real RH export), stage 3b (every id in order, nothing used before it is defined, confirmed by two tools). Blind round 1: our commitments published. Stage 4 started: the index layout and its reference builder ([INDEX.md](INDEX.md)). |
+| Compiled builder | On the real RH export, the compiled index builder's fingerprint equals the Python reference's ([results/stage4-compiled-real.md](results/stage4-compiled-real.md)). |
 | License | Apache-2.0 from 2026-11-27 (see [License](#license)); earlier versions MIT |
+
+## Try it: the Odd Ladder
+
+Watch Lean check 27 small facts, one move at a time:
+**[the Odd Ladder](https://wesleystone88.github.io/Proof-Cairn-Shelf/ladder/)**. The Lean file
+and the scripts that made the page are in [samples/ladder/](samples/ladder/).
+
+## Want to help? Lay a stone
+
+The first stone takes about 15 minutes: rebuild the ladder and post its fingerprint. See
+[STONES.md](STONES.md).
 
 ## The name
 

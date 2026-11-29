@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Odd Ladder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm, exact, nothing hidden
+   IDEA a printed wall chart of a proof: rungs of facts, ink lines to what each fact uses, a strip of moves beneath
+   PICTURE the ladder itself: five rungs of fact pegs, fine lines to the facts each one uses, the one being watched in carmine
+   COLOUR white ground, ink #10131a, carmine #c1121f for the fact and move being watched, prussian #0b4f8a for "uses" lines; night #0f1217
+   TYPE Literata 600 display + Literata text; IBM Plex Mono for everything Lean printed
+   LAYOUT laptop: title row with figures, ladder full width, then the watch panel (moves left, goal right); phone: title, ladder, moves, goal */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ef);--soft:light-dark(#596070,#a4aab8);--rule:light-dark(#dfe2e9,#2b313c);--panel:light-dark(#f5f6f9,#161a21);--car:light-dark(#c1121f,#ff6b72);--carbg:light-dark(#fbeaeb,#3b1d21);--pru:light-dark(#0b4f8a,#79b6ff);--prubg:light-dark(#e7f0f9,#14273c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:600;font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:600;font-size:24px;line-height:1.15;margin:0 0 8px}
+p{margin:0 0 10px;max-width:70ch}
+code,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+pre{overflow-x:auto;margin:0;white-space:pre}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}
+.figs{display:flex;gap:28px;flex-wrap:wrap}
+.fig1 b{display:block;font-size:34px;line-height:1;font-weight:600;white-space:nowrap}
+.fig1 span{font-size:14px;color:var(--soft)}
+.goalline{font-size:18px}
+.status{font-size:14px;color:var(--soft);margin-top:6px}
+.status.warn{color:var(--car)}
+#map{position:relative;margin-top:22px;border-top:1px solid var(--rule)}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rung{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.rlab{font-size:14px;color:var(--soft);line-height:1.3;position:relative;z-index:1}
+.rlab b,.rlab span{background:var(--bg)}
+.rlab b{display:block;color:var(--ink);font-weight:600}
+.pegs{display:flex;flex-wrap:wrap;gap:8px 10px;position:relative;z-index:1}
+.peg{font:13px/1 "IBM Plex Mono",monospace;padding:9px 10px;min-height:36px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:18px;cursor:pointer}
+.peg:hover{border-color:var(--pru)}
+.peg:focus-visible,.btn:focus-visible,.mv:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.peg.def{border-style:dashed}
+.peg.on{background:var(--car);border-color:var(--car);color:#fff}
+.peg.used{border-color:var(--pru);background:var(--prubg)}
+.peg.dim{opacity:.28}
+.peg.top{font-weight:600}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:15px}
+.btn{font:15px Literata,Georgia,serif;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:22px;cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn[aria-pressed=true]{background:var(--pru);border-color:var(--pru);color:#fff}
+.watch{background:var(--panel);border-top:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}
+.stmt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:8px 0 14px}
+ol.moves{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.mv{display:grid;grid-template-columns:2.2em minmax(0,1fr);width:100%;text-align:left;font:14px/1.4 "IBM Plex Mono",monospace;padding:7px 8px;border:1px solid transparent;background:none;color:var(--ink);border-radius:6px;cursor:pointer}
+.mv .n{color:var(--soft)}
+.mv.cur{background:var(--carbg);border-color:var(--car)}
+.mv.done .n::after{content:" ✓";color:var(--pru)}
+.case{font-size:13px;color:var(--soft);margin:8px 0 2px 8px}
+.stage{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.lbl{font-size:14px;color:var(--soft);margin:0 0 6px}
+.goal{font-size:15px;line-height:1.5;padding:12px;border-radius:8px;background:var(--panel);min-height:3em}
+.goal .t{font-weight:600;color:var(--car)}
+.goal.wait{font-family:Literata,Georgia,serif;color:var(--soft);white-space:normal}
+.move{font:600 18px "IBM Plex Mono",monospace;color:var(--car);margin:14px 0 4px}
+.why{margin:0 0 12px}
+.after{font-size:15px;border-top:1px solid var(--rule);padding-top:10px;margin-top:6px}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.kern{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px}
+.term{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px;max-height:340px;overflow:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:13px "IBM Plex Mono",monospace;padding:4px 8px;border-radius:12px;background:var(--prubg);color:var(--pru);white-space:nowrap}
+.small{font-size:14px;color:var(--soft)}
+.read{margin:12px 0 0;padding-left:1.2em;font-size:15px}
+.read li{margin:4px 0}
+@media(max-width:900px){.grid,.kern{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rung{grid-template-columns:minmax(0,1fr);gap:6px}.fig1 b{font-size:28px}.stage{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>The Odd Ladder</h1>
+      <p class="goalline">Natural numbers built from nothing, then small facts that climb to one: the odd numbers plus <span class="mono">n</span> equal twice <span class="mono">0 + 1 + … + n</span>.</p>
+      <div id="status" class="status"></div>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div id="map" aria-label="The ladder of facts"><svg id="lines" aria-hidden="true"></svg><div id="rungs"></div></div>
+  <div class="tools">
+    <button class="btn" id="cone" aria-pressed="false">Show only what the top needs</button>
+    <span class="small" id="conenote">Each line runs from a fact to a fact it uses. Click any fact to watch it.</span>
+  </div>
+</div></header>
+
+<section class="band watch"><div class="wrap grid">
+  <div>
+    <div class="lbl" id="where"></div>
+    <h2 class="mono" id="tname"></h2>
+    <p id="tdoc"></p>
+    <pre class="stmt" id="tstmt"></pre>
+    <ol class="moves" id="moves"></ol>
+  </div>
+  <div>
+    <div class="stage" aria-live="polite">
+      <p class="lbl" id="goallbl">The goal Lean is looking at</p>
+      <pre class="goal" id="goal"></pre>
+      <div class="move" id="move"></div>
+      <p class="why" id="why"></p>
+      <div class="after" id="after"></div>
+    </div>
+    <div class="nav">
+      <button class="btn" id="prev">Back</button>
+      <button class="btn pri" id="next">Next move</button>
+      <button class="btn" id="play" aria-pressed="false">Play the whole ladder</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap kern">
+  <div>
+    <h2>What the kernel checks</h2>
+    <p>The moves are instructions for building one proof term. Lean's kernel, its small trusted core, checks this term and nothing else.</p>
+    <pre class="term" id="term"></pre>
+    <ul class="read">
+      <li><code>rec</code> is induction. Its first part proves the zero case; its second proves the next-number case, using <code>ih</code>.</li>
+      <li>Each <code>Eq.mpr (… congrArg … fact)</code> is one <code>rw</code> move: it swaps one side using that fact.</li>
+      <li><code>Eq.refl</code> is the last check: both sides are now the same.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What it rests on</h2>
+    <p class="lbl">Axioms</p><p id="axioms"></p>
+    <p class="lbl" id="useslbl">Constants inside the proof term</p><div class="chips" id="uses"></div>
+    <p class="small" id="src" style="margin-top:16px"></p>
+  </div>
+</div></section>
+
+<script>
+{
+const D = /*LADDER_DATA*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const items = D.items.filter(i => i.kind !== "inductive");
+const thms = items.filter(i => i.kind === "theorem");
+const byName = Object.fromEntries(items.map(i => [i.name, i]));
+const NS = "Ladder.";
+const shortOf = n => n.startsWith(NS) ? n.slice(NS.length) : n;
+// The + and * signs reach add and mul through these two instances.
+const INST = {instAddN: "add", instMulN: "mul"};
+
+function usesOf(it) {
+  if (it.uses_kernel) {
+    return [...new Set(it.uses_kernel.map(shortOf).map(n => INST[n] || n).filter(n => byName[n] && n !== it.name))];
+  }
+  const u = [...(it.uses_source || [])].filter(n => byName[n]);
+  const s = it.statement_src || "";
+  if (it.kind === "theorem") {
+    if (s.includes("+") && !u.includes("add")) u.push("add");
+    if (s.includes("*") && !u.includes("mul")) u.push("mul");
+    for (const d of ["oddSum", "triSum"]) if (s.includes(d) && !u.includes(d)) u.push(d);
+  }
+  if (it.kind === "def" && it.name !== "add" && /\+/.test(it.source)) u.push("add");
+  return u.filter(n => n !== it.name);
+}
+const USES = Object.fromEntries(items.map(i => [i.name, usesOf(i)]));
+const TOP = thms[thms.length - 1].name;
+function cone(n, seen = new Set()) { if (seen.has(n)) return seen; seen.add(n); for (const u of USES[n] || []) cone(u, seen); return seen; }
+const TOPCONE = cone(TOP);
+
+// Figures and status
+const nMoves = thms.reduce((a, t) => a + t.moves.length, 0);
+const axFree = thms.every(t => Array.isArray(t.axioms) && t.axioms.length === 0);
+const figs = [[thms.length, "facts proved"], [nMoves, "moves"], [[...TOPCONE].filter(n => byName[n].kind === "theorem" && n !== TOP).length, "facts the top stands on"]];
+if (D.captured_by_lean) figs.push([axFree ? "0" : "some", "axioms used"]);
+$("figs").innerHTML = figs.map(([b, s]) => `<div class="fig1"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+const st = $("status");
+const ver = ((D.lean_version || "").match(/version ([0-9.]+)/) || [])[1];
+if (D.captured_by_lean) st.textContent = `Every goal and proof term below was printed by Lean ${ver || ""} itself, from Ladder.lean (sha256 ${D.source_sha256.slice(0, 12)}…). Lean writes succ k as k.succ.`;
+else { st.textContent = "Lean has not run on this file yet: the moves come from Ladder.lean, and the goal boxes fill in once watch.py runs Lean."; st.classList.add("warn"); }
+
+// The ladder: top rung first
+const rungs = [...D.rungs].reverse();
+$("rungs").innerHTML = rungs.map(r => `<div class="rung"><div class="rlab"><b>${esc(r.id)}</b><span>${esc(r.title)}</span></div><div class="pegs">${
+  r.names.map(n => `<button class="peg${byName[n].kind === "def" ? " def" : ""}${n === TOP ? " top" : ""}" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div></div>`).join("");
+const pegs = [...document.querySelectorAll(".peg")];
+const pegOf = n => pegs.find(p => p.dataset.n === n);
+
+let coneOnly = false, cur = thms.findIndex(t => t.name === "zero_add"), step = 0, timer = null;
+if (cur < 0) cur = 0;
+
+const svg = $("lines");
+function drawLines() {
+  const box = $("map").getBoundingClientRect();
+  const sel = thms[cur].name;
+  const P = n => { const r = pegOf(n).getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top, r.bottom - box.top]; };
+  let out = "";
+  for (const it of items) for (const u of USES[it.name]) {
+    if (coneOnly && !(TOPCONE.has(it.name) && TOPCONE.has(u))) continue;
+    if (box.width < 600 && it.name !== sel) continue;
+    const [x1, t1, b1] = P(it.name), [x2, t2, b2] = P(u);
+    const down = t2 > t1;
+    const y1 = down ? b1 : t1, y2 = down ? t2 : b2;
+    if (Math.abs(y2 - y1) < 4) continue;
+    const my = (y1 + y2) / 2;
+    const on = it.name === sel;
+    out += `<path d="M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}" fill="none" stroke="var(${on ? "--pru" : "--rule"})" stroke-width="${on ? 2 : 1}" ${on ? "" : 'opacity=".9"'}/>`;
+  }
+  svg.innerHTML = out;
+}
+const mapObs = new ResizeObserver(() => drawLines());
+mapObs.observe($("map"));
+
+function explain(mv, t, goal) {
+  const s = mv.move;
+  if (s.startsWith("induction")) return "Split the job in two. First prove it for zero. Then prove it for the next number, succ k, allowed to assume it already holds for k. That assumption is called ih. Together these cover every number, like dominoes.";
+  if (s === "rfl") return "Both sides compute to exactly the same thing, so Lean accepts this with no further work.";
+  const m = s.match(/^rw \[(←\s*)?(\w+)\s*(.*?)\]$/);
+  if (!m) return "";
+  const [, back, name, args] = m;
+  if (name === "ih") {
+    const h = (goal || "").split("\n").find(l => l.startsWith("ih :"));
+    return `Use the assumption ih${h ? " (" + h.slice(5) + ")" : ""}: find its left side in the goal and put its right side there.`;
+  }
+  const f = byName[name];
+  const what = f && f.statement_src ? f.statement_src.replace(/^.*?:\s(?=[^:]*$)/, "") : "";
+  const withArgs = args ? ` for these numbers: ${args}` : "";
+  return back
+    ? `Use ${name}${withArgs} backwards: find its right side in the goal and put its left side there. ${name} says: ${what}.`
+    : `Use ${name}${withArgs}: find its left side in the goal and put its right side there. ${name} says: ${what}.`;
+}
+
+function afterText(t, i) {
+  const mv = t.moves[i], nx = t.moves[i + 1];
+  if (mv.move.startsWith("induction")) return "Result: two cases to prove, zero and succ k. The zero case comes first.";
+  const closes = !nx || (nx.case !== mv.case);
+  if (closes && !nx) return `Result: both sides match, so ${t.name} is proved.`;
+  if (closes) return `Result: both sides match, so the ${mv.case} case is done. Next: the ${nx.case} case.`;
+  return mv.move.startsWith("rw") ? "Result: the goal changes, and Lean checks whether both sides now match. Not yet, so the next move carries on." : "";
+}
+
+function renderGoal(g) {
+  const el = $("goal");
+  if (g == null) { el.className = "goal wait"; el.textContent = "Lean hasn't printed this goal yet. It appears once watch.py has run Lean on the file."; return; }
+  el.className = "goal";
+  el.innerHTML = g.split("\n").map(l => l.startsWith("⊢") ? `<span class="t">${esc(l)}</span>` : esc(l)).join("\n");
+}
+
+function render() {
+  const t = thms[cur], mv = t.moves[step];
+  const rung = D.rungs.find(r => r.id === t.rung);
+  $("where").textContent = `${t.rung}${rung ? ": " + rung.title : ""} · fact ${cur + 1} of ${thms.length}`;
+  $("tname").textContent = t.name;
+  $("tdoc").textContent = t.doc || "";
+  $("tstmt").textContent = `theorem ${t.name} ${t.statement_src}`;
+  let html = "", lastCase;
+  t.moves.forEach((m, i) => {
+    if (m.case && m.case !== lastCase) html += `<li class="case">case ${esc(m.case)}</li>`;
+    lastCase = m.case;
+    html += `<li><button class="mv${i === step ? " cur" : ""}${i < step ? " done" : ""}" data-i="${i}"><span class="n">${i + 1}</span><span>${esc(m.move)}</span></button></li>`;
+  });
+  $("moves").innerHTML = html;
+  $("goallbl").textContent = `The goal Lean is looking at, before move ${step + 1} of ${t.moves.length}`;
+  renderGoal(t.goals_before ? t.goals_before[step] : null);
+  $("move").textContent = mv.move;
+  $("why").textContent = explain(mv, t, t.goals_before && t.goals_before[step]);
+  $("after").textContent = afterText(t, step);
+  $("term").textContent = t.kernel_term || "The proof term appears here once watch.py has run Lean (it uses #print).";
+  $("axioms").textContent = t.axioms == null ? "Not captured yet." : (t.axioms.length ? t.axioms.join(", ") : "None. This fact rests on Lean's rules alone, with no extra assumptions.");
+  const u = t.uses_kernel ? t.uses_kernel : USES[t.name];
+  $("useslbl").textContent = t.uses_kernel ? "Constants inside the proof term" : "Facts and definitions it names (from the source text)";
+  $("uses").innerHTML = u.length ? u.map(n => `<span class="chip">${esc(n)}</span>`).join("") : '<span class="small">None captured yet.</span>';
+  $("src").textContent = `Ladder.lean, line ${t.line}. ${t.uses_kernel ? "Constants are read from the proof term itself." : "Until Lean runs, the uses come from the source text."}`;
+  for (const p of pegs) {
+    const n = p.dataset.n;
+    p.classList.toggle("on", n === t.name);
+    p.classList.toggle("used", USES[t.name].includes(n));
+    p.classList.toggle("dim", coneOnly && !TOPCONE.has(n));
+  }
+  drawLines();
+}
+
+function go(d) {
+  const t = thms[cur];
+  step += d;
+  if (step >= t.moves.length) { if (cur < thms.length - 1) { cur++; step = 0; } else { step = t.moves.length - 1; stop(); } }
+  if (step < 0) { if (cur > 0) { cur--; step = thms[cur].moves.length - 1; } else step = 0; }
+  render();
+}
+function stop() { clearInterval(timer); timer = null; $("play").setAttribute("aria-pressed", "false"); $("play").textContent = "Play the whole ladder"; }
+$("next").onclick = () => go(1);
+$("prev").onclick = () => go(-1);
+$("play").onclick = () => {
+  if (timer) return stop();
+  if (cur === thms.length - 1 && step === thms[cur].moves.length - 1) { cur = 0; step = 0; render(); }
+  $("play").setAttribute("aria-pressed", "true"); $("play").textContent = "Pause";
+  timer = setInterval(() => go(1), 2200);
+};
+$("moves").onclick = e => { const b = e.target.closest(".mv"); if (b) { step = +b.dataset.i; render(); } };
+$("rungs").onclick = e => {
+  const b = e.target.closest(".peg"); if (!b) return;
+  const i = thms.findIndex(t => t.name === b.dataset.n);
+  if (i >= 0) { cur = i; step = 0; stop(); render(); }
+};
+$("cone").onclick = () => { coneOnly = !coneOnly; $("cone").setAttribute("aria-pressed", String(coneOnly));
+  $("conenote").textContent = coneOnly ? `The top fact reaches ${[...TOPCONE].filter(n => byName[n].kind === "theorem").length - 1} of the other ${thms.length - 1} facts. The faded ones could be cut, which is what our reductor does on giant proofs.` : "Each line runs from a fact to a fact it uses. Click any fact to watch it."; render(); };
+document.addEventListener("keydown", e => { if (e.target.closest("input,textarea")) return; if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+render();
+}
+</script>
+</body>
+</html>

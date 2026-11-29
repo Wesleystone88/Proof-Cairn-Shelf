@@ -1,0 +1,1812 @@
+{
+ "format": "lean-ladder/1",
+ "source_file": "Ladder.lean",
+ "source_sha256": "201b2f562d9fd32f57a6e801ac3e7f088b64f877d3eba0a2a54d3f338066b2e8",
+ "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+ "captured_by_lean": true,
+ "rungs": [
+  {
+   "id": "Rung 0",
+   "title": "the definitions",
+   "names": [
+    "add",
+    "mul",
+    "oddSum",
+    "triSum"
+   ]
+  },
+  {
+   "id": "Rung 1",
+   "title": "facts that are true just by computing",
+   "names": [
+    "add_zero",
+    "add_succ",
+    "mul_zero",
+    "mul_succ",
+    "oddSum_zero",
+    "oddSum_succ",
+    "triSum_zero",
+    "triSum_succ",
+    "succ_eq_add_one"
+   ]
+  },
+  {
+   "id": "Rung 2",
+   "title": "facts about adding",
+   "names": [
+    "zero_add",
+    "succ_add",
+    "add_assoc",
+    "add_comm",
+    "add_left_comm",
+    "add_right_comm"
+   ]
+  },
+  {
+   "id": "Rung 3",
+   "title": "facts about multiplying",
+   "names": [
+    "zero_mul",
+    "succ_mul",
+    "mul_one",
+    "one_mul",
+    "mul_add",
+    "add_mul",
+    "mul_comm",
+    "mul_assoc"
+   ]
+  },
+  {
+   "id": "Rung 4",
+   "title": "the two towers",
+   "names": [
+    "square_succ",
+    "oddSum_eq_square",
+    "gauss",
+    "odd_meets_gauss"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "kind": "inductive",
+   "name": "N",
+   "full_name": "Ladder.N",
+   "rung": null,
+   "doc": "A number is either zero, or the next number after another number.",
+   "line": 22,
+   "source": "inductive N where\n  | zero : N\n  | succ : N → N"
+  },
+  {
+   "kind": "def",
+   "name": "add",
+   "full_name": "Ladder.add",
+   "rung": "Rung 0",
+   "doc": "Adding: `m + zero = m`, and `m + succ n = succ (m + n)`.",
+   "line": 31,
+   "source": "noncomputable def add (m n : N) : N :=\n  N.rec (motive := fun _ => N) m (fun (_ : N) (r : N) => succ r) n",
+   "kernel_term": "def Ladder.add : N → N → N :=\nfun m n => rec m (fun x r => r.succ) n",
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Ladder.N.succ"
+   ]
+  },
+  {
+   "kind": "def",
+   "name": "mul",
+   "full_name": "Ladder.mul",
+   "rung": "Rung 0",
+   "doc": "Multiplying: `m * zero = zero`, and `m * succ n = m * n + m`.",
+   "line": 37,
+   "source": "noncomputable def mul (m n : N) : N :=\n  N.rec (motive := fun _ => N) zero (fun (_ : N) (r : N) => r + m) n",
+   "kernel_term": "def Ladder.mul : N → N → N :=\nfun m n => rec zero (fun x r => r + m) n",
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Ladder.N.zero",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN"
+   ]
+  },
+  {
+   "kind": "def",
+   "name": "oddSum",
+   "full_name": "Ladder.oddSum",
+   "rung": "Rung 0",
+   "doc": "The sum of the first n odd numbers, 1 + 3 + 5 + ... The odd number that comes after k of them is `succ (k + k)`, that is 2k + 1.",
+   "line": 44,
+   "source": "noncomputable def oddSum (n : N) : N :=\n  N.rec (motive := fun _ => N) zero (fun (k : N) (r : N) => r + succ (k + k)) n",
+   "kernel_term": "def Ladder.oddSum : N → N :=\nfun n => rec zero (fun k r => r + (k + k).succ) n",
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Ladder.N.zero",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "Ladder.N.succ"
+   ]
+  },
+  {
+   "kind": "def",
+   "name": "triSum",
+   "full_name": "Ladder.triSum",
+   "rung": "Rung 0",
+   "doc": "The sum 0 + 1 + 2 + ... + n.",
+   "line": 48,
+   "source": "noncomputable def triSum (n : N) : N :=\n  N.rec (motive := fun _ => N) zero (fun (k : N) (r : N) => r + succ k) n",
+   "kernel_term": "def Ladder.triSum : N → N :=\nfun n => rec zero (fun k r => r + k.succ) n",
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Ladder.N.zero",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "Ladder.N.succ"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "add_zero",
+   "full_name": "Ladder.add_zero",
+   "rung": "Rung 1",
+   "doc": "Adding zero changes nothing.",
+   "line": 54,
+   "source": "theorem add_zero (m : N) : m + zero = m := by\n  rfl",
+   "statement_src": "(m : N) : m + zero = m",
+   "moves": [
+    {
+     "line": 55,
+     "indent": 2,
+     "case": null,
+     "move": "rfl"
+    }
+   ],
+   "uses_source": [],
+   "goals_before": [
+    "m : N\n⊢ m + zero = m"
+   ],
+   "kernel_term": "theorem Ladder.add_zero : ∀ (m : N), m + zero = m :=\nfun m => Eq.refl (m + zero)",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Eq.refl",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "Ladder.N.zero"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "add_succ",
+   "full_name": "Ladder.add_succ",
+   "rung": "Rung 1",
+   "doc": "Adding the next number is the next number of the sum.",
+   "line": 58,
+   "source": "theorem add_succ (m n : N) : m + succ n = succ (m + n) := by\n  rfl",
+   "statement_src": "(m n : N) : m + succ n = succ (m + n)",
+   "moves": [
+    {
+     "line": 59,
+     "indent": 2,
+     "case": null,
+     "move": "rfl"
+    }
+   ],
+   "uses_source": [],
+   "goals_before": [
+    "m n : N\n⊢ m + n.succ = (m + n).succ"
+   ],
+   "kernel_term": "theorem Ladder.add_succ : ∀ (m n : N), m + n.succ = (m + n).succ :=\nfun m n => Eq.refl (m + n.succ)",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Eq.refl",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "Ladder.N.succ"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "mul_zero",
+   "full_name": "Ladder.mul_zero",
+   "rung": "Rung 1",
+   "doc": "Anything times zero is zero.",
+   "line": 62,
+   "source": "theorem mul_zero (m : N) : m * zero = zero := by\n  rfl",
+   "statement_src": "(m : N) : m * zero = zero",
+   "moves": [
+    {
+     "line": 63,
+     "indent": 2,
+     "case": null,
+     "move": "rfl"
+    }
+   ],
+   "uses_source": [],
+   "goals_before": [
+    "m : N\n⊢ m * zero = zero"
+   ],
+   "kernel_term": "theorem Ladder.mul_zero : ∀ (m : N), m * zero = zero :=\nfun m => Eq.refl (m * zero)",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Eq.refl",
+    "HMul.hMul",
+    "instHMul",
+    "Ladder.instMulN",
+    "Ladder.N.zero"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "mul_succ",
+   "full_name": "Ladder.mul_succ",
+   "rung": "Rung 1",
+   "doc": "Times the next number: one more copy of m.",
+   "line": 66,
+   "source": "theorem mul_succ (m n : N) : m * succ n = m * n + m := by\n  rfl",
+   "statement_src": "(m n : N) : m * succ n = m * n + m",
+   "moves": [
+    {
+     "line": 67,
+     "indent": 2,
+     "case": null,
+     "move": "rfl"
+    }
+   ],
+   "uses_source": [],
+   "goals_before": [
+    "m n : N\n⊢ m * n.succ = m * n + m"
+   ],
+   "kernel_term": "theorem Ladder.mul_succ : ∀ (m n : N), m * n.succ = m * n + m :=\nfun m n => Eq.refl (m * n.succ)",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Eq.refl",
+    "HMul.hMul",
+    "instHMul",
+    "Ladder.instMulN",
+    "Ladder.N.succ"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "oddSum_zero",
+   "full_name": "Ladder.oddSum_zero",
+   "rung": "Rung 1",
+   "doc": "No odd numbers add up to zero.",
+   "line": 70,
+   "source": "theorem oddSum_zero : oddSum zero = zero := by\n  rfl",
+   "statement_src": ": oddSum zero = zero",
+   "moves": [
+    {
+     "line": 71,
+     "indent": 2,
+     "case": null,
+     "move": "rfl"
+    }
+   ],
+   "uses_source": [],
+   "goals_before": [
+    "⊢ oddSum zero = zero"
+   ],
+   "kernel_term": "theorem Ladder.oddSum_zero : oddSum zero = zero :=\nEq.refl (oddSum zero)",
+   "axioms": [],
+   "uses_kernel": [
+    "Eq.refl",
+    "Ladder.N",
+    "Ladder.oddSum",
+    "Ladder.N.zero"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "oddSum_succ",
+   "full_name": "Ladder.oddSum_succ",
+   "rung": "Rung 1",
+   "doc": "One more odd number: add 2k + 1.",
+   "line": 74,
+   "source": "theorem oddSum_succ (k : N) : oddSum (succ k) = oddSum k + succ (k + k) := by\n  rfl",
+   "statement_src": "(k : N) : oddSum (succ k) = oddSum k + succ (k + k)",
+   "moves": [
+    {
+     "line": 75,
+     "indent": 2,
+     "case": null,
+     "move": "rfl"
+    }
+   ],
+   "uses_source": [],
+   "goals_before": [
+    "k : N\n⊢ oddSum k.succ = oddSum k + (k + k).succ"
+   ],
+   "kernel_term": "theorem Ladder.oddSum_succ : ∀ (k : N), oddSum k.succ = oddSum k + (k + k).succ :=\nfun k => Eq.refl (oddSum k.succ)",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Eq.refl",
+    "Ladder.oddSum",
+    "Ladder.N.succ"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "triSum_zero",
+   "full_name": "Ladder.triSum_zero",
+   "rung": "Rung 1",
+   "doc": "The sum up to zero is zero.",
+   "line": 78,
+   "source": "theorem triSum_zero : triSum zero = zero := by\n  rfl",
+   "statement_src": ": triSum zero = zero",
+   "moves": [
+    {
+     "line": 79,
+     "indent": 2,
+     "case": null,
+     "move": "rfl"
+    }
+   ],
+   "uses_source": [],
+   "goals_before": [
+    "⊢ triSum zero = zero"
+   ],
+   "kernel_term": "theorem Ladder.triSum_zero : triSum zero = zero :=\nEq.refl (triSum zero)",
+   "axioms": [],
+   "uses_kernel": [
+    "Eq.refl",
+    "Ladder.N",
+    "Ladder.triSum",
+    "Ladder.N.zero"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "triSum_succ",
+   "full_name": "Ladder.triSum_succ",
+   "rung": "Rung 1",
+   "doc": "One step further: add the next number.",
+   "line": 82,
+   "source": "theorem triSum_succ (k : N) : triSum (succ k) = triSum k + succ k := by\n  rfl",
+   "statement_src": "(k : N) : triSum (succ k) = triSum k + succ k",
+   "moves": [
+    {
+     "line": 83,
+     "indent": 2,
+     "case": null,
+     "move": "rfl"
+    }
+   ],
+   "uses_source": [],
+   "goals_before": [
+    "k : N\n⊢ triSum k.succ = triSum k + k.succ"
+   ],
+   "kernel_term": "theorem Ladder.triSum_succ : ∀ (k : N), triSum k.succ = triSum k + k.succ :=\nfun k => Eq.refl (triSum k.succ)",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Eq.refl",
+    "Ladder.triSum",
+    "Ladder.N.succ"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "succ_eq_add_one",
+   "full_name": "Ladder.succ_eq_add_one",
+   "rung": "Rung 1",
+   "doc": "The next number is the number plus one.",
+   "line": 86,
+   "source": "theorem succ_eq_add_one (n : N) : succ n = n + succ zero := by\n  rfl",
+   "statement_src": "(n : N) : succ n = n + succ zero",
+   "moves": [
+    {
+     "line": 87,
+     "indent": 2,
+     "case": null,
+     "move": "rfl"
+    }
+   ],
+   "uses_source": [],
+   "goals_before": [
+    "n : N\n⊢ n.succ = n + zero.succ"
+   ],
+   "kernel_term": "theorem Ladder.succ_eq_add_one : ∀ (n : N), n.succ = n + zero.succ :=\nfun n => Eq.refl n.succ",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Eq.refl",
+    "Ladder.N.succ"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "zero_add",
+   "full_name": "Ladder.zero_add",
+   "rung": "Rung 2",
+   "doc": "Zero plus anything is that thing (this one needs induction).",
+   "line": 92,
+   "source": "theorem zero_add (n : N) : zero + n = n := by\n  induction n with\n  | zero =>\n    rfl\n  | succ k ih =>\n    rw [add_succ]\n    rw [ih]",
+   "statement_src": "(n : N) : zero + n = n",
+   "moves": [
+    {
+     "line": 93,
+     "indent": 2,
+     "case": null,
+     "move": "induction n with"
+    },
+    {
+     "line": 95,
+     "indent": 4,
+     "case": "zero",
+     "move": "rfl"
+    },
+    {
+     "line": 97,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_succ]"
+    },
+    {
+     "line": 98,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [ih]"
+    }
+   ],
+   "uses_source": [
+    "add_succ"
+   ],
+   "goals_before": [
+    "n : N\n⊢ zero + n = n",
+    "case zero\n⊢ zero + zero = zero",
+    "case succ\nk : N\nih : zero + k = k\n⊢ zero + k.succ = k.succ",
+    "case succ\nk : N\nih : zero + k = k\n⊢ (zero + k).succ = k.succ"
+   ],
+   "kernel_term": "theorem Ladder.zero_add : ∀ (n : N), zero + n = n :=\nfun n =>\n  rec (Eq.refl (zero + zero))\n    (fun k ih =>\n      Eq.mpr (id (congrArg (fun _a => _a = k.succ) (add_succ zero k)))\n        (Eq.mpr (id (congrArg (fun _a => _a.succ = k.succ) ih)) (Eq.refl k.succ)))\n    n",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Eq",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "Ladder.N.zero",
+    "Eq.refl",
+    "Eq.mpr",
+    "Ladder.N.succ",
+    "id",
+    "congrArg",
+    "Ladder.add_succ"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "succ_add",
+   "full_name": "Ladder.succ_add",
+   "rung": "Rung 2",
+   "doc": "Moving \"next\" from the left number to the outside.",
+   "line": 101,
+   "source": "theorem succ_add (m n : N) : succ m + n = succ (m + n) := by\n  induction n with\n  | zero =>\n    rfl\n  | succ k ih =>\n    rw [add_succ]\n    rw [ih]\n    rw [add_succ]",
+   "statement_src": "(m n : N) : succ m + n = succ (m + n)",
+   "moves": [
+    {
+     "line": 102,
+     "indent": 2,
+     "case": null,
+     "move": "induction n with"
+    },
+    {
+     "line": 104,
+     "indent": 4,
+     "case": "zero",
+     "move": "rfl"
+    },
+    {
+     "line": 106,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_succ]"
+    },
+    {
+     "line": 107,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [ih]"
+    },
+    {
+     "line": 108,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_succ]"
+    }
+   ],
+   "uses_source": [
+    "add_succ"
+   ],
+   "goals_before": [
+    "m n : N\n⊢ m.succ + n = (m + n).succ",
+    "case zero\nm : N\n⊢ m.succ + zero = (m + zero).succ",
+    "case succ\nm k : N\nih : m.succ + k = (m + k).succ\n⊢ m.succ + k.succ = (m + k.succ).succ",
+    "case succ\nm k : N\nih : m.succ + k = (m + k).succ\n⊢ (m.succ + k).succ = (m + k.succ).succ",
+    "case succ\nm k : N\nih : m.succ + k = (m + k).succ\n⊢ (m + k).succ.succ = (m + k.succ).succ"
+   ],
+   "kernel_term": "theorem Ladder.succ_add : ∀ (m n : N), m.succ + n = (m + n).succ :=\nfun m n =>\n  rec (Eq.refl (m.succ + zero))\n    (fun k ih =>\n      Eq.mpr (id (congrArg (fun _a => _a = (m + k.succ).succ) (add_succ m.succ k)))\n        (Eq.mpr (id (congrArg (fun _a => _a.succ = (m + k.succ).succ) ih))\n          (Eq.mpr (id (congrArg (fun _a => (m + k).succ.succ = _a.succ) (add_succ m k))) (Eq.refl (m + k).succ.succ))))\n    n",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Eq",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "Ladder.N.succ",
+    "Eq.refl",
+    "Ladder.N.zero",
+    "Eq.mpr",
+    "id",
+    "congrArg",
+    "Ladder.add_succ"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "add_assoc",
+   "full_name": "Ladder.add_assoc",
+   "rung": "Rung 2",
+   "doc": "Brackets in a sum don't matter.",
+   "line": 111,
+   "source": "theorem add_assoc (a b c : N) : a + b + c = a + (b + c) := by\n  induction c with\n  | zero =>\n    rfl\n  | succ k ih =>\n    rw [add_succ]\n    rw [add_succ]\n    rw [add_succ]\n    rw [ih]",
+   "statement_src": "(a b c : N) : a + b + c = a + (b + c)",
+   "moves": [
+    {
+     "line": 112,
+     "indent": 2,
+     "case": null,
+     "move": "induction c with"
+    },
+    {
+     "line": 114,
+     "indent": 4,
+     "case": "zero",
+     "move": "rfl"
+    },
+    {
+     "line": 116,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_succ]"
+    },
+    {
+     "line": 117,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_succ]"
+    },
+    {
+     "line": 118,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_succ]"
+    },
+    {
+     "line": 119,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [ih]"
+    }
+   ],
+   "uses_source": [
+    "add_succ"
+   ],
+   "goals_before": [
+    "a b c : N\n⊢ a + b + c = a + (b + c)",
+    "case zero\na b : N\n⊢ a + b + zero = a + (b + zero)",
+    "case succ\na b k : N\nih : a + b + k = a + (b + k)\n⊢ a + b + k.succ = a + (b + k.succ)",
+    "case succ\na b k : N\nih : a + b + k = a + (b + k)\n⊢ (a + b + k).succ = a + (b + k.succ)",
+    "case succ\na b k : N\nih : a + b + k = a + (b + k)\n⊢ (a + b + k).succ = a + (b + k).succ",
+    "case succ\na b k : N\nih : a + b + k = a + (b + k)\n⊢ (a + b + k).succ = (a + (b + k)).succ"
+   ],
+   "kernel_term": "theorem Ladder.add_assoc : ∀ (a b c : N), a + b + c = a + (b + c) :=\nfun a b c =>\n  rec (Eq.refl (a + b + zero))\n    (fun k ih =>\n      Eq.mpr (id (congrArg (fun _a => _a = a + (b + k.succ)) (add_succ (a + b) k)))\n        (Eq.mpr (id (congrArg (fun _a => (a + b + k).succ = a + _a) (add_succ b k)))\n          (Eq.mpr (id (congrArg (fun _a => (a + b + k).succ = _a) (add_succ a (b + k))))\n            (Eq.mpr (id (congrArg (fun _a => _a.succ = (a + (b + k)).succ) ih)) (Eq.refl (a + (b + k)).succ)))))\n    c",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Eq",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "Eq.refl",
+    "Ladder.N.zero",
+    "Eq.mpr",
+    "Ladder.N.succ",
+    "id",
+    "congrArg",
+    "Ladder.add_succ"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "add_comm",
+   "full_name": "Ladder.add_comm",
+   "rung": "Rung 2",
+   "doc": "Order in a sum doesn't matter.",
+   "line": 122,
+   "source": "theorem add_comm (a b : N) : a + b = b + a := by\n  induction b with\n  | zero =>\n    rw [add_zero]\n    rw [zero_add]\n  | succ k ih =>\n    rw [add_succ]\n    rw [succ_add]\n    rw [ih]",
+   "statement_src": "(a b : N) : a + b = b + a",
+   "moves": [
+    {
+     "line": 123,
+     "indent": 2,
+     "case": null,
+     "move": "induction b with"
+    },
+    {
+     "line": 125,
+     "indent": 4,
+     "case": "zero",
+     "move": "rw [add_zero]"
+    },
+    {
+     "line": 126,
+     "indent": 4,
+     "case": "zero",
+     "move": "rw [zero_add]"
+    },
+    {
+     "line": 128,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_succ]"
+    },
+    {
+     "line": 129,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [succ_add]"
+    },
+    {
+     "line": 130,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [ih]"
+    }
+   ],
+   "uses_source": [
+    "add_zero",
+    "zero_add",
+    "add_succ",
+    "succ_add"
+   ],
+   "goals_before": [
+    "a b : N\n⊢ a + b = b + a",
+    "case zero\na : N\n⊢ a + zero = zero + a",
+    "case zero\na : N\n⊢ a = zero + a",
+    "case succ\na k : N\nih : a + k = k + a\n⊢ a + k.succ = k.succ + a",
+    "case succ\na k : N\nih : a + k = k + a\n⊢ (a + k).succ = k.succ + a",
+    "case succ\na k : N\nih : a + k = k + a\n⊢ (a + k).succ = (k + a).succ"
+   ],
+   "kernel_term": "theorem Ladder.add_comm : ∀ (a b : N), a + b = b + a :=\nfun a b =>\n  rec\n    (Eq.mpr (id (congrArg (fun _a => _a = zero + a) (add_zero a)))\n      (Eq.mpr (id (congrArg (fun _a => a = _a) (zero_add a))) (Eq.refl a)))\n    (fun k ih =>\n      Eq.mpr (id (congrArg (fun _a => _a = k.succ + a) (add_succ a k)))\n        (Eq.mpr (id (congrArg (fun _a => (a + k).succ = _a) (succ_add k a)))\n          (Eq.mpr (id (congrArg (fun _a => _a.succ = (k + a).succ) ih)) (Eq.refl (k + a).succ))))\n    b",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Eq",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "Eq.mpr",
+    "Ladder.N.zero",
+    "id",
+    "congrArg",
+    "Ladder.add_zero",
+    "Ladder.zero_add",
+    "Eq.refl",
+    "Ladder.N.succ",
+    "Ladder.add_succ",
+    "Ladder.succ_add"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "add_left_comm",
+   "full_name": "Ladder.add_left_comm",
+   "rung": "Rung 2",
+   "doc": "Swap the first two of three numbers being added.",
+   "line": 133,
+   "source": "theorem add_left_comm (a b c : N) : a + (b + c) = b + (a + c) := by\n  rw [← add_assoc]\n  rw [add_comm a b]\n  rw [add_assoc]",
+   "statement_src": "(a b c : N) : a + (b + c) = b + (a + c)",
+   "moves": [
+    {
+     "line": 134,
+     "indent": 2,
+     "case": null,
+     "move": "rw [← add_assoc]"
+    },
+    {
+     "line": 135,
+     "indent": 2,
+     "case": null,
+     "move": "rw [add_comm a b]"
+    },
+    {
+     "line": 136,
+     "indent": 2,
+     "case": null,
+     "move": "rw [add_assoc]"
+    }
+   ],
+   "uses_source": [
+    "add_assoc",
+    "add_comm"
+   ],
+   "goals_before": [
+    "a b c : N\n⊢ a + (b + c) = b + (a + c)",
+    "a b c : N\n⊢ a + b + c = b + (a + c)",
+    "a b c : N\n⊢ b + a + c = b + (a + c)"
+   ],
+   "kernel_term": "theorem Ladder.add_left_comm : ∀ (a b c : N), a + (b + c) = b + (a + c) :=\nfun a b c =>\n  Eq.mpr (id (congrArg (fun _a => _a = b + (a + c)) (Eq.symm (add_assoc a b c))))\n    (Eq.mpr (id (congrArg (fun _a => _a + c = b + (a + c)) (add_comm a b)))\n      (Eq.mpr (id (congrArg (fun _a => _a = b + (a + c)) (add_assoc b a c))) (Eq.refl (b + (a + c)))))",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Eq.mpr",
+    "Eq",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "id",
+    "congrArg",
+    "Eq.symm",
+    "Ladder.add_assoc",
+    "Ladder.add_comm",
+    "Eq.refl"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "add_right_comm",
+   "full_name": "Ladder.add_right_comm",
+   "rung": "Rung 2",
+   "doc": "Swap the last two of three numbers being added.",
+   "line": 139,
+   "source": "theorem add_right_comm (a b c : N) : a + b + c = a + c + b := by\n  rw [add_assoc]\n  rw [add_comm b c]\n  rw [← add_assoc]",
+   "statement_src": "(a b c : N) : a + b + c = a + c + b",
+   "moves": [
+    {
+     "line": 140,
+     "indent": 2,
+     "case": null,
+     "move": "rw [add_assoc]"
+    },
+    {
+     "line": 141,
+     "indent": 2,
+     "case": null,
+     "move": "rw [add_comm b c]"
+    },
+    {
+     "line": 142,
+     "indent": 2,
+     "case": null,
+     "move": "rw [← add_assoc]"
+    }
+   ],
+   "uses_source": [
+    "add_assoc",
+    "add_comm"
+   ],
+   "goals_before": [
+    "a b c : N\n⊢ a + b + c = a + c + b",
+    "a b c : N\n⊢ a + (b + c) = a + c + b",
+    "a b c : N\n⊢ a + (c + b) = a + c + b"
+   ],
+   "kernel_term": "theorem Ladder.add_right_comm : ∀ (a b c : N), a + b + c = a + c + b :=\nfun a b c =>\n  Eq.mpr (id (congrArg (fun _a => _a = a + c + b) (add_assoc a b c)))\n    (Eq.mpr (id (congrArg (fun _a => a + _a = a + c + b) (add_comm b c)))\n      (Eq.mpr (id (congrArg (fun _a => _a = a + c + b) (Eq.symm (add_assoc a c b)))) (Eq.refl (a + c + b))))",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Eq.mpr",
+    "Eq",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "id",
+    "congrArg",
+    "Ladder.add_assoc",
+    "Ladder.add_comm",
+    "Eq.symm",
+    "Eq.refl"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "zero_mul",
+   "full_name": "Ladder.zero_mul",
+   "rung": "Rung 3",
+   "doc": "Zero times anything is zero.",
+   "line": 147,
+   "source": "theorem zero_mul (n : N) : zero * n = zero := by\n  induction n with\n  | zero =>\n    rfl\n  | succ k ih =>\n    rw [mul_succ]\n    rw [ih]\n    rw [add_zero]",
+   "statement_src": "(n : N) : zero * n = zero",
+   "moves": [
+    {
+     "line": 148,
+     "indent": 2,
+     "case": null,
+     "move": "induction n with"
+    },
+    {
+     "line": 150,
+     "indent": 4,
+     "case": "zero",
+     "move": "rfl"
+    },
+    {
+     "line": 152,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [mul_succ]"
+    },
+    {
+     "line": 153,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [ih]"
+    },
+    {
+     "line": 154,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_zero]"
+    }
+   ],
+   "uses_source": [
+    "mul_succ",
+    "add_zero"
+   ],
+   "goals_before": [
+    "n : N\n⊢ zero * n = zero",
+    "case zero\n⊢ zero * zero = zero",
+    "case succ\nk : N\nih : zero * k = zero\n⊢ zero * k.succ = zero",
+    "case succ\nk : N\nih : zero * k = zero\n⊢ zero * k + zero = zero",
+    "case succ\nk : N\nih : zero * k = zero\n⊢ zero + zero = zero"
+   ],
+   "kernel_term": "theorem Ladder.zero_mul : ∀ (n : N), zero * n = zero :=\nfun n =>\n  rec (Eq.refl (zero * zero))\n    (fun k ih =>\n      Eq.mpr (id (congrArg (fun _a => _a = zero) (mul_succ zero k)))\n        (Eq.mpr (id (congrArg (fun _a => _a + zero = zero) ih))\n          (Eq.mpr (id (congrArg (fun _a => _a = zero) (add_zero zero))) (Eq.refl zero))))\n    n",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Eq",
+    "HMul.hMul",
+    "instHMul",
+    "Ladder.instMulN",
+    "Ladder.N.zero",
+    "Eq.refl",
+    "Eq.mpr",
+    "Ladder.N.succ",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "id",
+    "congrArg",
+    "Ladder.mul_succ",
+    "Ladder.add_zero"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "succ_mul",
+   "full_name": "Ladder.succ_mul",
+   "rung": "Rung 3",
+   "doc": "The next number times n is one more copy of n.",
+   "line": 157,
+   "source": "theorem succ_mul (m n : N) : succ m * n = m * n + n := by\n  induction n with\n  | zero =>\n    rfl\n  | succ k ih =>\n    rw [mul_succ]\n    rw [ih]\n    rw [mul_succ]\n    rw [add_succ]\n    rw [add_succ]\n    rw [add_right_comm]",
+   "statement_src": "(m n : N) : succ m * n = m * n + n",
+   "moves": [
+    {
+     "line": 158,
+     "indent": 2,
+     "case": null,
+     "move": "induction n with"
+    },
+    {
+     "line": 160,
+     "indent": 4,
+     "case": "zero",
+     "move": "rfl"
+    },
+    {
+     "line": 162,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [mul_succ]"
+    },
+    {
+     "line": 163,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [ih]"
+    },
+    {
+     "line": 164,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [mul_succ]"
+    },
+    {
+     "line": 165,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_succ]"
+    },
+    {
+     "line": 166,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_succ]"
+    },
+    {
+     "line": 167,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_right_comm]"
+    }
+   ],
+   "uses_source": [
+    "mul_succ",
+    "add_succ",
+    "add_right_comm"
+   ],
+   "goals_before": [
+    "m n : N\n⊢ m.succ * n = m * n + n",
+    "case zero\nm : N\n⊢ m.succ * zero = m * zero + zero",
+    "case succ\nm k : N\nih : m.succ * k = m * k + k\n⊢ m.succ * k.succ = m * k.succ + k.succ",
+    "case succ\nm k : N\nih : m.succ * k = m * k + k\n⊢ m.succ * k + m.succ = m * k.succ + k.succ",
+    "case succ\nm k : N\nih : m.succ * k = m * k + k\n⊢ m * k + k + m.succ = m * k.succ + k.succ",
+    "case succ\nm k : N\nih : m.succ * k = m * k + k\n⊢ m * k + k + m.succ = m * k + m + k.succ",
+    "case succ\nm k : N\nih : m.succ * k = m * k + k\n⊢ (m * k + k + m).succ = m * k + m + k.succ",
+    "case succ\nm k : N\nih : m.succ * k = m * k + k\n⊢ (m * k + k + m).succ = (m * k + m + k).succ"
+   ],
+   "kernel_term": "theorem Ladder.succ_mul : ∀ (m n : N), m.succ * n = m * n + n :=\nfun m n =>\n  rec (Eq.refl (m.succ * zero))\n    (fun k ih =>\n      Eq.mpr (id (congrArg (fun _a => _a = m * k.succ + k.succ) (mul_succ m.succ k)))\n        (Eq.mpr (id (congrArg (fun _a => _a + m.succ = m * k.succ + k.succ) ih))\n          (Eq.mpr (id (congrArg (fun _a => m * k + k + m.succ = _a + k.succ) (mul_succ m k)))\n            (Eq.mpr (id (congrArg (fun _a => _a = m * k + m + k.succ) (add_succ (m * k + k) m)))\n              (Eq.mpr (id (congrArg (fun _a => (m * k + k + m).succ = _a) (add_succ (m * k + m) k)))\n                (Eq.mpr (id (congrArg (fun _a => _a.succ = (m * k + m + k).succ) (add_right_comm (m * k) k m)))\n                  (Eq.refl (m * k + m + k).succ)))))))\n    n",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Eq",
+    "HMul.hMul",
+    "instHMul",
+    "Ladder.instMulN",
+    "Ladder.N.succ",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "Eq.refl",
+    "Ladder.N.zero",
+    "Eq.mpr",
+    "id",
+    "congrArg",
+    "Ladder.mul_succ",
+    "Ladder.add_succ",
+    "Ladder.add_right_comm"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "mul_one",
+   "full_name": "Ladder.mul_one",
+   "rung": "Rung 3",
+   "doc": "Times one changes nothing.",
+   "line": 170,
+   "source": "theorem mul_one (m : N) : m * succ zero = m := by\n  rw [mul_succ]\n  rw [mul_zero]\n  rw [zero_add]",
+   "statement_src": "(m : N) : m * succ zero = m",
+   "moves": [
+    {
+     "line": 171,
+     "indent": 2,
+     "case": null,
+     "move": "rw [mul_succ]"
+    },
+    {
+     "line": 172,
+     "indent": 2,
+     "case": null,
+     "move": "rw [mul_zero]"
+    },
+    {
+     "line": 173,
+     "indent": 2,
+     "case": null,
+     "move": "rw [zero_add]"
+    }
+   ],
+   "uses_source": [
+    "mul_succ",
+    "mul_zero",
+    "zero_add"
+   ],
+   "goals_before": [
+    "m : N\n⊢ m * zero.succ = m",
+    "m : N\n⊢ m * zero + m = m",
+    "m : N\n⊢ zero + m = m"
+   ],
+   "kernel_term": "theorem Ladder.mul_one : ∀ (m : N), m * zero.succ = m :=\nfun m =>\n  Eq.mpr (id (congrArg (fun _a => _a = m) (mul_succ m zero)))\n    (Eq.mpr (id (congrArg (fun _a => _a + m = m) (mul_zero m)))\n      (Eq.mpr (id (congrArg (fun _a => _a = m) (zero_add m))) (Eq.refl m)))",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Eq.mpr",
+    "Eq",
+    "HMul.hMul",
+    "instHMul",
+    "Ladder.instMulN",
+    "Ladder.N.succ",
+    "Ladder.N.zero",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "id",
+    "congrArg",
+    "Ladder.mul_succ",
+    "Ladder.mul_zero",
+    "Ladder.zero_add",
+    "Eq.refl"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "one_mul",
+   "full_name": "Ladder.one_mul",
+   "rung": "Rung 3",
+   "doc": "One times anything is that thing.",
+   "line": 176,
+   "source": "theorem one_mul (m : N) : succ zero * m = m := by\n  rw [succ_mul]\n  rw [zero_mul]\n  rw [zero_add]",
+   "statement_src": "(m : N) : succ zero * m = m",
+   "moves": [
+    {
+     "line": 177,
+     "indent": 2,
+     "case": null,
+     "move": "rw [succ_mul]"
+    },
+    {
+     "line": 178,
+     "indent": 2,
+     "case": null,
+     "move": "rw [zero_mul]"
+    },
+    {
+     "line": 179,
+     "indent": 2,
+     "case": null,
+     "move": "rw [zero_add]"
+    }
+   ],
+   "uses_source": [
+    "succ_mul",
+    "zero_mul",
+    "zero_add"
+   ],
+   "goals_before": [
+    "m : N\n⊢ zero.succ * m = m",
+    "m : N\n⊢ zero * m + m = m",
+    "m : N\n⊢ zero + m = m"
+   ],
+   "kernel_term": "theorem Ladder.one_mul : ∀ (m : N), zero.succ * m = m :=\nfun m =>\n  Eq.mpr (id (congrArg (fun _a => _a = m) (succ_mul zero m)))\n    (Eq.mpr (id (congrArg (fun _a => _a + m = m) (zero_mul m)))\n      (Eq.mpr (id (congrArg (fun _a => _a = m) (zero_add m))) (Eq.refl m)))",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Eq.mpr",
+    "Eq",
+    "HMul.hMul",
+    "instHMul",
+    "Ladder.instMulN",
+    "Ladder.N.succ",
+    "Ladder.N.zero",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "id",
+    "congrArg",
+    "Ladder.succ_mul",
+    "Ladder.zero_mul",
+    "Ladder.zero_add",
+    "Eq.refl"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "mul_add",
+   "full_name": "Ladder.mul_add",
+   "rung": "Rung 3",
+   "doc": "Multiplying a sum: a x (b + c) = a x b + a x c.",
+   "line": 182,
+   "source": "theorem mul_add (a b c : N) : a * (b + c) = a * b + a * c := by\n  induction c with\n  | zero =>\n    rfl\n  | succ k ih =>\n    rw [add_succ]\n    rw [mul_succ]\n    rw [ih]\n    rw [mul_succ]\n    rw [add_assoc]",
+   "statement_src": "(a b c : N) : a * (b + c) = a * b + a * c",
+   "moves": [
+    {
+     "line": 183,
+     "indent": 2,
+     "case": null,
+     "move": "induction c with"
+    },
+    {
+     "line": 185,
+     "indent": 4,
+     "case": "zero",
+     "move": "rfl"
+    },
+    {
+     "line": 187,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_succ]"
+    },
+    {
+     "line": 188,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [mul_succ]"
+    },
+    {
+     "line": 189,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [ih]"
+    },
+    {
+     "line": 190,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [mul_succ]"
+    },
+    {
+     "line": 191,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_assoc]"
+    }
+   ],
+   "uses_source": [
+    "add_succ",
+    "mul_succ",
+    "add_assoc"
+   ],
+   "goals_before": [
+    "a b c : N\n⊢ a * (b + c) = a * b + a * c",
+    "case zero\na b : N\n⊢ a * (b + zero) = a * b + a * zero",
+    "case succ\na b k : N\nih : a * (b + k) = a * b + a * k\n⊢ a * (b + k.succ) = a * b + a * k.succ",
+    "case succ\na b k : N\nih : a * (b + k) = a * b + a * k\n⊢ a * (b + k).succ = a * b + a * k.succ",
+    "case succ\na b k : N\nih : a * (b + k) = a * b + a * k\n⊢ a * (b + k) + a = a * b + a * k.succ",
+    "case succ\na b k : N\nih : a * (b + k) = a * b + a * k\n⊢ a * b + a * k + a = a * b + a * k.succ",
+    "case succ\na b k : N\nih : a * (b + k) = a * b + a * k\n⊢ a * b + a * k + a = a * b + (a * k + a)"
+   ],
+   "kernel_term": "theorem Ladder.mul_add : ∀ (a b c : N), a * (b + c) = a * b + a * c :=\nfun a b c =>\n  rec (Eq.refl (a * (b + zero)))\n    (fun k ih =>\n      Eq.mpr (id (congrArg (fun _a => a * _a = a * b + a * k.succ) (add_succ b k)))\n        (Eq.mpr (id (congrArg (fun _a => _a = a * b + a * k.succ) (mul_succ a (b + k))))\n          (Eq.mpr (id (congrArg (fun _a => _a + a = a * b + a * k.succ) ih))\n            (Eq.mpr (id (congrArg (fun _a => a * b + a * k + a = a * b + _a) (mul_succ a k)))\n              (Eq.mpr (id (congrArg (fun _a => _a = a * b + (a * k + a)) (add_assoc (a * b) (a * k) a)))\n                (Eq.refl (a * b + (a * k + a))))))))\n    c",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Eq",
+    "HMul.hMul",
+    "instHMul",
+    "Ladder.instMulN",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "Eq.refl",
+    "Ladder.N.zero",
+    "Eq.mpr",
+    "Ladder.N.succ",
+    "id",
+    "congrArg",
+    "Ladder.add_succ",
+    "Ladder.mul_succ",
+    "Ladder.add_assoc"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "add_mul",
+   "full_name": "Ladder.add_mul",
+   "rung": "Rung 3",
+   "doc": "A sum times something: (a + b) x c = a x c + b x c.",
+   "line": 194,
+   "source": "theorem add_mul (a b c : N) : (a + b) * c = a * c + b * c := by\n  induction c with\n  | zero =>\n    rfl\n  | succ k ih =>\n    rw [mul_succ]\n    rw [ih]\n    rw [mul_succ]\n    rw [mul_succ]\n    rw [add_assoc]\n    rw [add_assoc]\n    rw [add_left_comm (b * k) a b]",
+   "statement_src": "(a b c : N) : (a + b) * c = a * c + b * c",
+   "moves": [
+    {
+     "line": 195,
+     "indent": 2,
+     "case": null,
+     "move": "induction c with"
+    },
+    {
+     "line": 197,
+     "indent": 4,
+     "case": "zero",
+     "move": "rfl"
+    },
+    {
+     "line": 199,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [mul_succ]"
+    },
+    {
+     "line": 200,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [ih]"
+    },
+    {
+     "line": 201,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [mul_succ]"
+    },
+    {
+     "line": 202,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [mul_succ]"
+    },
+    {
+     "line": 203,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_assoc]"
+    },
+    {
+     "line": 204,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_assoc]"
+    },
+    {
+     "line": 205,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_left_comm (b * k) a b]"
+    }
+   ],
+   "uses_source": [
+    "mul_succ",
+    "add_assoc",
+    "add_left_comm"
+   ],
+   "goals_before": [
+    "a b c : N\n⊢ (a + b) * c = a * c + b * c",
+    "case zero\na b : N\n⊢ (a + b) * zero = a * zero + b * zero",
+    "case succ\na b k : N\nih : (a + b) * k = a * k + b * k\n⊢ (a + b) * k.succ = a * k.succ + b * k.succ",
+    "case succ\na b k : N\nih : (a + b) * k = a * k + b * k\n⊢ (a + b) * k + (a + b) = a * k.succ + b * k.succ",
+    "case succ\na b k : N\nih : (a + b) * k = a * k + b * k\n⊢ a * k + b * k + (a + b) = a * k.succ + b * k.succ",
+    "case succ\na b k : N\nih : (a + b) * k = a * k + b * k\n⊢ a * k + b * k + (a + b) = a * k + a + b * k.succ",
+    "case succ\na b k : N\nih : (a + b) * k = a * k + b * k\n⊢ a * k + b * k + (a + b) = a * k + a + (b * k + b)",
+    "case succ\na b k : N\nih : (a + b) * k = a * k + b * k\n⊢ a * k + (b * k + (a + b)) = a * k + a + (b * k + b)",
+    "case succ\na b k : N\nih : (a + b) * k = a * k + b * k\n⊢ a * k + (b * k + (a + b)) = a * k + (a + (b * k + b))"
+   ],
+   "kernel_term": "theorem Ladder.add_mul : ∀ (a b c : N), (a + b) * c = a * c + b * c :=\nfun a b c =>\n  rec (Eq.refl ((a + b) * zero))\n    (fun k ih =>\n      Eq.mpr (id (congrArg (fun _a => _a = a * k.succ + b * k.succ) (mul_succ (a + b) k)))\n        (Eq.mpr (id (congrArg (fun _a => _a + (a + b) = a * k.succ + b * k.succ) ih))\n          (Eq.mpr (id (congrArg (fun _a => a * k + b * k + (a + b) = _a + b * k.succ) (mul_succ a k)))\n            (Eq.mpr (id (congrArg (fun _a => a * k + b * k + (a + b) = a * k + a + _a) (mul_succ b k)))\n              (Eq.mpr (id (congrArg (fun _a => _a = a * k + a + (b * k + b)) (add_assoc (a * k) (b * k) (a + b))))\n                (Eq.mpr (id (congrArg (fun _a => a * k + (b * k + (a + b)) = _a) (add_assoc (a * k) a (b * k + b))))\n                  (Eq.mpr (id (congrArg (fun _a => a * k + _a = a * k + (a + (b * k + b))) (add_left_comm (b * k) a b)))\n                    (Eq.refl (a * k + (a + (b * k + b)))))))))))\n    c",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Eq",
+    "HMul.hMul",
+    "instHMul",
+    "Ladder.instMulN",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "Eq.refl",
+    "Ladder.N.zero",
+    "Eq.mpr",
+    "Ladder.N.succ",
+    "id",
+    "congrArg",
+    "Ladder.mul_succ",
+    "Ladder.add_assoc",
+    "Ladder.add_left_comm"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "mul_comm",
+   "full_name": "Ladder.mul_comm",
+   "rung": "Rung 3",
+   "doc": "Order in a product doesn't matter.",
+   "line": 208,
+   "source": "theorem mul_comm (a b : N) : a * b = b * a := by\n  induction b with\n  | zero =>\n    rw [mul_zero]\n    rw [zero_mul]\n  | succ k ih =>\n    rw [mul_succ]\n    rw [succ_mul]\n    rw [ih]",
+   "statement_src": "(a b : N) : a * b = b * a",
+   "moves": [
+    {
+     "line": 209,
+     "indent": 2,
+     "case": null,
+     "move": "induction b with"
+    },
+    {
+     "line": 211,
+     "indent": 4,
+     "case": "zero",
+     "move": "rw [mul_zero]"
+    },
+    {
+     "line": 212,
+     "indent": 4,
+     "case": "zero",
+     "move": "rw [zero_mul]"
+    },
+    {
+     "line": 214,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [mul_succ]"
+    },
+    {
+     "line": 215,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [succ_mul]"
+    },
+    {
+     "line": 216,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [ih]"
+    }
+   ],
+   "uses_source": [
+    "mul_zero",
+    "zero_mul",
+    "mul_succ",
+    "succ_mul"
+   ],
+   "goals_before": [
+    "a b : N\n⊢ a * b = b * a",
+    "case zero\na : N\n⊢ a * zero = zero * a",
+    "case zero\na : N\n⊢ zero = zero * a",
+    "case succ\na k : N\nih : a * k = k * a\n⊢ a * k.succ = k.succ * a",
+    "case succ\na k : N\nih : a * k = k * a\n⊢ a * k + a = k.succ * a",
+    "case succ\na k : N\nih : a * k = k * a\n⊢ a * k + a = k * a + a"
+   ],
+   "kernel_term": "theorem Ladder.mul_comm : ∀ (a b : N), a * b = b * a :=\nfun a b =>\n  rec\n    (Eq.mpr (id (congrArg (fun _a => _a = zero * a) (mul_zero a)))\n      (Eq.mpr (id (congrArg (fun _a => zero = _a) (zero_mul a))) (Eq.refl zero)))\n    (fun k ih =>\n      Eq.mpr (id (congrArg (fun _a => _a = k.succ * a) (mul_succ a k)))\n        (Eq.mpr (id (congrArg (fun _a => a * k + a = _a) (succ_mul k a)))\n          (Eq.mpr (id (congrArg (fun _a => _a + a = k * a + a) ih)) (Eq.refl (k * a + a)))))\n    b",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Eq",
+    "HMul.hMul",
+    "instHMul",
+    "Ladder.instMulN",
+    "Eq.mpr",
+    "Ladder.N.zero",
+    "id",
+    "congrArg",
+    "Ladder.mul_zero",
+    "Ladder.zero_mul",
+    "Eq.refl",
+    "Ladder.N.succ",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "Ladder.mul_succ",
+    "Ladder.succ_mul"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "mul_assoc",
+   "full_name": "Ladder.mul_assoc",
+   "rung": "Rung 3",
+   "doc": "Brackets in a product don't matter.",
+   "line": 219,
+   "source": "theorem mul_assoc (a b c : N) : a * b * c = a * (b * c) := by\n  induction c with\n  | zero =>\n    rfl\n  | succ k ih =>\n    rw [mul_succ]\n    rw [ih]\n    rw [mul_succ]\n    rw [mul_add]",
+   "statement_src": "(a b c : N) : a * b * c = a * (b * c)",
+   "moves": [
+    {
+     "line": 220,
+     "indent": 2,
+     "case": null,
+     "move": "induction c with"
+    },
+    {
+     "line": 222,
+     "indent": 4,
+     "case": "zero",
+     "move": "rfl"
+    },
+    {
+     "line": 224,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [mul_succ]"
+    },
+    {
+     "line": 225,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [ih]"
+    },
+    {
+     "line": 226,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [mul_succ]"
+    },
+    {
+     "line": 227,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [mul_add]"
+    }
+   ],
+   "uses_source": [
+    "mul_succ",
+    "mul_add"
+   ],
+   "goals_before": [
+    "a b c : N\n⊢ a * b * c = a * (b * c)",
+    "case zero\na b : N\n⊢ a * b * zero = a * (b * zero)",
+    "case succ\na b k : N\nih : a * b * k = a * (b * k)\n⊢ a * b * k.succ = a * (b * k.succ)",
+    "case succ\na b k : N\nih : a * b * k = a * (b * k)\n⊢ a * b * k + a * b = a * (b * k.succ)",
+    "case succ\na b k : N\nih : a * b * k = a * (b * k)\n⊢ a * (b * k) + a * b = a * (b * k.succ)",
+    "case succ\na b k : N\nih : a * b * k = a * (b * k)\n⊢ a * (b * k) + a * b = a * (b * k + b)"
+   ],
+   "kernel_term": "theorem Ladder.mul_assoc : ∀ (a b c : N), a * b * c = a * (b * c) :=\nfun a b c =>\n  rec (Eq.refl (a * b * zero))\n    (fun k ih =>\n      Eq.mpr (id (congrArg (fun _a => _a = a * (b * k.succ)) (mul_succ (a * b) k)))\n        (Eq.mpr (id (congrArg (fun _a => _a + a * b = a * (b * k.succ)) ih))\n          (Eq.mpr (id (congrArg (fun _a => a * (b * k) + a * b = a * _a) (mul_succ b k)))\n            (Eq.mpr (id (congrArg (fun _a => a * (b * k) + a * b = _a) (mul_add a (b * k) b)))\n              (Eq.refl (a * (b * k) + a * b))))))\n    c",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Eq",
+    "HMul.hMul",
+    "instHMul",
+    "Ladder.instMulN",
+    "Eq.refl",
+    "Ladder.N.zero",
+    "Eq.mpr",
+    "Ladder.N.succ",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "id",
+    "congrArg",
+    "Ladder.mul_succ",
+    "Ladder.mul_add"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "square_succ",
+   "full_name": "Ladder.square_succ",
+   "rung": "Rung 4",
+   "doc": "The next square is the old square plus the next odd number: (n + 1) x (n + 1) = n x n + (2n + 1).",
+   "line": 233,
+   "source": "theorem square_succ (n : N) : succ n * succ n = n * n + succ (n + n) := by\n  rw [mul_succ]\n  rw [succ_mul]\n  rw [add_succ]\n  rw [add_succ]\n  rw [add_assoc]",
+   "statement_src": "(n : N) : succ n * succ n = n * n + succ (n + n)",
+   "moves": [
+    {
+     "line": 234,
+     "indent": 2,
+     "case": null,
+     "move": "rw [mul_succ]"
+    },
+    {
+     "line": 235,
+     "indent": 2,
+     "case": null,
+     "move": "rw [succ_mul]"
+    },
+    {
+     "line": 236,
+     "indent": 2,
+     "case": null,
+     "move": "rw [add_succ]"
+    },
+    {
+     "line": 237,
+     "indent": 2,
+     "case": null,
+     "move": "rw [add_succ]"
+    },
+    {
+     "line": 238,
+     "indent": 2,
+     "case": null,
+     "move": "rw [add_assoc]"
+    }
+   ],
+   "uses_source": [
+    "mul_succ",
+    "succ_mul",
+    "add_succ",
+    "add_assoc"
+   ],
+   "goals_before": [
+    "n : N\n⊢ n.succ * n.succ = n * n + (n + n).succ",
+    "n : N\n⊢ n.succ * n + n.succ = n * n + (n + n).succ",
+    "n : N\n⊢ n * n + n + n.succ = n * n + (n + n).succ",
+    "n : N\n⊢ (n * n + n + n).succ = n * n + (n + n).succ",
+    "n : N\n⊢ (n * n + n + n).succ = (n * n + (n + n)).succ"
+   ],
+   "kernel_term": "theorem Ladder.square_succ : ∀ (n : N), n.succ * n.succ = n * n + (n + n).succ :=\nfun n =>\n  Eq.mpr (id (congrArg (fun _a => _a = n * n + (n + n).succ) (mul_succ n.succ n)))\n    (Eq.mpr (id (congrArg (fun _a => _a + n.succ = n * n + (n + n).succ) (succ_mul n n)))\n      (Eq.mpr (id (congrArg (fun _a => _a = n * n + (n + n).succ) (add_succ (n * n + n) n)))\n        (Eq.mpr (id (congrArg (fun _a => (n * n + n + n).succ = _a) (add_succ (n * n) (n + n))))\n          (Eq.mpr (id (congrArg (fun _a => _a.succ = (n * n + (n + n)).succ) (add_assoc (n * n) n n)))\n            (Eq.refl (n * n + (n + n)).succ)))))",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Eq.mpr",
+    "Eq",
+    "HMul.hMul",
+    "instHMul",
+    "Ladder.instMulN",
+    "Ladder.N.succ",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "id",
+    "congrArg",
+    "Ladder.mul_succ",
+    "Ladder.succ_mul",
+    "Ladder.add_succ",
+    "Ladder.add_assoc",
+    "Eq.refl"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "oddSum_eq_square",
+   "full_name": "Ladder.oddSum_eq_square",
+   "rung": "Rung 4",
+   "doc": "Tower one: 1 + 3 + 5 + ... (n odd numbers) = n x n.",
+   "line": 241,
+   "source": "theorem oddSum_eq_square (n : N) : oddSum n = n * n := by\n  induction n with\n  | zero =>\n    rfl\n  | succ k ih =>\n    rw [oddSum_succ]\n    rw [ih]\n    rw [square_succ]",
+   "statement_src": "(n : N) : oddSum n = n * n",
+   "moves": [
+    {
+     "line": 242,
+     "indent": 2,
+     "case": null,
+     "move": "induction n with"
+    },
+    {
+     "line": 244,
+     "indent": 4,
+     "case": "zero",
+     "move": "rfl"
+    },
+    {
+     "line": 246,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [oddSum_succ]"
+    },
+    {
+     "line": 247,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [ih]"
+    },
+    {
+     "line": 248,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [square_succ]"
+    }
+   ],
+   "uses_source": [
+    "oddSum_succ",
+    "square_succ"
+   ],
+   "goals_before": [
+    "n : N\n⊢ oddSum n = n * n",
+    "case zero\n⊢ oddSum zero = zero * zero",
+    "case succ\nk : N\nih : oddSum k = k * k\n⊢ oddSum k.succ = k.succ * k.succ",
+    "case succ\nk : N\nih : oddSum k = k * k\n⊢ oddSum k + (k + k).succ = k.succ * k.succ",
+    "case succ\nk : N\nih : oddSum k = k * k\n⊢ k * k + (k + k).succ = k.succ * k.succ"
+   ],
+   "kernel_term": "theorem Ladder.oddSum_eq_square : ∀ (n : N), oddSum n = n * n :=\nfun n =>\n  rec (Eq.refl (oddSum zero))\n    (fun k ih =>\n      Eq.mpr (id (congrArg (fun _a => _a = k.succ * k.succ) (oddSum_succ k)))\n        (Eq.mpr (id (congrArg (fun _a => _a + (k + k).succ = k.succ * k.succ) ih))\n          (Eq.mpr (id (congrArg (fun _a => k * k + (k + k).succ = _a) (square_succ k)))\n            (Eq.refl (k * k + (k + k).succ)))))\n    n",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Eq",
+    "Ladder.oddSum",
+    "HMul.hMul",
+    "instHMul",
+    "Ladder.instMulN",
+    "Eq.refl",
+    "Ladder.N.zero",
+    "Eq.mpr",
+    "Ladder.N.succ",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "id",
+    "congrArg",
+    "Ladder.oddSum_succ",
+    "Ladder.square_succ"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "gauss",
+   "full_name": "Ladder.gauss",
+   "rung": "Rung 4",
+   "doc": "Tower two (Gauss): twice 0 + 1 + ... + n is n x (n + 1).",
+   "line": 251,
+   "source": "theorem gauss (n : N) : triSum n + triSum n = n * succ n := by\n  induction n with\n  | zero =>\n    rfl\n  | succ k ih =>\n    rw [triSum_succ]\n    rw [add_assoc]\n    rw [add_left_comm (succ k) (triSum k) (succ k)]\n    rw [← add_assoc]\n    rw [ih]\n    rw [mul_succ (succ k)]\n    rw [succ_mul]\n    rw [add_assoc]",
+   "statement_src": "(n : N) : triSum n + triSum n = n * succ n",
+   "moves": [
+    {
+     "line": 252,
+     "indent": 2,
+     "case": null,
+     "move": "induction n with"
+    },
+    {
+     "line": 254,
+     "indent": 4,
+     "case": "zero",
+     "move": "rfl"
+    },
+    {
+     "line": 256,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [triSum_succ]"
+    },
+    {
+     "line": 257,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_assoc]"
+    },
+    {
+     "line": 258,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_left_comm (succ k) (triSum k) (succ k)]"
+    },
+    {
+     "line": 259,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [← add_assoc]"
+    },
+    {
+     "line": 260,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [ih]"
+    },
+    {
+     "line": 261,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [mul_succ (succ k)]"
+    },
+    {
+     "line": 262,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [succ_mul]"
+    },
+    {
+     "line": 263,
+     "indent": 4,
+     "case": "succ",
+     "move": "rw [add_assoc]"
+    }
+   ],
+   "uses_source": [
+    "triSum_succ",
+    "add_assoc",
+    "triSum",
+    "add_left_comm",
+    "mul_succ",
+    "succ_mul"
+   ],
+   "goals_before": [
+    "n : N\n⊢ triSum n + triSum n = n * n.succ",
+    "case zero\n⊢ triSum zero + triSum zero = zero * zero.succ",
+    "case succ\nk : N\nih : triSum k + triSum k = k * k.succ\n⊢ triSum k.succ + triSum k.succ = k.succ * k.succ.succ",
+    "case succ\nk : N\nih : triSum k + triSum k = k * k.succ\n⊢ triSum k + k.succ + (triSum k + k.succ) = k.succ * k.succ.succ",
+    "case succ\nk : N\nih : triSum k + triSum k = k * k.succ\n⊢ triSum k + (k.succ + (triSum k + k.succ)) = k.succ * k.succ.succ",
+    "case succ\nk : N\nih : triSum k + triSum k = k * k.succ\n⊢ triSum k + (triSum k + (k.succ + k.succ)) = k.succ * k.succ.succ",
+    "case succ\nk : N\nih : triSum k + triSum k = k * k.succ\n⊢ triSum k + triSum k + (k.succ + k.succ) = k.succ * k.succ.succ",
+    "case succ\nk : N\nih : triSum k + triSum k = k * k.succ\n⊢ k * k.succ + (k.succ + k.succ) = k.succ * k.succ.succ",
+    "case succ\nk : N\nih : triSum k + triSum k = k * k.succ\n⊢ k * k.succ + (k.succ + k.succ) = k.succ * k.succ + k.succ",
+    "case succ\nk : N\nih : triSum k + triSum k = k * k.succ\n⊢ k * k.succ + (k.succ + k.succ) = k * k.succ + k.succ + k.succ"
+   ],
+   "kernel_term": "theorem Ladder.gauss : ∀ (n : N), triSum n + triSum n = n * n.succ :=\nfun n =>\n  rec (Eq.refl (triSum zero + triSum zero))\n    (fun k ih =>\n      Eq.mpr (id (congrArg (fun _a => _a + _a = k.succ * k.succ.succ) (triSum_succ k)))\n        (Eq.mpr (id (congrArg (fun _a => _a = k.succ * k.succ.succ) (add_assoc (triSum k) k.succ (triSum k + k.succ))))\n          (Eq.mpr\n            (id (congrArg (fun _a => triSum k + _a = k.succ * k.succ.succ) (add_left_comm k.succ (triSum k) k.succ)))\n            (Eq.mpr\n              (id\n                (congrArg (fun _a => _a = k.succ * k.succ.succ)\n                  (Eq.symm (add_assoc (triSum k) (triSum k) (k.succ + k.succ)))))\n              (Eq.mpr (id (congrArg (fun _a => _a + (k.succ + k.succ) = k.succ * k.succ.succ) ih))\n                (Eq.mpr (id (congrArg (fun _a => k * k.succ + (k.succ + k.succ) = _a) (mul_succ k.succ k.succ)))\n                  (Eq.mpr (id (congrArg (fun _a => k * k.succ + (k.succ + k.succ) = _a + k.succ) (succ_mul k k.succ)))\n                    (Eq.mpr\n                      (id\n                        (congrArg (fun _a => k * k.succ + (k.succ + k.succ) = _a)\n                          (add_assoc (k * k.succ) k.succ k.succ)))\n                      (Eq.refl (k * k.succ + (k.succ + k.succ)))))))))))\n    n",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Ladder.N.rec",
+    "Eq",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "Ladder.triSum",
+    "HMul.hMul",
+    "instHMul",
+    "Ladder.instMulN",
+    "Ladder.N.succ",
+    "Eq.refl",
+    "Ladder.N.zero",
+    "Eq.mpr",
+    "id",
+    "congrArg",
+    "Ladder.triSum_succ",
+    "Ladder.add_assoc",
+    "Ladder.add_left_comm",
+    "Eq.symm",
+    "Ladder.mul_succ",
+    "Ladder.succ_mul"
+   ]
+  },
+  {
+   "kind": "theorem",
+   "name": "odd_meets_gauss",
+   "full_name": "Ladder.odd_meets_gauss",
+   "rung": "Rung 4",
+   "doc": "The top: the towers meet. The odd numbers plus n equal twice 0 + 1 + ... + n.",
+   "line": 266,
+   "source": "theorem odd_meets_gauss (n : N) : oddSum n + n = triSum n + triSum n := by\n  rw [oddSum_eq_square]\n  rw [gauss]\n  rw [mul_succ]",
+   "statement_src": "(n : N) : oddSum n + n = triSum n + triSum n",
+   "moves": [
+    {
+     "line": 267,
+     "indent": 2,
+     "case": null,
+     "move": "rw [oddSum_eq_square]"
+    },
+    {
+     "line": 268,
+     "indent": 2,
+     "case": null,
+     "move": "rw [gauss]"
+    },
+    {
+     "line": 269,
+     "indent": 2,
+     "case": null,
+     "move": "rw [mul_succ]"
+    }
+   ],
+   "uses_source": [
+    "oddSum_eq_square",
+    "gauss",
+    "mul_succ"
+   ],
+   "goals_before": [
+    "n : N\n⊢ oddSum n + n = triSum n + triSum n",
+    "n : N\n⊢ n * n + n = triSum n + triSum n",
+    "n : N\n⊢ n * n + n = n * n.succ"
+   ],
+   "kernel_term": "theorem Ladder.odd_meets_gauss : ∀ (n : N), oddSum n + n = triSum n + triSum n :=\nfun n =>\n  Eq.mpr (id (congrArg (fun _a => _a + n = triSum n + triSum n) (oddSum_eq_square n)))\n    (Eq.mpr (id (congrArg (fun _a => n * n + n = _a) (gauss n)))\n      (Eq.mpr (id (congrArg (fun _a => n * n + n = _a) (mul_succ n n))) (Eq.refl (n * n + n))))",
+   "axioms": [],
+   "uses_kernel": [
+    "Ladder.N",
+    "Eq.mpr",
+    "Eq",
+    "HAdd.hAdd",
+    "instHAdd",
+    "Ladder.instAddN",
+    "Ladder.oddSum",
+    "Ladder.triSum",
+    "HMul.hMul",
+    "instHMul",
+    "Ladder.instMulN",
+    "id",
+    "congrArg",
+    "Ladder.oddSum_eq_square",
+    "Ladder.N.succ",
+    "Ladder.gauss",
+    "Ladder.mul_succ",
+    "Eq.refl"
+   ]
+  }
+ ]
+}

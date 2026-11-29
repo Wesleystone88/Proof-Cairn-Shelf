@@ -1,0 +1,30 @@
+Lean ladder export and index (2026-11-29)
+
+Export
+  file          ladder.ndjson
+  SHA-256       4a673ad4225d185260e840997174039f95cc4d04f90d8b8ade7c49e16a368a38
+  size          347855257 bytes, 6492960 lines
+  format        3.1.0 (exporter lean4export 3.1.0)
+  contents      module Ladder with everything it imports from Lean's core
+                (58031 declaration lines, 59490 constants)
+
+Index (pcs-index/1)
+  folder        ladder-index
+  fingerprint   ad5b05a059cb18b1f34386a995227ea7e9d45d7cb5ca9550512fc52a994d780d
+  exceptions    0 lines
+  verify        every file matches MANIFEST.json
+  rebuild       byte for byte identical to ladder.ndjson (same SHA-256, and cmp)
+
+Made with
+  Lean          4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+  Ladder.lean   SHA-256 201b2f562d9fd32f57a6e801ac3e7f088b64f877d3eba0a2a54d3f338066b2e8
+                (the same file ladder-data.json was captured from)
+  Ladder.olean  SHA-256 3aedacb489918d16a4ec4223ea2f5d4a3a5f2feba561e57924f94315a30eabe4
+  lean4export   tag v4.33.0 (commit 15f6055e299ad5b89345e533cc2192f4cc00f659),
+                built with Lean 4.33.1 in D:\tools\lean4export; no new toolchain
+  index_build   proof-cairn-shelf tools/index_build.py on main (82e74e2)
+
+Commands (from lean-ladder, with ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1)
+  lean -o Ladder.olean Ladder.lean
+  LEAN_PATH=<this folder> lean4export Ladder > ladder.ndjson
+  python -I ..\proof-cairn-shelf\tools\index_build.py --export ladder.ndjson --out ladder-index
