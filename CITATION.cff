@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use Proof-Cairn-Shelf, please cite it as below."
+type: software
+title: "Proof-Cairn-Shelf"
+abstract: "A shared, checkable workshop for huge formal proofs: fingerprinted indexes of Lean exports, answers sealed and checked blind, and named credit for every checked stone."
+authors:
+  - given-names: "Timothy Wesley Stone"
+    family-names: "Underwood"
+    alias: "Wesleystone88"
+repository-code: "https://github.com/Wesleystone88/Proof-Cairn-Shelf"
+url: "https://wesleystone88.github.io/Proof-Cairn-Shelf/"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - formal proof
+  - reproducibility

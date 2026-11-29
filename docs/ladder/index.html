@@ -308,7 +308,7 @@ $("rungs").onclick = e => {
   if (i >= 0) { cur = i; step = 0; stop(); render(); }
 };
 $("cone").onclick = () => { coneOnly = !coneOnly; $("cone").setAttribute("aria-pressed", String(coneOnly));
-  $("conenote").textContent = coneOnly ? `The top fact reaches ${[...TOPCONE].filter(n => byName[n].kind === "theorem").length - 1} of the other ${thms.length - 1} facts. The faded ones could be cut, which is what our reductor does on giant proofs.` : "Each line runs from a fact to a fact it uses. Click any fact to watch it."; render(); };
+  $("conenote").textContent = coneOnly ? `The top fact reaches ${[...TOPCONE].filter(n => byName[n].kind === "theorem").length - 1} of the other ${thms.length - 1} facts. The faded ones could be cut, which is what we plan for our reductor to do on giant proofs.` : "Each line runs from a fact to a fact it uses. Click any fact to watch it."; render(); };
 document.addEventListener("keydown", e => { if (e.target.closest("input,textarea")) return; if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
 render();
 }

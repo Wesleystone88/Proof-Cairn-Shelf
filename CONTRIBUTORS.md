@@ -6,7 +6,7 @@ Everyone who has laid a checked stone. [STONES.md](STONES.md) says how to lay on
 
 | Who | Stones | Roles |
 |---|---|---|
-| [@Wesleystone88](https://github.com/Wesleystone88) | Every stage so far | Founder, builder, writer |
+| Timothy Wesley Stone Underwood ([@Wesleystone88](https://github.com/Wesleystone88)) | Every stage so far | Founder, builder, writer |
 
 ## Checkers (stone 1)
 

@@ -14,7 +14,7 @@ Start at the bottom. The first stone takes about 15 minutes, most of it installi
 
 | Stone | What you do | Time | What you get | Open now? |
 |---|---|---|---|---|
-| 0. Watch | Watch the ladder video, star the repo, share it | 1 minute | Counted in the stars, no list | Yes |
+| 0. Watch | Watch the [ladder video](https://wesleystone88.github.io/Proof-Cairn-Shelf/ladder/odd-ladder.mp4), step through [the ladder](https://wesleystone88.github.io/Proof-Cairn-Shelf/ladder/), star the repo, share it | 1 minute | Counted in the stars, no list | Yes |
 | 1. Match a fingerprint | Rebuild the Odd Ladder and post its fingerprint ([below](#your-first-stone-match-the-ladders-fingerprint)) | 15 minutes | Your name on the Checkers list | Yes |
 | 2. Answer blind | Answer a blind-round question with your own tool, sealed before you see ours ([OUTSIDER.md](OUTSIDER.md)) | An afternoon | Your name on the receipt, which moves the answer up to Replicated | Yes |
 | 3. Pin a claim | Find where a claim about a big proof lives (file, line, declaration) and run the path check on it | 1 to 2 hours | Your name on that pin | Not yet: the claims board is being built |
