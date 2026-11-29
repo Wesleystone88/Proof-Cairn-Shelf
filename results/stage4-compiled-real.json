@@ -1,0 +1,87 @@
+{
+ "machine": "timmy-pc-windows",
+ "started_utc": "2026-11-29 15:51 UTC",
+ "python": "3.10.6",
+ "spec": {
+  "path": "questions/stage4-compiled-real.json",
+  "sha256": "88e83c5725d2b1d9b3d2429afa4beab11107beed2ad93fbbe6687f424f910625"
+ },
+ "exe_sha256": "8a207558d0cd87e8a158b14c0a1c23d08d9f5a69da8c2d1f49772e0ebba976a2",
+ "index_folder": "D:/rh-index-pcs1-compiled",
+ "steps": [
+  {
+   "step": "preflight",
+   "expected": "pinned files and stored export as pre-registered; 20 GB free for the index, 25 GB on C:; the index folder does not exist",
+   "actual": {
+    "pinned files match": {
+     "spec": true,
+     "errata": true,
+     "builder": true,
+     "feeder": true
+    },
+    "stored export": true,
+    "index drive free GB": 232.8,
+    "C: free GB": 65.6,
+    "index folder exists": false
+   },
+   "result": "MATCH",
+   "seconds": null
+  },
+  {
+   "step": "build",
+   "expected": "0 refused lines: both programs exit 0 and MANIFEST.json is written",
+   "actual": {
+    "builder exit": 0,
+    "feeder exit": 0,
+    "printed": "5a4ed377f562862271d3628ad5d7ac5f7b1e7c9e2d22821e25efca322f59fc54",
+    "stderr": ""
+   },
+   "result": "MATCH",
+   "seconds": 1427.3
+  },
+  {
+   "step": "verify",
+   "expected": "every file matches the new MANIFEST.json when re-read from disk",
+   "actual": {
+    "files checked": 21,
+    "wrong": [],
+    "unlisted": []
+   },
+   "result": "MATCH",
+   "seconds": 35.1
+  },
+  {
+   "step": "fingerprint",
+   "expected": "5a4ed377f562862271d3628ad5d7ac5f7b1e7c9e2d22821e25efca322f59fc54",
+   "actual": "5a4ed377f562862271d3628ad5d7ac5f7b1e7c9e2d22821e25efca322f59fc54",
+   "result": "MATCH",
+   "seconds": null
+  },
+  {
+   "step": "counts and source",
+   "expected": "recorded",
+   "actual": {
+    "counts": {
+     "blob": 27330,
+     "const": 1484733,
+     "decl": 1468418,
+     "exc": 0,
+     "expr": 1065214335,
+     "let": 2259622,
+     "level": 21605,
+     "name": 14065151,
+     "rule": 8345,
+     "us": 2260584
+    },
+    "lines": 1080769508,
+    "bytes": 61570595788,
+    "sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e"
+   },
+   "result": "INFO",
+   "seconds": null
+  }
+ ],
+ "fingerprint": "5a4ed377f562862271d3628ad5d7ac5f7b1e7c9e2d22821e25efca322f59fc54",
+ "result": "every expectation held",
+ "finished_utc": "2026-11-29 16:15 UTC"
+}
