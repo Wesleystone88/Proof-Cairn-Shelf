@@ -1,0 +1,93 @@
+{
+ "title": "Path finder: what Ladder.odd_meets_gauss needs from the other Ladder theorems",
+ "written": "2026-11-29, before any finder code; not to be edited after it",
+ "source": {
+  "file": "lean-ladder/ladder-data.json (outside this repository)",
+  "sha256": "f0ef4d1578c63d8d5cdeaf1dc027859195a07dd11738340fc392a5317ac88e1e",
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "ladder_lean_sha256": "201b2f562d9fd32f57a6e801ac3e7f088b64f877d3eba0a2a54d3f338066b2e8"
+ },
+ "derivation": {
+  "lists": "each item's uses_kernel: the constants Lean reports in that declaration's value (for a theorem, its proof term; statements are not included)",
+  "aliases": {
+   "Ladder.instAddN": "Ladder.add",
+   "Ladder.instMulN": "Ladder.mul"
+  },
+  "walk": "breadth-first from the top over those lists; hops = the fewest uses-steps from a theorem to the top (a direct use is 1)"
+ },
+ "top": "Ladder.odd_meets_gauss",
+ "ladder_theorems": [
+  "Ladder.add_assoc",
+  "Ladder.add_comm",
+  "Ladder.add_left_comm",
+  "Ladder.add_mul",
+  "Ladder.add_right_comm",
+  "Ladder.add_succ",
+  "Ladder.add_zero",
+  "Ladder.gauss",
+  "Ladder.mul_add",
+  "Ladder.mul_assoc",
+  "Ladder.mul_comm",
+  "Ladder.mul_one",
+  "Ladder.mul_succ",
+  "Ladder.mul_zero",
+  "Ladder.oddSum_eq_square",
+  "Ladder.oddSum_succ",
+  "Ladder.oddSum_zero",
+  "Ladder.odd_meets_gauss",
+  "Ladder.one_mul",
+  "Ladder.square_succ",
+  "Ladder.succ_add",
+  "Ladder.succ_eq_add_one",
+  "Ladder.succ_mul",
+  "Ladder.triSum_succ",
+  "Ladder.triSum_zero",
+  "Ladder.zero_add",
+  "Ladder.zero_mul"
+ ],
+ "needed": {
+  "Ladder.add_assoc": 2,
+  "Ladder.add_comm": 3,
+  "Ladder.add_left_comm": 2,
+  "Ladder.add_right_comm": 3,
+  "Ladder.add_succ": 3,
+  "Ladder.add_zero": 4,
+  "Ladder.gauss": 1,
+  "Ladder.mul_succ": 1,
+  "Ladder.oddSum_eq_square": 1,
+  "Ladder.oddSum_succ": 2,
+  "Ladder.square_succ": 2,
+  "Ladder.succ_add": 4,
+  "Ladder.succ_mul": 2,
+  "Ladder.triSum_succ": 2,
+  "Ladder.zero_add": 4
+ },
+ "not_needed": [
+  "Ladder.add_mul",
+  "Ladder.mul_add",
+  "Ladder.mul_assoc",
+  "Ladder.mul_comm",
+  "Ladder.mul_one",
+  "Ladder.mul_zero",
+  "Ladder.oddSum_zero",
+  "Ladder.one_mul",
+  "Ladder.succ_eq_add_one",
+  "Ladder.triSum_zero",
+  "Ladder.zero_mul"
+ ],
+ "expect": {
+  "other_theorems": 26,
+  "needed_count": 15,
+  "not_needed_count": 11,
+  "max_hops": 4,
+  "examples": {
+   "Ladder.add_right_comm": 3,
+   "Ladder.add_zero": 4
+  }
+ },
+ "finder_checks": [
+  "restricted to Ladder theorems, the finder's needed set equals `needed` and the rest equals `not_needed`",
+  "each needed theorem's route has exactly as many hops as listed",
+  "every hop of every route (user -> used) appears in the user's uses_kernel list, with the aliases above"
+ ]
+}
