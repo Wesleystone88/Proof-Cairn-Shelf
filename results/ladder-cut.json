@@ -1,0 +1,457 @@
+{
+ "nanoda": {
+  "baseline": {
+   "exit_code": 101,
+   "export": "D:/ladder-export/ladder.ndjson",
+   "export_bytes": 347855257,
+   "output": "thread 'thread_3' (23332) panicked at src\\tc.rs:230:13:\ndeclaration not found in infer_const, Lean.trustCompiler\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'thread_2' (24388) panicked at src\\tc.rs:230:13:\ndeclaration not found in infer_const, Lean.trustCompiler\n\nthread 'main' (20208) panicked at src\\tc.rs:173:26:\nA thread in `check_all_declars` panicked while being joined: Any { .. }",
+   "peak_working_set": 397762560,
+   "seconds": 20.0,
+   "strict": false
+  },
+  "controls": [
+   {
+    "also_permitted": [],
+    "exit_code": 1,
+    "export": "D:/ladder-export/ladder.ndjson",
+    "export_bytes": 347855257,
+    "label": "whole export, strict, three axioms",
+    "output": "Error: export file declares unpermitted axiom \"Lean.trustCompiler\"\n\nrun with `-h` or `--help` for help",
+    "peak_working_set": 196984832,
+    "seconds": 2.0,
+    "strict": true
+   },
+   {
+    "also_permitted": [],
+    "exit_code": 101,
+    "export": "D:/ladder-export/nanoda/mutated-cut.ndjson",
+    "export_bytes": 990762,
+    "label": "cut with one proof swapped for another",
+    "output": "thread 'thread_1' (6568) panicked at src\\tc.rs:554:13:\nassertion failed: self.ctx.all_uparams_defined(l, declar_info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (2284) panicked at src\\tc.rs:173:26:\nA thread in `check_all_declars` panicked while being joined: Any { .. }",
+    "peak_working_set": 7888896,
+    "seconds": 0.0,
+    "strict": true
+   },
+   {
+    "also_permitted": [],
+    "exit_code": 101,
+    "export": "Lean Kernel Arena tests: bad/tutorial/002_badDef.ndjson",
+    "export_bytes": 365,
+    "label": "arena bad 002_badDef",
+    "output": "thread 'thread_0' (15840) panicked at src\\tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (13740) panicked at src\\tc.rs:173:26:\nA thread in `check_all_declars` panicked while being joined: Any { .. }",
+    "peak_working_set": 5726208,
+    "seconds": 0.0,
+    "strict": false
+   },
+   {
+    "also_permitted": [],
+    "exit_code": 101,
+    "export": "Lean Kernel Arena tests: bad/tutorial/009_forallSortBad.ndjson",
+    "export_bytes": 1273,
+    "label": "arena bad 009_forallSortBad",
+    "output": "thread 'thread_1' (20152) panicked at src\\tc.rs:304:18:\ninfer_sort_of could not infer a sort\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (15640) panicked at src\\tc.rs:173:26:\nA thread in `check_all_declars` panicked while being joined: Any { .. }",
+    "peak_working_set": 5795840,
+    "seconds": 0.0,
+    "strict": false
+   },
+   {
+    "also_permitted": [],
+    "exit_code": 101,
+    "export": "Lean Kernel Arena tests: bad/tutorial/012_nonPropThm.ndjson",
+    "export_bytes": 424,
+    "label": "arena bad 012_nonPropThm",
+    "output": "thread 'thread_0' (10008) panicked at src\\tc.rs:90:45:\ncalled `Result::unwrap()` on an `Err` value: \"Theorem type for nonPropThm must be `Prop` (sort 0); found type 1\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (23956) panicked at src\\tc.rs:173:26:\nA thread in `check_all_declars` panicked while being joined: Any { .. }",
+    "peak_working_set": 5750784,
+    "seconds": 0.0,
+    "strict": false
+   },
+   {
+    "also_permitted": [],
+    "exit_code": 101,
+    "export": "Lean Kernel Arena tests: bad/tutorial/019_tut06_bad01.ndjson",
+    "export_bytes": 427,
+    "label": "arena bad 019_tut06_bad01",
+    "output": "thread 'thread_0' (20524) panicked at src\\tc.rs:201:9:\nassertion failed: self.ctx.no_dupes_all_params(info.uparams)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (23244) panicked at src\\tc.rs:173:26:\nA thread in `check_all_declars` panicked while being joined: Any { .. }",
+    "peak_working_set": 5713920,
+    "seconds": 0.0,
+    "strict": false
+   },
+   {
+    "also_permitted": [],
+    "exit_code": 101,
+    "export": "D:/ladder-export/nanoda/mutated-cut-2.ndjson",
+    "export_bytes": 990762,
+    "label": "cut where String.mk._proof_1 is given the proof of Char.ofNat._proof_2",
+    "output": "thread 'thread_1' (25488) panicked at src\\tc.rs:955:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (24464) panicked at src\\tc.rs:173:26:\nA thread in `check_all_declars` panicked while being joined: Any { .. }",
+    "peak_working_set": 7852032,
+    "seconds": 0.0,
+    "strict": true
+   }
+  ],
+  "diagnostic_with_trustCompiler": {
+   "also_permitted": [
+    "Lean.trustCompiler"
+   ],
+   "exit_code": 0,
+   "export": "D:/ladder-export/ladder.ndjson",
+   "export_bytes": 347855257,
+   "output": "Checked 59487 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+   "peak_working_set": 396001280,
+   "seconds": 18.1,
+   "strict": false
+  },
+  "from": "Lean toolchain leanprover/lean4:v4.36.0 (bin/nanoda_bin.exe)",
+  "program": "nanoda_bin 0.4.17",
+  "sha256": "a76bed8bc1091842ea7f85996464687ca3945edc6f8194237bf6963503d2d31b"
+ },
+ "source": {
+  "bytes": 347855257,
+  "declarations": 58031,
+  "expressions": 6138971,
+  "fingerprint": "ad5b05a059cb18b1f34386a995227ea7e9d45d7cb5ca9550512fc52a994d780d"
+ },
+ "tops": [
+  {
+   "a_both_build": true,
+   "a_same_files": true,
+   "axioms": [
+    "propext"
+   ],
+   "b_accepted": true,
+   "b_nanoda": {
+    "also_permitted": [],
+    "exit_code": 0,
+    "export": "D:/ladder-export/cuts/1-Ladder.odd_meets_gauss/cut.ndjson",
+    "export_bytes": 1037996,
+    "label": "cut of Ladder.odd_meets_gauss",
+    "output": "Checked 600 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+    "peak_working_set": 8024064,
+    "seconds": 0.0,
+    "strict": true
+   },
+   "c_compared": 477,
+   "c_differing": [],
+   "c_same_meaning": true,
+   "closure": {
+    "builtins_present": [
+     "Nat",
+     "Nat.add",
+     "Nat.sub",
+     "Nat.mul",
+     "Nat.pow",
+     "Nat.gcd",
+     "Nat.div",
+     "Nat.mod",
+     "Nat.beq",
+     "Nat.ble",
+     "Nat.land",
+     "Nat.lor",
+     "Nat.xor",
+     "Nat.shiftLeft",
+     "Nat.shiftRight",
+     "String",
+     "String.mk",
+     "String.ofList",
+     "Char",
+     "Char.ofNat",
+     "List",
+     "eagerReduce",
+     "optParam",
+     "autoParam",
+     "semiOutParam",
+     "outParam"
+    ],
+    "declarations_kept": 477,
+    "declarations_total": 58031,
+    "expressions_kept": 15667,
+    "expressions_total": 6138971,
+    "index_fingerprint": "ad5b05a059cb18b1f34386a995227ea7e9d45d7cb5ca9550512fc52a994d780d",
+    "quot_package": false,
+    "tops": [
+     "Ladder.odd_meets_gauss"
+    ]
+   },
+   "compiled": [
+    "built",
+    "f1791c23e3b202f3b37d7cd9f9c15c23e885f7dee6d1dd668824d57922de56bd"
+   ],
+   "cut": {
+    "bytes": 1037996,
+    "dropped": {
+     "declarations": 57554,
+     "expressions": 6123304,
+     "levels": 552,
+     "names": 292479
+    },
+    "file": "D:/ladder-export/cuts\\1-Ladder.odd_meets_gauss\\cut.ndjson",
+    "lines": 19071,
+    "lines_by_kind": {
+     "declaration": 477,
+     "expression": 15667,
+     "level": 25,
+     "meta": 1,
+     "name": 2901
+    },
+    "seconds": 2.7,
+    "sha256": "1be496a5934e9b2c7c2325f77e6800fe608a4fa16ae55b0e81810e5f587392c9",
+    "source": {
+     "bytes": 347855257,
+     "index_fingerprint": "ad5b05a059cb18b1f34386a995227ea7e9d45d7cb5ca9550512fc52a994d780d",
+     "lines": 6492960,
+     "sha256": "4a673ad4225d185260e840997174039f95cc4d04f90d8b8ade7c49e16a368a38"
+    }
+   },
+   "d_same_bytes": true,
+   "d_sha256_again": "1be496a5934e9b2c7c2325f77e6800fe608a4fa16ae55b0e81810e5f587392c9",
+   "kept_declarations": 477,
+   "python": [
+    "built",
+    "f1791c23e3b202f3b37d7cd9f9c15c23e885f7dee6d1dd668824d57922de56bd"
+   ],
+   "route": {
+    "hops_unfolded": 4,
+    "piece": "Ladder.add_zero",
+    "route": [
+     "Ladder.add_zero",
+     "Ladder.add_comm",
+     "Ladder.add_left_comm",
+     "Ladder.gauss",
+     "Ladder.odd_meets_gauss"
+    ],
+    "via": [
+     "via proof",
+     "via proof",
+     "via proof",
+     "via proof"
+    ]
+   },
+   "top": "Ladder.odd_meets_gauss"
+  },
+  {
+   "a_both_build": true,
+   "a_same_files": true,
+   "axioms": [
+    "propext"
+   ],
+   "b_accepted": true,
+   "b_nanoda": {
+    "also_permitted": [],
+    "exit_code": 0,
+    "export": "D:/ladder-export/cuts/2-Nat.add_comm/cut.ndjson",
+    "export_bytes": 971741,
+    "label": "cut of Nat.add_comm",
+    "output": "Checked 574 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+    "peak_working_set": 7950336,
+    "seconds": 0.1,
+    "strict": true
+   },
+   "c_compared": 454,
+   "c_differing": [],
+   "c_same_meaning": true,
+   "closure": {
+    "builtins_present": [
+     "Nat",
+     "Nat.add",
+     "Nat.sub",
+     "Nat.mul",
+     "Nat.pow",
+     "Nat.gcd",
+     "Nat.div",
+     "Nat.mod",
+     "Nat.beq",
+     "Nat.ble",
+     "Nat.land",
+     "Nat.lor",
+     "Nat.xor",
+     "Nat.shiftLeft",
+     "Nat.shiftRight",
+     "String",
+     "String.mk",
+     "String.ofList",
+     "Char",
+     "Char.ofNat",
+     "List",
+     "eagerReduce",
+     "optParam",
+     "autoParam",
+     "semiOutParam",
+     "outParam"
+    ],
+    "declarations_kept": 454,
+    "declarations_total": 58031,
+    "expressions_kept": 14365,
+    "expressions_total": 6138971,
+    "index_fingerprint": "ad5b05a059cb18b1f34386a995227ea7e9d45d7cb5ca9550512fc52a994d780d",
+    "quot_package": false,
+    "tops": [
+     "Nat.add_comm"
+    ]
+   },
+   "compiled": [
+    "built",
+    "68eddfc931d086851bd41fb0cf1d25f90601138b67580c5a461b57d5b112a5aa"
+   ],
+   "cut": {
+    "bytes": 971741,
+    "dropped": {
+     "declarations": 57577,
+     "expressions": 6124606,
+     "levels": 552,
+     "names": 292516
+    },
+    "file": "D:/ladder-export/cuts\\2-Nat.add_comm\\cut.ndjson",
+    "lines": 17709,
+    "lines_by_kind": {
+     "declaration": 454,
+     "expression": 14365,
+     "level": 25,
+     "meta": 1,
+     "name": 2864
+    },
+    "seconds": 2.7,
+    "sha256": "69136986e041aa50eda406975d59f89afed4c84109d7b6d019d8de251a63918e",
+    "source": {
+     "bytes": 347855257,
+     "index_fingerprint": "ad5b05a059cb18b1f34386a995227ea7e9d45d7cb5ca9550512fc52a994d780d",
+     "lines": 6492960,
+     "sha256": "4a673ad4225d185260e840997174039f95cc4d04f90d8b8ade7c49e16a368a38"
+    }
+   },
+   "d_same_bytes": true,
+   "d_sha256_again": "69136986e041aa50eda406975d59f89afed4c84109d7b6d019d8de251a63918e",
+   "kept_declarations": 454,
+   "python": [
+    "built",
+    "68eddfc931d086851bd41fb0cf1d25f90601138b67580c5a461b57d5b112a5aa"
+   ],
+   "route": {
+    "hops_unfolded": 5,
+    "piece": "Unit.unit",
+    "route": [
+     "Unit.unit",
+     "_private.Init.Data.Nat.Basic.0.Nat.zero_add.match_1_1",
+     "Nat.zero_add",
+     "Nat.add_comm"
+    ],
+    "via": [
+     "via proof",
+     "via proof",
+     "via proof"
+    ]
+   },
+   "top": "Nat.add_comm"
+  },
+  {
+   "a_both_build": true,
+   "a_same_files": true,
+   "axioms": [
+    "propext"
+   ],
+   "b_accepted": true,
+   "b_nanoda": {
+    "also_permitted": [],
+    "exit_code": 0,
+    "export": "D:/ladder-export/cuts/3-List.length_append/cut.ndjson",
+    "export_bytes": 990762,
+    "label": "cut of List.length_append",
+    "output": "Checked 587 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+    "peak_working_set": 7888896,
+    "seconds": 0.0,
+    "strict": true
+   },
+   "c_compared": 463,
+   "c_differing": [],
+   "c_same_meaning": true,
+   "closure": {
+    "builtins_present": [
+     "Nat",
+     "Nat.add",
+     "Nat.sub",
+     "Nat.mul",
+     "Nat.pow",
+     "Nat.gcd",
+     "Nat.div",
+     "Nat.mod",
+     "Nat.beq",
+     "Nat.ble",
+     "Nat.land",
+     "Nat.lor",
+     "Nat.xor",
+     "Nat.shiftLeft",
+     "Nat.shiftRight",
+     "String",
+     "String.mk",
+     "String.ofList",
+     "Char",
+     "Char.ofNat",
+     "List",
+     "eagerReduce",
+     "optParam",
+     "autoParam",
+     "semiOutParam",
+     "outParam"
+    ],
+    "declarations_kept": 463,
+    "declarations_total": 58031,
+    "expressions_kept": 14656,
+    "expressions_total": 6138971,
+    "index_fingerprint": "ad5b05a059cb18b1f34386a995227ea7e9d45d7cb5ca9550512fc52a994d780d",
+    "quot_package": false,
+    "tops": [
+     "List.length_append"
+    ]
+   },
+   "compiled": [
+    "built",
+    "e81cc1bb148b4548d74cd9710784d44788ec807cabe363e8e4668cec6a74be18"
+   ],
+   "cut": {
+    "bytes": 990762,
+    "dropped": {
+     "declarations": 57568,
+     "expressions": 6124315,
+     "levels": 552,
+     "names": 292474
+    },
+    "file": "D:/ladder-export/cuts\\3-List.length_append\\cut.ndjson",
+    "lines": 18051,
+    "lines_by_kind": {
+     "declaration": 463,
+     "expression": 14656,
+     "level": 25,
+     "meta": 1,
+     "name": 2906
+    },
+    "seconds": 2.7,
+    "sha256": "b937f1e6c5fc4254be592029812f8d9511eca02928d567752cadc0f075767291",
+    "source": {
+     "bytes": 347855257,
+     "index_fingerprint": "ad5b05a059cb18b1f34386a995227ea7e9d45d7cb5ca9550512fc52a994d780d",
+     "lines": 6492960,
+     "sha256": "4a673ad4225d185260e840997174039f95cc4d04f90d8b8ade7c49e16a368a38"
+    }
+   },
+   "d_same_bytes": true,
+   "d_sha256_again": "b937f1e6c5fc4254be592029812f8d9511eca02928d567752cadc0f075767291",
+   "kept_declarations": 463,
+   "python": [
+    "built",
+    "e81cc1bb148b4548d74cd9710784d44788ec807cabe363e8e4668cec6a74be18"
+   ],
+   "route": {
+    "hops_unfolded": 4,
+    "piece": "List.append.match_1",
+    "route": [
+     "List.append",
+     "List.instAppend",
+     "List.length_append"
+    ],
+    "via": [
+     "via proof",
+     "via statement"
+    ]
+   },
+   "top": "List.length_append"
+  }
+ ]
+}
