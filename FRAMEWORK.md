@@ -1051,3 +1051,176 @@ still differ, the shelf shows it honestly as DISPUTED.
 Alongside the first blind round. If Jacky is the outsider, his meta-codex output needs
 exactly this: a second adapter, with its definition written down before the reveal. Intake
 gets built for a real use, not as a separate project.
+
+---
+
+## Addendum 6 (2026-11-30, early morning): three gaps after "yes, it checks", written by Claude at Timothy's request
+
+Written by Claude (Anthropic; Claude Opus 5.5). Timothy asked: *"reflect on the build so far
+an think about lean an proof overall an think of 3 really core ideas that the lean community
+needs an then think about how we can fill them gaps"*. The three ideas below are Claude's
+answer. **Status: three ideas, each with a first stone. The plans and expectations in this
+addendum were written before any of those stones was run, and are not to be edited after.**
+Two measurements made earlier the same night already point the same way (see the end).
+
+### Why look past the checkers
+
+Whether a proof is valid is well covered. The Lean Kernel Arena tests 36 checker entries,
+Lean 4.35 ships `lake comparator` and `leanchecker --from-export`, and the RH export has been
+accepted by several independent kernels ([Sutherland](https://math.mit.edu/~drew/grh/)). The
+shelf does not compete there. What is thin is everything that comes **after** the checkers
+say yes.
+
+### Gap 1: a map of a giant proof
+
+**Picture.** The kernel can tell you every street in the city is paved. Nobody has drawn the
+highways.
+
+**Evidence.**
+- Kevin Buzzard on the RH proof: nobody yet knows why the theorem is true
+  ([Al Jazeera](https://www.aljazeera.com/news/2026/11/21/riemann-hypothesis-has-the-worlds-most-famous-maths-problem-been-cracked)).
+- There is no built-in theorem-level dependency command, "as far as I know"
+  ([Zulip, December 2025](https://leanprover-community.github.io/archive/stream/239415-metaprogramming-/-tactics/topic/Theorem-level.20dependency.20graph.html)).
+- 74.2% of the dependency links in Mathlib are made by Lean's elaborator, not written by a
+  person ([mathlib-network](https://arxiv.org/html/2604.24797v2)).
+
+**What the shelf adds: the spine.** Take the graph the path finder walks: one node per
+declaration line (an inductive block is one node), and an edge wherever one node uses
+another. A node *d* **dominates** a node *n* when every route from the top to *n* passes
+through *d*. The nodes *d* dominates are its **region**: everything in the proof that exists
+only to serve *d*. Drawn as a tree (the *dominator tree*, a standard graph method), this is
+the proof's spine: the few lemmas that whole regions of the proof hang from.
+
+**Stone 1a: the ladder's spine.** Compute the spine of `odd_meets_gauss` on the ladder
+index. **Check by brute force.** For every node *d*, delete *d*, redo the walk from the top,
+and collect the nodes that are no longer reached. That set must equal *d*'s region, for every
+node, with no exceptions.
+
+**Stone 1b: the RH spine.** Compute the spine of `riemannHypothesis` on the reference index
+(`5a4ed377…`). Record:
+- the top's immediate children in the spine;
+- the 20 largest regions, with size and share of the 1,468,389 reachable declarations;
+- the spine's depth;
+- the same list again with helper names folded into their parents, as on the
+  `readable-routes` branch.
+
+**Check** the three largest regions by brute-force deletion (one full walk each).
+**Expectations:** no numbers are predicted. The regions of the top's children must not
+overlap. Their sizes, each counting the child itself, must add up to exactly 1,468,389,
+because every reachable declaration hangs under exactly one of them. Every brute-force check
+must match. A mismatch is reported as a bug, not explained away.
+
+**Honest limit.** Domination is about the dependency graph, not about ideas. The largest
+regions may turn out to be infrastructure, such as the complex numbers, rather than the deep
+lemmas. That would be a result too, and the folded list is there to help tell the two apart.
+
+### Gap 2: the fine print
+
+**Picture.** A contract. The kernel checks every signature, but somebody has to read the
+clauses. If a definition means something slightly different from what you think, a perfect
+proof proves the wrong thing.
+
+**Evidence.**
+- Sutherland: the results depend on Mathlib's definitions meaning what they are meant to
+  mean ([Sutherland](https://math.mit.edu/~drew/grh/)).
+- Comparator's own README says definition "holes" need human review
+  ([comparator](https://github.com/leanprover/comparator/blob/master/README.md)).
+- The Deicyde mirror notes that comparator cannot detect a modified Mathlib
+  ([Deicyde](https://github.com/Deicyde/riemann-hypothesis)).
+- AxiomMath's conditional ERH proof rests on whether three of its own definitions match three
+  published papers ([erh-totally-real](https://github.com/AxiomMath/erh-totally-real)).
+
+**What the shelf adds.**
+- **A reading list:** the definitions you must read to trust what a theorem *says*.
+- **A fingerprint of that list,** so anyone can confirm the fine print has not changed.
+- **Clause watching across versions.**
+
+**Already measured (not yet reviewed, same author):** the reading list of `riemannHypothesis`
+holds 2,448 declarations, against 1,468,390 for the whole proof (branch `reading-list`).
+
+**Stone 2a: two fingerprints for a reading list.**
+- A **shelf-local** fingerprint: SHA-256 over the export lines of the listed declarations,
+  in export order, together with every line they point to.
+- A **portable** fingerprint: each declaration written out in a name-resolved form, so file
+  ids are replaced by what they stand for. Each declaration's form is hashed, then the sorted
+  list of those hashes is hashed.
+
+**Check:** renumber the ladder export's ids, without changing its meaning. The portable
+fingerprint of the ladder's reading list must stay identical. The shelf-local one may change.
+
+**Stone 2b: clause watch** (waits for the Mathlib 4.36.0 shelf). The top is Mathlib's own
+`RiemannHypothesis` definition, which exists on both shelves. Compute its reading list on
+both, and compare declaration by declaration using portable fingerprints. Each one comes out
+**same**, **changed**, or **on one side only**. No counts are predicted. A changed entry is
+shown in both forms and never called an error: Mathlib changes how definitions are written,
+and a changed form does not by itself mean a changed meaning.
+
+**Later: stone 2c.** The reading list of each axiom statement in a conditional proof, such
+as AxiomMath's three. It needs that project's export.
+
+**Honest limit.** A reading list says what to read. It does not say whether those
+definitions are right.
+
+### Gap 3: a commons for checking work, with credit
+
+**Picture.** A barn raising. One farmer can't lift the frame, but twenty neighbours can, and
+everybody remembers who came.
+
+**Evidence.**
+- Checking this one proof took 48 hours and 82.6 GiB of memory on Lean's default kernel, 72
+  hours on the paranoid kernel, and 122 hours and 45 minutes in `lake comparator`
+  ([Sutherland](https://math.mit.edu/~drew/grh/)).
+- "Dozens of people" reproduced the export
+  ([Lean FRO and Mathlib Initiative](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)),
+  but their results are scattered across web pages and chat.
+- The nearest thing to credit is the Arena's citable rounds.
+
+As AI writes proofs faster than people can check or explain them, checking and explaining
+become the scarce work. That work has no shared ledger and no credit.
+
+**What the shelf adds.** Everything already built:
+- fingerprints and levels (§8.2);
+- blind replication (OUTSIDER.md);
+- stones and cairns (STONES.md);
+- the catalogue of shelves (STAGE5.md).
+
+Later, it adds splitting big checks into pieces that ordinary machines can carry.
+
+**Stone 3a: cited checks.** Enter the checks Sutherland's page reports as `check` records
+with the method "reported at <URL>, not re-run by the shelf". **Expectation:** they show in
+the catalogue as *cited*. They count as nobody's stone, and they never raise a level on their
+own.
+
+**Stone 3b: the first outside stone.** Two targets are ready for anyone to re-run on their
+own machine:
+- the ladder fingerprint (`de446933…`);
+- the five-theorem count (1,484,729), redone with their own builder or their own walk.
+
+**Later: stone 3c.** Splitting a kernel check into pieces needs a checker that can check one
+slice, given trusted earlier slices. Research that first.
+
+### What already points this way (measured 30 November, by the same author)
+
+- **The five-theorem count held.** The path finder, run from all five headline theorems,
+  reaches 1,484,729 constants. That is the number Rubinstein published for "the declarations
+  the theorems depend on", using different tools. The prediction was written down first, but
+  it was not blind: the 28 unreached lines were already known (`results/stage4-five-roots.md`).
+- **The reading list exists:** 2,448 declarations.
+- **Rehearsal on outside files.** Both builders agree on all 237 Lean Kernel Arena tests.
+  Two tests the Arena calls valid are refused by the pcs-index/1 format (sparse or
+  out-of-order ids). That is a known format limit, to be decided.
+
+### Risks
+
+- These three needs are read from the public record. Lean people have not confirmed them.
+  The only test is whether anyone uses what we build.
+- Every result so far has one author. Outside stones come first.
+- None of this is a verdict on any proof's mathematics, and it never competes with the
+  checkers.
+
+### Order
+
+1. Stones 1a and 2a: small, and both on the ladder.
+2. Stone 1b: one large run on the RH index.
+3. Stone 3a, together with STAGE5.md version 0.
+4. Stone 2b, once the Mathlib shelf exists.
