@@ -1,7 +1,86 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proof-Cairn-Shelf</title>
-<meta http-equiv="refresh" content="0; url=ladder/">
-</head><body>
-<p><a href="ladder/">The Odd Ladder</a> · <a href="https://github.com/Wesleystone88/Proof-Cairn-Shelf">Proof-Cairn-Shelf on GitHub</a></p>
-</body></html>
+<meta name="description" content="A shared, checkable workshop for huge formal proofs. Bring your compute; the shelf holds the pieces; Lean is the judge.">
+<meta property="og:title" content="Proof-Cairn-Shelf">
+<meta property="og:description" content="Nobody carries the mountain. Everyone carries a stone.">
+<meta property="og:image" content="https://wesleystone88.github.io/Proof-Cairn-Shelf/img/hero.jpg">
+<style>
+  :root {
+    --bg: #faf8f4; --ink: #1d1c1a; --quiet: #5d5a54; --line: #e2ddd3; --card: #ffffff; --accent: #8a5a2b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15140f; --ink: #ece8df; --quiet: #a9a397; --line: #34312a; --card: #1d1c17; --accent: #d9a46b; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .motto { font-style: italic; color: var(--accent); font-size: 1.15rem; margin: 0 0 18px; }
+  .lead { margin: 0 0 22px; max-width: 46em; }
+  figure { margin: 0 0 28px; }
+  figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--quiet); font-size: 0.85rem; margin-top: 6px; }
+  .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 0 0 34px; }
+  .ways a {
+    display: block; text-decoration: none; color: inherit; background: var(--card);
+    border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
+  }
+  .ways a:hover, .ways a:focus-visible { border-color: var(--accent); outline: none; }
+  .ways strong { display: block; font-size: 1.05rem; margin-bottom: 4px; color: var(--accent); }
+  .ways span { color: var(--quiet); font-size: 0.95rem; }
+  h2 { font-size: 1.2rem; margin: 0 0 12px; }
+  .numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 0 0 14px; }
+  .numbers div { border-top: 2px solid var(--accent); padding-top: 10px; }
+  .numbers b { display: block; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+  .numbers a { color: var(--quiet); font-size: 0.92rem; }
+  .note { color: var(--quiet); font-size: 0.92rem; margin: 0 0 30px; }
+  footer { border-top: 1px solid var(--line); padding-top: 14px; color: var(--quiet); font-size: 0.88rem; }
+  footer a, .lead a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Proof-Cairn-Shelf</h1>
+  <p class="motto">Nobody carries the mountain. Everyone carries a stone.</p>
+  <p class="lead">Some formal proofs are too big for most people to build. The shelf reads a proof's
+    export file once, answers questions about it in minutes, names every answer by its fingerprint,
+    and gives credit to everyone who checks one. Lean stays the judge.</p>
+
+  <figure>
+    <img src="img/hero.jpg" alt="A cairn of stones marked with maths symbols, with hikers adding stones" width="1280" height="640">
+    <figcaption>Illustration made with AI.</figcaption>
+  </figure>
+
+  <nav class="ways" aria-label="Ways in">
+    <a href="ladder/"><strong>Watch the Odd Ladder</strong><span>Lean checking 27 small facts, one move at a time.</span></a>
+    <a href="https://github.com/Wesleystone88/Proof-Cairn-Shelf/blob/main/STONES.md"><strong>Lay a stone</strong><span>Your first check takes about 15 minutes, and your name goes on it.</span></a>
+    <a href="https://github.com/Wesleystone88/Proof-Cairn-Shelf"><strong>Read the project</strong><span>How it works, what's built, and every result with its evidence.</span></a>
+  </nav>
+
+  <h2>Measured on the Lean proof of the Riemann Hypothesis (61.6 GB export)</h2>
+  <section class="numbers">
+    <div><b>1,484,729</b>constants behind the five headline theorems, the same as the published count.
+      <a href="https://github.com/Wesleystone88/Proof-Cairn-Shelf/blob/main/results/stage4-five-roots.md">Evidence</a></div>
+    <div><b>2,448</b>definitions you'd have to read to trust what the statement says.
+      <a href="https://github.com/Wesleystone88/Proof-Cairn-Shelf/blob/main/results/reading-list-rh.md">Evidence</a></div>
+    <div><b>3 axioms</b>reached: propext, Classical.choice and Quot.sound, and no <code>sorry</code>.
+      <a href="https://github.com/Wesleystone88/Proof-Cairn-Shelf/blob/main/results/stage4-reductor-first.md">Evidence</a></div>
+  </section>
+  <p class="note">The first and third numbers were written down as predictions before they were run. None of this judges whether the mathematics is right;
+    Lean's kernel and the independent checkers do that.</p>
+
+  <footer>
+    Idea by Timothy Wesley Stone Underwood. Built with Claude (Anthropic), as the
+    <a href="https://github.com/Wesleystone88/Proof-Cairn-Shelf/blob/main/CONTRIBUTORS.md">contributors list</a> says.
+    Apache-2.0.
+  </footer>
+</main>
+</body>
+</html>
