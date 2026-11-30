@@ -158,7 +158,45 @@
         field(li,"Referenced name",r.name); if (r.declaration!=null) button(name(r.declaration),()=>choose(r.declaration),li);
       });
     }
+    let lines=[];
+    function drawLines() {
+      const graph=$("graph"); graph.querySelector("svg")?.remove();
+      const NS="http://www.w3.org/2000/svg", svg=document.createElementNS(NS,"svg"), box=graph.getBoundingClientRect();
+      svg.setAttribute("aria-hidden","true"); svg.setAttribute("width",box.width); svg.setAttribute("height",box.height);
+      for (const l of [...lines].sort((a,b)=>a.route-b.route)) {
+        const a=graph.querySelector(l.from)?.getBoundingClientRect(), b=graph.querySelector(l.to)?.getBoundingClientRect();
+        if (!a || !b) continue;
+        const down=b.top>a.top+4;
+        const x1=a.left+a.width/2-box.left, y1=(down?a.bottom:a.top)-box.top;
+        const x2=b.left+b.width/2-box.left, y2=b.top-box.top, bend=down?Math.max(12,(y2-y1)/2):22;
+        const path=document.createElementNS(NS,"path");
+        path.setAttribute("d",`M${x1} ${y1} C${x1} ${y1+(down?bend:-bend)} ${x2} ${y2-bend} ${x2} ${y2}`);
+        path.setAttribute("class",l.route?"line onroute-line":"line");
+        const dot=document.createElementNS(NS,"circle");
+        dot.setAttribute("cx",x2); dot.setAttribute("cy",y2); dot.setAttribute("r",3);
+        dot.setAttribute("class",l.route?"tip onroute-line":"tip");
+        svg.append(path,dot);
+      }
+      graph.prepend(svg);
+    }
+    window.addEventListener("resize",()=>{ if (data) drawLines(); });
+    const keys=["node","group","edge"];
+    function focusMark() {
+      const a=document.activeElement, box=a?.closest("#graph,#connections,#regions,#trail,#actions,#route,#reading");
+      if (!box || a.tagName!=="BUTTON") return null;
+      return {box:box.id, key:keys.find(k=>a.dataset[k]), value:a.dataset[keys.find(k=>a.dataset[k])],
+              region:a.closest("[data-region]")?.dataset.region, text:a.textContent};
+    }
+    function restoreFocus(m) {
+      if (!m) return;
+      const box=$(m.box), all=[...box.querySelectorAll("button")];
+      const hit=(m.key && all.find(b=>b.dataset[m.key]===m.value))
+        || (m.region && box.querySelector(`[data-region="${m.region}"] button`))
+        || all.find(b=>b.textContent===m.text) || (m.box==="actions"||m.box==="route"?all[0]:null);
+      hit?.focus({preventScroll:true});
+    }
     function draw() {
+      const mark=focusMark();
       const active=new Set([...$("regions").querySelectorAll("details[data-region][open]")].map(d=>d.dataset.region));
       const n=nodes.get(selected), route=v.routes[selected], depth=Number($("depth").value);
       const expanded=new Set(branches.map(p=>p.at(-1)));
@@ -174,20 +212,31 @@
       for (const id of expanded) { add(id); for (const e of outgoing.get(id)) add(e.to); }
       if (highlight && route) for (const id of route.nodes) add(id);
       add(selected);
+      for (const gid of collapsed) add(groups.get(gid).head);   // a collapsed region always shows its stone
       if (query) for (const id of visible) if (!name(id).toLowerCase().includes(query)) visible.delete(id);
       const owner=new Map();
       for (const gid of collapsed) for (const id of groups.get(gid).members) owner.set(id,gid);
       const graph=$("graph"); graph.replaceChildren(); const shown=new Set();
-      for (const id of visible) {
+      const layers=new Map();
+      const layerOf=id=>{ const h=v.hops[owner.has(id)?groups.get(owner.get(id)).head:id]; return Number.isInteger(h)?h:Infinity; };
+      const ordered=[...visible].sort((a,b)=>layerOf(a)-layerOf(b)||name(a).localeCompare(name(b)));
+      for (const id of ordered) {
         const gid=owner.get(id);
         if (gid && shown.has(gid)) continue;
         if (gid) shown.add(gid);
+        const depthOf=layerOf(id);
+        if (!layers.has(depthOf)) {
+          const row=el("div"); row.className="layer";
+          row.append(el("small",depthOf===0?"Target":depthOf===Infinity?"Outside the target's reach":depthOf+(depthOf===1?" hop":" hops")+" below the target"));
+          graph.append(row); layers.set(depthOf,row);
+        }
         const b=button(gid?name(groups.get(gid).head)+" · "+groupLabel:name(id),()=>{
           if (!gid) return choose(id);
           const p=[...$("regions").querySelectorAll("[data-region]")].find(d=>d.dataset.region===gid);
           p.open=true; p.querySelector("summary").focus();
-        },graph,"peg");
+        },layers.get(depthOf),"peg");
         if (gid) b.dataset.group=gid; else b.dataset.node=id;
+        b.classList.add(gid?"structural":nodes.get(id).status==null?"unexamined":"checked");
         b.setAttribute("aria-current",String(gid?owner.get(selected)===gid:id===selected));
         if (highlight && route?.nodes.some(k=>gid?owner.get(k)===gid:k===id)) b.classList.add("onroute");
       }
@@ -199,12 +248,21 @@
         edgeRow(cb,e,owner.size?display:null);
       }
       if (!cb.childElementCount) cb.append(el("p","No connections in this view."));
+      lines=[];
+      const stone=id=>owner.has(id)?`[data-group="${owner.get(id)}"]`:`[data-node="${id}"]`;
+      const onRoute=new Set(highlight&&route?route.edges:[]);
+      for (const id of visible) for (const e of outgoing.get(id)) {
+        if (!visible.has(e.to) || (owner.has(id) && owner.get(id)===owner.get(e.to))) continue;
+        lines.push({from:stone(e.from),to:stone(e.to),route:onRoute.has(e.id)});
+      }
+      drawLines();
       regions(active);
       const trail=$("trail"); trail.replaceChildren();
       history.forEach((id,i)=>button(name(id),()=>{history=history.slice(0,i+1);choose(id);},trail));
       $("name").textContent=n.name; $("name").dataset.node=selected; $("statement").textContent=label(n.statement);
       const summary=$("summary"); summary.replaceChildren(); field(summary,"Kind",n.kind); field(summary,"Origin",n.origin);
       field(summary,"Notation",n.notation); field(summary,"Verification",n.status);
+      summary.lastElementChild.className=n.status==null?"verification unexamined":"verification checked";
       field(summary,"Reachability",v.hops[selected]===null?"Outside target reach":Number.isInteger(v.hops[selected])?"Reached":"Unavailable");
       field(summary,"Reachable declarations excluding the target",v.reached_excluding_target);
       field(summary,"Ladder theorems required, excluding target",v.required_ladder_theorems);
@@ -229,8 +287,13 @@
       const ev=$("evidence"); ev.replaceChildren();
       field(ev,"Export SHA-256",data.source.export_fingerprint); field(ev,"Index SHA-256",data.source.index_fingerprint);
       field(ev,"Tool SHA-256",data.source.tool_fingerprint); field(ev,"Ladder source SHA-256",data.source.ladder_sha256);
-      field(ev,"Lean version",data.source.lean_version); field(ev,"Checker result",n.status);
+      field(ev,"Lean version",data.source.lean_version); field(ev,"Exporter",data.source.exporter);
+      field(ev,"Checker result",n.status);
+      field(ev,"Byte offset and length","Unavailable (not in version 0.1 data)");
+      field(ev,"Page fingerprint","Unavailable (the ladder export has no shelf pages)");
+      field(ev,"Dependency receipt","Unavailable (no checker receipt; each use's export lines are under Dependencies)");
       showReceipts(ev,n.receipts); expressions();
+      restoreFocus(mark);
     }
     for (const g of groups.values()) refs(g.incident_edges,edges);
     for (const view of views.values()) option($("target"),view.id,name(view.id));

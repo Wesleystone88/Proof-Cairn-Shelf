@@ -22,7 +22,11 @@
 <nav id="trail" aria-label="Investigation breadcrumbs"></nav>
 <div class="layout">
 <section aria-labelledby="graph-title"><h2 id="graph-title">Declaration graph</h2>
-<p class="hint">Each arrow runs from a declaration to a dependency it uses.</p>
+<p class="hint">Each line runs from a declaration down to a dependency it uses; the dot marks the dependency. The list below says how each is used.</p>
+<p class="legend"><span class="key checked">Green: Lean accepted Ladder.lean (not re-checked by the shelf)</span>
+<span class="key unexamined">Grey: no check recorded here</span>
+<span class="key structural">Dashed: structural region, not a verified result</span>
+<span>Amber (pending) and red (disputed) are not used in this version.</span></p>
 <div id="graph"></div>
 <h3>Dependencies in view</h3><div id="connections"></div>
 <h3>Structural regions</h3><div id="regions"></div>

@@ -1,5 +1,5 @@
 /* Ladder viewer's paper, type, pegs and selected-move treatment, adapted for local fonts. */
-:root { color-scheme: light; --paper:#faf8f2; --ink:#242422; --muted:#555b59; --rule:#c6c5ba; --slate:#284e67; --red:#922e35; --wash:#eeede4; --earth:#765222 }
+:root { color-scheme: light; --paper:#faf8f2; --ink:#242422; --muted:#555b59; --rule:#c6c5ba; --slate:#284e67; --red:#922e35; --wash:#eeede4; --earth:#765222; --green:#3f6b3a; --grey:#9a9a94 }
 * { box-sizing:border-box; min-width:0 }
 body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.55 Literata,Georgia,serif }
 header,main { max-width:82rem; margin:auto; padding:1.3rem clamp(1rem,4vw,4rem) }
@@ -21,7 +21,21 @@ button,summary,select { cursor:pointer } button:hover { border-color:var(--slate
 .layout { display:grid; gap:1.6rem } article { border-top:2px solid var(--ink); padding-top:1rem }
 code,pre,.peg,#name { font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace; overflow-wrap:anywhere }
 #name { font-size:1.2rem } pre { white-space:pre-wrap; margin:.3rem 0 .7rem; background:var(--wash); padding:.7rem }
-.buttons,#graph { display:flex; flex-wrap:wrap; gap:.4rem }
+.buttons { display:flex; flex-wrap:wrap; gap:.4rem }
+#graph { position:relative }
+.layer { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; padding:.2rem 0 1.4rem }
+.layer small { flex:0 0 100% }
+.layer button { position:relative; z-index:1; max-width:100% }
+#graph svg { position:absolute; inset:0; pointer-events:none; z-index:0 }
+#graph .line { fill:none; stroke:var(--rule); stroke-width:1.2 }
+#graph .tip { fill:var(--rule) }
+#graph .line.onroute-line { stroke:var(--slate); stroke-width:2.5 }
+#graph .tip.onroute-line { fill:var(--slate) }
+.legend { display:flex; flex-wrap:wrap; gap:.4rem .8rem; font-size:.85rem }
+.key,.verification { border-left:5px solid; padding-left:.4rem }
+.checked { border-left:5px solid var(--green) }
+.unexamined { border-left:5px solid var(--grey) }
+.structural { border:2px dashed var(--earth) }
 .peg { font-size:.85rem; color:var(--slate); border-radius:1.2rem 1rem 1.2rem 1rem }
 .peg[aria-current=true] { background:var(--red); color:white }
 .onroute { box-shadow:inset 0 0 0 2px var(--slate) }
