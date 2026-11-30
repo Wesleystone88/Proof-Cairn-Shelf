@@ -1,5 +1,7 @@
 # Lay a stone
 
+*Nobody carries the mountain. Everyone carries a stone.*
+
 A cairn is the pile of stones hikers build to mark a trail. Each person who passes adds
 one. The pile belongs to everyone, and every stone in it was carried by somebody.
 

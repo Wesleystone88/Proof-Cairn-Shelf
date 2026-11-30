@@ -1,5 +1,9 @@
 # Proof-Cairn-Shelf
 
+![A cairn of stones marked with maths symbols, with hikers adding stones (illustration made with AI)](docs/img/hero.jpg)
+
+*Nobody carries the mountain. Everyone carries a stone.*
+
 **A shared, checkable workshop for huge formal proofs. Bring your compute;
 the shelf holds the pieces; Lean is the judge.**
 
@@ -45,6 +49,8 @@ every question. The answers end up scattered across repos and chat threads,
 and nobody can tell which ones were checked.
 
 ## The idea
+
+![Poster: contribute, identify, analyze, reduce, verify, preserve (illustration made with AI)](docs/img/poster.jpg)
 
 Build one shared **shelf**:
 
