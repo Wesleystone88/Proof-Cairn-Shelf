@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+"""Check tools/catalog.py on synthetic records only (no real shelf is touched).
+
+    python -I tests/check_catalog.py
+
+Builds throwaway repositories with two shelves and checks:
+ 1. building twice, and building a fresh copy, give the same files byte for byte;
+ 2. check prints OK, MISSING and CORRUPT where they belong, for files, paged
+    stores and index folders (a damaged index file is CORRUPT);
+ 3. a slug clash is refused;
+ 4. a cut must derive from an export on its own shelf: another shelf's, an answer,
+    itself, or no derived_from at all are refused;
+ 5. no level above what its checks support: a cited check, the maker's own re-run,
+    a bare {"outcome": "agree"} or an unknown method never raise a level, and a
+    mismatch cannot be left at an unmarked level;
+ 6. cairns follow STONES.md rules 1 and 2: a self re-run is no stone, someone
+    else's check is, a cited check never is, a careful mismatch is the checker's
+    stone, and bringing in an outside file is nobody's stone;
+ 7. a record that is not exactly canonical (even a trailing newline) is refused;
+ 8. contributor names that would share a cairn file are refused, and a page whose
+    contributor is gone is removed;
+ 9. the same bytes on two shelves keep their own maker;
+10. the committed schema files list the fields and methods the tool enforces.
+Cases 4 to 9 include the inputs of Codex's review (2026-11-30).
+"""
+import hashlib
+import io
+import json
+import os
+import shutil
+import sys
+import tempfile
+from contextlib import redirect_stdout
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO, "tools"))
+import catalog as C        # noqa: E402
+import shelf_stream as SS  # noqa: E402
+
+DAY = "2026-11-30"
+TOY, OTHER = "toy@lean-4.33.1", "other@lean-4.36.0"
+
+
+def put(root, rel, obj, tail=b""):
+    path = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(C.canon(obj) + tail)
+
+
+def put_bytes(root, rel, data):
+    path = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(data)
+    return hashlib.sha256(data).hexdigest()
+
+
+def shelf(slug, title):
+    return {"schema": 1, "kind": "shelf", "slug": slug, "title": title,
+            "source": {"repo": "https://example.org/" + slug}, "toolchain": "leanprover/lean4:v4.33.1"}
+
+
+def key(slug):
+    return C.sha_bytes(C.canon(shelf(slug, slug)))
+
+
+def item(slug, kind, payload, title, who, level="SINGLE-RUN", **extra):
+    it = {"schema": 1, "kind": "manifest", "shelf": key(slug), "item_kind": kind, "payload": payload,
+          "title": title, "size_bytes": None, "media_type": "application/octet-stream",
+          "contributor": who, "date": DAY, "context": "synthetic", "run": None, "inputs": [],
+          "locations": [], "level": level}
+    it.update(extra)
+    return it
+
+
+def chk(who, method, outcome="match", **extra):
+    c = {"contributor": who, "date": DAY, "method": method, "outcome": outcome, "evidence": "https://example.org/e"}
+    c.update(extra)
+    return c
+
+
+def derived(piece):
+    return {"piece": piece, "tool": "e" * 64, "rule": "closure", "roots": ["T"]}
+
+
+def make(root):
+    """Two shelves. Returns {name: payload}."""
+    for slug in (TOY, OTHER):
+        put(root, "shelves/%s/shelf.json" % slug, shelf(slug, slug))
+    px = put_bytes(root, "payloads/export.ndjson", b"export bytes\n")
+    it = "shelves/%s/items/" % TOY
+    put(root, it + "export.json", item(TOY, "export", px, "the export", "alice",
+        locations=[{"path": "payloads/export.ndjson"}], checks=[chk("bob", "second tool")]))
+    put(root, it + "answer.json", item(TOY, "answer", "a" * 64, "an answer", "alice",
+        checks=[chk("alice", "same tool")]))
+    put(root, it + "cited.json", item(TOY, "check", "c" * 64, "a cited check", "alice", level="CITED",
+        checks=[chk("Sutherland", "reported", "accept")]))
+    put(root, it + "cut.json", item(TOY, "cut", "d" * 64, "a cut", "alice", derived_from=derived(px),
+        checks=[chk("alice", "kernel", "accept")]))
+    put(root, "shelves/%s/items/lost.json" % OTHER, item(OTHER, "export", "b" * 64, "a wrong copy", "carol",
+        locations=[{"path": "payloads/export.ndjson"}]))
+    return {"export": px}
+
+
+def snapshot(root):
+    out = {}
+    for base, _, files in os.walk(root):
+        for f in files:
+            rel = os.path.relpath(os.path.join(base, f), root).replace(os.sep, "/")
+            if rel.startswith(("CATALOG", "cairns/")):
+                with open(os.path.join(base, f), "rb") as fh:
+                    out[rel] = fh.read()
+    return out
+
+
+def refused(root):
+    try:
+        C.load(root)
+    except C.CatalogError:
+        return True
+    return False
+
+
+def checked(root):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        bad = C.check(root)
+    return bad, buf.getvalue()
+
+
+class Box:
+    """Fresh toy repositories on demand, removed at the end."""
+
+    def __init__(self):
+        self.tmp, self.n = tempfile.mkdtemp(), 0
+
+    def new(self):
+        self.n += 1
+        root = os.path.join(self.tmp, "repo%d" % self.n)
+        return root, make(root)
+
+    def refuses(self, rel, obj, tail=b""):
+        root, _ = self.new()
+        put(root, rel, obj, tail)
+        return refused(root)
+
+
+def t1(box):
+    root, _ = box.new()
+    C.build(root)
+    first = snapshot(root)
+    C.build(root)
+    fresh, _ = box.new()
+    C.build(fresh)
+    return first == snapshot(root) == snapshot(fresh) and len(first) >= 4 and not first["CATALOG.json"].endswith(b"\n")
+
+
+def t2(box):
+    root, p = box.new()
+    store = SS.PackedStore(os.path.join(root, "store"))
+    pages = [store.put(b"page one "), store.put(b"page two")]
+    table = store.put_record({"schema": 1, "kind": "pages", "page_size": 9, "pages": pages, "bytes": 17})
+    whole = hashlib.sha256(b"page one page two").hexdigest()
+    put(root, "shelves/%s/items/paged.json" % TOY, item(TOY, "export", whole, "paged", "alice",
+        locations=[{"store": "store", "page_table": table}]))
+    data = b"rows\n"
+    manifest = json.dumps({"files": {"a.rows": {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}}},
+                          sort_keys=True, separators=(",", ":")).encode()
+    mp = put_bytes(root, "index/MANIFEST.json", manifest)
+    put_bytes(root, "index/a.rows", data)
+    put(root, "shelves/%s/items/index.json" % TOY, item(TOY, "index", mp, "an index", "alice",
+        locations=[{"path": "index"}]))
+    bad, text = checked(root)
+    ok = (bad == 1 and "OK       %s" % p["export"][:12] in text and "CORRUPT  %s" % ("b" * 12) in text
+          and "MISSING  %s" % ("a" * 12) in text and "OK       %s" % whole[:12] in text
+          and "OK       %s" % mp[:12] in text)
+    put_bytes(root, "index/a.rows", b"rowz\n")
+    bad2, text2 = checked(root)
+    return ok and bad2 == 2 and "CORRUPT  %s" % mp[:12] in text2
+
+
+def t3(box):
+    return box.refuses("shelves/toy2@lean-4.33.1/shelf.json", shelf(TOY, "x"))
+
+
+def t4(box):
+    _, p = box.new()
+    where = "shelves/%s/items/bad.json" % TOY
+    cut = lambda **kw: item(TOY, "cut", "f" * 64, "bad cut", "alice", **kw)  # noqa: E731
+    return (box.refuses("shelves/%s/items/bad.json" % OTHER,
+                        item(OTHER, "cut", "f" * 64, "x", "carol", derived_from=derived(p["export"])))
+            and box.refuses(where, cut())
+            and box.refuses(where, cut(derived_from=derived("a" * 64)))
+            and box.refuses(where, cut(derived_from=derived("f" * 64)))
+            and box.refuses(where, cut(derived_from={"piece": p["export"]})))
+
+
+def t5(box):
+    where = "shelves/%s/items/answer.json" % TOY
+
+    def answer(level, checks):
+        return item(TOY, "answer", "a" * 64, "an answer", "alice", level=level, checks=checks)
+
+    cases = [
+        answer("REPLICATED", [chk("Sutherland", "reported", "accept")]),
+        answer("LEAN-CONFIRMED", [chk("alice", "same tool")]),
+        answer("REPLICATED", [chk("alice", "same tool")]),
+        answer("REPLICATED", [{"outcome": "agree"}]),
+        answer("REPLICATED", [chk("bob", "reproted", blind=True)]),
+        answer("REPLICATED", [chk("bob", "second tool")]),            # not blind
+        answer("REPLICATED", [chk("alice", "second tool", blind=True)]),  # not another person
+        answer("POINT-CHECKED", [chk("bob", "second tool")]),
+        answer("SINGLE-RUN", [chk("bob", "second tool", "mismatch")]),
+        answer("SINGLE-RUN", [chk("bob", "second tool", evidence="")]),
+    ]
+    good = [
+        answer("REPLICATED", [chk("bob", "second tool", blind=True)]),
+        answer("POINT-CHECKED", [chk("bob", "receipt check")]),
+        answer("LEAN-CONFIRMED", [chk("alice", "kernel", "accept")]),
+        answer("DISPUTED", [chk("bob", "second tool", "mismatch")]),
+    ]
+    for obj in good:
+        root, _ = box.new()
+        put(root, where, obj)
+        if refused(root):
+            return False
+    return all(box.refuses(where, obj) for obj in cases)
+
+
+def t6(box):
+    root, p = box.new()
+    put(root, "shelves/%s/items/disputed.json" % TOY, item(TOY, "answer", "1" * 64, "a disputed answer", "alice",
+        level="DISPUTED", checks=[chk("dave", "second tool", "mismatch")]))
+    put(root, "shelves/%s/items/brought.json" % TOY, item(TOY, "export", "2" * 64, "a brought file", "erin",
+        origin="external"))
+    _, items = C.load(root)
+    pages = C.cairns(items, C.load(root)[0])
+    alice, bob, dave, erin = (pages[n] for n in ("alice", "bob", "dave", "erin"))
+    stones, waiting = alice.split("## Laid")
+    return ("the export" in stones and "an answer" in waiting and "a cited check" in waiting
+            and "a cut" in stones and "Sutherland" not in pages
+            and "checked alice's the export" in bob and TOY in bob
+            and "a disputed answer" in dave.split("## Laid")[0] and "mismatch" in dave
+            and "a disputed answer" not in stones
+            and "a brought file" not in erin.split("## Laid")[0] and "a brought file" in erin)
+
+
+def t7(box):
+    where = "shelves/%s/items/answer.json" % TOY
+    obj = item(TOY, "answer", "a" * 64, "an answer", "alice")
+    return (box.refuses(where, obj, b"\n") and box.refuses(where, obj, b" ")
+            and box.refuses("shelves/%s/shelf.json" % TOY, shelf(TOY, TOY), b"\n"))
+
+
+def t8(box):
+    where = "shelves/%s/items/%%s.json" % TOY
+    clash = []
+    for a, b in (("Frank", "frank"), ("é", "ø")):
+        root, _ = box.new()
+        put(root, where % "one", item(TOY, "answer", "3" * 64, "one", a))
+        put(root, where % "two", item(TOY, "answer", "4" * 64, "two", b))
+        try:
+            C.build(root)
+            clash.append(False)
+        except C.CatalogError:
+            clash.append(True)
+    root, _ = box.new()
+    put(root, where % "one", item(TOY, "answer", "3" * 64, "one", "gina"))
+    C.build(root)
+    had = os.path.exists(os.path.join(root, "cairns", "gina.md"))
+    os.remove(os.path.join(root, "shelves", TOY, "items", "one.json"))
+    put_bytes(root, "cairns/notes-by-hand.md", b"mine\n")
+    C.build(root)
+    return (all(clash) and had and not os.path.exists(os.path.join(root, "cairns", "gina.md"))
+            and os.path.exists(os.path.join(root, "cairns", "notes-by-hand.md")))
+
+
+def t9(box):
+    root, p = box.new()
+    same = "5" * 64
+    put(root, "shelves/%s/items/s.json" % TOY, item(TOY, "answer", same, "shared bytes", "alice",
+        checks=[chk("bob", "second tool")]))
+    put(root, "shelves/%s/items/s.json" % OTHER, item(OTHER, "answer", same, "shared bytes", "carol"))
+    shelves, items = C.load(root)
+    return "checked alice's shared bytes" in C.cairns(items, shelves)["bob"]
+
+
+def t10(box):
+    def load(name):
+        with open(os.path.join(REPO, "schema", name), encoding="utf-8") as f:
+            return json.load(f)
+    s, m = load("shelf.json"), load("manifest.json")
+    return (set(s["required"]) == set(C.SHELF_REQUIRED) and set(m["required"]) == set(C.ITEM_REQUIRED)
+            and set(m["properties"]) == set(C.ITEM_REQUIRED) | set(C.ITEM_OPTIONAL)
+            and set(m["properties"]["level"]["enum"]) == set(C.LEVELS)
+            and set(m["$defs"]["check"]["properties"]["method"]["enum"]) == set(C.METHODS))
+
+
+def main():
+    tests = [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10]
+    box = Box()
+    ok = True
+    try:
+        for k, test in enumerate(tests, 1):
+            try:
+                good = test(box)
+                note = ""
+            except Exception as e:                  # a crash is a failure, not the end of the run
+                good, note = False, "  (%s: %s)" % (type(e).__name__, str(e)[:120])
+            print("%s  %d%s" % ("PASS" if good else "FAIL", k, note))
+            ok = ok and good
+    finally:
+        shutil.rmtree(box.tmp)
+    print("OK" if ok else "FAILED")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
