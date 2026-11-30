@@ -50,7 +50,7 @@ flowchart TB
   CA --> O & K
   O & K --> ST
   classDef building stroke-dasharray: 5 5
-  class C,F,CA building
+  class C,F,CA,ST building
 ```
 
 Solid boxes are built and on `main`. Dashed boxes are being built; the table below says where
@@ -147,8 +147,8 @@ fingerprint (FRAMEWORK.md, P1).
 
 The idea is Timothy Wesley Stone Underwood's. The framework, the tools and most of the text
 were drafted by Claude, an AI model made by Anthropic (the framework by Claude Opus 5.5),
-working with him, and he reviewed them. The Proof Microscope's page was written by Codex, another
-AI model, which also reviewed some tool drafts. Claude is credited as co-author here and on the commits. MVP.md and the Proof Microscope
+working with him, and he reviewed them. The Proof Microscope's page was written by Codex, an AI
+model made by OpenAI, which also reviewed some tool drafts. Claude is credited as co-author here and on the commits. MVP.md and the Proof Microscope
 spec were written by Timothy with ChatGPT (OpenAI). Copyright is held by Timothy, because under
 current US Copyright Office guidance an AI can't be an author. Everyone else who lays a stone
 is named in [CONTRIBUTORS.md](CONTRIBUTORS.md).
