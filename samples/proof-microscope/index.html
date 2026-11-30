@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof Microscope · Odd Ladder</title>
+<link rel="stylesheet" href="microscope.css">
+<script defer src="data/ladder.js"></script><script defer src="microscope.js"></script>
+</head>
+<body>
+<a class="skip" href="#inspection">Skip to declaration</a>
+<header><div><h1>Proof Microscope</h1><p>The Odd Ladder</p></div>
+<p id="notice" role="status">Waiting for the local ladder data.</p></header>
+<main>
+<section aria-label="Investigation controls" class="controls">
+<label>Target theorem <select id="target"></select></label>
+<label>Investigation depth <select id="depth"></select></label>
+<label>Find a declaration <input id="search" type="search" placeholder="Name or name fragment"></label>
+<button id="reset">Reset view</button>
+<label><input id="library" type="checkbox" checked> Include library</label>
+<label><input id="outside" type="checkbox"> Include unreached</label>
+</section>
+<nav id="trail" aria-label="Investigation breadcrumbs"></nav>
+<div class="layout">
+<section aria-labelledby="graph-title"><h2 id="graph-title">Declaration graph</h2>
+<p class="hint">Each line runs from a declaration down to a dependency it uses; the dot marks the dependency. The list below says how each is used.</p>
+<p class="legend"><span class="key checked">Green: Lean accepted Ladder.lean (not re-checked by the shelf)</span>
+<span class="key unexamined">Grey: no check recorded here</span>
+<span class="key structural">Dashed: structural region, not a verified result</span>
+<span>Amber (pending) and red (disputed) are not used in this version.</span></p>
+<div id="graph"></div>
+<h3>Dependencies in view</h3><div id="connections"></div>
+<h3>Structural regions</h3><div id="regions"></div>
+</section>
+<article id="inspection" tabindex="-1" aria-label="Selected declaration">
+<h2 id="name"></h2><div id="summary"></div>
+<h3>Statement</h3><pre id="statement"></pre>
+<div id="actions"></div>
+<h3>Route to target</h3><div id="route"></div>
+<h3>Behind the statement</h3><div id="reading"></div>
+<details id="expr"><summary>Expressions and proof moves</summary><div id="expressions"></div></details>
+<h3>Evidence</h3><div id="evidence"></div>
+<h3>Translation</h3><p>no checked translation yet</p>
+</article></div>
+</main><noscript>JavaScript is required to inspect the local data.</noscript>
+</body></html>
