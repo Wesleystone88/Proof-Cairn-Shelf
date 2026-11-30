@@ -36,6 +36,8 @@ def main():
 
     thms = [i for i in data["items"] if i["kind"] == "theorem"]
     moves = sum(len(t["moves"]) for t in thms)
+    # A list Lean never gave us is not the same as an empty one.
+    missing = any(t.get("axioms") is None for t in thms)
     with_axioms = sum(1 for t in thms if t.get("axioms"))
 
     if lean_sha == LADDER_LEAN_SHA256:
@@ -45,7 +47,10 @@ def main():
     print("Lean             ", version)
     print("Theorems         ", len(thms))
     print("Moves            ", moves)
-    print("Using any axiom  ", with_axioms)
+    if missing:
+        print("Using any axiom    not captured")
+    else:
+        print("Using any axiom  ", with_axioms)
     print("Fingerprint      ", fingerprint)
 
 

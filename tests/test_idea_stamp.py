@@ -12,15 +12,15 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "tools"))
 import idea_stamp  # noqa: E402
 
-REPO = HERE.parent
-
 
 class IdeaStampTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.root = self.tmp / "repo"
         (self.root / "ideas").mkdir(parents=True)
-        shutil.copyfile(REPO / "ideas" / "LEDGER.md", self.root / "ideas" / "LEDGER.md")
+        # An empty ledger of its own: the repository's real one gains rows over time.
+        empty = ["# Idea ledger", "", idea_stamp.TABLE_HEAD, idea_stamp.TABLE_RULE]
+        (self.root / "ideas" / "LEDGER.md").write_text("\n".join(empty) + "\n", encoding="utf-8")
         self.private = self.tmp / "private"
         self.private.mkdir()
         self.idea = self.private / "idea.md"

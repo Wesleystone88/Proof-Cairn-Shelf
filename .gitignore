@@ -4,3 +4,5 @@ __pycache__/
 fixtures/mvp/s2-big.txt
 # Scratch shelves made by demos and tests.
 _shelf*/
+# 136 MB, over GitHub's limit; committed as the .json.gz beside it.
+results/stage4-reductor-first.json

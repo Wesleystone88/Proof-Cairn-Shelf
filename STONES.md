@@ -32,8 +32,8 @@ You need Python 3 and Lean 4. No Mathlib and no `lake`.
    `elan toolchain install leanprover/lean4:v4.33.1`, then select it:
    - Windows PowerShell: `$env:ELAN_TOOLCHAIN='leanprover/lean4:v4.33.1'`
    - macOS or Linux: `export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1`
-4. Run `python watch.py`. It checks `Ladder.lean`, watches every move and writes
-   `ladder-data.json`.
+4. Run `python watch.py` (on Mac or Linux, use `python3`). It checks `Ladder.lean`, watches
+   every move and writes `ladder-data.json`.
 5. Run `python fingerprint.py`.
 6. Open an issue titled **Stone 1: ladder fingerprint**. Paste what `fingerprint.py`
    printed, and say your operating system, the name or handle you want credited (or
