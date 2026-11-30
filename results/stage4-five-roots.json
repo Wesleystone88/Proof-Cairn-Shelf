@@ -1,0 +1,52 @@
+{
+ "A": 1484729,
+ "B": 1484724,
+ "C": 1484724,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "constants_total": 1484733,
+ "declarations_reached": 1468414,
+ "declarations_total": 1468418,
+ "fingerprint": "5a4ed377f562862271d3628ad5d7ac5f7b1e7c9e2d22821e25efca322f59fc54",
+ "tops": [
+  "riemannHypothesis",
+  "riemannZeta_eq_zero_re",
+  "LFunction_ne_zero_of_half_lt_re",
+  "LFunction_eq_zero_re",
+  "LFunction_eq_zero_re_of_isPrimitive"
+ ],
+ "tops_reached_by_another": [],
+ "tops_reached_by_no_other": [
+  "riemannHypothesis",
+  "riemannZeta_eq_zero_re",
+  "LFunction_ne_zero_of_half_lt_re",
+  "LFunction_eq_zero_re",
+  "LFunction_eq_zero_re_of_isPrimitive"
+ ],
+ "undefined_names": [],
+ "unreached": [
+  {
+   "declaration_line": 1468414,
+   "kind": "def",
+   "name": "Nat.lor"
+  },
+  {
+   "declaration_line": 1468415,
+   "kind": "def",
+   "name": "Nat.xor"
+  },
+  {
+   "declaration_line": 1468416,
+   "kind": "thm",
+   "name": "String.mk._proof_1"
+  },
+  {
+   "declaration_line": 1468417,
+   "kind": "def",
+   "name": "String.mk"
+  }
+ ]
+}

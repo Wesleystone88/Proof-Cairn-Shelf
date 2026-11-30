@@ -9,7 +9,7 @@ the shelf holds the pieces; Lean is the judge.**
 | Named | **Proof-Cairn-Shelf**, 2026-11-26 (working name: Proof Shelf) |
 | Idea | Timothy Wesley Stone Underwood ([@Wesleystone88](https://github.com/Wesleystone88)) |
 | Framework written by | Claude (Anthropic; Claude Opus 5.5), with Timothy Wesley Stone Underwood |
-| Status | Framework, local MVP (stage 1), path receipts (stage 2), full-size tools (stage 3: 32 of 32 field answers matched on the real RH export), stage 3b (every id in order, nothing used before it is defined, confirmed by two tools). Blind round 1: our commitments published. Stage 4: the index of the real export is done (layout in [INDEX.md](INDEX.md); two builders, same fingerprint `5a4ed377…`); its last step, the reductor's first measurement, has not been run. The path finder matches the Odd Ladder answer key ([results/pathfinder-ladder.md](results/pathfinder-ladder.md)). |
+| Status | Framework, local MVP (stage 1), path receipts (stage 2), full-size tools (stage 3: 32 of 32 field answers matched on the real RH export), stage 3b (every id in order, nothing used before it is defined, confirmed by two tools). Blind round 1: our commitments published. Stage 4: the index of the real export is done (layout in [INDEX.md](INDEX.md); two builders, same fingerprint `5a4ed377…`); its last step, the reductor's first measurement, has been run ([results/stage4-reductor-first.md](results/stage4-reductor-first.md)). The path finder matches the Odd Ladder answer key ([results/pathfinder-ladder.md](results/pathfinder-ladder.md)). |
 | Compiled builder | On the real RH export, the compiled index builder's fingerprint equals the Python reference's ([results/stage4-compiled-real.md](results/stage4-compiled-real.md)). |
 | License | Apache-2.0 from 2026-11-27 (see [License](#license)); earlier versions MIT |
 
@@ -238,6 +238,8 @@ python -I tests/run_stage3b.py
 **The compiled builder matched:** written from INDEX.md (not a clean-room build,
 [notes](results/stage4-compiled-notes.md)), it gave the same fingerprint on the real export as
 the Python reference ([results/stage4-compiled-real.md](results/stage4-compiled-real.md)).
+
+**The five-theorem count:** walking from all five headline theorems reaches 1,484,729 constants, the same as Rubinstein's published number. The prediction was written first but was not blind ([results/stage4-five-roots.md](results/stage4-five-roots.md)).
 
 ```
 python -I tests/run_stage4.py

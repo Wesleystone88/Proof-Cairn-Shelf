@@ -1,0 +1,3438 @@
+{
+ "compiler": "leanprover--lean4---v4.36.0\\bin\\clang.exe",
+ "seconds": 53.2,
+ "tests": [
+  {
+   "agree": true,
+   "bytes": 4087,
+   "compiled": "built",
+   "compiled_fingerprint": "c4bf186f3c9b9cac00628e7bb7f6a78bcd97ec1be46fdb40cf0845eb6e025587",
+   "differences": [],
+   "exception_lines": 2,
+   "python": "built",
+   "python_fingerprint": "c4bf186f3c9b9cac00628e7bb7f6a78bcd97ec1be46fdb40cf0845eb6e025587",
+   "sha256": "ba61ad635f4a1e8929b3ada25df22a8ab854f908d5fac44f9e7bf5f2d91ae3a0",
+   "test": "bad/bugs/closure-level-subst.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1283,
+   "compiled": "built",
+   "compiled_fingerprint": "83009981cf3b4983cc589f7aa76aa89125cf0a748dfcff493fc5fd19867b6f74",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "83009981cf3b4983cc589f7aa76aa89125cf0a748dfcff493fc5fd19867b6f74",
+   "sha256": "e51bdf00d1eaf133e8009d51f7ab7ffb4751bccb1d2fdedf02127f15e6b07370",
+   "test": "bad/bugs/const-level-arity.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 15670,
+   "compiled": "built",
+   "compiled_fingerprint": "73e36beba7e6a8ea29aded4a27dc350b53c510b28c185887d1a05f22282928fb",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "73e36beba7e6a8ea29aded4a27dc350b53c510b28c185887d1a05f22282928fb",
+   "sha256": "2fa6a967f15f76cfdcea3ef1992ff31a4cc4aa647b0f8fabf0ff61eedb3afbf1",
+   "test": "bad/bugs/constlevels.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 42086,
+   "compiled": "built",
+   "compiled_fingerprint": "d9a34df92b207b05266a91abb3f020a40f4972a2b47a84f441794c64688ec771",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "d9a34df92b207b05266a91abb3f020a40f4972a2b47a84f441794c64688ec771",
+   "sha256": "d2ae68ca43f78b6295815c5c0020e5ae7ff03a3bc7933973dcfc3662cd34b987",
+   "test": "bad/bugs/ctor-num-fields.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 7365,
+   "compiled": "built",
+   "compiled_fingerprint": "85489de56ddf9acedf171e0c35f415aebf47a06e031b456d6ca653f7dfb3a776",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "85489de56ddf9acedf171e0c35f415aebf47a06e031b456d6ca653f7dfb3a776",
+   "sha256": "4226fcb520a549ae478f51e92179514a6cdd0464e6e37e5fcc8b4d6a3f1f9f37",
+   "test": "bad/bugs/eta-ctor-alias.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1597,
+   "compiled": "built",
+   "compiled_fingerprint": "c7bf8d4eb52d6853b2b94c88b8b10c07a0e58d41e4971697a33438a753284f3b",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "c7bf8d4eb52d6853b2b94c88b8b10c07a0e58d41e4971697a33438a753284f3b",
+   "sha256": "55ac770b7cdacd1c192fccbdfdf2da20be0c13a59325ddd6cc337f6f2e424e9d",
+   "test": "bad/bugs/inductive-forged-all.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 12861,
+   "compiled": "built",
+   "compiled_fingerprint": "ab0716cacae1b9afe50023469ba8dd5e7b0b25bcac3ac25022f534cc10fbe1fd",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "ab0716cacae1b9afe50023469ba8dd5e7b0b25bcac3ac25022f534cc10fbe1fd",
+   "sha256": "cdbc8ac430d367a13c009b5c383692c392ac790ae7178a297bfca6f89611da28",
+   "test": "bad/bugs/k-rec-conv.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 6351,
+   "compiled": "built",
+   "compiled_fingerprint": "c85a04a7c4661e4018c383067413c01b5c53db81dc7b8dd8db0a33d9b0fabf3a",
+   "differences": [],
+   "exception_lines": 82,
+   "python": "built",
+   "python_fingerprint": "c85a04a7c4661e4018c383067413c01b5c53db81dc7b8dd8db0a33d9b0fabf3a",
+   "sha256": "df7d23ff199c4956620f3b1b4d17976c6bbe99ec6c1b5a4e803a7f9f415e331f",
+   "test": "bad/bugs/large-elim-param.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 23126,
+   "compiled": "built",
+   "compiled_fingerprint": "4a9b7fbd1ae9c8da96ce765f0fcf0e546f4d38048fe5f899023157e64febcc73",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "4a9b7fbd1ae9c8da96ce765f0fcf0e546f4d38048fe5f899023157e64febcc73",
+   "sha256": "f4a607bfcb72613d4f21423aa8d6eedd927f4e6e929bccfbbe0e01c66a7aaf11",
+   "test": "bad/bugs/large-elim-prop-bool.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 5708,
+   "compiled": "built",
+   "compiled_fingerprint": "6a9a3313ee1183c26cb8baea926a47c6fbf3c9eec6b0edbb4fc53739def23705",
+   "differences": [],
+   "exception_lines": 40,
+   "python": "built",
+   "python_fingerprint": "6a9a3313ee1183c26cb8baea926a47c6fbf3c9eec6b0edbb4fc53739def23705",
+   "sha256": "497eaa80a214386c679356c33a72c8beab5019c4938494b1608e3772a2756191",
+   "test": "bad/bugs/level-imax-leq.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 5897,
+   "compiled": "built",
+   "compiled_fingerprint": "b31e385d6248848c9e922555a1a6788d5afaedd18ee81de8d28f2862b104a574",
+   "differences": [],
+   "exception_lines": 41,
+   "python": "built",
+   "python_fingerprint": "b31e385d6248848c9e922555a1a6788d5afaedd18ee81de8d28f2862b104a574",
+   "sha256": "d368d5569321b717b7ec95bd1f4fa5bbd7d6e1f8d6ebdf1a0644dc8bc76bc2ec",
+   "test": "bad/bugs/level-imax-normalization.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 2723,
+   "compiled": "built",
+   "compiled_fingerprint": "d23b78eadd93bdc30bc0633792a2b09068da775cd489b41f7da45c959fc11690",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "d23b78eadd93bdc30bc0633792a2b09068da775cd489b41f7da45c959fc11690",
+   "sha256": "a702608ad2a794f5a4fbac42aa8d3894c2f1ab9707013b9e3ac57b2310a2b328",
+   "test": "bad/bugs/loose-bvar-value.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 50201,
+   "compiled": "built",
+   "compiled_fingerprint": "391f41099c3e53a3d6eda11b1e2be597589823646b2eb6017b18dc4ed8c7887a",
+   "differences": [],
+   "exception_lines": 766,
+   "python": "built",
+   "python_fingerprint": "391f41099c3e53a3d6eda11b1e2be597589823646b2eb6017b18dc4ed8c7887a",
+   "sha256": "02908000d88ddcca576267d15b23783aaadb975d2d19cfee70fdbaeeea39ba76",
+   "test": "bad/bugs/nat-log2-not-native-bad.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 6413,
+   "compiled": "built",
+   "compiled_fingerprint": "b7dd7c2455146b7abdc60dbd19569694966611b4652733b698121d950f3ad5f7",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "b7dd7c2455146b7abdc60dbd19569694966611b4652733b698121d950f3ad5f7",
+   "sha256": "5a49d132bb0c7dca091baa481333f5e97e390fde72c8ec18c6124a690ec47d7c",
+   "test": "bad/bugs/nat-rec-k-lie.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 8345,
+   "compiled": "built",
+   "compiled_fingerprint": "24a763e0cccfc03db4037391785282f0407390de66a9df69bd730c00fe600cee",
+   "differences": [],
+   "exception_lines": 63,
+   "python": "built",
+   "python_fingerprint": "24a763e0cccfc03db4037391785282f0407390de66a9df69bd730c00fe600cee",
+   "sha256": "934e59fdc4f2a978605c4a44e90b94b57e9940f3828620c0db337b7125cdd169",
+   "test": "bad/bugs/nat-rec-rules.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 26680,
+   "compiled": "built",
+   "compiled_fingerprint": "d29334a079b3af2297e43b85bfe72124103ba8676e1f122bfcca905c0cb17962",
+   "differences": [],
+   "exception_lines": 2,
+   "python": "built",
+   "python_fingerprint": "d29334a079b3af2297e43b85bfe72124103ba8676e1f122bfcca905c0cb17962",
+   "sha256": "9d38f6480b12a9061ac54dec8ea27477414a39c65301dfb7ee5cedaa8d3cffad",
+   "test": "bad/bugs/nested-name-capture.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 13098,
+   "compiled": "built",
+   "compiled_fingerprint": "1e758a0566b2adb95dfa7c00a54dbba1798cd5ca221764839213bdcb7ced62f2",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "1e758a0566b2adb95dfa7c00a54dbba1798cd5ca221764839213bdcb7ced62f2",
+   "sha256": "d4b655a29f06e3c72a724019834c15651bf57aeba4af29866b0f8f7491708aac",
+   "test": "bad/bugs/nested-rec-hijack.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 40840,
+   "compiled": "built",
+   "compiled_fingerprint": "264754274c5bd9de055e217545fd97ef7cf5b5ef7b8f1f8050820c8878dbab01",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "264754274c5bd9de055e217545fd97ef7cf5b5ef7b8f1f8050820c8878dbab01",
+   "sha256": "219705fe0441ce59be6034b40f301fca0bbab2daf1ed0a2340fe57b88bef1e93",
+   "test": "bad/bugs/nested-rec-rule-nfields.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 62579,
+   "compiled": "built",
+   "compiled_fingerprint": "7a5e4d5575753ef381e8329a97e6bde1bf6cbca35560b5e32c80aee94cc52ea6",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "7a5e4d5575753ef381e8329a97e6bde1bf6cbca35560b5e32c80aee94cc52ea6",
+   "sha256": "4655ab3132498e61c2a254a394792a47268ece4fbe13cf8eb3ce2c075105f160",
+   "test": "bad/bugs/nested-unused-param.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1703,
+   "compiled": "built",
+   "compiled_fingerprint": "8b4157ffe90f859340fe455b04c7f78d88fe182a4e6502b5c30d876de58a031a",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "8b4157ffe90f859340fe455b04c7f78d88fe182a4e6502b5c30d876de58a031a",
+   "sha256": "32b03b411fa0ec4e50e799ccc2bcfe0f925b8f26e7068b92a6746c04ad1b3cf7",
+   "test": "bad/bugs/open-term-cache-context.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1401,
+   "compiled": "built",
+   "compiled_fingerprint": "29960a785e36a21908e8c91e7317ee10ace379ebc7d2cbf886841f97322949ef",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "29960a785e36a21908e8c91e7317ee10ace379ebc7d2cbf886841f97322949ef",
+   "sha256": "738f28bc1175d70faf09f4b45ae7ca92e8b8d397f6c5d0183240cd695f6d7bc4",
+   "test": "bad/bugs/orphan-rec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1543,
+   "compiled": "built",
+   "compiled_fingerprint": "090592f47c221dcb682576ee25efcdd364c4cb0acd01e819728876a2463f0fdb",
+   "differences": [],
+   "exception_lines": 2,
+   "python": "built",
+   "python_fingerprint": "090592f47c221dcb682576ee25efcdd364c4cb0acd01e819728876a2463f0fdb",
+   "sha256": "730013454f261b1c20e3ee4600821e325715929a6ddca36779f6ce9e5f506520",
+   "test": "bad/bugs/pi-closure-context.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 5071,
+   "compiled": "built",
+   "compiled_fingerprint": "165f0eb6251e098036ab9d8f4b738ba22fc99d27d95a02737a41ef00178dee8f",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "165f0eb6251e098036ab9d8f4b738ba22fc99d27d95a02737a41ef00178dee8f",
+   "sha256": "42d1f0023f97ce7bd31c5d2bda5858a22ce1c0ead587093d767f7c223f376e7a",
+   "test": "bad/bugs/proj-non-structure.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 19774,
+   "compiled": "built",
+   "compiled_fingerprint": "118f656ed888651c1a395d28297b45515d41be8fe1b3f6a0fe8d2cbd9d495e70",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "118f656ed888651c1a395d28297b45515d41be8fe1b3f6a0fe8d2cbd9d495e70",
+   "sha256": "b5eaae68615b8331dc28b00490939d7d304b6c4dd72ba14f8862c4b523aeb6f3",
+   "test": "bad/bugs/proj-of-imax-prop.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 12179,
+   "compiled": "built",
+   "compiled_fingerprint": "177d0eec4b6110b0c5ba6e1d0e07dd79a5efd49d15d3b5cbd51d126671532fd9",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "177d0eec4b6110b0c5ba6e1d0e07dd79a5efd49d15d3b5cbd51d126671532fd9",
+   "sha256": "96e86caaafe251ff7de1d25066af588de7d3bd399ab9d4deffdde26a86ee3cfe",
+   "test": "bad/bugs/proj-of-param-prop.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 282277,
+   "compiled": "built",
+   "compiled_fingerprint": "499f6c0899796666b5e2a44253f199b4becf87b74e152326bce48d6021248eb2",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "499f6c0899796666b5e2a44253f199b4becf87b74e152326bce48d6021248eb2",
+   "sha256": "aabaaa8c00735d29d654cdf7dbee03c3bf6428251987c4487018dceb8209536e",
+   "test": "bad/bugs/proj-of-stuck-prop.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 261052,
+   "compiled": "built",
+   "compiled_fingerprint": "bb6163cbee34cde2fbeb8a4a7f5f5b39b36b46b50a93688aa083f613a4bfb90b",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "bb6163cbee34cde2fbeb8a4a7f5f5b39b36b46b50a93688aa083f613a4bfb90b",
+   "sha256": "c82690db06f271a8318c774336827ac3a7828b84710bc805bf78c8ba0687c21a",
+   "test": "bad/bugs/proj-of-subst-prop.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4163,
+   "compiled": "built",
+   "compiled_fingerprint": "0075d76d2294845420c27715d74a50a2abc4147ae5210d0ed5d471884b851e05",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "0075d76d2294845420c27715d74a50a2abc4147ae5210d0ed5d471884b851e05",
+   "sha256": "3ee49c21f36b4147076952b3db718c52a49d12caa02b9c65a98c9418235606aa",
+   "test": "bad/bugs/quot-bad-type.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 5434,
+   "compiled": "built",
+   "compiled_fingerprint": "46615def666618d2a62edbb3fd79b0f8fc2fc2819b52f5f0bd8c1792b4c7928b",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "46615def666618d2a62edbb3fd79b0f8fc2fc2819b52f5f0bd8c1792b4c7928b",
+   "sha256": "30ca6fafd71f89bac3094d0aac5baa16d80bff972deddb2e7784a7fc5cef9e06",
+   "test": "bad/bugs/rec-k-lie.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 296514,
+   "compiled": "built",
+   "compiled_fingerprint": "3f9745270197a493f6352ce10f8c2f56d55ab6aa16e9db9f1b21da2096281890",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "3f9745270197a493f6352ce10f8c2f56d55ab6aa16e9db9f1b21da2096281890",
+   "sha256": "8a240552317ba17d44d175c10531e5f988f55569db5eff734701735ce598fa73",
+   "test": "bad/bugs/rec-missing-ih.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 275684,
+   "compiled": "built",
+   "compiled_fingerprint": "49d37c820e8a6339d08b63ad199d7b5a6279f7cd3b3558e4f78858a6617b7927",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "49d37c820e8a6339d08b63ad199d7b5a6279f7cd3b3558e4f78858a6617b7927",
+   "sha256": "8fb68d3b31c15fa2bab2fe7dab5c32ed68a153ed63712bed650f8480775ca802",
+   "test": "bad/bugs/rec-of-subst-prop.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 33225,
+   "compiled": "built",
+   "compiled_fingerprint": "0dfb4cd0d6d06722eb1099c9d4590238da6f5a7546d5501f56a135155b132975",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "0dfb4cd0d6d06722eb1099c9d4590238da6f5a7546d5501f56a135155b132975",
+   "sha256": "9d477146c0668ad4eb67f2dcb31f8aebb83db7f147bb6894bfb831bacacee0b1",
+   "test": "bad/bugs/rec-rule-proof-irrel-nested.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 25945,
+   "compiled": "built",
+   "compiled_fingerprint": "d414b6f3ca912b92d4e000755493ac3590c9c9eb55353fcbbc2d3f6b7e6a0a28",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "d414b6f3ca912b92d4e000755493ac3590c9c9eb55353fcbbc2d3f6b7e6a0a28",
+   "sha256": "1f51a36c829353797ca5def9e2a33171b5fee90071d993ff7c611f59e35d83bf",
+   "test": "bad/bugs/rec-rule-proof-irrel.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 21042,
+   "compiled": "built",
+   "compiled_fingerprint": "bf368748374b3a3d84c9e91f459fbb16d75c1103bd9ac79b749cd7344fd7039c",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "bf368748374b3a3d84c9e91f459fbb16d75c1103bd9ac79b749cd7344fd7039c",
+   "sha256": "36600e2f6f7dfa6c289adb9d0d4b3b13f59f4d62aa4cc2ab0bd993010e74687d",
+   "test": "bad/bugs/rec-rule-wrong-arg.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 25543,
+   "compiled": "built",
+   "compiled_fingerprint": "85c3ff82b1ce0d63d147bd9d48ce0e886fe9e6ad15db2fd345f9c00652a2426d",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "85c3ff82b1ce0d63d147bd9d48ce0e886fe9e6ad15db2fd345f9c00652a2426d",
+   "sha256": "64741a196ef4d88041b2d99a9e1ad0096769ced1bf3acec60e23d232448f97e7",
+   "test": "bad/bugs/rec-type-proof-irrel.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 592615,
+   "compiled": "built",
+   "compiled_fingerprint": "a25423560a8444e83010da151abf5681f3faec4cb9dee86cda0224cf877db855",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "a25423560a8444e83010da151abf5681f3faec4cb9dee86cda0224cf877db855",
+   "sha256": "3980980b789c2a4e3028f08f36fee068e47e00956e3309d5dce84481152b558d",
+   "test": "bad/bugs/str-lit-utf8-bad.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3107,
+   "compiled": "built",
+   "compiled_fingerprint": "45078b48fece4a7002645a6d5f239838329a663449d74de37517199053221d94",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "45078b48fece4a7002645a6d5f239838329a663449d74de37517199053221d94",
+   "sha256": "cb6d127a5f0daa9fa2047c338e809d1ffb9cc3d8454956c30eede38091a4a969",
+   "test": "bad/bugs/unit-rec-rule.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1402,
+   "compiled": "built",
+   "compiled_fingerprint": "945f0420f66363a051c14e06270382f45d7a1910f20c1e2aade86ede914aeb8a",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "945f0420f66363a051c14e06270382f45d7a1910f20c1e2aade86ede914aeb8a",
+   "sha256": "eab650028a71177bd4d9fcb6a84b4e92dd91cf4e7af67023af458d18729be0e2",
+   "test": "bad/other/extra-rec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 2611,
+   "compiled": "built",
+   "compiled_fingerprint": "e539a6a1ce588f1c427f835e2a791a85b5fb3b6afc9247cffe809c5e0ac1c25f",
+   "differences": [],
+   "exception_lines": 22,
+   "python": "built",
+   "python_fingerprint": "e539a6a1ce588f1c427f835e2a791a85b5fb3b6afc9247cffe809c5e0ac1c25f",
+   "sha256": "ca3ad18ba0d1bd8abc4ec86f750ec583912ca657b68389cb2e29611c2888a7c9",
+   "test": "bad/other/inductive-undeclared-universe.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 25939,
+   "compiled": "built",
+   "compiled_fingerprint": "771ace34326e153302015548cdd84effa3ad0a0009a582ae000611bdd5162aab",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "771ace34326e153302015548cdd84effa3ad0a0009a582ae000611bdd5162aab",
+   "sha256": "ffcc715bbab5c92e7dfe079215b0986b89cd3bbf6371e204e1a333e1e0a1bac7",
+   "test": "bad/other/nat-lit-add-bad.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1400,
+   "compiled": "built",
+   "compiled_fingerprint": "ee71ecfe5233354d70c06dfe0729ea9c90759107b220953b0a7fff1512d537d6",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "ee71ecfe5233354d70c06dfe0729ea9c90759107b220953b0a7fff1512d537d6",
+   "sha256": "2c9b12979ea3da11272d6eca4b0a39523a863d6fb501daf61c4edb8996a97daa",
+   "test": "bad/other/orphan-ctor.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3967,
+   "compiled": "built",
+   "compiled_fingerprint": "f020f392da6c8e91bcc429776a40f191f213f73a09db118f97b79ccc12ecb0f8",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "f020f392da6c8e91bcc429776a40f191f213f73a09db118f97b79ccc12ecb0f8",
+   "sha256": "5138e56a1e601e89d3c45ce42a8ed9a9f5f4f2a8d8b29e609e27cfec8cefe198",
+   "test": "bad/other/proj-of-prop.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4552177,
+   "compiled": "built",
+   "compiled_fingerprint": "3925df48e2e270c62305adbff216fc9176ef1fc186b0c7cb9679d5de25d175ae",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "3925df48e2e270c62305adbff216fc9176ef1fc186b0c7cb9679d5de25d175ae",
+   "sha256": "be58b27c935928b4ae40955da0948088994d4f893c3570a10641d03f3361c909",
+   "test": "bad/perf/ite-taken-branch-bad.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4309050,
+   "compiled": "built",
+   "compiled_fingerprint": "958a078f46e67fb3a5ee9c0c2f398239711638bd3ebad4888751a949c3be2fe4",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "958a078f46e67fb3a5ee9c0c2f398239711638bd3ebad4888751a949c3be2fe4",
+   "sha256": "f506ae3b24d7e5356e01c41720d500fe3245cfa25fc8af3d4ee1c4bfac3219ef",
+   "test": "bad/perf/loop-unfolded-once-bad.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 113465,
+   "compiled": "built",
+   "compiled_fingerprint": "0a4de1e3f3cc7dc6b8af62e4afa484cfd0820a9a90fc6539179d00b7e91e8c93",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "0a4de1e3f3cc7dc6b8af62e4afa484cfd0820a9a90fc6539179d00b7e91e8c93",
+   "sha256": "b7164a9143aaa62920b541b07202c9581af81083bd793eb3df51f8fbe6d1850d",
+   "test": "bad/perf/proj-applied-struct-arg-bad.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 110138,
+   "compiled": "built",
+   "compiled_fingerprint": "9146a9792125d4902fab043c3bf46d3f142d7b2e6d049717a17cbe8731bbbca7",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "9146a9792125d4902fab043c3bf46d3f142d7b2e6d049717a17cbe8731bbbca7",
+   "sha256": "2bdad7ce54c48e70a9d15a18ac84cd482ad0a981bb86898dcd58cb147ea14705",
+   "test": "bad/perf/proj-applied-struct-bad.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 21171,
+   "compiled": "built",
+   "compiled_fingerprint": "9f7e92669f4601680eb7f94ea38fee11abd010b882bee16bbe30d65a43dd12e5",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "9f7e92669f4601680eb7f94ea38fee11abd010b882bee16bbe30d65a43dd12e5",
+   "sha256": "592e8c40f216075d764ef6fba2e235fe9e9f2e53162c2a93ed790a93ebc3b5a4",
+   "test": "bad/perf/refute-cheap-first.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 20975,
+   "compiled": "built",
+   "compiled_fingerprint": "c77b5b1b76de5cc7ddf3d58ebca1991f19554483fea361712c28abb3cfb9ec41",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "c77b5b1b76de5cc7ddf3d58ebca1991f19554483fea361712c28abb3cfb9ec41",
+   "sha256": "27f300cd0b793555a9accc8862cbab910fd671247a30d75d03dfc98a43919a65",
+   "test": "bad/perf/refute-cheap-last.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3975656,
+   "compiled": "built",
+   "compiled_fingerprint": "2fde9845b0ae95e044f15ee9ed0d6e7eab0f0cf2575b96784d9985737a1ab06e",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "2fde9845b0ae95e044f15ee9ed0d6e7eab0f0cf2575b96784d9985737a1ab06e",
+   "sha256": "fdcdfc59dbe17c73d69dab1f332e10ac9f4fa4eaa6bdc3a803ed2f7fadbaea54",
+   "test": "bad/perf/short-circuit-and-bad.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 65347,
+   "compiled": "built",
+   "compiled_fingerprint": "cc88d3e6fb3091f28ea90532c45f645907367fa1fda1e430e5377c4035cb560d",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "cc88d3e6fb3091f28ea90532c45f645907367fa1fda1e430e5377c4035cb560d",
+   "sha256": "7541304fe48cb5b2ccdb91d3e14a690ee2b2ea7a5efd20c6a8bd9b581b4d0c5e",
+   "test": "bad/perf/unfold-before-literal-bad.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 365,
+   "compiled": "built",
+   "compiled_fingerprint": "90cd853437ceda624c182ce7f8694d90f5d79d8959b93f867c73215065772d91",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "90cd853437ceda624c182ce7f8694d90f5d79d8959b93f867c73215065772d91",
+   "sha256": "ac3314be1f67eb6f34ae863ca34d7b97672d3a4747db46946de4796a49e4d9e1",
+   "test": "bad/tutorial/002_badDef.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1273,
+   "compiled": "built",
+   "compiled_fingerprint": "f924c0afd2223e332682f76a19e129a6ae6a45b73c8f97432b090215ba65601a",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "f924c0afd2223e332682f76a19e129a6ae6a45b73c8f97432b090215ba65601a",
+   "sha256": "131eba168386d03ef2b0d45a019f692d3f0dccd98f335e28e69b266e9e35d5f2",
+   "test": "bad/tutorial/009_forallSortBad.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1094,
+   "compiled": "built",
+   "compiled_fingerprint": "f37563c905ef077629d337630ab09dfe7819becd91283d536eb9e4e4e519d64a",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "f37563c905ef077629d337630ab09dfe7819becd91283d536eb9e4e4e519d64a",
+   "sha256": "e85f6c90e6dcecf267f6005d326d02ac8a7efbdb1174672ad7a032bbe88f9bec",
+   "test": "bad/tutorial/010_nonTypeType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1043,
+   "compiled": "built",
+   "compiled_fingerprint": "6ceeb03f8ef80c5f9c7e39fc704e683cf415a1f0c00364535d7c7d1d915e3cec",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "6ceeb03f8ef80c5f9c7e39fc704e683cf415a1f0c00364535d7c7d1d915e3cec",
+   "sha256": "fa2ffb11a4dacaad702e94b8a1abaccfc9d3af431119aa0f395b3e68eb0166b7",
+   "test": "bad/tutorial/011_nonTypeAxiom.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 424,
+   "compiled": "built",
+   "compiled_fingerprint": "03cb655049dd0469c024b1b9c1585679aa9edc607af1f6e7e49094cc812a8a40",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "03cb655049dd0469c024b1b9c1585679aa9edc607af1f6e7e49094cc812a8a40",
+   "sha256": "7d86e804fb23ddeffee1132e72dc1548daa16e577d8ef2e4fb2a02e2d4d8031b",
+   "test": "bad/tutorial/012_nonPropThm.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 459,
+   "compiled": "built",
+   "compiled_fingerprint": "cfc317c32d7ef5eb81fd528b43b7e93def53eb472b1f608b9b6fd8262897f392",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "cfc317c32d7ef5eb81fd528b43b7e93def53eb472b1f608b9b6fd8262897f392",
+   "sha256": "9a01d45019a9bff48fba9a7d88908238580f0708e205ccfe6ec194ba4c2daa90",
+   "test": "bad/tutorial/014_selfProof.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 427,
+   "compiled": "built",
+   "compiled_fingerprint": "f30d4a2f5ae8018029d1c045941d4b8603c60896d61c9d3847f24ee27d58638e",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "f30d4a2f5ae8018029d1c045941d4b8603c60896d61c9d3847f24ee27d58638e",
+   "sha256": "de869d1c304afc864bef3acee0957107c02d8571e111d75df8647023e8d9d751",
+   "test": "bad/tutorial/019_tut06_bad01.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1182,
+   "compiled": "built",
+   "compiled_fingerprint": "8b6c81f5830ca4d8106ea911c8525f74e7fc363a52415ac369279e8da506efbc",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "8b6c81f5830ca4d8106ea911c8525f74e7fc363a52415ac369279e8da506efbc",
+   "sha256": "202b909ed05d8a6eb50c1ffc66013eb12e846e701e7146ce00d4fdf2018fe04b",
+   "test": "bad/tutorial/046_inductBadNonSort.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 598,
+   "compiled": "built",
+   "compiled_fingerprint": "647c0966e7c655fd5c629b0e151b52184309d9371a2fd97f585bc1e691312231",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "647c0966e7c655fd5c629b0e151b52184309d9371a2fd97f585bc1e691312231",
+   "sha256": "9c21a133d8adb9e8271018971b68edefeaf9267a644f2ac0903dec43c8aa043f",
+   "test": "bad/tutorial/047_inductBadNonSort2.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 515,
+   "compiled": "built",
+   "compiled_fingerprint": "ca407267a73dde6cf23cbe2a436b746db518a6b6539b27414dec34df42d6a9d8",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "ca407267a73dde6cf23cbe2a436b746db518a6b6539b27414dec34df42d6a9d8",
+   "sha256": "525fda6c5b84c8fb6643748e53d2e313ab67383084765650300fd41f61e49a08",
+   "test": "bad/tutorial/048_inductLevelParam.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 548,
+   "compiled": "built",
+   "compiled_fingerprint": "88426151d2e638de6516886143d0c602a58b452b14dd533a823404a12dd96a76",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "88426151d2e638de6516886143d0c602a58b452b14dd533a823404a12dd96a76",
+   "sha256": "4546c3ad772245ebc2215a1a1f82f63b6038c52531f98a9a811e89eb25d72593",
+   "test": "bad/tutorial/049_inductTooFewParams.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1182,
+   "compiled": "built",
+   "compiled_fingerprint": "c6b30904fe88851b35df6d9744c7232481796063c4f9082ef92bd7854cc999c0",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "c6b30904fe88851b35df6d9744c7232481796063c4f9082ef92bd7854cc999c0",
+   "sha256": "24ba196b2f3776006bce4801f499f6805fbc6ba0dc529aa2fde70d6cf62e41ca",
+   "test": "bad/tutorial/050_inductWrongCtorParams.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1293,
+   "compiled": "built",
+   "compiled_fingerprint": "3cf14701a5092dbf770e9f46700eb4713f48ad913b5677b9ec897f394c86d890",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "3cf14701a5092dbf770e9f46700eb4713f48ad913b5677b9ec897f394c86d890",
+   "sha256": "06398994c3f57e2a184eb5079a044ad6a8091e5f643af027be91609551ff6eed",
+   "test": "bad/tutorial/051_inductWrongCtorResParams.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1411,
+   "compiled": "built",
+   "compiled_fingerprint": "336791a2cefb0933dde0ed1d5a68b5ee2c11dd2c9077efbe5645dac767864043",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "336791a2cefb0933dde0ed1d5a68b5ee2c11dd2c9077efbe5645dac767864043",
+   "sha256": "8713beacfc7953b1e56c099da8ea3630700df4dc0439d8437e0a05a158759fb8",
+   "test": "bad/tutorial/052_inductWrongCtorResLevel.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1099,
+   "compiled": "built",
+   "compiled_fingerprint": "ebf89afd215859d3e6142ce232fcf47a2330244d2dd2e123e9fb396282a053f9",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "ebf89afd215859d3e6142ce232fcf47a2330244d2dd2e123e9fb396282a053f9",
+   "sha256": "3e0e9bcfc73b1b9ff222d286b83ba5ec06f672f75c4b8bb9f9624d693ffaef76",
+   "test": "bad/tutorial/053_inductInIndex.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 996,
+   "compiled": "built",
+   "compiled_fingerprint": "5c0ab9c3b31b4b478dcfb89e8b935fd14dfe73c671e321e2a854fe28cfff19be",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "5c0ab9c3b31b4b478dcfb89e8b935fd14dfe73c671e321e2a854fe28cfff19be",
+   "sha256": "96f61470c1c056735ccfc31459beb8e20eaae0223a7c24053deff1711f079e6f",
+   "test": "bad/tutorial/054_indNeg.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1549,
+   "compiled": "built",
+   "compiled_fingerprint": "07fcb88dd9960d3d047e7e9dfc6b0a46db893b5fee3034b269773a946a737945",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "07fcb88dd9960d3d047e7e9dfc6b0a46db893b5fee3034b269773a946a737945",
+   "sha256": "7c1164870632a59c5014362aaccb133f95127d154af24b44229a1fb55d3d5153",
+   "test": "bad/tutorial/056_reduceCtorType.mk.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1918,
+   "compiled": "built",
+   "compiled_fingerprint": "bde9fbb0febe04bf692821b4f1e76976d3d64a36af803b0134b076f09d3ca89e",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "bde9fbb0febe04bf692821b4f1e76976d3d64a36af803b0134b076f09d3ca89e",
+   "sha256": "dd54dcf6e0e8be2a01efecc13d307df010877be0c904885672a89ee9e3310fe0",
+   "test": "bad/tutorial/057_indNegReducible.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 943,
+   "compiled": "built",
+   "compiled_fingerprint": "7517ff96586a7cbc1613b5f84acf1ad3851ca31e63b46422ee9cc314f350fe7a",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "7517ff96586a7cbc1613b5f84acf1ad3851ca31e63b46422ee9cc314f350fe7a",
+   "sha256": "34724350d858e00322afdf43097eb86b9a27fc87968461177964d12ba429d3d4",
+   "test": "bad/tutorial/061_typeWithTooHighTypeField.mk.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1865,
+   "compiled": "built",
+   "compiled_fingerprint": "4e7ba6a537fe23987a930c2385a95e6b21a6936d5e9ec8ab1af3330b731c8cef",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "4e7ba6a537fe23987a930c2385a95e6b21a6936d5e9ec8ab1af3330b731c8cef",
+   "sha256": "b5dc122fe0806633c3e6fae577e824ac3fa6aa237f01622e3c8baff9a903087c",
+   "test": "bad/tutorial/073_BogusRecursor.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3875,
+   "compiled": "built",
+   "compiled_fingerprint": "9a893d7f3b054dd94b1b1411873e7dea92fa255840b26fcfb2b17c6912d83f02",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "9a893d7f3b054dd94b1b1411873e7dea92fa255840b26fcfb2b17c6912d83f02",
+   "sha256": "520293e32a2cbedef3d44987f30dab5a22ba56594e4ab7eae156db0e2cd1fabf",
+   "test": "bad/tutorial/087_projOutOfRange.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3557,
+   "compiled": "built",
+   "compiled_fingerprint": "e98eae94e3e7fbcca80bd35984f8f3f5b75001a15995db08092448445047f166",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "e98eae94e3e7fbcca80bd35984f8f3f5b75001a15995db08092448445047f166",
+   "sha256": "d127bec36a908a954b562a68cfa98c1e816dfe1c65b9b18cb6b50c300ed43b37",
+   "test": "bad/tutorial/088_projNotStruct.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 8390,
+   "compiled": "built",
+   "compiled_fingerprint": "89f262dc8d50fdac2ad18dd102134d698c06b9886bf8c0ec0650f25617c50743",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "89f262dc8d50fdac2ad18dd102134d698c06b9886bf8c0ec0650f25617c50743",
+   "sha256": "d8ea976f7c94c4f3d8a1e2080db46dbabf884a85647f5092471930fb57a50f49",
+   "test": "bad/tutorial/090_projProp2.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 8390,
+   "compiled": "built",
+   "compiled_fingerprint": "5d4b88c07526fd160ecd43cad07e47d00b4c36d176db9265cdf9ab3636787683",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "5d4b88c07526fd160ecd43cad07e47d00b4c36d176db9265cdf9ab3636787683",
+   "sha256": "ece4c7f02451764b8343126761f8101490599194886697b30d414bbeb8042f43",
+   "test": "bad/tutorial/092_projProp4.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 8596,
+   "compiled": "built",
+   "compiled_fingerprint": "82680989745cff4dc8ea7f853b2354748ccd07d8049299a6e451c913e1fac5b1",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "82680989745cff4dc8ea7f853b2354748ccd07d8049299a6e451c913e1fac5b1",
+   "sha256": "409598617a6de7afc18427c2503e6bef5ea3a39742fe94e99de7ce64328b148b",
+   "test": "bad/tutorial/093_projProp5.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 8390,
+   "compiled": "built",
+   "compiled_fingerprint": "2e63f1eb1727a430491dcee67b045b8a1793c8061a7f57b4582903e7a76f9f1f",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "2e63f1eb1727a430491dcee67b045b8a1793c8061a7f57b4582903e7a76f9f1f",
+   "sha256": "f7841a52cf39c556f03214d7da51f0ff1017f7aeeeede7c6143742d70e1c33a4",
+   "test": "bad/tutorial/094_projProp6.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 14395,
+   "compiled": "built",
+   "compiled_fingerprint": "8df740b9cb5ea5c08ad4db61fa384cbe5a24665e6e2690f36cc77f8a884edd7a",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "8df740b9cb5ea5c08ad4db61fa384cbe5a24665e6e2690f36cc77f8a884edd7a",
+   "sha256": "0944a963c08413bda90b3b50a9c24628f5d4e0e64d8dd6651c379e25abfc5485",
+   "test": "bad/tutorial/096_projIndexData.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 14397,
+   "compiled": "built",
+   "compiled_fingerprint": "5b86398429859468b769a3bcd93a16a9f0120dfb229ff0b0763ec4526dd9e4b9",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "5b86398429859468b769a3bcd93a16a9f0120dfb229ff0b0763ec4526dd9e4b9",
+   "sha256": "d53946347324f99baf9fefe77999c4908d515dc294759ddad2a04f8b264627d0",
+   "test": "bad/tutorial/097_projIndexData2.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 6628,
+   "compiled": "built",
+   "compiled_fingerprint": "6a7930519c9526bab3fdc40d890daad8cd15af6f946653ae24cac8d91007f06b",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "6a7930519c9526bab3fdc40d890daad8cd15af6f946653ae24cac8d91007f06b",
+   "sha256": "a66ae5140e9f7f934090292506a6e2a746b932ad53347672122c234158782ad2",
+   "test": "bad/tutorial/100_ruleKbad.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 12750,
+   "compiled": "built",
+   "compiled_fingerprint": "12e8843bf7ec2389df24afd8ed0e2541bc98beb9f8f1cad4c7e0c891e92574e3",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "12e8843bf7ec2389df24afd8ed0e2541bc98beb9f8f1cad4c7e0c891e92574e3",
+   "sha256": "bfacaaa1af816677e32b23718a06f6f1fb2ef85cd4a1701ce33a311ac613d0fb",
+   "test": "bad/tutorial/101_ruleKAcc.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4851,
+   "compiled": "built",
+   "compiled_fingerprint": "9cc9980a7d03759061877d0d542a663937d12e57abebd60ae460483796e6b8fd",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "9cc9980a7d03759061877d0d542a663937d12e57abebd60ae460483796e6b8fd",
+   "sha256": "3c1466eed22d3cfd09b3f1b79b4374a63e8bd7ecfb8fc8cf0b469bd6f59105de",
+   "test": "bad/tutorial/105_proofIrrelevanceBad.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 7372,
+   "compiled": "built",
+   "compiled_fingerprint": "6158203c15262b107ae37dddde663c2c0bdf84435c234bc2ff06518ea09592f7",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "6158203c15262b107ae37dddde663c2c0bdf84435c234bc2ff06518ea09592f7",
+   "sha256": "c8f10f2d011e2f61ecc67820e2d562ce95d9d87cee4b43af543c95bb16d33f80",
+   "test": "bad/tutorial/111_indexedUnitEta.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 8713,
+   "compiled": "built",
+   "compiled_fingerprint": "77c034022423671c6c40b9fc7456de87c8b5405c516ff3cb216aa9955435e9fd",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "77c034022423671c6c40b9fc7456de87c8b5405c516ff3cb216aa9955435e9fd",
+   "sha256": "357e56731251d5fa3a5ef89553eadb862ad58282b36d2a3113897815e93eba8a",
+   "test": "bad/tutorial/113_indexedStructEta.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4979,
+   "compiled": "built",
+   "compiled_fingerprint": "de04dbca9ffd136382aa95cdde7b847a09c402dd77aab037e9c6c2fd1f373212",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "de04dbca9ffd136382aa95cdde7b847a09c402dd77aab037e9c6c2fd1f373212",
+   "sha256": "28651916597db84cab283b820ac5489e8ad8d2e2cf25c4aeee250ff14a51cf6f",
+   "test": "bad/tutorial/116_funEtaBad.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3826,
+   "compiled": "built",
+   "compiled_fingerprint": "d85f7237a1cd6bb7c2703844eceaa9306332ca4eaed34ff876e4bf1ca8614d54",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "d85f7237a1cd6bb7c2703844eceaa9306332ca4eaed34ff876e4bf1ca8614d54",
+   "sha256": "1d316fb114a82541ae006e911a784fec76334f8e2a22ead4822b21315c47c898",
+   "test": "bad/tutorial/117_reflOccLeft.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4044,
+   "compiled": "built",
+   "compiled_fingerprint": "897959d3f3eac0b3f08e903bc2d30a851caccd6b5277d4e3cd6d3df8be4d792b",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "897959d3f3eac0b3f08e903bc2d30a851caccd6b5277d4e3cd6d3df8be4d792b",
+   "sha256": "ecbcd16395d437f176ec28f9b4b2c7fa7c120bf9b3b7176900d1500499545309",
+   "test": "bad/tutorial/118_reflOccInIndex.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 12978,
+   "compiled": "built",
+   "compiled_fingerprint": "201eb5467e6cf25c94252f24562fc17b128bd275d215931015ccc43908165006",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "201eb5467e6cf25c94252f24562fc17b128bd275d215931015ccc43908165006",
+   "sha256": "71c40eb3ad74d8fb99501f8355f2c9c5e643e6f0ea771c629abcfa37675149b1",
+   "test": "bad/tutorial/125_accRecNoEta.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 475,
+   "compiled": "built",
+   "compiled_fingerprint": "47e5eed8272bafeb167c5705e85561d3e83f34e27b9b6d924272fc5af0d7cc34",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "47e5eed8272bafeb167c5705e85561d3e83f34e27b9b6d924272fc5af0d7cc34",
+   "sha256": "be956703057e4ad1c4db50f3b8c50a17cca93f2568bccb639781804f76cebf35",
+   "test": "bad/tutorial/132_dup_defs.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1706,
+   "compiled": "built",
+   "compiled_fingerprint": "8d6c933865526220a903cdb3b30190baf11815eb182c158117768c3221da8709",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "8d6c933865526220a903cdb3b30190baf11815eb182c158117768c3221da8709",
+   "sha256": "d6e1437d0ced441e83202138f20f8317e5f76e330e88c6ecca3786d4ebe856b1",
+   "test": "bad/tutorial/133_dup_ind_def.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1707,
+   "compiled": "built",
+   "compiled_fingerprint": "37a312b7ac33c4f028925990f7847f629c8f0ee7474fac49d6699e2f73244e08",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "37a312b7ac33c4f028925990f7847f629c8f0ee7474fac49d6699e2f73244e08",
+   "sha256": "4c7b41af3e9a03edd1958154776be074e59fa8bcc87afdcf644cfed6227030d2",
+   "test": "bad/tutorial/134_dup_ctor_def.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1706,
+   "compiled": "built",
+   "compiled_fingerprint": "e6e63a10d19fcbb0c4c631ccf7f937feeeb2ca0ca5bc923d50537baeef5d840d",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "e6e63a10d19fcbb0c4c631ccf7f937feeeb2ca0ca5bc923d50537baeef5d840d",
+   "sha256": "3928f03b1291bfeca11e1e3d6b6731bb592611627620b7486000e7b4e2644a4f",
+   "test": "bad/tutorial/135_dup_rec_def.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 2006,
+   "compiled": "built",
+   "compiled_fingerprint": "c4e549c2d9336f9ad6ce98ea4e184891f7225da18ea05e64d961c29e4704c30c",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "c4e549c2d9336f9ad6ce98ea4e184891f7225da18ea05e64d961c29e4704c30c",
+   "sha256": "1527a49c5bf2410b549f04008ef099747c2235a4349cf4646fecef8dbefb4f9a",
+   "test": "bad/tutorial/136_misnamed_rec_user.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1748,
+   "compiled": "built",
+   "compiled_fingerprint": "6c564b933f36dd45a98bab729c1cb07663b8cd41458e334e0153f864eee8a662",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "6c564b933f36dd45a98bab729c1cb07663b8cd41458e334e0153f864eee8a662",
+   "sha256": "1b19aa37516d10a465b418164d6472790e1ef39dc3d5ce9a2ce1935dfce1a36e",
+   "test": "bad/tutorial/137_dup_rec_def2.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1548,
+   "compiled": "built",
+   "compiled_fingerprint": "d6f6bdd04031a90ae1d873ebe7ede2b9268f620314d3b2fd228aba56b2c3b457",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "d6f6bdd04031a90ae1d873ebe7ede2b9268f620314d3b2fd228aba56b2c3b457",
+   "sha256": "c312e1f4b64f35963c3b402bb5234c87f42d7fa415481948fe59cb6ceef6828a",
+   "test": "bad/tutorial/138_dup_ctor_rec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 2206,
+   "compiled": "built",
+   "compiled_fingerprint": "8b8c236c4a2fcfb428beb0796124af0f5684bbca1e6aa24f6ea12ee8ed9f902d",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "8b8c236c4a2fcfb428beb0796124af0f5684bbca1e6aa24f6ea12ee8ed9f902d",
+   "sha256": "ea853360417474246eb1b066880193a0f467dd9cabdd53cd2aef7b2dcb76cecd",
+   "test": "bad/tutorial/139_DupConCon.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1367,
+   "compiled": "built",
+   "compiled_fingerprint": "d8ced6f1b4e3fbe255fc253edd9b46ccaf8ad2467b158e4aaa7ef0bcbdb7d4bb",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "d8ced6f1b4e3fbe255fc253edd9b46ccaf8ad2467b158e4aaa7ef0bcbdb7d4bb",
+   "sha256": "e9aca3d9b3d56f6002baf489eb9e79c29d60d6faa58e936c7d5976c8d20db441",
+   "test": "bad/tutorial/140_falseFromUnsafe.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1370,
+   "compiled": "built",
+   "compiled_fingerprint": "614683fd99f0cd9329899b3a601585835f7befa5a381d8dc5d69e2e2796a4dfc",
+   "differences": [],
+   "exception_lines": 0,
+   "python": "built",
+   "python_fingerprint": "614683fd99f0cd9329899b3a601585835f7befa5a381d8dc5d69e2e2796a4dfc",
+   "sha256": "55aaf8bb26d84e8fafdf65d08155d4f9564a90813f3d78a45f27d746ecc9c611",
+   "test": "bad/tutorial/141_falseFromPartial.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 49933,
+   "compiled": "built",
+   "compiled_fingerprint": "4db671d0122bad4037d96c079c7213ff339c5625a1945e08dcb2052f86a38fec",
+   "differences": [],
+   "exception_lines": 761,
+   "path_find": {
+    "needed": 3,
+    "ok": true,
+    "top": "T.t",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "4db671d0122bad4037d96c079c7213ff339c5625a1945e08dcb2052f86a38fec",
+   "sha256": "f92ce8e0e45f62ef396f518d047679fb048c96ad2c3a53d258a41cbf16071a58",
+   "test": "good/bugs/nat-log2-not-native.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 322126,
+   "compiled": "built",
+   "compiled_fingerprint": "7422ddda7a1b56b392ce37ec62bee509a967f633a6b87d575baee4334813c086",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 31,
+    "ok": true,
+    "top": "natShiftLeftZeroHugeOpen",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "7422ddda7a1b56b392ce37ec62bee509a967f633a6b87d575baee4334813c086",
+   "sha256": "e00dfce17f87da4e5e77b7a648b6a789d4b3e959b6a30f6ac4c9bac1a9ab4774",
+   "test": "good/bugs/nat-shift-huge.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 592894,
+   "compiled": "built",
+   "compiled_fingerprint": "c85d32262b7762893ff27c3d7387392933a7f55952f2fb28f8b3a5f271285d90",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 294,
+    "ok": true,
+    "top": "strLitUtf8",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "c85d32262b7762893ff27c3d7387392933a7f55952f2fb28f8b3a5f271285d90",
+   "sha256": "85b733d00d8034801c3f946589cd5f0803210b90826954dd57e30f1066a8ac27",
+   "test": "good/bugs/str-lit-utf8.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 2961,
+   "compiled": "built",
+   "compiled_fingerprint": "f7c228b3ae5ac9ff31447a680f22f2eb10ec3a0a68bb0d2e3ec60d18f9a63332",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "f7c228b3ae5ac9ff31447a680f22f2eb10ec3a0a68bb0d2e3ec60d18f9a63332",
+   "sha256": "7f9b3c07a64b441f8dd0f7dd2912274241fdb17118953fb089f796fdd1590af4",
+   "test": "good/corner-cases/proof-param-ok.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3811816,
+   "compiled": "built",
+   "compiled_fingerprint": "2792619b3839c5cdf4ef4195beedd3b33bdda939ada4e02cfe53a4daeb0ed7d7",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 2,
+    "ok": true,
+    "top": "congrFun",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "2792619b3839c5cdf4ef4195beedd3b33bdda939ada4e02cfe53a4daeb0ed7d7",
+   "sha256": "4772efbd23270de11b206ed63c5bbe6783363acc83757d37c5e6884a2549074b",
+   "test": "good/init-prelude.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 328,
+   "compiled": "refused",
+   "compiled_message": "refused: line 2: R4: ids must be dense and ascending",
+   "compiled_rule": "R4",
+   "python": "refused",
+   "python_message": "line 2: R4: level id 2 where 1 was due (ids must be dense and ascending from 1)",
+   "python_rule": "R4",
+   "sha256": "7db8148079e2e8160a1a4c71258ad11b17ce18edfa84ab1e12eae937ec9538d1",
+   "test": "good/other/level-index-out-of-order.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 26642,
+   "compiled": "built",
+   "compiled_fingerprint": "13124f5a6a7a7b4f5e373babc0576efe10682fc1938e3e1ae9c0b35edc449a58",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 15,
+    "ok": true,
+    "top": "natAddLit",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "13124f5a6a7a7b4f5e373babc0576efe10682fc1938e3e1ae9c0b35edc449a58",
+   "sha256": "70dac063c0c1a67670bedec96e492632b05cb2831dd38e735764716dd181b245",
+   "test": "good/other/nat-lit-add.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 29497,
+   "compiled": "built",
+   "compiled_fingerprint": "38f9560168dce6a46e26c2e5140353818e1389a1d99b391e8f562a62536bc35b",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 16,
+    "ok": true,
+    "top": "natBleLit",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "38f9560168dce6a46e26c2e5140353818e1389a1d99b391e8f562a62536bc35b",
+   "sha256": "7b4dba99f2145c789b2772f709e752cb6a7f76adebff9a375d62eda4b6f8319d",
+   "test": "good/other/nat-lit-ble.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 30739,
+   "compiled": "built",
+   "compiled_fingerprint": "6cb9fbfcfb30622beb6282876304971f5f12b80e2f4950f9d5fa5a05409993ae",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 19,
+    "ok": true,
+    "top": "natSubLit",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "6cb9fbfcfb30622beb6282876304971f5f12b80e2f4950f9d5fa5a05409993ae",
+   "sha256": "4cf9e8e73e1d906b2c4d53ff521256d1a60263047edda53db52949694be5ad8e",
+   "test": "good/other/nat-lit-sub.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 292,
+   "compiled": "refused",
+   "compiled_message": "refused: line 1: R4: ids must be dense and ascending",
+   "compiled_rule": "R4",
+   "python": "refused",
+   "python_message": "line 1: R4: name id 2 where 1 was due (ids must be dense and ascending from 1)",
+   "python_rule": "R4",
+   "sha256": "3279c9c8ae24d5b3a8433ddee5d4a421c4e15e3cd84117fb4873d1284112b96d",
+   "test": "good/other/sparse-name-index.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1276862,
+   "compiled": "built",
+   "compiled_fingerprint": "bbf5d3c100d876f28a3774faec3ca39aba5ee017c6130b098444126583f9f944",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "bbf5d3c100d876f28a3774faec3ca39aba5ee017c6130b098444126583f9f944",
+   "sha256": "557fbc2c92374f2067454aeefbe0a5e8d588a5ada2d7e3c0ac0e19164f45bbee",
+   "test": "good/perf/app-lam.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 45602,
+   "compiled": "built",
+   "compiled_fingerprint": "1b731de11f833e1afd1b9ca6955a897cac6dc0fcad5a925a998c1f1c24d8b37e",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 4,
+    "ok": true,
+    "top": "kernel_args_before_unfold",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "1b731de11f833e1afd1b9ca6955a897cac6dc0fcad5a925a998c1f1c24d8b37e",
+   "sha256": "9dfe2db4210d434497499fdfa7f0c000809296540b22b8a02fc70ca250702905",
+   "test": "good/perf/args-before-unfold.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 461373,
+   "compiled": "built",
+   "compiled_fingerprint": "9ea7a3ef912c3642ba63bc3a64a13b8a66db460335b2f57d5c1f5752648b1ceb",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 11,
+    "ok": true,
+    "top": "beta_ladder",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "9ea7a3ef912c3642ba63bc3a64a13b8a66db460335b2f57d5c1f5752648b1ceb",
+   "sha256": "9a6bca5f9ece4c413b2b7b8b47d190029bcd4cda6f268b4a47cc1ae90c762741",
+   "test": "good/perf/beta-ladder.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 9849,
+   "compiled": "built",
+   "compiled_fingerprint": "575b1545bb9cce529c1a5bef4b337e1adccf093259e93af30b3c7c8933a5829d",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 3,
+    "ok": true,
+    "top": "kernel_church_numerals",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "575b1545bb9cce529c1a5bef4b337e1adccf093259e93af30b3c7c8933a5829d",
+   "sha256": "f411fad799c03ec0ff40c941ed846a4af9d246024cf0000313ed436a1d4e9e1c",
+   "test": "good/perf/church-numerals.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 29929,
+   "compiled": "built",
+   "compiled_fingerprint": "8463f9afef93942dae5fcc42e2045490cd72c633d673003b0615f1358a534531",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 16,
+    "ok": true,
+    "top": "kernel_discarded_argument_match",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "8463f9afef93942dae5fcc42e2045490cd72c633d673003b0615f1358a534531",
+   "sha256": "f1ca4c078302c462a773a5c02d2223331ad1fb4a1a40fb2d820a2eb4f5856c40",
+   "test": "good/perf/discarded-argument-match.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 16245,
+   "compiled": "built",
+   "compiled_fingerprint": "5ee5818a0e9f6d4807e121a9e1c33dba78a65a04cab1623182e712c9b40bf8b7",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 5,
+    "ok": true,
+    "top": "kernel_discarded_argument",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "5ee5818a0e9f6d4807e121a9e1c33dba78a65a04cab1623182e712c9b40bf8b7",
+   "sha256": "c8f47e11816007ea5ef7159da23c29edfe3dfd186a20ad812937386ecad0c76c",
+   "test": "good/perf/discarded-argument.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 53202,
+   "compiled": "built",
+   "compiled_fingerprint": "5b5e0fe1475072e8657d828cea4f5595173a2fc7706225fafb01fd53804315eb",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 8,
+    "ok": true,
+    "top": "kernel_folded_constant_first",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "5b5e0fe1475072e8657d828cea4f5595173a2fc7706225fafb01fd53804315eb",
+   "sha256": "4c4bcd32a9af0ca91314f07b6d357a3cb6d2c37145047f96c6dc87771ffa8e13",
+   "test": "good/perf/folded-constant-first.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 52211,
+   "compiled": "built",
+   "compiled_fingerprint": "e3caba7bcbaccf7cedf783a9486d10c99cc6917c87c7e0f0ac7678cfa923f1bb",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 8,
+    "ok": true,
+    "top": "kernel_folded_constant_last",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "e3caba7bcbaccf7cedf783a9486d10c99cc6917c87c7e0f0ac7678cfa923f1bb",
+   "sha256": "9189c2eac2f61bbf4fc9605004ef63d3d336490b61bb5d7b94585b06f495beba",
+   "test": "good/perf/folded-constant-last.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 878023,
+   "compiled": "built",
+   "compiled_fingerprint": "9389eb8056e47c591e07427a72d5d51d63df91a76e992fd7ee4fadec6bc43c60",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 143,
+    "ok": true,
+    "top": "chain12_datF",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "9389eb8056e47c591e07427a72d5d51d63df91a76e992fd7ee4fadec6bc43c60",
+   "sha256": "48b8b93fbc50c84528f275dca393c09c0f1301031b518fa33601926c64c6b46d",
+   "test": "good/perf/fueled-chain.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 800582,
+   "compiled": "built",
+   "compiled_fingerprint": "babcf91e7348d7872444762c54f59476fa4f4806b6636e392841bd5318417d9a",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 363,
+    "ok": true,
+    "top": "Gf3Bench.big",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "babcf91e7348d7872444762c54f59476fa4f4806b6636e392841bd5318417d9a",
+   "sha256": "9826fe188e0b5d8b77e41cad188870f25fb07270ec55c65d3b8ff0c41c82a9bc",
+   "test": "good/perf/gf3-matrix-product.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 2433979,
+   "compiled": "built",
+   "compiled_fingerprint": "7d8b65fb3d2fd52fc6c13ab439284e69543220d858139d731532f9a16bdc7c7b",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 787,
+    "ok": true,
+    "top": "cancelInv_19",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "7d8b65fb3d2fd52fc6c13ab439284e69543220d858139d731532f9a16bdc7c7b",
+   "sha256": "a7193b300b146be946a0cb39cafafd16eca775efe9efd048dbae600535e1db53",
+   "test": "good/perf/grind-field-kernel-cancel.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 10408972,
+   "compiled": "built",
+   "compiled_fingerprint": "3997bf4788c904db87309dedd4614c101a1c91f5c3856be078e9205a3c200171",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 2326,
+    "ok": true,
+    "top": "thm",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "3997bf4788c904db87309dedd4614c101a1c91f5c3856be078e9205a3c200171",
+   "sha256": "19331af9652c84013b934a26ebf2bf25eba19abc8b9246baa4014c08850fb2e3",
+   "test": "good/perf/grind-ring-5.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 8949,
+   "compiled": "built",
+   "compiled_fingerprint": "e014673b52a5a15f53335d72d222508d97950a888f476945d9f163bb7bdb655b",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 7,
+    "ok": true,
+    "top": "kernel_identical_nesting",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "e014673b52a5a15f53335d72d222508d97950a888f476945d9f163bb7bdb655b",
+   "sha256": "15491987c20611f97f7ed97a0f8723f743a126837c9aad6fbe032ad2f91b932f",
+   "test": "good/perf/identical-nesting.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 17877,
+   "compiled": "built",
+   "compiled_fingerprint": "bfda6400ee1ae96123db5c1a1209bfeae6d33520a20c78dff0497a5c2a41d29a",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 6,
+    "ok": true,
+    "top": "kernel_irrelevance_before_evaluation",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "bfda6400ee1ae96123db5c1a1209bfeae6d33520a20c78dff0497a5c2a41d29a",
+   "sha256": "44a0b9f331d54aefdd736d78817678d6ca7d7d06bdd0705bff62738077423c2f",
+   "test": "good/perf/irrelevance-before-evaluation.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 13389,
+   "compiled": "built",
+   "compiled_fingerprint": "7cf1a5be1f333ebe6e5eac3fc58124e652d47583c058d0c0152f90dff2b4a9f4",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 8,
+    "ok": true,
+    "top": "irrelevance_refutes",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "7cf1a5be1f333ebe6e5eac3fc58124e652d47583c058d0c0152f90dff2b4a9f4",
+   "sha256": "812387a76695886313edcd973646ea0737bcd9ca488b33941e0cb76d0ca6ebf0",
+   "test": "good/perf/irrelevance-refutes.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4557142,
+   "compiled": "built",
+   "compiled_fingerprint": "7a14482ce18f3eb84b092fb936fc7c61619d4c0e5ad9dd24825cfbf13b5c1dae",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 1434,
+    "ok": true,
+    "top": "ite_taken_branch_3",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "7a14482ce18f3eb84b092fb936fc7c61619d4c0e5ad9dd24825cfbf13b5c1dae",
+   "sha256": "6e669aef4f85d584bff3e35cb5a9603e859e1a0c6290a46661560883823d6088",
+   "test": "good/perf/ite-taken-branch.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 324192,
+   "compiled": "built",
+   "compiled_fingerprint": "5d1366eccf65b3580febd49a4ae421a5e766ba435db95a68ba015f6807c520a8",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 156,
+    "ok": true,
+    "top": "kernel_let_fold",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "5d1366eccf65b3580febd49a4ae421a5e766ba435db95a68ba015f6807c520a8",
+   "sha256": "016a814880c289096b06ee26665cccfc0a75da46c92693afb451e56673a29c53",
+   "test": "good/perf/let-fold.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 468621,
+   "compiled": "built",
+   "compiled_fingerprint": "0e1312c9292ee8f34b7bf86689583ae7983ebb74b90b6fc14811cf376315dbe0",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "0e1312c9292ee8f34b7bf86689583ae7983ebb74b90b6fc14811cf376315dbe0",
+   "sha256": "d57e978f7e68ab7aee3bd1632890859eb16cff1551da1ab0b24b418f79679804",
+   "test": "good/perf/let-ladder.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4309048,
+   "compiled": "built",
+   "compiled_fingerprint": "43fff0b03f3e060863ab737bd5e82b1cecdf0fa5bf8d8673adda11abae01c8b8",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 1364,
+    "ok": true,
+    "top": "loop_unfolded_once",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "43fff0b03f3e060863ab737bd5e82b1cecdf0fa5bf8d8673adda11abae01c8b8",
+   "sha256": "06f5d50e3f664321a4b4e0c90ff9a0143a174266d32f09ec0cd7dd88da7baba5",
+   "test": "good/perf/loop-unfolded-once.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1224405,
+   "compiled": "built",
+   "compiled_fingerprint": "9a5366aa9c6c91ec73494e950d6faf525c82ba2b61a56b41501dc7b183255582",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 12,
+    "ok": true,
+    "top": "instDecidableNot._proof_1",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "9a5366aa9c6c91ec73494e950d6faf525c82ba2b61a56b41501dc7b183255582",
+   "sha256": "5d470c0b68949e393ea61469dccb0aac6185433c56f06bfc15202e2644a5a5ff",
+   "test": "good/perf/magma-list-deep-n21.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1279481,
+   "compiled": "built",
+   "compiled_fingerprint": "d1ff12f181654331d25f13e7b88d258ca596e37b308adb03f75f5a8ee2653c40",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 12,
+    "ok": true,
+    "top": "instDecidableNot._proof_1",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "d1ff12f181654331d25f13e7b88d258ca596e37b308adb03f75f5a8ee2653c40",
+   "sha256": "c8e0ad4037e2123eb2e5fce42b8da1c705b9dd52487549d932e00b82eeff93c7",
+   "test": "good/perf/magma-list-deep-n36.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 609686,
+   "compiled": "built",
+   "compiled_fingerprint": "765a5a21518eef881b1890bf00e0b9cf3ee90b2d89b18397c9c4b4da0578e1be",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 56,
+    "ok": true,
+    "top": "Nat.instNeZeroSucc",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "765a5a21518eef881b1890bf00e0b9cf3ee90b2d89b18397c9c4b4da0578e1be",
+   "sha256": "36895459051bfb2494aa6a5c8542b36581c74f03a5cbe59282874e2068a47a32",
+   "test": "good/perf/magma-list-pair-n21.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 610238,
+   "compiled": "built",
+   "compiled_fingerprint": "782a479a570004475d4247d61ba367bd88082c62acfa897f36141c45a9c59e72",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 56,
+    "ok": true,
+    "top": "Nat.instNeZeroSucc",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "782a479a570004475d4247d61ba367bd88082c62acfa897f36141c45a9c59e72",
+   "sha256": "41333e6e8c06623d8064583e040d2983148ca7d2c6e98b6604c0fc98ef8b7102",
+   "test": "good/perf/magma-list-pair-n7.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 124900,
+   "compiled": "built",
+   "compiled_fingerprint": "64e76967a8e3645a276e5f7500f1cf9c1fdcff5adfb714c5be48dba911bddd6f",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 69,
+    "ok": true,
+    "top": "proj_app_lazy_delta",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "64e76967a8e3645a276e5f7500f1cf9c1fdcff5adfb714c5be48dba911bddd6f",
+   "sha256": "af53da2879ce0c88a11c37cbdaf5fddbfada7f6fb8aa7128afb8915d113edf38",
+   "test": "good/perf/proj-app-lazy-delta.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 113246,
+   "compiled": "built",
+   "compiled_fingerprint": "9d5f3933cb27924fea0f26a3caae679b0e3723b16687fed0307437d7001ae1db",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 61,
+    "ok": true,
+    "top": "proj_applied_struct_3",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "9d5f3933cb27924fea0f26a3caae679b0e3723b16687fed0307437d7001ae1db",
+   "sha256": "f0fef3dca221e91e9d19d5f84f58f3a00940075a04b049d4c5c1f3d9ba57e5c8",
+   "test": "good/perf/proj-applied-struct.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 87921,
+   "compiled": "built",
+   "compiled_fingerprint": "0a670cc0c2fc2ad57196b30c4ffa6cbf688d63da3698a334cbbea21463dae904",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 56,
+    "ok": true,
+    "top": "proj_cheap_struct",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "0a670cc0c2fc2ad57196b30c4ffa6cbf688d63da3698a334cbbea21463dae904",
+   "sha256": "218f5a7d5e0bf2f580308db175fc2acfeee66b89401e74e8edc2c9ebfc6b3453",
+   "test": "good/perf/proj-cheap-struct.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 45972,
+   "compiled": "built",
+   "compiled_fingerprint": "84db666e2b825b335fde4e85bb5e471241a24afd22fb5455b7e0acdb9800e7af",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 30,
+    "ok": true,
+    "top": "proj_lazy_struct",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "84db666e2b825b335fde4e85bb5e471241a24afd22fb5455b7e0acdb9800e7af",
+   "sha256": "1320d791347581c657571c7b92a495a1c174b9c931298ed2c134d9a5ab977ea9",
+   "test": "good/perf/proj-lazy-struct.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 51334,
+   "compiled": "built",
+   "compiled_fingerprint": "bbcdf4782ef40009e060cf22dd371f7da86fa2e059a5cda2e96e8d9dc63f850f",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 31,
+    "ok": true,
+    "top": "step20",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "bbcdf4782ef40009e060cf22dd371f7da86fa2e059a5cda2e96e8d9dc63f850f",
+   "sha256": "4211de17b3fb55217226d8ed9f56b442ed1112d2da742c612f3181808a8426ad",
+   "test": "good/perf/proj-stuck-struct.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 415671,
+   "compiled": "built",
+   "compiled_fingerprint": "611950e0952f9c5fe0efa65cfeb9720787df1c4af9cb6eedf78aa8905d410674",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 222,
+    "ok": true,
+    "top": "wide_rebuild",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "611950e0952f9c5fe0efa65cfeb9720787df1c4af9cb6eedf78aa8905d410674",
+   "sha256": "18694d69879f2a01aa3c16b5082a6c436b4aeb4b76d249acf246f484b8f8957a",
+   "test": "good/perf/prop-struct-projections.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 11659,
+   "compiled": "built",
+   "compiled_fingerprint": "b5b66bd292d1974397fb05fa8ea4d99baac4b261358380d50f02f4a84ac4287e",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 4,
+    "ok": true,
+    "top": "kernel_repeated_subproblem",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "b5b66bd292d1974397fb05fa8ea4d99baac4b261358380d50f02f4a84ac4287e",
+   "sha256": "cdb599bbb8f0b1d49297508577051b8376928ca67f0c8b70a00bd3b6dd22851d",
+   "test": "good/perf/repeated-subproblem.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 51310,
+   "compiled": "built",
+   "compiled_fingerprint": "2ed5354f25461a842268683c6a4fe47ba9de319675c37096bf906a446e753c1a",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 7,
+    "ok": true,
+    "top": "kernel_shared_subterm",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "2ed5354f25461a842268683c6a4fe47ba9de319675c37096bf906a446e753c1a",
+   "sha256": "22d1ca176249a3a69dd0162fbb84bc0248c2ea539b54f38bb27c775cc923fde3",
+   "test": "good/perf/shared-subterm.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 262410,
+   "compiled": "built",
+   "compiled_fingerprint": "d7e36c93e0d3be7f584db0c124e8b40e1f66000de081fbc42fb46a39496b0119",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "d7e36c93e0d3be7f584db0c124e8b40e1f66000de081fbc42fb46a39496b0119",
+   "sha256": "164059da34883d7654d4a3a48b0594e243836ac1a241220d0298287c68332d5f",
+   "test": "good/perf/shift-cascade.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3977628,
+   "compiled": "built",
+   "compiled_fingerprint": "425b4720905c416597f91b06d558ba81cefb5d40d9b35bd783e7216107a19113",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 1320,
+    "ok": true,
+    "top": "short_circuit_and_3",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "425b4720905c416597f91b06d558ba81cefb5d40d9b35bd783e7216107a19113",
+   "sha256": "ab5cb78a88611603f2f2982c5d9a02f8306bcd114cd0329493259e0816793252",
+   "test": "good/perf/short-circuit-and.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 67218,
+   "compiled": "built",
+   "compiled_fingerprint": "c1c3fe95338073e89ed8437e0e08963fc0fd2b981f0ca0343f1d6880a7b831f6",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 38,
+    "ok": true,
+    "top": "unfold_before_literal_fallback_3",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "c1c3fe95338073e89ed8437e0e08963fc0fd2b981f0ca0343f1d6880a7b831f6",
+   "sha256": "f0ba42ccc7c0f4a08fbc66413976ae0547a2eafcd56f14384c2f76440fe9d017",
+   "test": "good/perf/unfold-before-literal-fallback.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 67115,
+   "compiled": "built",
+   "compiled_fingerprint": "86a4c69c53bfefbdca414b0d47553c5065d631d761a18b1f12a581822e302e62",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 38,
+    "ok": true,
+    "top": "unfold_before_literal_3",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "86a4c69c53bfefbdca414b0d47553c5065d631d761a18b1f12a581822e302e62",
+   "sha256": "ca30fb3a52b7c0b130f318777fd9ac215fe3510aeca6f22b34fa2d08a4940f3c",
+   "test": "good/perf/unfold-before-literal.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 45645,
+   "compiled": "built",
+   "compiled_fingerprint": "04aeb4fcdb4545f33461e9f566e2dc6f59c05b9a6120e9104fadbd695ca91b56",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 4,
+    "ok": true,
+    "top": "kernel_unroll_versus_evaluate",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "04aeb4fcdb4545f33461e9f566e2dc6f59c05b9a6120e9104fadbd695ca91b56",
+   "sha256": "7cfb70d4954f7e88dd41fe535fc804e4b8244270d209d04327b1b9c965888902",
+   "test": "good/perf/unroll-versus-evaluate.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 367,
+   "compiled": "built",
+   "compiled_fingerprint": "912040d2d89a30d9bc2d53a41cb5e0420f56983658fc7e3a10892c83d345566f",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "912040d2d89a30d9bc2d53a41cb5e0420f56983658fc7e3a10892c83d345566f",
+   "sha256": "452da36409147282653fbd49d9eea93c869e70f4e26a0b24fc7bd6e23898c171",
+   "test": "good/tutorial/001_basicDef.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 622,
+   "compiled": "built",
+   "compiled_fingerprint": "c78c41a85a5accb49e99b053bae30219aa2b2b047f6df1ea16c802427e32d2e3",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "c78c41a85a5accb49e99b053bae30219aa2b2b047f6df1ea16c802427e32d2e3",
+   "sha256": "0e9db1d7c2941b3af74b941e56cf2f5719cb0107692b0f842be4a017974f6b3f",
+   "test": "good/tutorial/003_arrowType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 460,
+   "compiled": "built",
+   "compiled_fingerprint": "f2e1ac7db5eab273f3929928dfe64972c1c86aacdb37e9811439d60877e7248f",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "f2e1ac7db5eab273f3929928dfe64972c1c86aacdb37e9811439d60877e7248f",
+   "sha256": "d2c12fe19c8a467c0bc90bbde2959dc77ec22a82141653bc08c98e6947fbbfd8",
+   "test": "good/tutorial/004_dependentType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 897,
+   "compiled": "built",
+   "compiled_fingerprint": "84981e4310971d42708e1f266d04f0c793a1c04cb4f842fdc9d205c195310c03",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "84981e4310971d42708e1f266d04f0c793a1c04cb4f842fdc9d205c195310c03",
+   "sha256": "99669695aa1e055facfedae4d331c3ab3879534caada9008c5b615c885b63ed9",
+   "test": "good/tutorial/005_constType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1363,
+   "compiled": "built",
+   "compiled_fingerprint": "cef695de7dd4afb1a6efd24e1022de3f9d7a0111d96b43a25948c68fee78d10f",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "cef695de7dd4afb1a6efd24e1022de3f9d7a0111d96b43a25948c68fee78d10f",
+   "sha256": "09eac8899a89e6ff631f33ab5568128b3d6dee870e0a0b15d002a07a83bf8253",
+   "test": "good/tutorial/006_betaReduction.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1434,
+   "compiled": "built",
+   "compiled_fingerprint": "bfa05842989b7fdea28fa92360ee33f80c41bfc7fa06b693224d149f09d6bacb",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "bfa05842989b7fdea28fa92360ee33f80c41bfc7fa06b693224d149f09d6bacb",
+   "sha256": "1254c01a42667e695bcbeb074f670b27341cdb6fbabfdcf0862b8223393565ab",
+   "test": "good/tutorial/007_betaReduction2.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1201,
+   "compiled": "built",
+   "compiled_fingerprint": "b0ca499197f75549f2291ca232eca532028849a2a8686cf42d2c118c626fb838",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "b0ca499197f75549f2291ca232eca532028849a2a8686cf42d2c118c626fb838",
+   "sha256": "d54d188126193de35bb5ec4ab372c79b38bc858dc358c96418041c08bb365306",
+   "test": "good/tutorial/008_forallSortWhnf.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1345,
+   "compiled": "built",
+   "compiled_fingerprint": "fc0b4615809831d8a4d600aaefa18490bfe27cbde7332db26e918fbd66db912d",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 1,
+    "ok": true,
+    "top": "thmProof",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "fc0b4615809831d8a4d600aaefa18490bfe27cbde7332db26e918fbd66db912d",
+   "sha256": "4368d1189e8d4b9f1d26aec79856d3700d74b73d67d4693ee4454d87a1289688",
+   "test": "good/tutorial/013_thmProof.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 391,
+   "compiled": "built",
+   "compiled_fingerprint": "4e5b50bb45c16d332c98a69db857170423d438b05b497b3b257d80597f1fcfd2",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "4e5b50bb45c16d332c98a69db857170423d438b05b497b3b257d80597f1fcfd2",
+   "sha256": "d486581acd8b34506074669ca24fa2c775efb10456f814886b6d67c86ef640da",
+   "test": "good/tutorial/015_levelComp1.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 409,
+   "compiled": "built",
+   "compiled_fingerprint": "1b758e7cd305a7a23b98693ae47fa87b02214641fe9c8581b8b3e7a8025b44bf",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "1b758e7cd305a7a23b98693ae47fa87b02214641fe9c8581b8b3e7a8025b44bf",
+   "sha256": "f3153749d57f99dd4ac9536e64fb20a6829a8d556df8fd7d1fe18ffdf344cc55",
+   "test": "good/tutorial/016_levelComp2.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 427,
+   "compiled": "built",
+   "compiled_fingerprint": "6fefe128e672a5a33de7b06f9b1f108342ff743ea0ff696ba7527540a67c1656",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "6fefe128e672a5a33de7b06f9b1f108342ff743ea0ff696ba7527540a67c1656",
+   "sha256": "af28791b0b67a03a27cdb0717e46dcddea0f9248013d59a775244fc2fc5c683f",
+   "test": "good/tutorial/017_levelComp3.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1429,
+   "compiled": "built",
+   "compiled_fingerprint": "037560126955b49fa46049b2ba26b5c15f055ac0e4f3940217f93d18f50401d8",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "037560126955b49fa46049b2ba26b5c15f055ac0e4f3940217f93d18f50401d8",
+   "sha256": "575cd8c91e81b70819017c86da7220f017459a9e9eba8bde98f1ca5a5e47f88f",
+   "test": "good/tutorial/018_levelParams.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 424,
+   "compiled": "built",
+   "compiled_fingerprint": "57e9910ef64866dbb3768f61aa12f4f6ea814f5603536e7b2e9ac9db076d0581",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "57e9910ef64866dbb3768f61aa12f4f6ea814f5603536e7b2e9ac9db076d0581",
+   "sha256": "fa0a8b27601b9cec67c3c17c7687d06ae0d4d7c58f8daf00caf419e00e67b28c",
+   "test": "good/tutorial/020_levelComp4.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 424,
+   "compiled": "built",
+   "compiled_fingerprint": "c4dfd6e3a94f263043de4b5e2a16b810a791b882673e5237e4ce4d3e0b836fa4",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "c4dfd6e3a94f263043de4b5e2a16b810a791b882673e5237e4ce4d3e0b836fa4",
+   "sha256": "8d0dff1944cd424079d4750ac09df425e085e17f79335a599f5715b01ac4a0ed",
+   "test": "good/tutorial/021_levelComp5.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 809,
+   "compiled": "built",
+   "compiled_fingerprint": "27ab021d7ffa6e86459e8f2e26fd42a0ad84b3d450a7ef8dd734dc03c2e69ed1",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "27ab021d7ffa6e86459e8f2e26fd42a0ad84b3d450a7ef8dd734dc03c2e69ed1",
+   "sha256": "5fdd13476cef4169b5a9a9b7e9ae60669e55dfb455ce7ed50339b8812f88f183",
+   "test": "good/tutorial/022_imax1.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 828,
+   "compiled": "built",
+   "compiled_fingerprint": "4f552196207eda942a84668efa8d96362af65c8f66cefa19e2a0b81b85924eb4",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "4f552196207eda942a84668efa8d96362af65c8f66cefa19e2a0b81b85924eb4",
+   "sha256": "e4dbd746b235712d61ae18453ce2684dbd4230c3fd25caa434fa461764f595e8",
+   "test": "good/tutorial/023_imax2.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 524,
+   "compiled": "built",
+   "compiled_fingerprint": "1fa526659f4b4ba5a2b99ee48880172ad46fb83fb2c5afe800e211670f6ec85f",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "1fa526659f4b4ba5a2b99ee48880172ad46fb83fb2c5afe800e211670f6ec85f",
+   "sha256": "501a8e844a2062a108ea82719a1eaa27a0188e5aba86f14cc99ed458ff06a165",
+   "test": "good/tutorial/024_levelMaxComm.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 623,
+   "compiled": "built",
+   "compiled_fingerprint": "f7eda284eb44fcdd41d578edbea5e7a1b687d3fcd125dae744c44febf4ecea47",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "f7eda284eb44fcdd41d578edbea5e7a1b687d3fcd125dae744c44febf4ecea47",
+   "sha256": "87813b2ebd9ab46d85d192f36b972344d3bff1510c8758bf63263de0f0be67d0",
+   "test": "good/tutorial/025_levelMaxAssoc.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 447,
+   "compiled": "built",
+   "compiled_fingerprint": "6b4f706349c331b808e0c4ce20ad920b1b2f7e6430d5067f89768f2e1fc2df40",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "6b4f706349c331b808e0c4ce20ad920b1b2f7e6430d5067f89768f2e1fc2df40",
+   "sha256": "bd036c89691aa01361f6facaa7e963889e5fdc954d31b4b1771f343f38f214b6",
+   "test": "good/tutorial/026_levelMaxIdem.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 526,
+   "compiled": "built",
+   "compiled_fingerprint": "de064ef00d871ef0d7628e149d0c634bb2cff7b1467b207ddb4908c13ca88041",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "de064ef00d871ef0d7628e149d0c634bb2cff7b1467b207ddb4908c13ca88041",
+   "sha256": "bc81befefa77ee955e3b57d18a79d029d7c3592a995bb00ebbb1675cea9bea81",
+   "test": "good/tutorial/027_levelMaxAbsorb.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 713,
+   "compiled": "built",
+   "compiled_fingerprint": "fabf88c3cd858664664101b8ecc5036ad6a3a428e2a3bd13fe03ade1bce184cd",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "fabf88c3cd858664664101b8ecc5036ad6a3a428e2a3bd13fe03ade1bce184cd",
+   "sha256": "dc70b43ad0efa180de31ec39831f8110d9fa24fed5678bac955bb8c6f9c37852",
+   "test": "good/tutorial/028_inferVar.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1391,
+   "compiled": "built",
+   "compiled_fingerprint": "af6717adf567a6ea7dddb471bac3ff2757e08abacc947f0668296e923183699d",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "af6717adf567a6ea7dddb471bac3ff2757e08abacc947f0668296e923183699d",
+   "sha256": "b74cd38cb75aff401cbd891f128297f29c96a6d958246670adaa3c81a2beabda",
+   "test": "good/tutorial/029_defEqLambda.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3692,
+   "compiled": "built",
+   "compiled_fingerprint": "c5d54166e953bacc291300941d6d1c0775bc33bb2c0d1d22cfda559badd1673e",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 6,
+    "ok": true,
+    "top": "peano1",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "c5d54166e953bacc291300941d6d1c0775bc33bb2c0d1d22cfda559badd1673e",
+   "sha256": "f652dc0cad4706ffd7036480a96ee93a345cb4dd538d5ece6b9f3c4f929d8a8c",
+   "test": "good/tutorial/030_peano1.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4566,
+   "compiled": "built",
+   "compiled_fingerprint": "7ba9d35c238c74e5868705744e3f9029599844738cd3c308ebaa7584ad04cb2a",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 7,
+    "ok": true,
+    "top": "peano2",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "7ba9d35c238c74e5868705744e3f9029599844738cd3c308ebaa7584ad04cb2a",
+   "sha256": "cba813becc49d507543fc52e0452fa133fbf5f2e24f69312d47964bbee902fea",
+   "test": "good/tutorial/031_peano2.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 5006,
+   "compiled": "built",
+   "compiled_fingerprint": "9a5efc4bf640e8888c3e4a3e860578f1bc1bd0ea4fa32b30c09c38e0586ff4c0",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 9,
+    "ok": true,
+    "top": "peano3",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "9a5efc4bf640e8888c3e4a3e860578f1bc1bd0ea4fa32b30c09c38e0586ff4c0",
+   "sha256": "03c105a7596d55a312622b936db2ccaa383ed9b446f26a5b2cd0bbcc6826fa2f",
+   "test": "good/tutorial/032_peano3.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 489,
+   "compiled": "built",
+   "compiled_fingerprint": "5ec44aba503b363b495d241773148d1f1d9b28b3e3dee16f9d9a00347abf45a7",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "5ec44aba503b363b495d241773148d1f1d9b28b3e3dee16f9d9a00347abf45a7",
+   "sha256": "8fca66343063ba49a6875c3eba7748ed9e761a77f8fcde0e99f2dda24a01bd26",
+   "test": "good/tutorial/033_letType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1238,
+   "compiled": "built",
+   "compiled_fingerprint": "6b54d26220b0c05a229690dcfd79ef5bcb8b214c240cc564e431b291488595d6",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "6b54d26220b0c05a229690dcfd79ef5bcb8b214c240cc564e431b291488595d6",
+   "sha256": "99ea74afb7f951c1d9676601a9a0d63792ce29b1827c53e4f6249ac6876b2b3f",
+   "test": "good/tutorial/034_letTypeDep.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 627,
+   "compiled": "built",
+   "compiled_fingerprint": "3b6494b0fc9c5257d43c205d37eee67f3311a9c83bb870b2610060d8ea34bd6d",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "3b6494b0fc9c5257d43c205d37eee67f3311a9c83bb870b2610060d8ea34bd6d",
+   "sha256": "153c835c452a28d8fefb32db71e345cc7f037a2552710ec9504632a8fa8e3b22",
+   "test": "good/tutorial/035_letRed.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1228,
+   "compiled": "built",
+   "compiled_fingerprint": "6b3eb37150f30ff888aa51e9276e2453588360e684da1c0a47199a2609deff8e",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "6b3eb37150f30ff888aa51e9276e2453588360e684da1c0a47199a2609deff8e",
+   "sha256": "725be784bfa6cd322313e743a91b6e5af2404dad1075ef6898f03d556e46a10a",
+   "test": "good/tutorial/036_empty.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 2377,
+   "compiled": "built",
+   "compiled_fingerprint": "10202d1355e266833efe277739564fe4ee13977047bf9f693946fa5dba3ea977",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "10202d1355e266833efe277739564fe4ee13977047bf9f693946fa5dba3ea977",
+   "sha256": "ff471bd6c180ec70a6d8ec31e93d62f41a3eb264824dbfdce27184178f5e5934",
+   "test": "good/tutorial/037_boolType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4266,
+   "compiled": "built",
+   "compiled_fingerprint": "083d3a5dec3e32e943b39295ffac256c87644630072676eb723b7c51f0dbe412",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "083d3a5dec3e32e943b39295ffac256c87644630072676eb723b7c51f0dbe412",
+   "sha256": "5dff3e59ee30e4c311563e2b8b52ff82f9aa362c43eb055274d4b220982699e6",
+   "test": "good/tutorial/038_twoBool.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3273,
+   "compiled": "built",
+   "compiled_fingerprint": "34b2f7fa9202b4811c8ebe42d44f7b0072b11de42bbe7490b2dc111bf85a6291",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "34b2f7fa9202b4811c8ebe42d44f7b0072b11de42bbe7490b2dc111bf85a6291",
+   "sha256": "f9a28765bff2af11f7a31f1e66d62857344fab84f71aeff7a2e55c079ec627fd",
+   "test": "good/tutorial/039_andType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3919,
+   "compiled": "built",
+   "compiled_fingerprint": "011500edcc73f7a0a9443cdad2207c23b46c9cbfe4ab18538f120abc094cb9d3",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "011500edcc73f7a0a9443cdad2207c23b46c9cbfe4ab18538f120abc094cb9d3",
+   "sha256": "a06eff57cd2392486c46a46879cf49e3ef1f235b2fc3160fe3b6a69316301681",
+   "test": "good/tutorial/040_prodType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3906,
+   "compiled": "built",
+   "compiled_fingerprint": "70e91239da7171f026e9c01a912a1d2c3de913facd9107b83ec1d47b94673b1c",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "70e91239da7171f026e9c01a912a1d2c3de913facd9107b83ec1d47b94673b1c",
+   "sha256": "cc19599ee771f4054ae77ee6319f78cd7e072ccb71951dfe2ab44937149ff4c0",
+   "test": "good/tutorial/041_pprodType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1843,
+   "compiled": "built",
+   "compiled_fingerprint": "021038810bc3e2380b8772146b82683a20e47abaebd0d1ef35c4548877ad36bb",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "021038810bc3e2380b8772146b82683a20e47abaebd0d1ef35c4548877ad36bb",
+   "sha256": "e36546e154b91c02850a7615aac070ff57a9a0283aad566fa19289be5a54221d",
+   "test": "good/tutorial/042_pUnitType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3324,
+   "compiled": "built",
+   "compiled_fingerprint": "36e0a99b0a8e5de18c154b00d7b38409f6bde6f2029dad12d80986271b50975c",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "36e0a99b0a8e5de18c154b00d7b38409f6bde6f2029dad12d80986271b50975c",
+   "sha256": "ce7e04db2ed6c34703ef356e1086303400ca2531c8424797e52bd3e36ff6de1d",
+   "test": "good/tutorial/043_eqType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3392,
+   "compiled": "built",
+   "compiled_fingerprint": "47f80b7fd26d92988b53f8930bcd319b824c328bf6134ff8aad2ae36f7e45ce6",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "47f80b7fd26d92988b53f8930bcd319b824c328bf6134ff8aad2ae36f7e45ce6",
+   "sha256": "8e37e3a8e13aea63cfe66221ce299dc30cfe133d8952afd252278c79631a9d43",
+   "test": "good/tutorial/044_natDef.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 16090,
+   "compiled": "built",
+   "compiled_fingerprint": "3e72bf5939e986a74414a74ab78daa4bcf1909b28bff13f132523cbde15dd4e6",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "3e72bf5939e986a74414a74ab78daa4bcf1909b28bff13f132523cbde15dd4e6",
+   "sha256": "0b194e3bcf4bd574ac018b8a1dfbd4e1aa4774b186eba46e153fa603d94ca3cb",
+   "test": "good/tutorial/045_rbTreeDef.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4179,
+   "compiled": "built",
+   "compiled_fingerprint": "0e53b1e7622d82006b94e34959189b3e2d83756903391e32ac31812d574abd1a",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "0e53b1e7622d82006b94e34959189b3e2d83756903391e32ac31812d574abd1a",
+   "sha256": "4cb3e039236b6bf8cc75cecc6db3c44cdd9b90111cff4c7c198c7ba6fbfa9dc4",
+   "test": "good/tutorial/055_reduceCtorParam.mk.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 2023,
+   "compiled": "built",
+   "compiled_fingerprint": "7e0b94bffaf535caf7d91de459a3e693a15db6060cc35e3b55d70eebc9a3bca5",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "7e0b94bffaf535caf7d91de459a3e693a15db6060cc35e3b55d70eebc9a3bca5",
+   "sha256": "4cb82cafdfd8ad9a6a5683610f6339f037a8a6edea040ea1f733e2bf1974446b",
+   "test": "good/tutorial/058_predWithTypeField.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 2116,
+   "compiled": "built",
+   "compiled_fingerprint": "8d976132223ebbea115350dabf278be1a7a24bf5979131033c01dc9e6ec986b3",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "8d976132223ebbea115350dabf278be1a7a24bf5979131033c01dc9e6ec986b3",
+   "sha256": "442205c6c21609f84d8d2d12f663e290244f5b3f83b045fffa098e3b3d68ec8c",
+   "test": "good/tutorial/059_typeWithTypeField.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 2190,
+   "compiled": "built",
+   "compiled_fingerprint": "049742abff7a2371632d1abafe2ca4743e2f6be1b4bd0be441d0783f16006ead",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "049742abff7a2371632d1abafe2ca4743e2f6be1b4bd0be441d0783f16006ead",
+   "sha256": "624440ccef6849ce56d9d376467decb02062ce17f7af2d5260cbc33ffa58b59e",
+   "test": "good/tutorial/060_typeWithTypeFieldPoly.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1269,
+   "compiled": "built",
+   "compiled_fingerprint": "e16af39bfe9b59067009b1792904a54ce06fd4ab35a7a3d92b9d2581d7a5c18f",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "e16af39bfe9b59067009b1792904a54ce06fd4ab35a7a3d92b9d2581d7a5c18f",
+   "sha256": "4d15ad611f088f70e889200b40a6a6d3c0556ea743c714b376135bc76fd84e8f",
+   "test": "good/tutorial/062_emptyRec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3092,
+   "compiled": "built",
+   "compiled_fingerprint": "02c98d07d0756ffedbec28ee4bdc406d3dbf666a37ad23c3a1b72589474d2620",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "02c98d07d0756ffedbec28ee4bdc406d3dbf666a37ad23c3a1b72589474d2620",
+   "sha256": "6f9fccc64f47bb2483f36c366d69c5bd2b7ce3d8f6c1bbea48d6689340aeb4e2",
+   "test": "good/tutorial/063_boolRec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4866,
+   "compiled": "built",
+   "compiled_fingerprint": "cb00e37e26ef3d989a0c620532076a735856540fb33e7de1c96095433b8fc127",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "cb00e37e26ef3d989a0c620532076a735856540fb33e7de1c96095433b8fc127",
+   "sha256": "012f281bfe115f6f977bb38f0a234362c3e1da9917519ac994af24f943d42490",
+   "test": "good/tutorial/064_twoBoolRec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3313,
+   "compiled": "built",
+   "compiled_fingerprint": "42b5589a707057ae41748da90e2e5dae0d21170672235dbd9c806ee826a767f6",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "42b5589a707057ae41748da90e2e5dae0d21170672235dbd9c806ee826a767f6",
+   "sha256": "252dced17509200aaa5d4a567a550b04a2457e8f28b1cfebc3b89ffdaeb985ae",
+   "test": "good/tutorial/065_andRec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4111,
+   "compiled": "built",
+   "compiled_fingerprint": "b208dfb4b35dc19ff17b9e174d595dd33d1470b71b549ebe179389e20f358191",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "b208dfb4b35dc19ff17b9e174d595dd33d1470b71b549ebe179389e20f358191",
+   "sha256": "880f0446de1ab514e32345cbce03e53fc53550b99205c9d651d0e41b0829d518",
+   "test": "good/tutorial/066_prodRec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4096,
+   "compiled": "built",
+   "compiled_fingerprint": "f2a61f9dfe567f548b5f3b4b9527dced70a4b43fec5d2d3f7fbf4540b2a4a593",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "f2a61f9dfe567f548b5f3b4b9527dced70a4b43fec5d2d3f7fbf4540b2a4a593",
+   "sha256": "0cea83775a251dafd57d25b0ce5dd6b5643c87b29a6a1793302d1c4f0cec49de",
+   "test": "good/tutorial/067_pprodRec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 2227,
+   "compiled": "built",
+   "compiled_fingerprint": "48b6b78725e884806382cd9e660c9821ebf35ebda6c383b6f02728d8a4eb8364",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "48b6b78725e884806382cd9e660c9821ebf35ebda6c383b6f02728d8a4eb8364",
+   "sha256": "41fff78db80acf9708296374404045ca35022e898cecea8e6bdb900c3f7a9778",
+   "test": "good/tutorial/068_punitRec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3369,
+   "compiled": "built",
+   "compiled_fingerprint": "f71091e8b6a0e533ead7de670527084a61973932d4f2b952dc969be8cf9cc03d",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "f71091e8b6a0e533ead7de670527084a61973932d4f2b952dc969be8cf9cc03d",
+   "sha256": "c1a598ca6c09e8b21d5bf693a60ecf36e7753b0040f03cf2b29d43e875f1d6fb",
+   "test": "good/tutorial/069_eqRec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3394,
+   "compiled": "built",
+   "compiled_fingerprint": "8bf67352b103f2172b90ac89105174c80ee7993d0e5d87d17ea1a0b615a3aa9a",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "8bf67352b103f2172b90ac89105174c80ee7993d0e5d87d17ea1a0b615a3aa9a",
+   "sha256": "96817a88da3d96f81bd974426b4d9bf0c1549e5d650f8fb613741a0ad503fbc3",
+   "test": "good/tutorial/070_nRec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 16556,
+   "compiled": "built",
+   "compiled_fingerprint": "aa36652878eff6af43055e27485a4df85e6673c5b9126bdf41b38dfcc47e0d37",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "aa36652878eff6af43055e27485a4df85e6673c5b9126bdf41b38dfcc47e0d37",
+   "sha256": "912ed301c6e48a8829a3d932134d63ee3a9fa5abeb4659b4d6ad5fb5c756b9f5",
+   "test": "good/tutorial/071_rbTreeRef.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 2313,
+   "compiled": "built",
+   "compiled_fingerprint": "72697b6eac61c27e5dea24c86961ea7544094d8a752d32ec8c383837442c350f",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "72697b6eac61c27e5dea24c86961ea7544094d8a752d32ec8c383837442c350f",
+   "sha256": "46d7541ef5aebba59bd4ababd276ddbd1e47a2b8ed33e343e44c4f5f4ceea1ae",
+   "test": "good/tutorial/072_boolPropRec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3665,
+   "compiled": "built",
+   "compiled_fingerprint": "869605a2831dd866ef9ebfd7d833313c368481949c2135eca5e88effe251fa13",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "869605a2831dd866ef9ebfd7d833313c368481949c2135eca5e88effe251fa13",
+   "sha256": "b997c1adffd0bfd8303803abcfc4a3a58cb8cd2c851f20dd2e67264770b584f4",
+   "test": "good/tutorial/074_existsRec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 8095,
+   "compiled": "built",
+   "compiled_fingerprint": "00e35cadf703333b153efaa9c2b90322484530d0cd8be3bd7bb3872ac52d9257",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "00e35cadf703333b153efaa9c2b90322484530d0cd8be3bd7bb3872ac52d9257",
+   "sha256": "d50e808678846aaf751be6f4303bd209c62d6cbd327739ad0575cfce0af97714",
+   "test": "good/tutorial/075_typeSingletonRecReduction.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 5773,
+   "compiled": "built",
+   "compiled_fingerprint": "6af4050e2ff36c4509ccc2b3de848900b24f1f42a9a975b70b844d9cafaf8982",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "6af4050e2ff36c4509ccc2b3de848900b24f1f42a9a975b70b844d9cafaf8982",
+   "sha256": "3fc164eb4b989900346ddfb325f1f349bb00236c17d4ec4ddcde45a4c2fdce9c",
+   "test": "good/tutorial/076_sortElimPropRec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 6794,
+   "compiled": "built",
+   "compiled_fingerprint": "ce744182b37ada066e93db6f95a20ae7992ff6bbe1d3e0f353cef51274dc5733",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "ce744182b37ada066e93db6f95a20ae7992ff6bbe1d3e0f353cef51274dc5733",
+   "sha256": "413efdad5135c8219984ae8f48d1e637422e3bff775be57eeecd509351cfc7d7",
+   "test": "good/tutorial/077_sortElimProp2Rec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 11058,
+   "compiled": "built",
+   "compiled_fingerprint": "6b7a6f11d58b5c7132436a466d002110c46dc278e211ff65b364ba93b812fe10",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 3,
+    "ok": true,
+    "top": "boolRecEqns",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "6b7a6f11d58b5c7132436a466d002110c46dc278e211ff65b364ba93b812fe10",
+   "sha256": "78d41410fed2abd21f6e4c3ae8acaf6188f9e3c18691158bf9546723e1296aae",
+   "test": "good/tutorial/078_boolRecEqns.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 10305,
+   "compiled": "built",
+   "compiled_fingerprint": "589c48a318789e815fafc313cdf5767f09f2ee6422238e21cf6d731ff3080aa9",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 2,
+    "ok": true,
+    "top": "prodRecEqns",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "589c48a318789e815fafc313cdf5767f09f2ee6422238e21cf6d731ff3080aa9",
+   "sha256": "40cb2c2794fb493e1ff585ba9fb05a6d5e46b2d3c9c669f07eaa722e8d04a928",
+   "test": "good/tutorial/079_prodRecEqns.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 13051,
+   "compiled": "built",
+   "compiled_fingerprint": "6d6c609a2f8ce192bf083ccfbb37d831fb89350f2e300e143e769cab360ae88b",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 5,
+    "ok": true,
+    "top": "nRecReduction",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "6d6c609a2f8ce192bf083ccfbb37d831fb89350f2e300e143e769cab360ae88b",
+   "sha256": "a9f45fc26c0b5f9ca2b33ddba4380c53f0880e50a8fdf86cc1cb58a6d9137910",
+   "test": "good/tutorial/080_nRecReduction.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 17898,
+   "compiled": "built",
+   "compiled_fingerprint": "7275ee7a39f006d3ce89728e4d952790896cd6c063878146c23b03818554d029",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 6,
+    "ok": true,
+    "top": "listRecReduction",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "7275ee7a39f006d3ce89728e4d952790896cd6c063878146c23b03818554d029",
+   "sha256": "bf97127df6481f6f9882f49ab32decc5ed7a845a82b4dbb45f824227e827504f",
+   "test": "good/tutorial/081_listRecReduction.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 49017,
+   "compiled": "built",
+   "compiled_fingerprint": "0f309708a2f83a182ea43105bbdb2dcf71b79630b76d636400408aed917f4005",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 6,
+    "ok": true,
+    "top": "RBTree.id_spec",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "0f309708a2f83a182ea43105bbdb2dcf71b79630b76d636400408aed917f4005",
+   "sha256": "f6c0b577338a8541e884a3dd0289dec9a88a66c52d4723dacd643d7f74704e14",
+   "test": "good/tutorial/082_RBTree.id_spec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4353,
+   "compiled": "built",
+   "compiled_fingerprint": "0083dd27304050555c87524d980567255449b7e2fc715174318015f56ab1d883",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 1,
+    "ok": true,
+    "top": "And.right",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "0083dd27304050555c87524d980567255449b7e2fc715174318015f56ab1d883",
+   "sha256": "af8fe401cc52894a4a48e38cc438d76d50bc7c5ebdc26b3814a415b8356c8338",
+   "test": "good/tutorial/083_And.right.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4646,
+   "compiled": "built",
+   "compiled_fingerprint": "7584e92f516e0607e44f26bae45123ee42c483e3d60592c66810030b202c7a51",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "7584e92f516e0607e44f26bae45123ee42c483e3d60592c66810030b202c7a51",
+   "sha256": "4c0c0898619d528f9a70068f4b1c0e9d5d96d0e22762fd60e7d12abb5792ffe3",
+   "test": "good/tutorial/084_Prod.snd.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4650,
+   "compiled": "built",
+   "compiled_fingerprint": "5106b0ef4c13facf197a229c55651bf5a3cb335de0bbbb610e8b41de3a0d5d4b",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "5106b0ef4c13facf197a229c55651bf5a3cb335de0bbbb610e8b41de3a0d5d4b",
+   "sha256": "9d057a874a75b9ff11272fb8f27abe87ad2aa85f170b4e47f4b2e98ed4a80121",
+   "test": "good/tutorial/085_PProd.snd.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 5177,
+   "compiled": "built",
+   "compiled_fingerprint": "2e97027e3e7e3c9a48ab4dec9d577544d4d73e05f121b92dbbe5494de9967953",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "2e97027e3e7e3c9a48ab4dec9d577544d4d73e05f121b92dbbe5494de9967953",
+   "sha256": "c53b1e653a5c3adc3d1986caed98a70f260c07dbd45d569d2ad2b0c8cea40ab8",
+   "test": "good/tutorial/086_PSigma.snd.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 8390,
+   "compiled": "built",
+   "compiled_fingerprint": "8b8dce576a5ec2fb18f3da04ce9e01f0f140f58368bc899aadb922e57ee5d4e8",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "8b8dce576a5ec2fb18f3da04ce9e01f0f140f58368bc899aadb922e57ee5d4e8",
+   "sha256": "f3dfba2ebfbec35450b9fdbe91f415d0c1be15012e2de41af0cc6b0d84be852a",
+   "test": "good/tutorial/089_projProp1.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 8390,
+   "compiled": "built",
+   "compiled_fingerprint": "ee8f26a2b0533b2983c1af294bb5ee9fd4a6d1db0fe8ecd03a81b30f7f66d692",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "ee8f26a2b0533b2983c1af294bb5ee9fd4a6d1db0fe8ecd03a81b30f7f66d692",
+   "sha256": "e148e804db17df54cb69b1ffb0f3f4e8b13f30a2c0464f968b71b47c5e56eb5f",
+   "test": "good/tutorial/091_projProp3.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 6921,
+   "compiled": "built",
+   "compiled_fingerprint": "24e4890873f3e3c44c9074fc08e92091bdc3b6d73ec7349993feffa35c84ff1e",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "24e4890873f3e3c44c9074fc08e92091bdc3b6d73ec7349993feffa35c84ff1e",
+   "sha256": "d72a7a622b6580f344c98f2eb9b9d3a61dedab0aaf20c053f9ddef58a09bb0f5",
+   "test": "good/tutorial/095_projDataIndexRec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 10151,
+   "compiled": "built",
+   "compiled_fingerprint": "c684701042db9202a15315d5bde306750657a29cd9205220402f566bd2b46e06",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "c684701042db9202a15315d5bde306750657a29cd9205220402f566bd2b46e06",
+   "sha256": "c23b7ba9254cff520a42974b6db8d6199c2895b44edf4b3a29eb4fbb345b6ed0",
+   "test": "good/tutorial/098_projRed.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 6624,
+   "compiled": "built",
+   "compiled_fingerprint": "6288dd53646d9e38ad7720cb0c2b8cf1c595fbef39cb8dd1f977d0b172cdc621",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 2,
+    "ok": true,
+    "top": "ruleK",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "6288dd53646d9e38ad7720cb0c2b8cf1c595fbef39cb8dd1f977d0b172cdc621",
+   "sha256": "e903bb23353e57acb5db3035ee38f83b48b98bd30c2a0206a307c55d628346ee",
+   "test": "good/tutorial/099_ruleK.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 3101,
+   "compiled": "built",
+   "compiled_fingerprint": "0ef45b8735d152ca9708b90f3266bc5a188dfc8a3107f90ffc98505c946d03f9",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "0ef45b8735d152ca9708b90f3266bc5a188dfc8a3107f90ffc98505c946d03f9",
+   "sha256": "cb770a2865667edd35ffdea37e100d736952cdd3a1de5e10748e389140dc842e",
+   "test": "good/tutorial/102_aNatLit.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 6274,
+   "compiled": "built",
+   "compiled_fingerprint": "43a446622f01fa84349fce1378dcee8afede1629bd56429ee97b351a7ab0fbdd",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 2,
+    "ok": true,
+    "top": "natLitEq",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "43a446622f01fa84349fce1378dcee8afede1629bd56429ee97b351a7ab0fbdd",
+   "sha256": "862b6369da05b9120c7f65095b5dad99d51be9c4c9fc8c5310532daf73a2c48d",
+   "test": "good/tutorial/103_natLitEq.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 5154,
+   "compiled": "built",
+   "compiled_fingerprint": "9307a6f8a098ed11e2275586d2e86073061059a61d757dec07d188a88126d4ac",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "9307a6f8a098ed11e2275586d2e86073061059a61d757dec07d188a88126d4ac",
+   "sha256": "9768390b86144454cf79297194c1a0e73500042d7f14161c256acbd0185449f4",
+   "test": "good/tutorial/104_proofIrrelevance.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 5757,
+   "compiled": "built",
+   "compiled_fingerprint": "e76a2e5464167841be1103cce8e51db4768716bfc4671df48c8b5b218a2a44d7",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "e76a2e5464167841be1103cce8e51db4768716bfc4671df48c8b5b218a2a44d7",
+   "sha256": "fc1c79283d738f2a8f45c9a84b9faec0df1a14a791faedca2feb009c026121f7",
+   "test": "good/tutorial/106_proofIrrelevanceWhnf.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 1918,
+   "compiled": "built",
+   "compiled_fingerprint": "a40bf4c81b2b0cc7e09106b876eaf625dfdf24d8d41fc1319fdb8e9d29666a28",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "a40bf4c81b2b0cc7e09106b876eaf625dfdf24d8d41fc1319fdb8e9d29666a28",
+   "sha256": "99925710f01d45f48fc5e64f59fa8dafa66fa292eb948aee3c88d7280259a088",
+   "test": "good/tutorial/107_proofIrrelevanceUnderBinder.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 6395,
+   "compiled": "built",
+   "compiled_fingerprint": "8110a73b19d366fcb449a045e63d11ba12a19e398fe601ecc4c0d4d054a775bb",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "8110a73b19d366fcb449a045e63d11ba12a19e398fe601ecc4c0d4d054a775bb",
+   "sha256": "563e5e4c162feb7a56263bb1d072e994710022f16304a495de875a098a4d2d13",
+   "test": "good/tutorial/108_unitEta1.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 6092,
+   "compiled": "built",
+   "compiled_fingerprint": "c998b9fefeafbe50ac7d4c564062456240014438be91518f5a3d8c265da10fbf",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "c998b9fefeafbe50ac7d4c564062456240014438be91518f5a3d8c265da10fbf",
+   "sha256": "72bd12cf6d89f33d83020e44962439f387abd0d22dff2d36bb60faff081dbba1",
+   "test": "good/tutorial/109_unitEta2.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 6173,
+   "compiled": "built",
+   "compiled_fingerprint": "7fdaec2a2f79ce31df8cec9a78e764db21e242330990ed985492290111627e36",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "7fdaec2a2f79ce31df8cec9a78e764db21e242330990ed985492290111627e36",
+   "sha256": "18874badbad5c8aacac5377250fc6c63da617ef3b007e155217e2e62f9233eca",
+   "test": "good/tutorial/110_unitEta3.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 12836,
+   "compiled": "built",
+   "compiled_fingerprint": "399ca7e79584194af81b992705719bf73dfedab3eb2fe7b3cdfa113853a67558",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "399ca7e79584194af81b992705719bf73dfedab3eb2fe7b3cdfa113853a67558",
+   "sha256": "6a6e92399f06b7dd72f2055e42d89c5fbc5ec59a54107353bcf039025164765c",
+   "test": "good/tutorial/112_structEta.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 5335,
+   "compiled": "built",
+   "compiled_fingerprint": "124cf79af327ac3177fe8c599009638f4dcd37ac2179099e8748c316f6091b2b",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 2,
+    "ok": true,
+    "top": "funEta",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "124cf79af327ac3177fe8c599009638f4dcd37ac2179099e8748c316f6091b2b",
+   "sha256": "896d3af4e2b3c24e4cda3503bdddbf1e33654e595ce626222ef94f6507ae5633",
+   "test": "good/tutorial/114_funEta.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 5443,
+   "compiled": "built",
+   "compiled_fingerprint": "2fce4d35f511dc55d7536612bbf20f7ebc99198d0d3f23d887fb1d4677f80058",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 2,
+    "ok": true,
+    "top": "funEtaDep",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "2fce4d35f511dc55d7536612bbf20f7ebc99198d0d3f23d887fb1d4677f80058",
+   "sha256": "4abdb18a324f0ab8d81b752c2a46a2bd7e0d01cebee4b370314980b7f6817691",
+   "test": "good/tutorial/115_funEtaDep.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4642,
+   "compiled": "built",
+   "compiled_fingerprint": "76aaceabeb4eca174a9892abafbe400e0d70b6358d10bbf318931ff580497f87",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "76aaceabeb4eca174a9892abafbe400e0d70b6358d10bbf318931ff580497f87",
+   "sha256": "bbe2bd2824e7ab971847aa122bced56c3dc59a84f6ab9a1fcf62e0e885cbceb0",
+   "test": "good/tutorial/119_reduceCtorParamRefl.mk.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 4642,
+   "compiled": "built",
+   "compiled_fingerprint": "3a9a676c08dd3dd4bd28e9ffe9a18b69a34f2e4e27f2688d09c625f5328beb37",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "3a9a676c08dd3dd4bd28e9ffe9a18b69a34f2e4e27f2688d09c625f5328beb37",
+   "sha256": "e39bd89f0a35f9d04bc3ad5e235a2fa38df3e390d9521134a7c244d68f41dceb",
+   "test": "good/tutorial/120_reduceCtorParamRefl2.mk.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 5639,
+   "compiled": "built",
+   "compiled_fingerprint": "a1be2fc3cd3a45993a1764bf0450e713ab1dfe269af594e392b7f373b4b4e7b8",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "a1be2fc3cd3a45993a1764bf0450e713ab1dfe269af594e392b7f373b4b4e7b8",
+   "sha256": "b0e149f215a9d0d7b6fa4007f91c49934c4268a4d6b217711415ba18e6275553",
+   "test": "good/tutorial/121_rTreeRec.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 10986,
+   "compiled": "built",
+   "compiled_fingerprint": "e93b07e47a873ca450aac90424c3a2f289b2746dc8b6ca28be6de07b12d44938",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 5,
+    "ok": true,
+    "top": "rtreeRecReduction",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "e93b07e47a873ca450aac90424c3a2f289b2746dc8b6ca28be6de07b12d44938",
+   "sha256": "a76503873a009b5760dffc4143d68c65f8e1dc649d3eec19f011ef9b32ca7e74",
+   "test": "good/tutorial/122_rtreeRecReduction.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 7649,
+   "compiled": "built",
+   "compiled_fingerprint": "863132a1365610db4c65228722c02438c6014aa0286952c63bc5ea82f428a057",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "863132a1365610db4c65228722c02438c6014aa0286952c63bc5ea82f428a057",
+   "sha256": "7c6ea69f56391a47ecb3f6b5061e5116eefe79627ecc59ae3dcbb652679510e0",
+   "test": "good/tutorial/123_accRecType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 13363,
+   "compiled": "built",
+   "compiled_fingerprint": "675925ec3a388f25975c31db4e6fe87e29287b4f5ea08e7a26db9dc0db13f7e4",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 3,
+    "ok": true,
+    "top": "accRecReduction",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "675925ec3a388f25975c31db4e6fe87e29287b4f5ea08e7a26db9dc0db13f7e4",
+   "sha256": "6b2dfb17c64f3a2b8c3ac67c4abfe612fbf29de4e69c9e6972f06bc8ab60b799",
+   "test": "good/tutorial/124_accRecReduction.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 6450,
+   "compiled": "built",
+   "compiled_fingerprint": "4a98d9c11507fee73da0fd479a3579690c400b9f8f5eba822a93a646a9cd34a1",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "4a98d9c11507fee73da0fd479a3579690c400b9f8f5eba822a93a646a9cd34a1",
+   "sha256": "44995b6f691b9fce53c4a36830421626611dc253d2d8419c64e654309a73f733",
+   "test": "good/tutorial/126_quotMkType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 6490,
+   "compiled": "built",
+   "compiled_fingerprint": "f63c5f612df0850cc9ff55bddc403a0fe5d9b1bd083e947fc368dfd23fac67d6",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "f63c5f612df0850cc9ff55bddc403a0fe5d9b1bd083e947fc368dfd23fac67d6",
+   "sha256": "05031ab093efe0f3a4097e8f5ddcca3ff8046547ace23cac25ee1a974360efdd",
+   "test": "good/tutorial/127_quotIndType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 6496,
+   "compiled": "built",
+   "compiled_fingerprint": "f8893978a85bd077534a00e59ca09bffb6b3e8735ada949a8b3bbff2ec4d0e44",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "f8893978a85bd077534a00e59ca09bffb6b3e8735ada949a8b3bbff2ec4d0e44",
+   "sha256": "c9127157334111bec54d7a1886f21218d3a9d93714a14a044e4250d451d8043f",
+   "test": "good/tutorial/128_quotLiftType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 7332,
+   "compiled": "built",
+   "compiled_fingerprint": "0a5f83ad2ad33b0c6ee2eb5177d93389e39bc03fa75de56df19ec3ed74978bb5",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "top": null
+   },
+   "python": "built",
+   "python_fingerprint": "0a5f83ad2ad33b0c6ee2eb5177d93389e39bc03fa75de56df19ec3ed74978bb5",
+   "sha256": "631eb545bc836854e9adb44ae293a1e0909a8f1a6cb402a88850dac75d398fef",
+   "test": "good/tutorial/129_quotSoundType.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 7957,
+   "compiled": "built",
+   "compiled_fingerprint": "53bbe560211b0cfdc56080b41702a692e4fe242fd412a6a183138a42fc8416b4",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 4,
+    "ok": true,
+    "top": "quotLiftReduction",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "53bbe560211b0cfdc56080b41702a692e4fe242fd412a6a183138a42fc8416b4",
+   "sha256": "6be727f01e1515742bdc2234c2442a383ea229a62cf9c73eb6a7060bd387dc0c",
+   "test": "good/tutorial/130_quotLiftReduction.ndjson"
+  },
+  {
+   "agree": true,
+   "bytes": 7817,
+   "compiled": "built",
+   "compiled_fingerprint": "b567639a3813e08b2570eb1d108aa566dcbfdf81279d353bd58a9852aed0c428",
+   "differences": [],
+   "exception_lines": 0,
+   "path_find": {
+    "needed": 4,
+    "ok": true,
+    "top": "quotIndReduction",
+    "undefined": []
+   },
+   "python": "built",
+   "python_fingerprint": "b567639a3813e08b2570eb1d108aa566dcbfdf81279d353bd58a9852aed0c428",
+   "sha256": "c9e115ddb99cf74930e8f62e6e3e95464b2b9bcc04d97685610d1f9d36a077ca",
+   "test": "good/tutorial/131_quotIndReduction.ndjson"
+  }
+ ]
+}
