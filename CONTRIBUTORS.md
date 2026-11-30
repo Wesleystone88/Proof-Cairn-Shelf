@@ -17,3 +17,5 @@ None yet. Yours could be the first.
 This project is built with AI help, and says so.
 
 - **Claude** (Anthropic): design, code, runs and writing, throughout.
+- **Codex** (OpenAI): reviews of the stone drafts, and the Proof Microscope page and data
+  contract.

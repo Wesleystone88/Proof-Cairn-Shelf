@@ -1,0 +1,47 @@
+/* Ladder viewer's paper, type, pegs and selected-move treatment, adapted for local fonts. */
+:root { color-scheme: light; --paper:#faf8f2; --ink:#242422; --muted:#555b59; --rule:#c6c5ba; --slate:#284e67; --red:#922e35; --wash:#eeede4; --earth:#765222; --green:#3f6b3a; --grey:#9a9a94 }
+* { box-sizing:border-box; min-width:0 }
+body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.55 Literata,Georgia,serif }
+header,main { max-width:82rem; margin:auto; padding:1.3rem clamp(1rem,4vw,4rem) }
+header { border-bottom:1px solid var(--rule) }
+h1,h2,h3,p { margin:0 0 .55rem }
+h1 { font-size:clamp(2.1rem,5vw,3.5rem); line-height:1.08; letter-spacing:-.035em }
+h2 { font-size:1.55rem } h3 { font-size:1.1rem; margin-top:1.3rem }
+p,.hint,#notice { overflow-wrap:anywhere } .hint,#notice,small { color:var(--muted) }
+.controls,.buttons,#trail { display:flex; flex-wrap:wrap; align-items:end; gap:.6rem }
+.controls { border-bottom:1px solid var(--rule); padding-bottom:1rem }
+.controls label { display:grid; gap:.18rem; max-width:100% }
+.controls label:has([type=checkbox]) { display:block; padding:.55rem 0 }
+button,input,select,summary { font:inherit; color:inherit }
+button,select,input[type=search],summary { min-height:44px; max-width:100%; background:var(--paper); border:1px solid var(--rule); border-radius:.35rem; padding:.4rem .65rem }
+button,summary,select { cursor:pointer } button:hover { border-color:var(--slate) }
+:focus-visible { outline:3px solid var(--slate); outline-offset:2px }
+.skip { position:absolute; left:-100vw } .skip:focus { left:1rem; background:white }
+#trail { align-items:center; margin:1.1rem 0 } #trail button { border:0; text-decoration:underline; color:var(--slate) }
+.layout { display:grid; gap:1.6rem } article { border-top:2px solid var(--ink); padding-top:1rem }
+code,pre,.peg,#name { font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace; overflow-wrap:anywhere }
+#name { font-size:1.2rem } pre { white-space:pre-wrap; margin:.3rem 0 .7rem; background:var(--wash); padding:.7rem }
+.buttons { display:flex; flex-wrap:wrap; gap:.4rem }
+#graph { position:relative }
+.layer { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; padding:.2rem 0 1.4rem }
+.layer small { flex:0 0 100% }
+.layer button { position:relative; z-index:1; max-width:100% }
+#graph svg { position:absolute; inset:0; pointer-events:none; z-index:0 }
+#graph .line { fill:none; stroke:var(--rule); stroke-width:1.2 }
+#graph .tip { fill:var(--rule) }
+#graph .line.onroute-line { stroke:var(--slate); stroke-width:2.5 }
+#graph .tip.onroute-line { fill:var(--slate) }
+.legend { display:flex; flex-wrap:wrap; gap:.4rem .8rem; font-size:.85rem }
+.key,.verification { border-left:5px solid; padding-left:.4rem }
+.checked { border-left:5px solid var(--green) }
+.unexamined { border-left:5px solid var(--grey) }
+.structural { border:2px dashed var(--earth) }
+.peg { font-size:.85rem; color:var(--slate); border-radius:1.2rem 1rem 1.2rem 1rem }
+.peg[aria-current=true] { background:var(--red); color:white }
+.onroute { box-shadow:inset 0 0 0 2px var(--slate) }
+.group { border-left:3px dashed var(--earth); padding:.5rem .65rem; margin:.65rem 0; background:#f3ede1 }
+.edge { border-bottom:1px solid var(--rule); padding:.4rem 0 } .edge strong { color:var(--slate) }
+ul,ol { padding-left:1.4rem } li { overflow-wrap:anywhere }
+summary { display:list-item; background:var(--wash) } details { margin-top:.65rem }
+#notice:empty { display:none }
+@media(min-width:54rem) { .layout { grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) } article { border-top:0; border-left:1px solid var(--rule); padding:0 0 0 1.5rem } }

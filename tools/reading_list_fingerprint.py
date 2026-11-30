@@ -3,6 +3,10 @@
 
     python -I tools/reading_list_fingerprint.py INDEX TOP [--json OUT.json]
     python -I tools/reading_list_fingerprint.py INDEX --all-portable OUT.json
+    python -I tools/reading_list_fingerprint.py INDEX --portable-of NAMES.json --out OUT.json
+
+--portable-of hashes only the declaration lines named in NAMES.json (a JSON list,
+or the keys of an --all-portable file), for indexes too big for --all-portable.
 
 Written 2026-11-30 by Claude in chat; changed the same day by Claude Code after a
 review by Codex (the list hashes no longer include the top; an opaque's value is
@@ -330,14 +334,41 @@ def all_portable(ix):
     return out
 
 
+def portable_of(ix, names):
+    """{name: portable hash} for the named declaration lines only. A line goes by the
+    name of its first constant. A name that is absent, or that two lines print
+    alike, is an error, so nothing is silently skipped or guessed."""
+    wanted = set(names)
+    rows = {}
+    for d in range(ix.counts["decl"]):
+        full = ix.name_full(ix.decl(d)[1])
+        if full in wanted:
+            rows.setdefault(full, []).append(d)
+    absent = sorted(wanted - set(rows))
+    twice = sorted(n for n, r in rows.items() if len(r) > 1)
+    if absent or twice:
+        raise IR.BadIndex("not found: %s; printed by two lines: %s" % (absent[:10] or "none", twice[:10] or "none"))
+    P = Portable(ix)
+    return {n: P.declaration(r[0]) for n, r in sorted(rows.items())}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("index")
     ap.add_argument("top", nargs="?")
     ap.add_argument("--json")
     ap.add_argument("--all-portable")
+    ap.add_argument("--portable-of", metavar="NAMES.json")
+    ap.add_argument("--out", help="where --portable-of writes")
     a = ap.parse_args(argv)
     ix = IR.Index(a.index)
+    if a.portable_of:
+        if not a.out:
+            ap.error("--portable-of needs --out")
+        with open(a.portable_of, encoding="utf-8") as f:
+            names = list(json.load(f))
+        with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(portable_of(ix, names), f, ensure_ascii=False, sort_keys=True, indent=0)
     if a.all_portable:
         with open(a.all_portable, "w", encoding="utf-8", newline="\n") as f:
             json.dump(all_portable(ix), f, ensure_ascii=False, sort_keys=True, indent=0)
