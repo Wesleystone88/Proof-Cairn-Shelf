@@ -160,7 +160,7 @@ def t2(box):
     root, p = box.new()
     store = SS.PackedStore(os.path.join(root, "store"))
     pages = [store.put(b"page one "), store.put(b"page two")]
-    table = store.put_record({"schema": 1, "kind": "pages", "page_size": 9, "pages": pages, "bytes": 17})
+    table = store.put_record({"schema": 1, "kind": "pages", "page_size": 9, "pages": pages, "length": 17})
     whole = hashlib.sha256(b"page one page two").hexdigest()
     put(root, "shelves/%s/items/paged.json" % TOY, item(TOY, "export", whole, "paged", "alice",
         locations=[{"store": "store", "page_table": table}]))
