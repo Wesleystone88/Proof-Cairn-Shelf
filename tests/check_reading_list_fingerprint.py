@@ -316,6 +316,17 @@ def main():
         checks.append(("B. one binder flipped in %s changes the portable fingerprint" % name,
                        fc["portable"] != fa["portable"] and pc[name] != pa[name]))
         checks += review_checks(tmp)
+        six = IR.Index(os.path.join(tmp, "orig"))
+        some = sorted(pa)[::9]
+        alone = RF.portable_of(six, some)
+        try:
+            RF.portable_of(six, ["No.Such.Name"])
+            refused = False
+        except IR.BadIndex:
+            refused = True
+        six.close()
+        checks.append(("E. names-only hashes equal the whole-export ones (%d); an unknown name is refused" % len(some),
+                       alone == {n: pa[n] for n in some} and refused))
         for label, good in checks:
             print("%s  %s" % ("PASS" if good else "FAIL", label))
             ok = ok and good
