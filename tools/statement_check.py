@@ -11,7 +11,8 @@ hashed, so it works on an index too big to hash whole. It does not verify the
 index's files against the manifest; it records the manifest's fingerprint.
 
 "compare" lists, per TOP, the names only one side has and the names whose hashes
-differ. Exit code 1 if there is any difference.
+differ; a TOP that only one side has is listed as missing from the other. Exit
+code 0 only if at least one TOP was compared, none is missing and nothing differs.
 
 Hashes record the syntax of a declaration, binder names included. Equal hashes
 mean the two exports say the same thing in the same words; they do not say the
@@ -57,9 +58,13 @@ def read(index, tops):
 
 
 def compare(a, b):
-    """{top: {"only_first", "only_second", "differ", "statement_same", sizes}}"""
+    """{top: {"only_first", "only_second", "differ", "statement_same", sizes}}, or
+    {top: {"missing": "first" or "second"}} for a TOP that only one side has."""
     out = {}
-    for top in a["tops"]:
+    for top in sorted(set(a["tops"]) | set(b["tops"])):
+        if top not in a["tops"] or top not in b["tops"]:
+            out[top] = {"missing": "first" if top not in a["tops"] else "second"}
+            continue
         x, y = a["tops"][top], b["tops"][top]
         xr, yr = x["reading"], y["reading"]
         out[top] = {
@@ -86,8 +91,9 @@ def main(argv=None):
             b = json.load(f)
         r = compare(a, b)
         print(json.dumps(r, ensure_ascii=False, sort_keys=True, indent=1))
-        clean = all(v["statement_same"] and not (v["only_first"] or v["only_second"] or v["differ"])
-                    for v in r.values())
+        clean = bool(r) and all("missing" not in v and v["statement_same"]
+                                and not (v["only_first"] or v["only_second"] or v["differ"])
+                                for v in r.values())
         return 0 if clean else 1
     sys.stderr.write(__doc__)
     return 2
