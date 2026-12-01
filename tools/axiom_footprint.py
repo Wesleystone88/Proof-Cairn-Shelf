@@ -34,6 +34,9 @@ definition. Another file might (one re-emitted in a different order, say): such
 uses are counted under "forward_references", and the pass is then repeated, each
 time with the previous pass's sets, until no set changes ("passes" says how many).
 
+An axiom is in its own "uses" set. Its "statement" set is only what its type
+reaches, so it holds the axiom itself only if the type does.
+
 For an inductive block, "statement" is the same as "uses": the whole block is
 treated as its own statement.
 
@@ -177,8 +180,7 @@ class Footprint:
                 if k == 0 and kind != INDUCTIVE:
                     self.statement[d] = ru
             if kind == AXIOM:
-                u |= 1 << self.axiom_bit[d]
-                self.statement[d] = u
+                u |= 1 << self.axiom_bit[d]       # in "uses"; "statement" stays the type's own
             if kind == INDUCTIVE:
                 self.statement[d] = u
             self.uses[d] = u

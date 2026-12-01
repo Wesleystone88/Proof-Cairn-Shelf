@@ -63,3 +63,11 @@ that came with the tool's draft; they were not re-checked here.)
 The table with every constant's three sets is in `D:h-footprintootprint-rh.tsv` (178 MB, not
 committed; SHA-256 `0020c330a69357079d3c556ac0f58075b072a41eb48536a8a89f24feb118b956`).
 
+
+## Added 2026-12-01, after the run
+
+Codex's review found that an axiom's type-only set included the axiom itself. Fixed (branch `footprint`,
+`tests/check_axiom_footprint.py` 3c). **The run above was not repeated.** From reading the code, none of its
+numbers or marks depends on that field for an axiom: the profile counts "uses", the frontier counts direct
+mentions, and both listed tops are theorems. The TSV on `D:` was written before the fix, so its
+"statement" column is wrong on the rows of the three axioms.
