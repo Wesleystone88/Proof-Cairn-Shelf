@@ -40,7 +40,9 @@ first. That makes this slower than path_find.py on the same index.
 included, it deletes d, walks again from the top, and checks that the
 declarations no longer reached are exactly d's region. With --limit N it does
 this only for the N nodes with the LARGEST regions below the top, and says so.
-It also checks that the reached set equals path_find.py's.
+It also checks that the reached set equals path_find.py's. The --json and --md
+files are written only after every requested check has passed; if one
+disagrees, nothing is written (a file already at that path is left as it was).
 
 SHARES are of the declarations reached, not counting the top.
 
@@ -362,6 +364,15 @@ def tree(g, top, idom, reached):
     return "\n".join(out) + "\n"
 
 
+def publish(files):
+    """[(path, text)]: each is written beside its target first, then moved into place."""
+    for path, text in files:
+        with open(path + ".part", "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+    for path, _ in files:
+        os.replace(path + ".part", path)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("index")
@@ -387,12 +398,11 @@ def main(argv=None):
     if s["top_children_regions_sum"] != s["reached_not_counting_top"]:
         sys.stderr.write("INTERNAL ERROR: the top's regions do not add up\n")
         return 3
+    reports = []                                # written only once every check has passed
     if a.json:
-        with open(a.json, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(s, f, ensure_ascii=False, sort_keys=True, indent=1)
+        reports.append((a.json, json.dumps(s, ensure_ascii=False, sort_keys=True, indent=1)))
     if a.md:
-        with open(a.md, "w", encoding="utf-8", newline="\n") as f:
-            f.write(markdown(s) + ("\n" + tree(g, top, idom, reached) if a.tree else ""))
+        reports.append((a.md, markdown(s) + ("\n" + tree(g, top, idom, reached) if a.tree else "")))
     print("%s: %d reached, %d children of the top, spine depth %d, %.1f s"
           % (s["top"], s["reached_not_counting_top"], s["top_children"], s["spine_depth"], s["seconds"]))
     for r in s["largest_regions"][:10]:
@@ -410,7 +420,10 @@ def main(argv=None):
         for d, want, got in bad[:5]:
             print("  %s: region %d, lost %d" % (g.name(d), len(want), len(got)))
         if bad or not same:
+            if reports:
+                print("a check disagrees: no report written")
             return 1
+    publish(reports)
     ix.close()
     return 0
 
