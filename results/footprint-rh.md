@@ -60,7 +60,7 @@ that came with the tool's draft; they were not re-checked here.)
 - For an inductive block, "statement" is the same as "uses".
 - Same author as the other tools here.
 
-The table with every constant's three sets is in `D:h-footprintootprint-rh.tsv` (178 MB, not
+The table with every constant's three sets is in `D:\rh-footprint\footprint-rh.tsv` (178 MB, not
 committed; SHA-256 `0020c330a69357079d3c556ac0f58075b072a41eb48536a8a89f24feb118b956`).
 
 
