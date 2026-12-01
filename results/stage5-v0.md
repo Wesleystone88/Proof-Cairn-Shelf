@@ -104,7 +104,7 @@ The mismatch rule (rule 2) is unchanged: a careful disagreement by another perso
 
 **Lean-confirmed cuts.** A cut may read LEAN-CONFIRMED only when **Lean's own kernel** accepts
 it. nanoda alone leaves it SINGLE-RUN, with the check listed. The tool now has a separate check
-method, `lean kernel`, and enforces this. All seven cuts read SINGLE-RUN.
+method, `lean kernel`, and enforces this. All seven cuts read SINGLE-RUN. (Later the same evening Lean's own kernel accepted six of them, which now read LEAN-CONFIRMED: [cuts-leanchecker.md](cuts-leanchecker.md).)
 
 **The source archive was hashed.** The 14 parts named in the announcement
 (`https://alpo.ge/lean.tar.gz.part01` to `part14`) were downloaded and joined: 239,275,554 bytes,
