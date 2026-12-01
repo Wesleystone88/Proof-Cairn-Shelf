@@ -24,7 +24,9 @@ Builds throwaway repositories with two shelves and checks:
  9. the same bytes on two shelves keep their own maker;
 10. the committed schema files list the fields and methods the tool enforces;
 11. a literally repeated check earns nothing extra: the record is refused, while two
-    checks that differ are both counted (Codex's second review, catalogue).
+    checks that differ are both counted (Codex's second review, catalogue);
+12. a folder whose MANIFEST.json lists no files is never OK as an index, even when
+    the item claims exactly those bytes (same review).
 Cases 4 to 9 include the inputs of Codex's review (2026-11-30).
 """
 import hashlib
@@ -345,8 +347,21 @@ def t11(box):
     return repeated in (None, 1) and different == 2
 
 
+def t12(box):
+    """Codex's control: MANIFEST.json holding only an empty files object, claimed by its own digest."""
+    for number, manifest in enumerate((b'{"files":{}}', b'{"files":{},"format":"pcs-index/1"}')):
+        root, _ = box.new()
+        mp = put_bytes(root, "hollow/MANIFEST.json", manifest)
+        put(root, "shelves/%s/items/hollow.json" % TOY, item(TOY, "index", mp, "a hollow index", "alice",
+            locations=[{"path": "hollow"}]))
+        _, text = checked(root)
+        if "OK       %s" % mp[:12] in text:
+            return False
+    return True
+
+
 def main():
-    tests = [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11]
+    tests = [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12]
     box = Box()
     ok = True
     try:
