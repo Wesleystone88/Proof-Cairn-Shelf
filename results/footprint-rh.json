@@ -1,0 +1,245 @@
+{
+ "axioms_in_export": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "declarations": 1468418,
+ "format": "pcs-axiom-footprint/0",
+ "forward_references": 0,
+ "frontier": [
+  {
+   "axiom": "Classical.choice",
+   "declarations_naming_it": 279
+  },
+  {
+   "axiom": "Quot.sound",
+   "declarations_naming_it": 245
+  },
+  {
+   "axiom": "propext",
+   "declarations_naming_it": 162696
+  }
+ ],
+ "index_fingerprint": "5a4ed377f562862271d3628ad5d7ac5f7b1e7c9e2d22821e25efca322f59fc54",
+ "passes": 1,
+ "profile": [
+  {
+   "axioms": "Classical.choice + Quot.sound + propext",
+   "declarations": 1226296,
+   "percent": 83.51
+  },
+  {
+   "axioms": "Quot.sound + propext",
+   "declarations": 127128,
+   "percent": 8.66
+  },
+  {
+   "axioms": "propext",
+   "declarations": 62649,
+   "percent": 4.27
+  },
+  {
+   "axioms": "(none)",
+   "declarations": 47267,
+   "percent": 3.22
+  },
+  {
+   "axioms": "Quot.sound",
+   "declarations": 4095,
+   "percent": 0.28
+  },
+  {
+   "axioms": "Classical.choice",
+   "declarations": 477,
+   "percent": 0.03
+  },
+  {
+   "axioms": "Classical.choice + propext",
+   "declarations": 404,
+   "percent": 0.03
+  },
+  {
+   "axioms": "Classical.choice + Quot.sound",
+   "declarations": 102,
+   "percent": 0.01
+  }
+ ],
+ "profile_by_kind": [
+  {
+   "axioms": "Classical.choice",
+   "declarations": 1,
+   "kind": "axiom"
+  },
+  {
+   "axioms": "Quot.sound",
+   "declarations": 1,
+   "kind": "axiom"
+  },
+  {
+   "axioms": "propext",
+   "declarations": 1,
+   "kind": "axiom"
+  },
+  {
+   "axioms": "(none)",
+   "declarations": 15636,
+   "kind": "def"
+  },
+  {
+   "axioms": "Classical.choice",
+   "declarations": 144,
+   "kind": "def"
+  },
+  {
+   "axioms": "Classical.choice + Quot.sound",
+   "declarations": 20,
+   "kind": "def"
+  },
+  {
+   "axioms": "Classical.choice + Quot.sound + propext",
+   "declarations": 183986,
+   "kind": "def"
+  },
+  {
+   "axioms": "Classical.choice + propext",
+   "declarations": 57,
+   "kind": "def"
+  },
+  {
+   "axioms": "Quot.sound",
+   "declarations": 1117,
+   "kind": "def"
+  },
+  {
+   "axioms": "Quot.sound + propext",
+   "declarations": 9737,
+   "kind": "def"
+  },
+  {
+   "axioms": "propext",
+   "declarations": 3544,
+   "kind": "def"
+  },
+  {
+   "axioms": "(none)",
+   "declarations": 1304,
+   "kind": "inductive"
+  },
+  {
+   "axioms": "Classical.choice",
+   "declarations": 4,
+   "kind": "inductive"
+  },
+  {
+   "axioms": "Classical.choice + Quot.sound + propext",
+   "declarations": 6195,
+   "kind": "inductive"
+  },
+  {
+   "axioms": "Quot.sound",
+   "declarations": 18,
+   "kind": "inductive"
+  },
+  {
+   "axioms": "Quot.sound + propext",
+   "declarations": 311,
+   "kind": "inductive"
+  },
+  {
+   "axioms": "propext",
+   "declarations": 137,
+   "kind": "inductive"
+  },
+  {
+   "axioms": "(none)",
+   "declarations": 3,
+   "kind": "opaque"
+  },
+  {
+   "axioms": "Classical.choice + Quot.sound + propext",
+   "declarations": 82,
+   "kind": "opaque"
+  },
+  {
+   "axioms": "Quot.sound + propext",
+   "declarations": 6,
+   "kind": "opaque"
+  },
+  {
+   "axioms": "(none)",
+   "declarations": 4,
+   "kind": "quot"
+  },
+  {
+   "axioms": "(none)",
+   "declarations": 30320,
+   "kind": "thm"
+  },
+  {
+   "axioms": "Classical.choice",
+   "declarations": 328,
+   "kind": "thm"
+  },
+  {
+   "axioms": "Classical.choice + Quot.sound",
+   "declarations": 82,
+   "kind": "thm"
+  },
+  {
+   "axioms": "Classical.choice + Quot.sound + propext",
+   "declarations": 1036033,
+   "kind": "thm"
+  },
+  {
+   "axioms": "Classical.choice + propext",
+   "declarations": 347,
+   "kind": "thm"
+  },
+  {
+   "axioms": "Quot.sound",
+   "declarations": 2959,
+   "kind": "thm"
+  },
+  {
+   "axioms": "Quot.sound + propext",
+   "declarations": 117074,
+   "kind": "thm"
+  },
+  {
+   "axioms": "propext",
+   "declarations": 58967,
+   "kind": "thm"
+  }
+ ],
+ "tops": [
+  {
+   "direct": [],
+   "statement": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "top": "riemannHypothesis",
+   "uses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "direct": [],
+   "statement": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "top": "rhOfAll",
+   "uses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ ]
+}
