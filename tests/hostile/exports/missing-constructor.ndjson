@@ -1,0 +1,6 @@
+{"meta":{"format":{"version":"3.1.0"}}}
+{"in":1,"str":{"pre":0,"str":"I"}}
+{"in":2,"str":{"pre":0,"str":"rec"}}
+{"in":3,"str":{"pre":0,"str":"missingCtor"}}
+{"ie":0,"sort":0}
+{"inductive":{"ctors":[],"recs":[{"all":[1],"isUnsafe":false,"k":false,"levelParams":[],"name":2,"numIndices":0,"numMinors":0,"numMotives":1,"numParams":0,"rules":[{"ctor":3,"nfields":0,"rhs":0}],"type":0}],"types":[{"all":[1],"ctors":[],"isRec":false,"isReflexive":false,"isUnsafe":false,"levelParams":[],"name":1,"numIndices":0,"numNested":0,"numParams":0,"type":0}]}}
