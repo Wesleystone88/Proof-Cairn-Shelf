@@ -22,7 +22,9 @@ Builds throwaway repositories with two shelves and checks:
  8. contributor names that would share a cairn file are refused, and a page whose
     contributor is gone is removed;
  9. the same bytes on two shelves keep their own maker;
-10. the committed schema files list the fields and methods the tool enforces.
+10. the committed schema files list the fields and methods the tool enforces;
+11. a literally repeated check earns nothing extra: the record is refused, while two
+    checks that differ are both counted (Codex's second review, catalogue).
 Cases 4 to 9 include the inputs of Codex's review (2026-11-30).
 """
 import hashlib
@@ -323,8 +325,28 @@ def t10(box):
             and set(m["$defs"]["check"]["properties"]["method"]["enum"]) == set(C.METHODS))
 
 
+def t11(box):
+    """Codex's control: duplicate Bob's matching check on Alice's item, changing nothing."""
+    where = "shelves/%s/items/answer.json" % TOY
+    once = chk("bob", "second tool")
+
+    def stones(checks):
+        root, _ = box.new()
+        put(root, where, item(TOY, "answer", "a" * 64, "an answer", "alice", checks=checks))
+        shelves, items = C.load(root)
+        page = sections(C.cairns(items, shelves)["bob"])["Stones"]
+        return page.count("checked alice's an answer")
+
+    try:
+        repeated = stones([once, dict(once)])
+    except C.CatalogError:
+        repeated = None                           # refused: nothing is earned
+    different = stones([once, chk("bob", "written test")])
+    return repeated in (None, 1) and different == 2
+
+
 def main():
-    tests = [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10]
+    tests = [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11]
     box = Box()
     ok = True
     try:
