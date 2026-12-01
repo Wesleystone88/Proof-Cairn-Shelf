@@ -51,14 +51,20 @@ class Uses:
         self.flat = array("I")
         with open(path, "rb") as f:
             size = os.path.getsize(path)
+            if size % 4:
+                raise SystemExit("the walker's output has %d stray bytes at the end" % (size % 4))
             self.flat.fromfile(f, size // 4)
         self.at, self.undefined = {}, []
         i = 0
         while True:
+            if i + 2 > len(self.flat):
+                raise SystemExit("the walker's output is not complete")
             d, k = self.flat[i], self.flat[i + 1]
             if d == END:
                 self.undefined = list(self.flat[i + 2:i + 2 + k])
                 break
+            if d in self.at:
+                raise SystemExit("the walker's output has two records for declaration row %d" % d)
             self.at[d] = (i + 2, k)
             i += 2 + k
         if i + 2 + k != len(self.flat):
