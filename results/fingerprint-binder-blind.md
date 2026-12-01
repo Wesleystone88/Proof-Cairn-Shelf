@@ -69,3 +69,10 @@ ordinary hash.
 - A match says the two exports hold the same syntax apart from these details. It does not say the words are the
   right ones.
 - The same author wrote the option, its tests and these runs.
+
+## One test fails on this branch
+
+The Microscope test `test_11_same_bytes_every_time` fails: its committed data records a fingerprint of six
+tool files, and `reading_list_fingerprint.py` is one of them. A fresh build differs in **one field only**,
+`source.tool_fingerprint`; the other 14 Microscope tests pass. The data was not rebuilt. The whole suite was
+not run on this branch.
