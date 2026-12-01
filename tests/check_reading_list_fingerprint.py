@@ -15,6 +15,10 @@ D. Inputs from Codex's review (2026-11-30), on tiny hand-built exports: the list
    shelf-local hash; inductive and constructor tops work; names that print alike
    are all kept; the re-emitter keeps declaration order; renumbering keeps every
    hash on awkward lines, and a changed binder name or metadata value does not.
+F. --binder-blind: two exports differing only in binder names and kinds have the
+   same binder-blind hashes and different strict ones, for a lambda, a forall and a
+   let; a changed binder type changes both; the shelf-local fingerprint is the same
+   with or without the option.
 It does not touch the Odd Ladder or the RH export (FRAMEWORK.md Addendum 6).
 """
 import json
@@ -284,6 +288,50 @@ def review_checks(tmp):
     return out
 
 
+def binders(name="h", kind="default", let_name="y", bound_type="N"):
+    """def D : forall (name : T), N := fun (name : T) => let let_name : N := name; let_name"""
+    x = Export()
+    sort0 = x.expr(sort=0)
+    for n in ("N", "M"):
+        x.decl("axiom", x.name(n), sort0)
+    n, t = x.const(x.name("N")), x.const(x.name(bound_type))
+    v0 = x.expr(bvar=0)
+    ty = x.expr(forallE={"binderInfo": kind, "body": n, "name": x.name(name), "type": t})
+    let = x.expr(letE={"body": v0, "name": x.name(let_name), "nondep": False, "type": n, "value": v0})
+    x.decl("def", x.name("D"), ty, x.expr(lam={"binderInfo": kind, "body": let, "name": x.name(name), "type": t}))
+    x.decl("thm", x.name("T"), x.expr(forallE={"binderInfo": kind, "body": x.const(x.name("D")),
+                                               "name": x.name(name), "type": x.const(x.name("D"))}), n)
+    return x.bytes()
+
+
+def binder_blind(tmp):
+    """The cases of F. Returns True when all hold."""
+    made = {}
+    for label, kw in (("base", {}), ("name", {"name": "k"}), ("kind", {"kind": "implicit"}),
+                      ("let", {"let_name": "z"}), ("type", {"bound_type": "M"})):
+        ix, _ = open_tiny(tmp, "bb-" + label, binders(**kw))
+        made[label] = {"strict": RF.portable_of(ix, ["D"])["D"], "blind": RF.portable_of(ix, ["D"], True)["D"],
+                       "list": RF.fingerprints(ix, "T"), "list_blind": RF.fingerprints(ix, "T", True)}
+        ix.close()
+    base, good = made["base"], True
+    for label, what in (("name", "a binder's name"), ("kind", "a binder's kind"), ("let", "a let's name")):
+        m = made[label]
+        ok = (m["strict"] != base["strict"] and m["blind"] == base["blind"]
+              and m["list"]["portable"] != base["list"]["portable"]
+              and m["list_blind"]["portable"] == base["list_blind"]["portable"])
+        print("%s  F. changing %s: strict hashes differ, binder-blind ones do not" % ("PASS" if ok else "FAIL", what))
+        good &= ok
+    m = made["type"]
+    ok = (m["strict"] != base["strict"] and m["blind"] != base["blind"]
+          and m["list_blind"]["portable"] != base["list_blind"]["portable"])
+    print("%s  F. changing a binder's type: both differ" % ("PASS" if ok else "FAIL"))
+    good &= ok
+    ok = (base["list"]["shelf_local"] == base["list_blind"]["shelf_local"] and "binder_blind" not in base["list"]
+          and base["list_blind"]["binder_blind"] is True and base["strict"] != base["blind"])
+    print("%s  F. the option changes only the portable hashes, and says so" % ("PASS" if ok else "FAIL"))
+    return good & ok
+
+
 def main():
     tmp = tempfile.mkdtemp()
     ok = True
@@ -327,6 +375,7 @@ def main():
         six.close()
         checks.append(("E. names-only hashes equal the whole-export ones (%d); an unknown name is refused" % len(some),
                        alone == {n: pa[n] for n in some} and refused))
+        checks.append(("F. binder-blind hashes ignore binder names and kinds and nothing else", binder_blind(tmp)))
         for label, good in checks:
             print("%s  %s" % ("PASS" if good else "FAIL", label))
             ok = ok and good

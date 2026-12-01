@@ -8,6 +8,14 @@
 --portable-of hashes only the declaration lines named in NAMES.json (a JSON list,
 or the keys of an --all-portable file), for indexes too big for --all-portable.
 
+--binder-blind (A DRAFT, not adopted) goes with any of the three: the portable
+hashes are made exactly as below except that every binder name is replaced by one
+fixed placeholder and every binder kind by "default". lean4export merges
+expressions that differ only in those and keeps whichever it met first, so the
+ordinary portable hash can differ between exports with different contents. The
+ordinary fingerprint stays the default and is unchanged; the two kinds must not
+be compared with each other. The shelf-local fingerprint is the same either way.
+
 Written 2026-11-30 by Claude in chat; changed the same day by Claude Code after a
 review by Codex (the list hashes no longer include the top; an opaque's value is
 in the shelf-local hash; inductive tops work; look-alike names are kept).
@@ -61,6 +69,7 @@ BINDERS = IR.BINDERS
 NAME_KEYS = {"name", "induct", "ctor"}                 # a single name id
 NAME_LIST_KEYS = {"all", "levelParams"}                # a list of name ids
 EXPR_KEYS = {"type", "value", "rhs"}                   # an expression id
+BLIND_NAME = ["_"]                                     # every binder's name under --binder-blind
 
 
 def canon(obj):
@@ -75,8 +84,8 @@ def sha(b):
 class Portable:
     """Name-resolved forms, memoized."""
 
-    def __init__(self, ix):
-        self.ix = ix
+    def __init__(self, ix, binder_blind=False):
+        self.ix, self.binder_blind = ix, binder_blind
         self._names, self._levels, self._exprs = {0: []}, {0: "zero"}, {}
 
     def name(self, i):
@@ -150,10 +159,14 @@ class Portable:
         if kind == 3:
             return ["app", h[a], h[b]]
         if kind in (4, 5):
-            return ["lam" if kind == 4 else "forallE", BINDERS[flags], self.name(c), h[a], h[b]]
+            head = "lam" if kind == 4 else "forallE"
+            if self.binder_blind:
+                return [head, "default", BLIND_NAME, h[a], h[b]]
+            return [head, BINDERS[flags], self.name(c), h[a], h[b]]
         if kind == 6:
             body, nm = IR.LET.unpack_from(self.ix.f["let.rows"], 8 * c)
-            return ["letE", self.name(nm), bool(flags & 1), h[a], h[b], h[body]]
+            bound = BLIND_NAME if self.binder_blind else self.name(nm)
+            return ["letE", bound, bool(flags & 1), h[a], h[b], h[body]]
         if kind == 7:
             return ["proj", self.name(a), b, h[c]]
         if kind == 8:
@@ -294,17 +307,17 @@ def closure(ix, P, decls):
     return out
 
 
-def fingerprints(ix, top_full):
+def fingerprints(ix, top_full, binder_blind=False):
     p = RL.ReadingList(ix, top_full)
     entries = sorted(d for d in p.depth if d != p.top and ix.decl(d)[0] != THEOREM)
-    P = Portable(ix)
+    P = Portable(ix, binder_blind)
     hashes = sorted(P.declaration(d) for d in entries)
     statement = ix.decl(p.top)[0] in (THEOREM, OPAQUE)
     lines = closure(ix, P, entries)
     local = hashlib.sha256()
     for no in sorted(lines):
         local.update(lines[no] + b"\n")
-    return {
+    out = {
         "top": top_full,
         "index_fingerprint": ix.fingerprint,
         "declarations": len(entries),
@@ -314,13 +327,16 @@ def fingerprints(ix, top_full):
         "top_portable": P.declaration(p.top, statement),
         "top_portable_covers": "statement only" if statement else "the whole declaration",
     }
+    if binder_blind:
+        out["binder_blind"] = True
+    return out
 
 
-def all_portable(ix):
+def all_portable(ix, binder_blind=False):
     """{name of each declaration line: its portable hash}, for whole-export comparisons.
     Names that print alike (one part "A.B" and two parts "A", "B") get their parts
     appended, so that no declaration is dropped."""
-    P = Portable(ix)
+    P = Portable(ix, binder_blind)
     display = [ix.name_full(ix.decl(d)[1]) for d in range(ix.counts["decl"])]
     seen = {}
     for name in display:
@@ -334,7 +350,7 @@ def all_portable(ix):
     return out
 
 
-def portable_of(ix, names):
+def portable_of(ix, names, binder_blind=False):
     """{name: portable hash} for the named declaration lines only. A line goes by the
     name of its first constant. A name that is absent, or that two lines print
     alike, is an error, so nothing is silently skipped or guessed."""
@@ -348,7 +364,7 @@ def portable_of(ix, names):
     twice = sorted(n for n, r in rows.items() if len(r) > 1)
     if absent or twice:
         raise IR.BadIndex("not found: %s; printed by two lines: %s" % (absent[:10] or "none", twice[:10] or "none"))
-    P = Portable(ix)
+    P = Portable(ix, binder_blind)
     return {n: P.declaration(r[0]) for n, r in sorted(rows.items())}
 
 
@@ -360,6 +376,7 @@ def main(argv=None):
     ap.add_argument("--all-portable")
     ap.add_argument("--portable-of", metavar="NAMES.json")
     ap.add_argument("--out", help="where --portable-of writes")
+    ap.add_argument("--binder-blind", action="store_true", help="ignore binder names and kinds (a draft)")
     a = ap.parse_args(argv)
     ix = IR.Index(a.index)
     if a.portable_of:
@@ -368,12 +385,12 @@ def main(argv=None):
         with open(a.portable_of, encoding="utf-8") as f:
             names = list(json.load(f))
         with open(a.out, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(portable_of(ix, names), f, ensure_ascii=False, sort_keys=True, indent=0)
+            json.dump(portable_of(ix, names, a.binder_blind), f, ensure_ascii=False, sort_keys=True, indent=0)
     if a.all_portable:
         with open(a.all_portable, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(all_portable(ix), f, ensure_ascii=False, sort_keys=True, indent=0)
+            json.dump(all_portable(ix, a.binder_blind), f, ensure_ascii=False, sort_keys=True, indent=0)
     if a.top:
-        out = fingerprints(ix, a.top)
+        out = fingerprints(ix, a.top, a.binder_blind)
         print(json.dumps(out, indent=1, sort_keys=True))
         if a.json:
             with open(a.json, "w", encoding="utf-8", newline="\n") as f:
