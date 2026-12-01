@@ -18,7 +18,11 @@ only the case's shelf records and, for an item, that one item.
 Every file must have a line and every line a file. Needs a C compiler (see
 tools/index_build_c/build.py). Standard library only.
 """
+import contextlib
+import copy
 import glob
+import io
+import json
 import os
 import re
 import shutil
@@ -121,5 +125,71 @@ def main():
     return 0 if ok else 1
 
 
+def run_on_copy(change):
+    """Run the checks on a changed scratch copy of the fixtures: (exit code, output)."""
+    global HOSTILE
+    real, tmp = HOSTILE, tempfile.mkdtemp()
+    out = io.StringIO()
+    try:
+        copy = os.path.join(tmp, "hostile")
+        shutil.copytree(real, copy)
+        change(copy)
+        HOSTILE = copy
+        with contextlib.redirect_stdout(out):
+            code = main()
+    finally:
+        HOSTILE = real
+        shutil.rmtree(tmp, ignore_errors=True)
+    return code, out.getvalue()
+
+
+def duplicate_row(folder):
+    """A second, contradictory line for the forward-reference file, before the real one."""
+    path = os.path.join(folder, "MANIFEST.md")
+    with open(path, encoding="utf-8", newline="") as f:
+        lines = f.read().split("\n")
+    at = next(i for i, line in enumerate(lines) if line.startswith("| [exports/forward.ndjson]"))
+    lines.insert(at, "| [exports/forward.ndjson](exports/forward.ndjson) | "
+                     "Refuse: `unexpected forward reference` |")
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write("\n".join(lines))
+
+
+CITED = "catalog/citation/shelves/alpha@lean-4.33.1/items/reported.json"
+
+
+def wrong_fixture(folder):
+    """Repair the cited item, and put its unsupported claim into a different item."""
+    path = os.path.join(folder, CITED)
+    with open(path, "rb") as f:
+        record = json.loads(f.read().decode("utf-8"))
+    other = copy.deepcopy(record)
+    record["level"] = "CITED"
+    other["payload"] = "f" * 64
+    other["title"] = "another item"
+    for where, value in ((path, record), (os.path.join(os.path.dirname(path), "other.json"), other)):
+        with open(where, "wb") as f:
+            f.write(CAT.canon(value))
+    case = os.path.join(folder, "catalog", "citation")
+    only_repaired = tempfile.mkdtemp()
+    try:                                  # the repair itself must be a real repair
+        shutil.copytree(case, only_repaired, dirs_exist_ok=True)
+        os.remove(os.path.join(only_repaired, "shelves", "alpha@lean-4.33.1", "items", "other.json"))
+        CAT.load(only_repaired)
+    finally:
+        shutil.rmtree(only_repaired, ignore_errors=True)
+
+
+def controls():
+    """The runner itself, on changed copies of the fixtures (Codex's third review)."""
+    code, out = run_on_copy(duplicate_row)
+    dup = code != 0 and "two lines for exports/forward.ndjson" in out
+    print("%s  control: a contradictory second manifest line is refused" % ("PASS" if dup else "FAIL"))
+    code, out = run_on_copy(wrong_fixture)
+    wrong = code != 0 and "FAIL  " + CITED in out
+    print("%s  control: a refusal that comes from another record does not count" % ("PASS" if wrong else "FAIL"))
+    return 0 if dup and wrong else 1
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main() | controls())
