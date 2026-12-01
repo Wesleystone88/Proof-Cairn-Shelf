@@ -11,11 +11,14 @@ too, or the text after "(C builder: `...`)" where its wording differs. "Accept"
 means both build, write identical index files, and the index rebuilds the export
 byte for byte.
 
-Catalogue files are loaded with tools/catalog.py. A "Refuse" line loads its whole
-case folder and the message must contain the quoted text. An accept line loads
-only the case's shelf records and, for an item, that one item.
+Catalogue files are loaded with tools/catalog.py. A "Refuse" line loads the
+case's files that have accept lines, which must load, and then the same with the
+named file added, which must be refused with a message containing the quoted
+text. An accept line loads only the case's shelf records and, for an item, that
+one item.
 
-Every file must have a line and every line a file. Needs a C compiler (see
+Every file must have exactly one line and every line a file. After the files, two
+controls run the checks on changed copies of them. Needs a C compiler (see
 tools/index_build_c/build.py). Standard library only.
 """
 import contextlib
@@ -43,15 +46,20 @@ C_SAYS = re.compile(r"\(C builder: `([^`]+)`\)")
 
 
 def manifest():
-    """{path: (refusal text or None, the compiled builder's text or None)}."""
-    out = {}
+    """{path: (refusal text or None, the compiled builder's text or None)}, and a
+    complaint for every path that has two lines."""
+    out, at, twice = {}, {}, []
     with open(os.path.join(HOSTILE, "MANIFEST.md"), encoding="utf-8") as f:
-        for line in f.read().splitlines():
+        for number, line in enumerate(f.read().splitlines(), 1):
             m = ROW.match(line)
-            if m:
-                want, other = REFUSE.search(m.group(2)), C_SAYS.search(m.group(2))
-                out[m.group(1)] = (want.group(1) if want else None, other.group(1) if other else None)
-    return out
+            if not m:
+                continue
+            if m.group(1) in at:
+                twice.append("two lines for %s (lines %d and %d)" % (m.group(1), at[m.group(1)], number))
+            at[m.group(1)] = number
+            want, other = REFUSE.search(m.group(2)), C_SAYS.search(m.group(2))
+            out[m.group(1)] = (want.group(1) if want else None, other.group(1) if other else None)
+    return out, twice
 
 
 def export_case(exe, rel, want, c_want, tmp):
@@ -77,34 +85,47 @@ def export_case(exe, rel, want, c_want, tmp):
     return good, "built; same index %s, rebuilds the export %s" % (py[1] == comp[1], rebuilt == original)
 
 
-def catalog_case(rel, want, tmp):
-    parts = rel.split("/")                      # catalog/<case>/shelves/<slug>/...
-    case = os.path.join(HOSTILE, parts[0], parts[1])
-    if want is None:
-        root = os.path.join(tmp, "root")
-        keep = glob.glob(os.path.join(case, "shelves", "*", "shelf.json"))
-        if parts[-1] != "shelf.json":
-            keep.append(os.path.join(HOSTILE, rel))
-        for src in keep:
-            dst = os.path.join(root, os.path.relpath(src, case))
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            shutil.copyfile(src, dst)
-    else:
-        root = case
+def load_only(case, rels, root):
+    """Load a catalogue holding only these files of a case: None, or the refusal."""
+    for rel in rels:
+        src = os.path.join(HOSTILE, rel)
+        dst = os.path.join(root, os.path.relpath(src, case))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(src, dst)
     try:
         CAT.load(root)
     except CAT.CatalogError as e:
-        return want is not None and want in str(e), "refused: %s" % e
-    return want is None, "accepted"
+        return str(e)
+    return None
+
+
+def catalog_case(rel, want, accepted, tmp):
+    """`accepted`: the files of this case that have accept lines."""
+    parts = rel.split("/")                      # catalog/<case>/shelves/<slug>/...
+    case = os.path.join(HOSTILE, parts[0], parts[1])
+    if want is None:
+        keep = [r for r in accepted if r.endswith("/shelf.json")]
+        if rel not in keep:
+            keep.append(rel)
+        got = load_only(case, keep, os.path.join(tmp, "root"))
+        return got is None, "refused: %s" % got
+    if accepted:                                # what the refused record needs must load by itself
+        got = load_only(case, accepted, os.path.join(tmp, "base"))
+        if got is not None:
+            return False, "refused without this record: %s" % got
+    got = load_only(case, accepted + [rel], os.path.join(tmp, "root"))
+    return got is not None and want in got, "refused: %s" % got if got else "accepted"
 
 
 def main():
     exe, _ = C.CB.build()
-    lines = manifest()
+    lines, twice = manifest()
     files = sorted(os.path.relpath(p, HOSTILE).replace(os.sep, "/")
                    for p in glob.glob(os.path.join(HOSTILE, "**", "*"), recursive=True)
                    if os.path.isfile(p) and os.path.basename(p) != "MANIFEST.md")
-    ok = True
+    ok = not twice
+    for complaint in twice:
+        print("FAIL  %s" % complaint)
     if set(files) != set(lines):
         print("FAIL  files without a line: %s; lines without a file: %s"
               % (sorted(set(files) - set(lines)), sorted(set(lines) - set(files))))
@@ -116,7 +137,10 @@ def main():
             if rel.startswith("exports/"):
                 good, note = export_case(exe, rel, want, c_want, tmp)
             else:
-                good, note = catalog_case(rel, want, tmp)
+                case = "/".join(rel.split("/")[:2]) + "/"
+                accepted = sorted(r for r in set(files) & set(lines)
+                                  if r.startswith(case) and lines[r][0] is None and r != rel)
+                good, note = catalog_case(rel, want, accepted, tmp)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
         print("%s  %s  %s" % ("PASS" if good else "FAIL", rel, "" if good else note))
