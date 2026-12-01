@@ -33,8 +33,9 @@ The patch is Codex's (OpenAI), `codex-lane/patches/names.patch`, sha256
 | (b) one bulk lookup | no | 6.48 | 6.47 | 6.48 | **6.48** | 6.47 to 6.48 |
 | | yes | 203.69 | 204.47 | 203.75 | **203.75** | 203.69 to 204.47 |
 
-The slowest single lookup was about 3.4 s unpatched and 5.1 s patched in every run, which is why the totals
-differ by more (18%) than the medians (11%). Every run found all 1,000 names and refused none.
+The totals differ by more (18%) than the medians (11%), so some patched lookups are slowed much more than
+the typical one. The slowest single lookup was about 3.4 s unpatched and 5.1 s patched in every run. Every
+run found all 1,000 names and refused none.
 
 **A likely cause of the bulk figure, from reading the patch and not profiled:** for each name whose last part
 matches, it compares every query sharing that part, and computes the uncached Lean spelling (`name_lean`)
