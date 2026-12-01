@@ -41,7 +41,9 @@ else a person made is "laid, waiting for a check". Changed on 2026-11-30; before
 the maker's own second tool or written test made a stone.
 
 `check` hashes local files, index folders (MANIFEST.json and every file it
-lists) and paged stores. URLs are listed, never fetched.
+lists) and paged stores. URLs are listed, never fetched. An index folder must
+hold a pcs-index/1 manifest naming exactly that format's tables (INDEX.md);
+anything else is CORRUPT.
 
 Standard library only.
 """
@@ -55,6 +57,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import index_read as IR  # noqa: E402
 
 LEVELS = ("VOID", "SINGLE-RUN", "POINT-CHECKED", "REPLICATED", "LEAN-CONFIRMED", "DISPUTED", "CITED")
 ITEM_KINDS = ("export", "index", "question", "answer", "run", "check", "dispute", "cut", "sample", "other")
@@ -432,13 +435,21 @@ def build(root):
 
 
 def hash_index(folder):
-    """The index's payload (its MANIFEST.json), or "corrupt" if a listed file differs."""
+    """The index's payload (its MANIFEST.json), or "corrupt" if it is not a pcs-index/1
+    manifest naming exactly that format's tables, or a listed file differs."""
     manifest = os.path.join(folder, "MANIFEST.json")
     if not os.path.isfile(manifest):
         return None
     with open(manifest, "rb") as f:
         data = f.read()
-    for name, want in sorted(json.loads(data.decode("utf-8"))["files"].items()):
+    try:
+        record = json.loads(data.decode("utf-8"))
+        files = record["files"]
+        if record["format"] != IR.FORMAT or set(files) != set(IR.FILES):
+            return "corrupt"
+    except (ValueError, KeyError, TypeError):
+        return "corrupt"
+    for name, want in sorted(files.items()):
         path = os.path.join(folder, name)
         if not os.path.isfile(path) or os.path.getsize(path) != want["bytes"] or sha_file(path) != want["sha256"]:
             return "corrupt"

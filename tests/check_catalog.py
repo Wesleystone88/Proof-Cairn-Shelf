@@ -41,6 +41,7 @@ from contextlib import redirect_stdout
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 import catalog as C        # noqa: E402
+import index_read as IR    # noqa: E402
 import shelf_stream as SS  # noqa: E402
 
 DAY = "2026-11-30"
@@ -172,17 +173,18 @@ def t2(box):
     put(root, "shelves/%s/items/paged.json" % TOY, item(TOY, "export", whole, "paged", "alice",
         locations=[{"store": "store", "page_table": table}]))
     data = b"rows\n"
-    manifest = json.dumps({"files": {"a.rows": {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}}},
-                          sort_keys=True, separators=(",", ":")).encode()
+    entry = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+    manifest = C.canon({"files": {name: entry for name in IR.FILES}, "format": IR.FORMAT})
     mp = put_bytes(root, "index/MANIFEST.json", manifest)
-    put_bytes(root, "index/a.rows", data)
+    for name in IR.FILES:
+        put_bytes(root, "index/" + name, data)
     put(root, "shelves/%s/items/index.json" % TOY, item(TOY, "index", mp, "an index", "alice",
         locations=[{"path": "index"}]))
     bad, text = checked(root)
     ok = (bad == 1 and "OK       %s" % p["export"][:12] in text and "CORRUPT  %s" % ("b" * 12) in text
           and "MISSING  %s" % ("a" * 12) in text and "OK       %s" % whole[:12] in text
           and "OK       %s" % mp[:12] in text)
-    put_bytes(root, "index/a.rows", b"rowz\n")
+    put_bytes(root, "index/" + IR.FILES[1], b"rowz\n")
     bad2, text2 = checked(root)
     return ok and bad2 == 2 and "CORRUPT  %s" % mp[:12] in text2
 
