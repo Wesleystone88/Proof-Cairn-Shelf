@@ -1,15 +1,22 @@
 # Draft release notes: v0.2.0
 
-Draft, 2026-12-01. No tag or release has been created. Paste the title and the notes into GitHub's
+Draft, 2026-12-01. No tag or release has been created. v0.1.0 was never published; its notes are folded
+in here, so this would be the first release. Paste the title and the notes into GitHub's
 release form.
 
-**Release title:** v0.2.0: the RH spine, cuts Lean's kernel accepts, and a catalogue
+**Release title:** v0.2.0: one index, the RH spine, cuts Lean's kernel accepts, and a catalogue
 
 **Release notes:**
 
 ```
-Questions you can now ask a huge proof without building it, and answers you can check.
+The first citable release of Proof-Cairn-Shelf: questions you can ask a huge proof without building it,
+and answers you can check.
 
+- **The index.** pcs-index/1: a 14.5 GB index of Andrew Sutherland's 61.6 GB lean4export export of the Lean RH proof. It rebuilds the original export byte for byte. Two builders, one in Python and one in C, give the same fingerprint, 5a4ed377…. Both are by the same author (with AI help), so this is a match, not yet an independent replication.
+- **The first measurement.** From `riemannHypothesis`, the path finder reaches every declaration but the last 28 of 1,468,418, and the axioms reached are exactly propext, Classical.choice and Quot.sound, as predicted in advance.
+- **An outside number matched.** From all five headline theorems it reaches 1,484,729 constants: the number Rubinstein published for what the theorems depend on. The prediction was written first, but it was not blind.
+- **Blind round 1.** 45 sealed commitments published, waiting for an outside answerer (OUTSIDER.md).
+- **The Odd Ladder.** 27 theorems, 106 moves, no Mathlib, every move watchable: https://wesleystone88.github.io/Proof-Cairn-Shelf/ladder/
 - **Routes and reading lists.** What a theorem needs and by which route. To trust what `riemannHypothesis` *says*, you read 2,448 definitions. The same 2,448 come out identical from the challenge export made from a file that imports only Mathlib; the matching expectation for the other four theorems was not held (three auto-generated binder names differ).
 - **The spine.** On the Lean RH proof, one step below the theorem, `rhOfAll` has 96.5% of the 1,468,389 declarations under it. This is dependency structure, not a mathematical argument.
 - **Kernel-ready cuts.** Six small theorems cut out of two exports, three of them from inside the RH proof, each at most about 1% of the declarations. Both nanoda and Lean's own kernel accept all six. No cut of `riemannHypothesis` itself has been kernel-checked.
