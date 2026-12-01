@@ -12,7 +12,8 @@ index's files against the manifest; it records the manifest's fingerprint.
 
 "compare" lists, per TOP, the names only one side has and the names whose hashes
 differ; a TOP that only one side has is listed as missing from the other. Exit
-code 0 only if at least one TOP was compared, none is missing and nothing differs.
+code 0 only if at least one TOP was compared, none is missing, nothing differs and
+neither side recorded a name it could not resolve ("undefined_first", "_second").
 
 Hashes record the syntax of a declaration, binder names included. Equal hashes
 mean the two exports say the same thing in the same words; they do not say the
@@ -73,6 +74,7 @@ def compare(a, b):
             "differ": sorted(n for n in set(xr) & set(yr)
                              if (xr[n]["portable"], xr[n]["kind"]) != (yr[n]["portable"], yr[n]["kind"])),
             "statement_same": x["statement_portable"] == y["statement_portable"],
+            "undefined_first": x["undefined"], "undefined_second": y["undefined"],
         }
     return out
 
@@ -93,6 +95,7 @@ def main(argv=None):
         print(json.dumps(r, ensure_ascii=False, sort_keys=True, indent=1))
         clean = bool(r) and all("missing" not in v and v["statement_same"]
                                 and not (v["only_first"] or v["only_second"] or v["differ"])
+                                and not (v["undefined_first"] or v["undefined_second"])
                                 for v in r.values())
         return 0 if clean else 1
     sys.stderr.write(__doc__)
