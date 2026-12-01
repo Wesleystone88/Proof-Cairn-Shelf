@@ -9,6 +9,8 @@
    shared with any other declaration) finds exactly the tool's direct set.
 3. RENUMBERING: the export re-emitted with every id changed
    (tests/reemit_export.py) gives the same three sets for every name.
+3c. Two axioms, A : Prop and h : A, through the command line, against the sets
+   worked out by hand: an axiom is in its own "uses" but not in its "statement".
 4. Two runs give the same output.
 5. (Optional, with the ladder index and --ladder-data) every theorem's set equals
    the axiom list Lean's own `#print axioms` gave, as recorded in ladder-data.json.
@@ -60,6 +62,27 @@ FORWARD = "".join(line + "\n" for line in (
     '{"ie":0,"sort":0}', '{"const":{"name":2,"us":[]},"ie":1}',
     '{"axiom":{"isUnsafe":false,"levelParams":[],"name":1,"type":1}}',
     '{"axiom":{"isUnsafe":false,"levelParams":[],"name":2,"type":0}}'))
+
+
+# Two axioms: A : Prop, and h : A. A's type reaches no axiom; h's type reaches A.
+TWO_AXIOMS = "".join(line + "\n" for line in (
+    '{"meta":{"format":{"version":"3.1.0"}}}',
+    '{"in":1,"str":{"pre":0,"str":"A"}}', '{"in":2,"str":{"pre":0,"str":"h"}}',
+    '{"ie":0,"sort":0}', '{"axiom":{"isUnsafe":false,"levelParams":[],"name":1,"type":0}}',
+    '{"const":{"name":1,"us":[]},"ie":1}',
+    '{"axiom":{"isUnsafe":false,"levelParams":[],"name":2,"type":1}}'))
+
+
+def two_axioms(tmp):
+    """{top: (uses, direct, statement)} as the command line reports them."""
+    export, index, out = (os.path.join(tmp, n) for n in ("two.ndjson", "two", "two.json"))
+    with open(export, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(TWO_AXIOMS)
+    build(export, index)
+    subprocess.run([sys.executable, "-I", os.path.join(REPO, "tools", "axiom_footprint.py"), index,
+                    "--top", "A", "--top", "h", "--json", out], check=True, capture_output=True)
+    with open(out, encoding="utf-8") as fh:
+        return {t["top"]: (t["uses"], t["direct"], t["statement"]) for t in json.load(fh)["tops"]}
 
 
 def build(export, out):
@@ -168,6 +191,13 @@ def main(argv=None):
                             f3.forward_references == 1 and f3.passes >= 2
                             and f3.names(f3.uses[0]) == ["A", "T"]))
             ix3.close()
+        if a.index is None:
+            got = two_axioms(tmp)
+            want = {"A": (["A"], [], []), "h": (["A", "h"], ["A"], ["A"])}
+            results.append(("3c. an axiom's type rests only on what its type reaches (A : Prop, h : A)",
+                            got == want))
+            if got != want:
+                print("      got %s" % got)
         again = AF.Footprint(ix)
         results.append(("4. two runs agree", json.dumps(f.summary()) == json.dumps(again.summary())))
         if a.ladder_data:
