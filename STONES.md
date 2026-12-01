@@ -56,6 +56,30 @@ A match on another operating system is a stone. A run on a different Lean versio
 stone too, match or not, because it shows how far the fingerprint holds. A careful
 mismatch counts as much as a match.
 
+## A stone for someone with the RH build
+
+An export of a proof does not say which file each declaration came from. Lean knows, but only
+where the project is built. **We can't run this on RH ourselves:** we have the export and the
+source, not the build, which needs Mathlib and a large machine.
+
+If you have the RH project built (Lean 4.33.1), then from its folder, after `lake build Main`:
+
+```
+lake env lean --run /path/to/ModuleOf.lean Main > rh-modules.tsv
+```
+
+[`tools/lean/ModuleOf.lean`](tools/lean/ModuleOf.lean) is a short program: read it before you
+run it. It only reads compiled files and prints one line per constant, the name and its module.
+Use a Unix shell or `cmd`: Windows PowerShell's `>` re-encodes the text and changes the
+fingerprint. We don't know how much memory or time it needs on a project this size.
+
+Then open an issue titled **Stone: RH module list** with the file's SHA-256 and line count, the
+source commit you built, your Lean version and operating system, and whether AI helped you. Don't
+attach the file. It counts as a stone once a second person's run agrees with yours.
+
+On the Odd Ladder it gave 66,051 lines, all checks passing:
+[module-split-ladder.md](results/module-split-ladder.md).
+
 ## How credit works
 
 1. **Credit comes after another person's check.** A stone counts once a second person has
