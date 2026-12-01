@@ -50,7 +50,7 @@ flowchart TB
   CA --> O & K
   O & K --> ST
   classDef building stroke-dasharray: 5 5
-  class C,F,CA,ST building
+  class F building
 ```
 
 Solid boxes are built and on `main`. Dashed boxes are being built; the table below says where
@@ -84,12 +84,16 @@ links its evidence.
 | Reading list | The definitions you must read to trust what a theorem *says*: 2,448 for `riemannHypothesis` | Built | [reading-list-rh.md](results/reading-list-rh.md) |
 | Statement check | The solution export compared with the challenge export, which is made from `Challenge.lean`, a file that imports only Mathlib (downloaded, not built here). All 2,448 definitions behind `riemannHypothesis` came out identical. Expectation (d), the same for the other four theorems, was not held: the three differences are one auto-generated binder name each, which contains the name of the module it was made in. It checks what the statements say, not any proof | (a) to (c) held; (d) not held | [challenge-statement-check.md](results/challenge-statement-check.md) |
 | Arena rehearsal | Both builders agree on all 237 Lean Kernel Arena tests. Two valid tests are refused by the format: a known limit | Done | [arena-rehearsal.md](results/arena-rehearsal.md) |
-| Spine | Which declarations every route to the top must pass through. On the Odd Ladder, deleting each of the 40 declarations in turn matched the tree. The RH spine has not been run | Held on the ladder | [spine-ladder.md](results/spine-ladder.md) |
-| Reading-list fingerprints | On the Odd Ladder: after renumbering the export, the reading list's portable fingerprint and all 58,031 declaration hashes were unchanged | Held on the ladder | [reading-list-fingerprints.md](results/reading-list-fingerprints.md) |
-| Kernel-ready cuts | Aim: a small export a kernel can check on its own | On branch `cut-rehearsal`, not merged yet | [stage4-cut-export.md](results/stage4-cut-export.md) (the first draft) |
-| Catalogue and cairns | Many shelves in one list, and a page of credit per person | Planned | |
+| Spine | Which declarations every route to the top must pass through. On the Odd Ladder, deleting each of the 40 declarations in turn matched the tree | Held on the ladder | [spine-ladder.md](results/spine-ladder.md) |
+| RH spine | One step below `riemannHypothesis`, `rhOfAll` has 1,417,175 of the 1,468,389 declarations under it (96.5%). Brute force matched on the three largest regions, which are nested. A region is structure, not a mathematical argument | Held, as written beforehand | [spine-rh-record.md](results/spine-rh-record.md), [spine-rh.md](results/spine-rh.md) |
+| Reading-list fingerprints | On the Odd Ladder: after renumbering the export, the reading list's portable fingerprint and all 58,031 declaration hashes were unchanged. **Known limit, found later:** they are not stable between exports with different contents, because an export does not keep the names of bound variables ([write-up on its branch](https://github.com/Wesleystone88/Proof-Cairn-Shelf/blob/1cfd9bb/results/clause-watch-rehearsal.md)) | Held for renumbering only | [reading-list-fingerprints.md](results/reading-list-fingerprints.md) |
+| Kernel-ready cuts, ladder | Three cuts, each under 1% of the export; nanoda accepts them | Held | [ladder-cut.md](results/ladder-cut.md) |
+| Kernel-ready cuts, inside RH | Three smaller theorems (infinitely many primes, √2 irrational, Euler's identity), 0.19% to 1.03% of the declarations; nanoda accepts each | Held | [rh-inner-cut.md](results/rh-inner-cut.md) |
+| Lean's own kernel on the cuts | `leanchecker` accepts all six cuts and rejects the doctored controls. No cut of `riemannHypothesis` itself has been checked by any kernel | Done | [cuts-leanchecker.md](results/cuts-leanchecker.md), [the first RH cut](results/stage4-cut-export.md) |
+| Catalogue and cairns | Two shelves, 16 items. Four of six expectations held; two did not. A stone now needs another person's check, so there are none yet: 14 items are checked by their maker, 1 is waiting | Version 0 | [stage5-v0.md](results/stage5-v0.md), [CATALOG.md](CATALOG.md), [cairn page](cairns/Wesleystone88.md) |
+| A named theorem inside RH | `riemannHypothesis` depends on `corGK`, which is conditional: it proves `CorGK` only given `PropGK`. A dependency map, not a check of the mathematics | Mapped | [corgk.md](results/corgk.md) |
 | Proof Microscope | A page for looking inside a proof, level by level, for the Odd Ladder only. 15 of 15 acceptance tests pass. Not published as a web page yet | Built | [REPORT.md](samples/proof-microscope/REPORT.md) |
-| Axiom footprint | For every declaration, which axioms it rests on and where each one enters | Draft | |
+| Axiom footprint | For every declaration, which axioms it rests on and where each one enters | On branch `footprint`, not merged | |
 
 **What is on each shelf,** with fingerprints, checks and copies: [CATALOG.md](CATALOG.md).
 
