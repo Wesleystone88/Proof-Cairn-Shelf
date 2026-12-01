@@ -28,6 +28,7 @@ than its checks support:
   CITED           at least one "reported" check
 A "reported" check is cited from a public source: it is nobody's stone and never
 raises a level.
+The same check written twice on one item (every field equal) is refused.
 
 A STONE (STONES.md rules 1 and 2) counts for a contributor when either
   * an item they made has an agreeing check by ANOTHER person, and nothing run
@@ -163,8 +164,11 @@ def check_item(it, where):
         check_location(loc, where)
     need(it.get("origin", "external") == "external", where, "unknown origin")
     need(isinstance(it.get("checks", []), list), where, "checks is not a list")
+    seen = set()
     for c in it.get("checks", []):
         fields(c, CHECK_REQUIRED, CHECK_OPTIONAL, where)
+        need(canon(c) not in seen, where, "the same check is written twice")
+        seen.add(canon(c))
         need(c["method"] in METHODS, where, "unknown check method %r" % c["method"])
         need(c["outcome"] in AGREE + DISAGREE, where, "unknown outcome %r" % c["outcome"])
         need(text(c["contributor"]) and text(c["evidence"]), where, "a check needs a contributor and evidence")
