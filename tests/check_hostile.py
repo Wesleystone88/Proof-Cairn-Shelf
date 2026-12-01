@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Each file under tests/hostile/ must do what its MANIFEST.md line says.
+
+    python -I tests/check_hostile.py
+
+The files were drafted by Codex (OpenAI); this runner is Claude Code's.
+
+Exports are given to BOTH index builders. "Refuse: `message`" means the Python
+builder's message contains it, and the compiled builder's message contains it
+too, or the text after "(C builder: `...`)" where its wording differs. "Accept"
+means both build, write identical index files, and the index rebuilds the export
+byte for byte.
+
+Catalogue files are loaded with tools/catalog.py. A "Refuse" line loads its whole
+case folder and the message must contain the quoted text. An accept line loads
+only the case's shelf records and, for an item, that one item.
+
+Every file must have a line and every line a file. Needs a C compiler (see
+tools/index_build_c/build.py). Standard library only.
+"""
+import glob
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HOSTILE = os.path.join(REPO, "tests", "hostile")
+sys.path.insert(0, os.path.join(REPO, "tools"))
+sys.path.insert(0, os.path.join(REPO, "tests"))
+import catalog as CAT        # noqa: E402
+import compare_builders as C  # noqa: E402
+
+ROW = re.compile(r"^\| \[([^\]]+)\]\([^)]+\) \| (.*) \|$")
+REFUSE = re.compile(r"Refuse: `([^`]+)`")
+C_SAYS = re.compile(r"\(C builder: `([^`]+)`\)")
+
+
+def manifest():
+    """{path: (refusal text or None, the compiled builder's text or None)}."""
+    out = {}
+    with open(os.path.join(HOSTILE, "MANIFEST.md"), encoding="utf-8") as f:
+        for line in f.read().splitlines():
+            m = ROW.match(line)
+            if m:
+                want, other = REFUSE.search(m.group(2)), C_SAYS.search(m.group(2))
+                out[m.group(1)] = (want.group(1) if want else None, other.group(1) if other else None)
+    return out
+
+
+def export_case(exe, rel, want, c_want, tmp):
+    path = os.path.join(HOSTILE, rel)
+    py_dir, c_dir = os.path.join(tmp, "py"), os.path.join(tmp, "c")
+    py = C.run_python(py_dir, path=path)
+    comp = C.run_compiled(exe, c_dir, path=path)
+    if want is not None:
+        good = (py[0] == "refused" and comp[0] == "refused" and want in py[1] and (c_want or want) in comp[1])
+        return good, "python: %s %s | C: %s %s" % (py[0], py[1], comp[0], comp[1])
+    if not (py[0] == comp[0] == "built"):
+        return False, "python: %s %s | C: %s %s" % (py + comp)
+    regen = os.path.join(tmp, "regen")
+    r = subprocess.run([sys.executable, "-I", os.path.join(REPO, "tools", "index_read.py"), "regen", py_dir, regen],
+                       capture_output=True)
+    with open(path, "rb") as a:
+        original = a.read()
+    rebuilt = None
+    if r.returncode == 0:
+        with open(regen, "rb") as b:
+            rebuilt = b.read()
+    good = py[1] == comp[1] and not C.differences(py_dir, c_dir) and rebuilt == original
+    return good, "built; same index %s, rebuilds the export %s" % (py[1] == comp[1], rebuilt == original)
+
+
+def catalog_case(rel, want, tmp):
+    parts = rel.split("/")                      # catalog/<case>/shelves/<slug>/...
+    case = os.path.join(HOSTILE, parts[0], parts[1])
+    if want is None:
+        root = os.path.join(tmp, "root")
+        keep = glob.glob(os.path.join(case, "shelves", "*", "shelf.json"))
+        if parts[-1] != "shelf.json":
+            keep.append(os.path.join(HOSTILE, rel))
+        for src in keep:
+            dst = os.path.join(root, os.path.relpath(src, case))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copyfile(src, dst)
+    else:
+        root = case
+    try:
+        CAT.load(root)
+    except CAT.CatalogError as e:
+        return want is not None and want in str(e), "refused: %s" % e
+    return want is None, "accepted"
+
+
+def main():
+    exe, _ = C.CB.build()
+    lines = manifest()
+    files = sorted(os.path.relpath(p, HOSTILE).replace(os.sep, "/")
+                   for p in glob.glob(os.path.join(HOSTILE, "**", "*"), recursive=True)
+                   if os.path.isfile(p) and os.path.basename(p) != "MANIFEST.md")
+    ok = True
+    if set(files) != set(lines):
+        print("FAIL  files without a line: %s; lines without a file: %s"
+              % (sorted(set(files) - set(lines)), sorted(set(lines) - set(files))))
+        ok = False
+    for rel in sorted(set(files) & set(lines)):
+        want, c_want = lines[rel]
+        tmp = tempfile.mkdtemp()
+        try:
+            if rel.startswith("exports/"):
+                good, note = export_case(exe, rel, want, c_want, tmp)
+            else:
+                good, note = catalog_case(rel, want, tmp)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        print("%s  %s  %s" % ("PASS" if good else "FAIL", rel, "" if good else note))
+        ok = ok and good
+    print("OK: %d files" % len(files) if ok else "FAILED")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
