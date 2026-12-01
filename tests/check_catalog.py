@@ -11,11 +11,13 @@ Builds throwaway repositories with two shelves and checks:
  4. a cut must derive from an export on its own shelf: another shelf's, an answer,
     itself, or no derived_from at all are refused;
  5. no level above what its checks support: a cited check, the maker's own re-run,
-    a bare {"outcome": "agree"} or an unknown method never raise a level, and a
-    mismatch cannot be left at an unmarked level;
- 6. cairns follow STONES.md rules 1 and 2: a self re-run is no stone, someone
-    else's check is, a cited check never is, a careful mismatch is the checker's
-    stone, and bringing in an outside file is nobody's stone;
+    a bare {"outcome": "agree"} or an unknown method never raise a level, a
+    mismatch cannot be left at an unmarked level, and a cut is LEAN-CONFIRMED
+    only by Lean's own kernel;
+ 6. cairns follow STONES.md rules 1 and 2: only another person's agreeing check
+    makes a stone; the maker's second tool, written test or kernel run reads
+    "checked by its maker"; a cited check counts for nobody; a careful mismatch
+    is the checker's stone; bringing in an outside file is nobody's stone;
  7. a record that is not exactly canonical (even a trailing newline) is refused;
  8. contributor names that would share a cairn file are refused, and a page whose
     contributor is gone is removed;
@@ -98,6 +100,7 @@ def make(root):
         checks=[chk("Sutherland", "reported", "accept")]))
     put(root, it + "cut.json", item(TOY, "cut", "d" * 64, "a cut", "alice", derived_from=derived(px),
         checks=[chk("alice", "kernel", "accept")]))
+    put(root, it + "plain.json", item(TOY, "answer", "6" * 64, "an unchecked answer", "alice"))
     put(root, "shelves/%s/items/lost.json" % OTHER, item(OTHER, "export", "b" * 64, "a wrong copy", "carol",
         locations=[{"path": "payloads/export.ndjson"}]))
     return {"export": px}
@@ -225,25 +228,48 @@ def t5(box):
         put(root, where, obj)
         if refused(root):
             return False
+    at_cut = "shelves/%s/items/cut.json" % TOY
+    for method, level, fine in (("kernel", "LEAN-CONFIRMED", False), ("lean kernel", "LEAN-CONFIRMED", True),
+                                ("kernel", "SINGLE-RUN", True)):
+        root, p = box.new()
+        put(root, at_cut, item(TOY, "cut", "d" * 64, "a cut", "alice", level=level,
+            derived_from=derived(p["export"]), checks=[chk("alice", method, "accept")]))
+        if refused(root) == fine:
+            return False
     return all(box.refuses(where, obj) for obj in cases)
 
 
+def sections(page):
+    """{first word of each heading: its text}."""
+    out = {}
+    for part in page.split("\n## ")[1:]:
+        out[part.split()[0].rstrip(",")] = part
+    return out
+
+
 def t6(box):
-    root, p = box.new()
+    root, _ = box.new()
     put(root, "shelves/%s/items/disputed.json" % TOY, item(TOY, "answer", "1" * 64, "a disputed answer", "alice",
         level="DISPUTED", checks=[chk("dave", "second tool", "mismatch")]))
     put(root, "shelves/%s/items/brought.json" % TOY, item(TOY, "export", "2" * 64, "a brought file", "erin",
-        origin="external"))
-    _, items = C.load(root)
-    pages = C.cairns(items, C.load(root)[0])
-    alice, bob, dave, erin = (pages[n] for n in ("alice", "bob", "dave", "erin"))
-    stones, waiting = alice.split("## Laid")
-    return ("the export" in stones and "an answer" in waiting and "a cited check" in waiting
-            and "a cut" in stones and "Sutherland" not in pages
-            and "checked alice's the export" in bob and TOY in bob
-            and "a disputed answer" in dave.split("## Laid")[0] and "mismatch" in dave
-            and "a disputed answer" not in stones
-            and "a brought file" not in erin.split("## Laid")[0] and "a brought file" in erin)
+        origin="external", checks=[chk("erin", "written test")]))
+    put(root, "shelves/%s/items/tested.json" % TOY, item(TOY, "answer", "7" * 64, "a tested answer", "alice",
+        checks=[chk("alice", "written test")]))
+    shelves, items = C.load(root)
+    pages = C.cairns(items, shelves)
+    alice, bob, dave, erin = (sections(pages[n]) for n in ("alice", "bob", "dave", "erin"))
+    status = {it["title"]: C.standing(it)[0] for it in items}
+    return ("the export" in alice["Stones"]                      # another person agreed
+            and "a tested answer" in alice["Checked"] and "a cut" in alice["Checked"]
+            and "a tested answer" not in alice["Stones"] and "a cut" not in alice["Stones"]
+            and "an answer" in alice["Laid"] and "an unchecked answer" in alice["Laid"]
+            and "a cited check" in alice["Laid"] and "Sutherland" not in pages
+            and "checked alice's the export" in bob["Stones"] and TOY in bob["Stones"]
+            and "a disputed answer" in dave["Stones"] and "mismatch" in dave["Stones"]
+            and "a disputed answer" in alice["Laid"]
+            and "a brought file" in erin["Brought"] and "a brought file" not in erin["Stones"]
+            and status["the export"] == "stone" and status["a tested answer"] == "checked by its maker"
+            and status["a disputed answer"] == "disputed" and status["a brought file"] == "brought in")
 
 
 def t7(box):

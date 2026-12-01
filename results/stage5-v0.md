@@ -89,3 +89,29 @@ only when it used something other than the first run, now **including a kernel**
 - Cited checks (Addendum 6, stone 3a) were not entered.
 - The README's "Where it stands" table still says the catalogue is planned; it is left until this
   branch is merged.
+
+## Changes made on 30 November, after the run above
+
+Everything above is as it was recorded at the run, under the rules then in force. These are
+Timothy's decisions, made after reading it.
+
+**The stone rule changed** (STONES.md rule 1). A stone now counts only once **another person**
+has checked something and agrees. The maker's own second tool, written test or kernel run is
+shown as **checked by its maker**. Rebuilt under the new rule: **0 stones, 14 checked by their
+maker, 1 waiting**, and 1 file brought in from elsewhere. Expectation 5 keeps its mark, which was
+for the run as it happened. Where "16 stones" and the old rule appear above, they are history.
+The mismatch rule (rule 2) is unchanged: a careful disagreement by another person is their stone.
+
+**Lean-confirmed cuts.** A cut may read LEAN-CONFIRMED only when **Lean's own kernel** accepts
+it. nanoda alone leaves it SINGLE-RUN, with the check listed. The tool now has a separate check
+method, `lean kernel`, and enforces this. All seven cuts read SINGLE-RUN.
+
+**The source archive was hashed.** The 14 parts named in the announcement
+(`https://alpo.ge/lean.tar.gz.part01` to `part14`) were downloaded and joined: 239,275,554 bytes,
+SHA-256 `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, **the same as the
+figure Sutherland publishes**. Both are now in the RH shelf record. This replaces the "size only"
+entry described above. The shelf record changed, so its fingerprint did too
+(`39d05eef5a50…` to `80dc49284beb…`), and its 11 items point to the new one. Nothing was unpacked.
+
+`cut-rehearsal` has since been merged into `main`; the cut evidence links still name commit
+`17963c0`.

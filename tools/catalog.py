@@ -21,18 +21,23 @@ LEVELS (FRAMEWORK.md section 8.2 and Addendum 2). A record may not claim more
 than its checks support:
   REPLICATED      an agreeing "second tool" check by another person, marked blind
   POINT-CHECKED   an answer with an agreeing "receipt check" by another person
-  LEAN-CONFIRMED  an agreeing "kernel" check
+  LEAN-CONFIRMED  an agreeing "kernel" or "lean kernel" check; for a cut, only
+                  "lean kernel" (Lean's own kernel; another checker such as
+                  nanoda is listed but leaves the cut at SINGLE-RUN)
   DISPUTED        a check that disagrees; and such a check forces DISPUTED or VOID
   CITED           at least one "reported" check
 A "reported" check is cited from a public source: it is nobody's stone and never
 raises a level.
 
 A STONE (STONES.md rules 1 and 2) counts for a contributor when either
-  * an item they made has a check that agrees, by someone else, or by a second
-    tool, a written test or a kernel; and nothing run disagrees; or
-  * they ran a check, agreeing or not, on an item someone else made.
-Bytes made elsewhere and brought in ("origin": "external") are nobody's stone;
-checking them can be. Everything else a person made is "laid, waiting for a check".
+  * an item they made has an agreeing check by ANOTHER person, and nothing run
+    disagrees; or
+  * they ran a check, agreeing or not, on an item someone else put on the shelf.
+An item whose only agreeing checks are its maker's own second tool, written test
+or kernel run is "checked by its maker": recorded, not a stone. Bytes made
+elsewhere and brought in ("origin": "external") are nobody's stone. Everything
+else a person made is "laid, waiting for a check". Changed on 2026-11-30; before,
+the maker's own second tool or written test made a stone.
 
 `check` hashes local files, index folders (MANIFEST.json and every file it
 lists) and paged stores. URLs are listed, never fetched.
@@ -52,8 +57,9 @@ sys.path.insert(0, HERE)
 
 LEVELS = ("VOID", "SINGLE-RUN", "POINT-CHECKED", "REPLICATED", "LEAN-CONFIRMED", "DISPUTED", "CITED")
 ITEM_KINDS = ("export", "index", "question", "answer", "run", "check", "dispute", "cut", "sample", "other")
-METHODS = ("same tool", "second tool", "written test", "kernel", "receipt check", "reported")
-OTHER_METHOD = ("second tool", "written test", "kernel")
+METHODS = ("same tool", "second tool", "written test", "kernel", "lean kernel", "receipt check", "reported")
+OTHER_METHOD = ("second tool", "written test", "kernel", "lean kernel")
+KERNELS = ("kernel", "lean kernel")
 AGREE, DISAGREE = ("match", "agree", "accept"), ("mismatch", "reject")
 SHELF_REQUIRED = ("schema", "kind", "slug", "title", "source", "toolchain")
 SHELF_OPTIONAL = ("roots",)
@@ -178,7 +184,8 @@ def check_level(it, where):
                           for c in good),
         "POINT-CHECKED": it["item_kind"] == "answer" and any(
             c["method"] == "receipt check" and c["contributor"] != me for c in good),
-        "LEAN-CONFIRMED": any(c["method"] == "kernel" for c in good),
+        "LEAN-CONFIRMED": any(c["method"] in (("lean kernel",) if it["item_kind"] == "cut" else KERNELS)
+                              for c in good),
         "DISPUTED": bool(against),
         "CITED": any(c["method"] == "reported" for c in it.get("checks", [])),
     }
@@ -246,7 +253,7 @@ def catalog(shelves, items):
         out["shelves"].append({
             "shelf": h, "slug": s["slug"], "title": s["title"], "toolchain": s["toolchain"],
             "source": s["source"], "roots": s.get("roots", []),
-            "items": [dict(public(it), file=it["_file"]) for it in rows],
+            "items": [dict(public(it), file=it["_file"], standing=standing(it)[0]) for it in rows],
         })
     return out
 
@@ -295,55 +302,69 @@ def markdown(cat):
     for s in cat["shelves"]:
         out += ["", "## `%s`" % s["slug"], "", s["title"], "",
                 "Toolchain `%s`. Shelf record `%s`." % (s["toolchain"], s["shelf"][:12]), "",
-                "| Item | Kind | Fingerprint | Size | Level | Made by | Checks | Copies |",
-                "|---|---|---|---|---|---|---|---|"]
+                "| Item | Kind | Fingerprint | Size | Level | Standing | Made by | Checks | Copies |",
+                "|---|---|---|---|---|---|---|---|---|"]
         for it in s["items"]:
             size = format(it["size_bytes"], ",") if it["size_bytes"] is not None else "?"
             title = it["title"]
             if it.get("derived_from"):
                 title += " (derived from `%s`)" % it["derived_from"]["piece"][:12]
             maker = it["contributor"] + (" (brought in)" if it.get("origin") else "")
-            row = (title, it["item_kind"], "`%s`" % it["payload"][:12], size, it["level"], maker,
-                   checks_text(it), mirrors(it))
+            row = (title, it["item_kind"], "`%s`" % it["payload"][:12], size, it["level"], it["standing"],
+                   maker, checks_text(it), mirrors(it))
             out.append("| %s |" % " | ".join(cell(v) for v in row))
     return "\n".join(out) + "\n"
 
 
+def standing(it):
+    """(status, the checks that give it) for one item: "stone", "checked by its
+    maker", "waiting", "disputed" or "brought in"."""
+    me, ran = it["contributor"], run_checks(it)
+    if any(not agrees(c) for c in ran):
+        return ("brought in" if it.get("origin") else "disputed"), []
+    others = [c for c in ran if c["contributor"] != me]
+    own = [c for c in ran if c["contributor"] == me and c["method"] in OTHER_METHOD]
+    if it.get("origin"):
+        return "brought in", others or own
+    if others:
+        return "stone", others
+    if own:
+        return "checked by its maker", own
+    return "waiting", []
+
+
+def how(checks):
+    return "; ".join("%s, %s, %s" % (c["contributor"], c["method"], link("evidence", c["evidence"], "../"))
+                     for c in checks)
+
+
 def cairn_data(items):
-    """{handle: {stones, waiting, brought}}; every entry is (sort key, line, checked by another)."""
+    """{handle: {stones, maker, waiting, brought}}; every entry is (sort key, line)."""
     people = {}
 
     def page(who):
-        return people.setdefault(who, {"stones": [], "waiting": [], "brought": []})
+        return people.setdefault(who, {"stones": [], "maker": [], "waiting": [], "brought": []})
 
     for it in sorted(items, key=lambda x: x["_file"]):
         me = it["contributor"]
-        what = "%s `%s`" % (it["title"], it["payload"][:12])
-        where = "%s, %s" % (it["_slug"], it["level"])
-        ran = run_checks(it)
-        against = [c for c in ran if not agrees(c)]
-        counting = [] if against else [c for c in ran if agrees(c)
-                                       and (c["contributor"] != me or c["method"] in OTHER_METHOD)]
+        line = "%s `%s` (%s, %s)" % (it["title"], it["payload"][:12], it["_slug"], it["level"])
         order = (it["_slug"], it["title"], it["payload"])
-        if it.get("origin"):
-            page(me)["brought"].append((order, "%s (%s)" % (what, where), False))
-        elif counting:
-            how = "; ".join("%s, %s, %s" % (c["contributor"], c["method"], link("evidence", c["evidence"], "../"))
-                            for c in counting)
-            page(me)["stones"].append((order, "%s (%s): checked by %s" % (what, where, how),
-                                       any(c["contributor"] != me for c in counting)))
+        status, checks = standing(it)
+        if status == "stone":
+            page(me)["stones"].append((order, "%s: checked by %s" % (line, how(checks))))
+        elif status == "checked by its maker":
+            page(me)["maker"].append((order, "%s: %s" % (line, how(checks))))
+        elif status == "brought in":
+            page(me)["brought"].append((order, "%s%s" % (line, ": checked by " + how(checks) if checks else "")))
         else:
-            why = "; a check disagrees" if against else ""
-            page(me)["waiting"].append((order, "%s (%s)%s" % (what, where, why), False))
-        for c in ran:
+            page(me)["waiting"].append((order, line + ("; a check disagrees" if status == "disputed" else "")))
+        for c in run_checks(it):
             who = c["contributor"]
-            own = who == me and not (it.get("origin") and c["method"] in OTHER_METHOD)
-            if own:
+            if who == me:
                 continue
             whose = "the brought-in" if it.get("origin") else "%s's" % me
-            page(who)["stones"].append((order, "checked %s %s (%s): %s, %s, %s" % (
-                whose, what, where, c["method"], c["outcome"], link("evidence", c["evidence"], "../")),
-                who != me))
+            page(who)["stones"].append((order, "checked %s %s: %s, %s, %s" % (
+                whose, line, c["method"], c["outcome"], link("evidence", c["evidence"], "../"))))
     return people
 
 
@@ -353,14 +374,15 @@ def cairns(items, shelves=None):
     people = cairn_data(items)
     for who in sorted(people):
         p = people[who]
-        others = {s[1] for s in p["stones"] if s[2]}
         lines = ["# %s's cairn" % who, "",
-                 "%s A stone counts once something other than its maker's first run has agreed with it: a second "
-                 "person, a second tool, a written test or a kernel (STONES.md rule 1)." % MARK, "",
-                 "**%d stones, %d waiting for a check. Stones that involve a second person: %d.**"
-                 % (len(p["stones"]), len(p["waiting"]), len(others)),
+                 "%s A stone counts once another person has checked it and agrees (STONES.md rule 1). A second "
+                 "tool or a written test run by its maker is listed separately and is not a stone yet." % MARK, "",
+                 "**%d stones, %d checked by their maker, %d waiting for a check.**"
+                 % (len(p["stones"]), len(p["maker"]), len(p["waiting"])),
                  "", "## Stones (%d)" % len(p["stones"]), ""]
         lines += ["- %s" % s[1] for s in sorted(p["stones"])] or ["- none yet"]
+        lines += ["", "## Checked by its maker (%d)" % len(p["maker"]), ""]
+        lines += ["- %s" % s[1] for s in sorted(p["maker"])] or ["- none"]
         lines += ["", "## Laid, waiting for a check (%d)" % len(p["waiting"]), ""]
         lines += ["- %s" % s[1] for s in sorted(p["waiting"])] or ["- none"]
         if p["brought"]:

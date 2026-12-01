@@ -58,8 +58,11 @@ mismatch counts as much as a match.
 
 ## How credit works
 
-1. **Credit comes after a check.** A stone counts once a second person, a second tool or
-   a written test agrees with it.
+1. **Credit comes after another person's check.** A stone counts once a second person has
+   checked it and agrees. A second tool or a written test run by whoever made the thing is
+   worth recording, and the shelf shows it as **checked by its maker**, but it is not a
+   stone yet. (Changed on 30 November 2026; before that, a second tool or a written test
+   was enough.)
 2. **Mismatches are stones too.** Disagreeing with care is a contribution, not a failure.
 3. **Say how AI helped.** Every stone says whether AI was used and how. This project is
    built with AI help, and says so.
