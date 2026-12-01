@@ -91,6 +91,8 @@ links its evidence.
 | Proof Microscope | A page for looking inside a proof, level by level, for the Odd Ladder only. 15 of 15 acceptance tests pass. Not published as a web page yet | Built | [REPORT.md](samples/proof-microscope/REPORT.md) |
 | Axiom footprint | For every declaration, which axioms it rests on and where each one enters | Draft | |
 
+**What is on each shelf,** with fingerprints, checks and copies: [CATALOG.md](CATALOG.md).
+
 **Blind round 1:** 45 salted commitments are published and waiting for an outside answerer
 ([OUTSIDER.md](OUTSIDER.md)).
 

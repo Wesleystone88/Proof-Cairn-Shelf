@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shelf record (STAGE5.md section 4.1)",
+  "description": "shelves/<slug>/shelf.json. Canonical JSON (MVP.md section 3): sorted keys, compact, UTF-8, no trailing newline. The shelf's identity is the SHA-256 of these bytes. tools/catalog.py enforces this schema itself and the rules a schema cannot state: the slug equals its folder name and no two shelves share one.",
+  "type": "object",
+  "required": ["schema", "kind", "slug", "title", "source", "toolchain"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": 1},
+    "kind": {"const": "shelf"},
+    "slug": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*@lean-[0-9][0-9a-z.\\-]*$"},
+    "title": {"type": "string", "minLength": 1},
+    "source": {"type": "object", "description": "Which proof: archive, mirror and commit, or the export it was made from."},
+    "toolchain": {"type": "string", "minLength": 1},
+    "roots": {"type": "array", "items": {"type": "string"}}
+  }
+}
