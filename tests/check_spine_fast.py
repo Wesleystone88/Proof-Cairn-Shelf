@@ -10,10 +10,15 @@ example the Odd Ladder's index). For each:
  2. the JSON report (apart from the time taken) and the Markdown with the tree are
     identical;
  3. the brute-force check passes from the compiled uses.
+Then the controls of Codex's second review: a diamond whose two users share one
+expression; a stream with one edge removed must be seen to differ; and the
+reader must refuse a repeated record or a stray byte.
 Needs a C compiler (see tools/index_build_c/build.py).
 """
 import io
 import json
+import struct
+from array import array
 import os
 import shutil
 import sys
@@ -26,6 +31,8 @@ import index_build as IB    # noqa: E402
 import index_read as IR     # noqa: E402
 import spine as SP          # noqa: E402
 import spine_fast as SF     # noqa: E402
+sys.path.insert(0, os.path.join(REPO, "tests"))
+from check_spine import tiny_export  # noqa: E402
 
 EUCLID = os.path.join(REPO, "samples", "translator", "euclid-cone.ndjson")
 PYTHON_SPINE = SP.spine
@@ -68,6 +75,76 @@ def check(index, top, tmp):
     return one and two and three
 
 
+def say(good, what):
+    print("%s  %s" % ("PASS" if good else "FAIL", what))
+    return good
+
+
+def diamond(tmp):
+    """T uses A and B; A and B share the one expression "const X"; A mentions X twice."""
+    src, index = os.path.join(tmp, "diamond.ndjson"), os.path.join(tmp, "diamond")
+    tiny_export(src, [("X", []), ("A", ["X", "X"]), ("B", ["X"]), ("T", ["A", "B"])])
+    IB.build(index, export=src)
+    ix = IR.Index(index)
+    good = True
+    for label, spine in (("Python", PYTHON_SPINE), ("compiled", SF.spine)):
+        g, top, idom, depth, reached, cache = spine(ix, "T", keep=True)
+        edges = {g.name(d): sorted(g.name(u) for u in cache[d]) for d in reached}
+        above = {g.name(n): (None if idom[n] is None else g.name(idom[n])) for n in reached}
+        good &= say(edges == {"T": ["A", "B"], "A": ["X"], "B": ["X"], "X": []} and above["X"] == "T",
+                    "diamond, %s walk: one edge to X from each user; X hangs from T" % label)
+    row = {g.name(d): d for d in reached}
+    ix.close()
+
+    real = SF.walk
+
+    class Less:
+        """The compiled uses with the edge B -> X taken out."""
+
+        def __init__(self, uses):
+            self.uses, self.at, self.undefined = uses, uses.at, uses.undefined
+
+        def __contains__(self, d):
+            return d in self.uses
+
+        def __getitem__(self, d):
+            found = self.uses[d]
+            return array("I", [u for u in found if u != row["X"]]) if d == row["B"] else found
+
+    SF.walk = lambda ix_, top_: Less(real(ix_, top_))
+    out = io.StringIO()
+    try:
+        with redirect_stdout(out):
+            passed = check(index, "T", tmp)
+    finally:
+        SF.walk = real
+    return good & say(not passed and "uses DIFFER" in out.getvalue(),
+                      "a stream with B -> X removed (same declarations reached) is seen to differ")
+
+
+def stream(tmp):
+    """The reader of the walker's output, fed broken streams."""
+    end = 0xFFFFFFFF
+    whole = struct.pack("<7I", 1, 1, 0, 0, 0, end, 0)        # row 1 uses row 0; row 0 uses nothing
+    cases = [("a repeated declaration record", struct.pack("<10I", 1, 1, 0, 1, 1, 0, 0, 0, end, 0)),
+             ("one trailing byte", whole + b"\x00")]
+    path = os.path.join(tmp, "uses.u32")
+
+    def refused(data):
+        with open(path, "wb") as f:
+            f.write(data)
+        try:
+            SF.Uses(path)
+        except SystemExit:
+            return True
+        return False
+
+    good = say(not refused(whole), "the reader takes a well-formed stream")
+    for label, data in cases:
+        good &= say(refused(data), "the reader refuses %s" % label)
+    return good
+
+
 def main(argv):
     tmp = tempfile.mkdtemp()
     try:
@@ -76,6 +153,7 @@ def main(argv):
         jobs = [(euclid, "Sample.exists_prime_dvd"), (euclid, "Nat.dvd_add_right")]
         jobs += list(zip(argv[::2], argv[1::2]))
         results = [check(index, top, tmp) for index, top in jobs]
+        results += [diamond(tmp), stream(tmp)]
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("OK" if all(results) else "FAILED")

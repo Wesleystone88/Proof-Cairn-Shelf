@@ -28,6 +28,7 @@ than its checks support:
   CITED           at least one "reported" check
 A "reported" check is cited from a public source: it is nobody's stone and never
 raises a level.
+The same check written twice on one item (every field equal) is refused.
 
 A STONE (STONES.md rules 1 and 2) counts for a contributor when either
   * an item they made has an agreeing check by ANOTHER person, and nothing run
@@ -40,7 +41,9 @@ else a person made is "laid, waiting for a check". Changed on 2026-11-30; before
 the maker's own second tool or written test made a stone.
 
 `check` hashes local files, index folders (MANIFEST.json and every file it
-lists) and paged stores. URLs are listed, never fetched.
+lists) and paged stores. URLs are listed, never fetched. An index folder must
+hold a pcs-index/1 manifest naming exactly that format's tables (INDEX.md);
+anything else is CORRUPT.
 
 Standard library only.
 """
@@ -54,6 +57,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import index_read as IR  # noqa: E402
 
 LEVELS = ("VOID", "SINGLE-RUN", "POINT-CHECKED", "REPLICATED", "LEAN-CONFIRMED", "DISPUTED", "CITED")
 ITEM_KINDS = ("export", "index", "question", "answer", "run", "check", "dispute", "cut", "sample", "other")
@@ -163,8 +167,11 @@ def check_item(it, where):
         check_location(loc, where)
     need(it.get("origin", "external") == "external", where, "unknown origin")
     need(isinstance(it.get("checks", []), list), where, "checks is not a list")
+    seen = set()
     for c in it.get("checks", []):
         fields(c, CHECK_REQUIRED, CHECK_OPTIONAL, where)
+        need(canon(c) not in seen, where, "the same check is written twice")
+        seen.add(canon(c))
         need(c["method"] in METHODS, where, "unknown check method %r" % c["method"])
         need(c["outcome"] in AGREE + DISAGREE, where, "unknown outcome %r" % c["outcome"])
         need(text(c["contributor"]) and text(c["evidence"]), where, "a check needs a contributor and evidence")
@@ -428,13 +435,25 @@ def build(root):
 
 
 def hash_index(folder):
-    """The index's payload (its MANIFEST.json), or "corrupt" if a listed file differs."""
+    """The index's payload (its MANIFEST.json), or "corrupt" if it is not a pcs-index/1
+    manifest naming exactly that format's tables, or a listed file differs."""
     manifest = os.path.join(folder, "MANIFEST.json")
     if not os.path.isfile(manifest):
         return None
     with open(manifest, "rb") as f:
         data = f.read()
-    for name, want in sorted(json.loads(data.decode("utf-8"))["files"].items()):
+    try:
+        record = json.loads(data.decode("utf-8"))
+        files = record["files"]
+        if record["format"] != IR.FORMAT or not isinstance(files, dict) or set(files) != set(IR.FILES):
+            return "corrupt"
+        for want in files.values():             # every entry is {"bytes": a number, "sha256": text}
+            if not (isinstance(want, dict) and type(want.get("bytes")) is int
+                    and isinstance(want.get("sha256"), str)):
+                return "corrupt"
+    except (ValueError, KeyError, TypeError):
+        return "corrupt"
+    for name, want in sorted(files.items()):
         path = os.path.join(folder, name)
         if not os.path.isfile(path) or os.path.getsize(path) != want["bytes"] or sha_file(path) != want["sha256"]:
             return "corrupt"
