@@ -1,21 +1,42 @@
 # Contributors
 
-Everyone who has laid a checked stone. [STONES.md](STONES.md) says how to lay one.
+Everyone who builds or checks this shelf. [STONES.md](STONES.md) says how a checked stone is laid.
 
-## People
+## Stones
 
-| Who | Stones | Roles |
-|---|---|---|
-| Timothy Wesley Stone Underwood ([@Wesleystone88](https://github.com/Wesleystone88)) | Every stage so far | Founder, builder, writer |
+None laid yet under the current rule: a stone needs a check by someone other than the one who made the
+piece. Yours could be the first.
 
-## Checkers (stone 1)
+## Meet the team
 
-None yet. Yours could be the first.
+### Timothy Wesley Stone Underwood ([@Wesleystone88](https://github.com/Wesleystone88)), founder
 
-## AI used
+Independent researcher, founder of [Noesis Lab](https://noesis-lab.com).
 
-This project is built with AI help, and says so.
+- Came up with Proof-Cairn-Shelf: a shared shelf of fingerprinted, checkable pieces of huge formal proofs,
+  where anyone can bring their own compute.
+- Makes every decision: what runs, what merges, what is published, and the rules themselves, including
+  the stone rule.
+- Runs the machines: every build, export and kernel check so far ran on his own computer.
+- Reads the results and asks the questions that set each next night's work.
 
-- **Claude** (Anthropic): design, code, runs and writing, throughout.
-- **Codex** (OpenAI): reviews of the stone drafts, and the Proof Microscope page and data
-  contract.
+### The AI team
+
+This project is built with AI, and says so. Every AI here works under Timmy's direction; none of them
+decides what merges or what is published.
+
+| Who | Made by | Where it works | What it does here |
+|---|---|---|---|
+| Claude in chat (Claude Opus 5.5 at present) | Anthropic | the Claude app | Plans each session and writes the prompts; drafts specs and pre-registrations; reviews results; researches the field; drafted the axiom footprint tool |
+| Claude Code (Claude Sonnet 5.5 and Claude Opus 5.5) | Anthropic | Timmy's computer | Writes and tests the code; runs the builds, exports and kernel checks; keeps the logs; makes every commit and merge |
+| Codex | OpenAI | Timmy's computer, in a folder of its own: it reads and writes there, with no builds and no git | Second reviewer: rounds of code review whose must-fix items Claude Code turns into failing tests before fixing them; hostile test files; the Proof Microscope page and its data contract; explainer pages; patch proposals |
+
+**How they work together.** Claude in chat plans, Claude Code builds and runs, Codex reviews, Claude Code
+reproduces each finding as a failing test and then fixes it, and Timmy decides what merges. Each commit's
+trailer records which Claude model wrote it.
+
+## Built on
+
+The [Lean](https://lean-lang.org) theorem prover and [Mathlib](https://github.com/leanprover-community/mathlib4);
+lean4export, Lean's leanchecker and the nanoda kernel; Levent Alpöge's Lean proof of the Riemann
+Hypothesis (with Claude), and Luke Sernau's shortened edition of it, which this shelf studies.
