@@ -1,0 +1,12 @@
+{
+ "cmd": [
+  "C:\\Users\\timmy\\.elan\\toolchains\\leanprover--lean4---v4.35.0\\bin\\leanchecker.exe",
+  "--from-export",
+  "D:\\sernau-export\\grh.ndjson"
+ ],
+ "exit": 0,
+ "seconds": 2408.1,
+ "peak_working_set_MB": 6629,
+ "min_C_free_GB": 47.0,
+ "stopped_low_C": false
+}

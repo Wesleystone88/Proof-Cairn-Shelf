@@ -1,0 +1,15 @@
+{
+ "cmd": [
+  "C:\\Users\\timmy\\OneDrive\\Desktop\\XPostCode\\proof-cairn-shelf\\tools\\index_build_c\\bin\\pcs-build.exe",
+  "--out",
+  "D:\\sernau-export\\index",
+  "--expect-sha256",
+  "a28b40e7e90aa8477b01294d0afce119d1756d42b582c17a009f85694493396e",
+  "D:\\sernau-export\\grh.ndjson"
+ ],
+ "exit": 0,
+ "seconds": 100.2,
+ "peak_working_set_MB": 10,
+ "min_C_free_GB": 47.0,
+ "stopped_low_C": false
+}
