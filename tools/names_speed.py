@@ -9,7 +9,9 @@ names the patched lookup finds ambiguous.
 TOOLS_DIR is the folder holding the index_read.py to be timed (with or without the
 patch), so one script times both. "draw" takes 1,000 constant names with a fixed
 seed. "time" runs (a) one lookup per name, N of them, and (b) one bulk lookup of
-all the names. "ambiguous" counts, over every constant of the export, the printed
+all the names, and checks every returned id against the id that was drawn: single
+results are counted as correct, missing (None) or wrong (another id), the whole bulk
+map is compared with the drawn ids, and the exit code is 1 unless all are correct. "ambiguous" counts, over every constant of the export, the printed
 names that the patched lookup would match to more than one name id. Standard
 library only.
 """
@@ -55,33 +57,54 @@ def main():
         tools, index, names_path, out = a.args
         IR = load(tools)
         with open(names_path, encoding="utf-8") as f:
-            names = json.load(f)["names"]
+            drawn = json.load(f)
+        names, ids = drawn["names"], drawn["ids"]
+        want = dict(zip(names, ids))
         ix = IR.Index(index, check=False)
         patched = hasattr(ix, "name_lean")
         ix.find_name(names[0])                      # one unmeasured lookup, to bring the files into memory
-        refused, singles = 0, []
+        refused, singles, missing, wrong, correct = 0, [], 0, 0, 0
         for q in names[:a.singles]:
             t = time.perf_counter()
             try:
-                ix.find_name(q)
+                got = ix.find_name(q)
             except IR.BadIndex:
                 refused += 1
+                got = False
             singles.append(time.perf_counter() - t)
+            if got is None:
+                missing += 1
+            elif got is not False:
+                if got == want[q]:
+                    correct += 1
+                else:
+                    wrong += 1
         ix.close()
         ix = IR.Index(index, check=False)           # a fresh name cache for the bulk lookup
         t = time.perf_counter()
         try:
-            found, bulk_error = len(ix.find_names(names)), None
+            mapping, bulk_error = ix.find_names(names), None
         except IR.BadIndex as e:
-            found, bulk_error = None, str(e)
+            mapping, bulk_error = None, str(e)
         bulk = time.perf_counter() - t
+        found = None if mapping is None else len(mapping)
+        bulk_missing = bulk_wrong = bulk_correct = None
+        if mapping is not None:
+            bulk_missing = sum(1 for q in names if mapping.get(q) is None)
+            bulk_correct = sum(1 for q in names if mapping.get(q) is not None and mapping[q] == want[q])
+            bulk_wrong = len(names) - bulk_missing - bulk_correct
         result = {"patched": patched, "singles": len(singles), "singles_seconds": sum(singles),
                   "singles_median": sorted(singles)[len(singles) // 2], "singles_min": min(singles),
-                  "singles_max": max(singles), "singles_refused": refused, "bulk_seconds": bulk,
-                  "bulk_found": found, "bulk_error": bulk_error}
+                  "singles_max": max(singles), "singles_refused": refused, "singles_missing": missing,
+                  "singles_wrong": wrong, "singles_correct": correct, "bulk_seconds": bulk,
+                  "bulk_found": found, "bulk_missing": bulk_missing, "bulk_wrong": bulk_wrong,
+                  "bulk_correct": bulk_correct, "bulk_error": bulk_error}
+        result["correct"] = (refused == missing == wrong == 0 and correct == len(singles)
+                             and bulk_error is None and bulk_missing == 0 and bulk_wrong == 0)
         with open(out, "x", encoding="utf-8", newline="\n") as f:
             json.dump(result, f, ensure_ascii=False, indent=1)
         print(json.dumps(result, ensure_ascii=True))
+        sys.exit(0 if result["correct"] else 1)
     else:
         tools, index, out = a.args
         IR = load(tools)
