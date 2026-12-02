@@ -1,0 +1,80 @@
+# Epstein's literature-bundle count, replicated on the original export
+
+Run 2 December 2026 by Claude Code, after `results/literature-bundles-prereg.md` (committed and pushed first, `da68d46`; not edited). Counted with `tools/literature_bundles.py` (new, on this branch; no test beyond this run yet, so Codex's review is wanted) on our index of the original export (`D:\rh-index-pcs1`, fingerprint `5a4ed377f5628622…`). Full output: `D:\literature-bundles\l1.json` (sha256 `45a6f4b4a74c28425fa1404f70bad0a7005419e26b257b95716e86658b16eb76`).
+
+## Result
+
+| | Predicted (the claim) | Counted | |
+|---|---|---|---|
+| E1. Literature theorems | 195 | **176** | **NOT HELD** |
+| E2. Of them, using a field of the bundle | 4 | **8** | **NOT HELD** |
+| Mention the binder at all in their proof term (not predicted) | | 31 | |
+
+The counting rule is the pre-registered one, and is not changed here. A difference that comes from the rule is a finding about the claim.
+
+How 176 comes about: 181 theorems have a name whose last part ends in `_of_literature`; 176 of those have a binder whose type's head constant is `OpenLiteratureStatements` (all 176 have exactly one such binder). The five that do not are listed below. All 176 are in `UpperTheory.LiteratureTheorems`.
+
+**Investigation (descriptive; none of this changes E1 or E2).**
+- Counting by the binder alone, whatever the theorem is called, there are **198** theorems with an `OpenLiteratureStatements` binder: the 176 and 22 more, listed below. Three of the 22 are the structure's own field projections (`OpenLiteratureStatements.localLanglandsExists`, `.galoisRepOfPolarizedPairLit`, `.caraianiLocalGlobalDual`, taking the structure as their binder). 198 minus those three is **195**, the number in the claim. That is a coincidence of counts that suggests the claim's 195 was counted by the binder, not by the `_of_literature` ending (GUESS: I have not seen how the blueprint counted, and the blueprint's own text was not fetched). Another reading: names with `literature` anywhere in their last part give 194 theorems (181 + 13), which is not 195 either.
+- On that wider set (195 theorems, the three projections left out) **13** use a field of the bundle (the eight below, plus `literature_local`, `literature_automorphy`, `literature_nonexistence`, `published_results_eigen`, `every_character_of_literature_of_vWin`). Not 4 either way. Run with `--any-name`; output `D:\literature-bundles\l1-any-name.json` (sha256 `8250b9620f8add21c9b32dc8093980bf7a70feac102fcfac126dc070c6fd6d0e`).
+- Of the eight users under the pre-registered rule, **three** apply a field's projection function themselves in their own proof term (`local_langlands_recT_exists_of_literature`, `pair_u_of_literature`, `carU_local_global_of_literature`) and five reach their fields only through a helper declaration. Neither 3 nor 8 is 4. I have no account of where 4 comes from.
+- What "uses" means in this count: a field is reached through the binder flowing into an argument of a declaration whose own value then projects it. No `proj` node sits in the own term of any of the eight (they go through the generated projection functions, which are themselves declarations).
+- Method limits: the walk follows the binder only where it is itself an argument of a constant, a projection, or a let; anything else is logged as "escaped" in the JSON. No escape was recorded for any of the 176 (every `escaped` list in the JSON is empty), so the count is not short of a case the walk could not follow.
+
+## What riemannHypothesis reaches (descriptive; saved tree `D:\rh-spine\spine-rh-tree.md`)
+
+- All **176** literature theorems are reached by `riemannHypothesis`, and so are all eight users.
+- Their spine depths run from 6 to 10.
+- The largest spine region among them is `theta_integrals_agree_and_local_matching_of_literature`, region **14,173** declarations (0.97% of the 1,468,389 reached; depth 6). Next: `siegel_toroidal_integral_of_literature` 5,446, `siegel_weil_std_of_literature` 2,556, `arith_hilbert_samuel_of_literature` 2,377, `join_out_of_literature` 2,220.
+- None of those five largest uses its bundle. (Outside the 176: `every_character_of_literature_of_vWin`, one of the 22, has a region of 849,480 (57.85%) at depth 5 and does reach three fields.)
+- A region is the part of the proof that exists only to serve that declaration; its size is not a measure of how much mathematics it is.
+
+## The users, by name (E2)
+
+| Theorem | Fields reached | Own term applies the field's projection function itself |
+|---|---|---|
+| `local_langlands_recT_exists_of_literature` | `localLanglandsExists` | yes |
+| `pair_u_of_literature` | `galoisRepOfPolarizedPairLit`, `localLanglandsExists` | yes |
+| `cusp_u_of_literature` | `galoisRepOfPolarizedPairLit`, `localLanglandsExists` | no, through a helper declaration |
+| `local_langlands_gl_recT_exists_of_literature` | `localLanglandsExists` | no, through a helper declaration |
+| `hecke_l_adic_character_crystalline_of_literature` | `localLanglandsExists` | no, through a helper declaration |
+| `hecke_l_adic_character_above_of_literature` | `localLanglandsExists` | no, through a helper declaration |
+| `carU_local_global_of_literature` | `caraianiLocalGlobalDual` | yes |
+| `carU_above_l_of_literature` | `caraianiLocalGlobalDual`, `localLanglandsExists` | no, through a helper declaration |
+
+## Literature theorems that mention the bundle but reach no field (23)
+
+`gelfand_kazhdan_dual_of_literature`, `base_change_definite_unitary_group_of_literature`, `bhatt_scholze_crystalline_lattices_of_literature`, `algebraic_character_wd_of_literature`, `zelevinsky_polynomial_ring_of_literature`, `depth_zero_induction_of_literature`, `unlinked_product_irreducible_of_literature`, `regular_algebraic_purity_of_literature`, `hecke_l_adic_parameter_above_of_literature`, `ray_character_artin_of_literature`, `flath_factorisation_of_literature`, `tempered_product_of_square_integrable_of_literature`, `square_integrable_segment_of_literature`, `greenberg_wiles_of_literature`, `siegel_klingen_deligne_ribet_of_literature`, `join_out_of_literature`, `rallis_inner_product_convergent_of_literature`, `theta_integrals_agree_and_local_matching_of_literature`, `arith_hilbert_samuel_of_literature`, `vol_ge_of_literature`, `vol_nef_of_literature`, `grothendieck_deformation_of_literature`, `grothendieck_messing_of_literature`
+
+## Names ending `_of_literature` with no bundle binder (5)
+
+- `Formalism.MainNotions.LiftingTheory.wach_first_clause_of_literature`
+- `Formalism.MainNotions.LiftingTheory.wach_statement_of_literature`
+- `Formalism.MainNotions.RamifiedCoefficientChains.S9.LocalLemmasFromLiterature.local_lemmas_of_literature`
+- `Formalism.MainNotions.prop_two_six_congruence_family_of_literature`
+- `GlobalTheory.T.strict_vanishing_dual_of_literature`
+
+## Theorems with a bundle binder whose name does not end `_of_literature` (22)
+
+- `OpenLiteratureStatements.localLanglandsExists` - reaches localLanglandsExists
+- `OpenLiteratureStatements.galoisRepOfPolarizedPairLit` - reaches galoisRepOfPolarizedPairLit
+- `base_change_isobaric`
+- `doubling_method`
+- `OpenLiteratureStatements.caraianiLocalGlobalDual` - reaches caraianiLocalGlobalDual
+- `siegel_eisenstein_simple_pole`
+- `literature_local` - reaches localLanglandsExists
+- `literature_automorphy` - reaches caraianiLocalGlobalDual, galoisRepOfPolarizedPairLit, localLanglandsExists
+- `localEulerChar_alt_alt`
+- `literature_cohomology`
+- `ellipticMainTheoremCM'`
+- `hilbertClassFieldJ'`
+- `heckeTateFunctionalEquation'`
+- `literature_nonexistence` - reaches caraianiLocalGlobalDual, galoisRepOfPolarizedPairLit, localLanglandsExists
+- `published_results_analytic`
+- `published_results_local`
+- `published_results_eigen` - reaches caraianiLocalGlobalDual, galoisRepOfPolarizedPairLit, localLanglandsExists
+- `logDerivOne`
+- `published_results_first`
+- `zarhin_statement`
+- `published_results_arithmetic`
+- `every_character_of_literature_of_vWin` - reaches caraianiLocalGlobalDual, galoisRepOfPolarizedPairLit, localLanglandsExists
