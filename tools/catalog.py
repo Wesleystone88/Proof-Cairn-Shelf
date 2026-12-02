@@ -445,8 +445,12 @@ def hash_index(folder):
     try:
         record = json.loads(data.decode("utf-8"))
         files = record["files"]
-        if record["format"] != IR.FORMAT or set(files) != set(IR.FILES):
+        if record["format"] != IR.FORMAT or not isinstance(files, dict) or set(files) != set(IR.FILES):
             return "corrupt"
+        for want in files.values():             # every entry is {"bytes": a number, "sha256": text}
+            if not (isinstance(want, dict) and type(want.get("bytes")) is int
+                    and isinstance(want.get("sha256"), str)):
+                return "corrupt"
     except (ValueError, KeyError, TypeError):
         return "corrupt"
     for name, want in sorted(files.items()):
