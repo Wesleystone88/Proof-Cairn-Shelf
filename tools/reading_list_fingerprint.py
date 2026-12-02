@@ -4,9 +4,15 @@
     python -I tools/reading_list_fingerprint.py INDEX TOP [--json OUT.json]
     python -I tools/reading_list_fingerprint.py INDEX --all-portable OUT.json
     python -I tools/reading_list_fingerprint.py INDEX --portable-of NAMES.json --out OUT.json
+    python -I tools/reading_list_fingerprint.py --compare A.json B.json
 
 --portable-of hashes only the declaration lines named in NAMES.json (a JSON list,
 or the keys of an --all-portable file), for indexes too big for --all-portable.
+
+A bulk file made WITHOUT --binder-blind is a bare map {name: hash}, exactly as
+before. One made WITH it is {"binder_blind": true, "hashes": {name: hash}}, so the
+scheme is in the file even where two hashes happen to be equal. --compare sets two
+bulk files side by side and refuses (exit 2) to compare one scheme with the other.
 
 --binder-blind (A DRAFT, not adopted) goes with any of the three: the portable
 hashes are made exactly as below except that every binder name is replaced by one
@@ -368,27 +374,75 @@ def portable_of(ix, names, binder_blind=False):
     return {n: P.declaration(r[0]) for n, r in sorted(rows.items())}
 
 
+def bulk_file(hashes, binder_blind):
+    """What a bulk mode writes: the bare map for strict, a marked wrapper for binder-blind."""
+    return {"binder_blind": True, "hashes": hashes} if binder_blind else hashes
+
+
+def read_bulk(path):
+    """(binder_blind, {name: hash}) from a file written by a bulk mode."""
+    with open(path, encoding="utf-8") as f:
+        obj = json.load(f)
+    if not isinstance(obj, dict):
+        raise IR.BadIndex("%s is not a bulk fingerprint file" % path)
+    if set(obj) == {"binder_blind", "hashes"} and obj["binder_blind"] is True and isinstance(obj["hashes"], dict):
+        return True, obj["hashes"]
+    return False, obj
+
+
+def compare_bulk(path_a, path_b):
+    """{same, differ, only_a, only_b} for two bulk files of the same scheme; BadIndex otherwise."""
+    blind_a, a = read_bulk(path_a)
+    blind_b, b = read_bulk(path_b)
+    if blind_a != blind_b:
+        raise IR.BadIndex("mixed schemes: %s is %s and %s is %s; their hashes are not comparable"
+                          % (path_a, "binder-blind" if blind_a else "strict",
+                             path_b, "binder-blind" if blind_b else "strict"))
+    both = sorted(set(a) & set(b))
+    return {"binder_blind": blind_a, "same": sum(1 for n in both if a[n] == b[n]),
+            "differ": [n for n in both if a[n] != b[n]],
+            "only_a": sorted(set(a) - set(b)), "only_b": sorted(set(b) - set(a))}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("index")
+    ap.add_argument("index", nargs="?")
     ap.add_argument("top", nargs="?")
     ap.add_argument("--json")
     ap.add_argument("--all-portable")
     ap.add_argument("--portable-of", metavar="NAMES.json")
     ap.add_argument("--out", help="where --portable-of writes")
     ap.add_argument("--binder-blind", action="store_true", help="ignore binder names and kinds (a draft)")
+    ap.add_argument("--compare", nargs=2, metavar=("A.json", "B.json"), help="compare two bulk files")
     a = ap.parse_args(argv)
+    if a.compare:
+        try:
+            r = compare_bulk(*a.compare)
+        except IR.BadIndex as e:
+            print("refused: %s" % e)
+            return 2
+        print("%s: same %d, differ %d, only in the first %d, only in the second %d"
+              % ("binder-blind" if r["binder_blind"] else "strict", r["same"], len(r["differ"]),
+                 len(r["only_a"]), len(r["only_b"])))
+        for n in r["differ"][:20]:
+            print("  differs: %s" % n)
+        return 0
+    if not a.index:
+        ap.error("an INDEX is needed (or --compare A.json B.json)")
     ix = IR.Index(a.index)
     if a.portable_of:
         if not a.out:
             ap.error("--portable-of needs --out")
         with open(a.portable_of, encoding="utf-8") as f:
-            names = list(json.load(f))
+            given = json.load(f)
+        names = list(read_bulk(a.portable_of)[1] if isinstance(given, dict) else given)
         with open(a.out, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(portable_of(ix, names, a.binder_blind), f, ensure_ascii=False, sort_keys=True, indent=0)
+            json.dump(bulk_file(portable_of(ix, names, a.binder_blind), a.binder_blind), f,
+                      ensure_ascii=False, sort_keys=True, indent=0)
     if a.all_portable:
         with open(a.all_portable, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(all_portable(ix, a.binder_blind), f, ensure_ascii=False, sort_keys=True, indent=0)
+            json.dump(bulk_file(all_portable(ix, a.binder_blind), a.binder_blind), f,
+                      ensure_ascii=False, sort_keys=True, indent=0)
     if a.top:
         out = fingerprints(ix, a.top, a.binder_blind)
         print(json.dumps(out, indent=1, sort_keys=True))

@@ -391,7 +391,8 @@ def bulk_schemes(tmp):
         code, text = cli("--compare", out[("base", mode, True)], out[("name", mode, True)])
         report(code == 0 and "differ 0" in text, "%s: blind against blind, a renamed binder: no difference" % mode)
         code, text = cli("--compare", out[("base", mode, False)], out[("name", mode, False)])
-        report(code == 0 and "differ 1" in text, "%s: strict against strict, a renamed binder: one differs" % mode)
+        want = "differ 2" if mode == "all" else "differ 1"       # D and T hold the binder; only D is asked for
+        report(code == 0 and want in text, "%s: strict against strict, a renamed binder: %s" % (mode, want))
     code, text = cli(os.path.join(tmp, "g-base"), "--portable-of", out[("base", "all", True)], "--out",
                      os.path.join(tmp, "g-from-wrapped.json"))
     report(code == 0 and load_json(os.path.join(tmp, "g-from-wrapped.json")) == api["base"]["all"],
