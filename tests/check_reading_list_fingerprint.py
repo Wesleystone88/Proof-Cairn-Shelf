@@ -19,6 +19,10 @@ F. --binder-blind: two exports differing only in binder names and kinds have the
    same binder-blind hashes and different strict ones, for a lambda, a forall and a
    let; a changed binder type changes both; the shelf-local fingerprint is the same
    with or without the option.
+G. The two bulk modes (--all-portable, --portable-of) say which scheme made a saved
+   file (Codex's fourth review): binder-blind files carry "binder_blind": true, strict
+   files stay bare maps as before, and --compare refuses to set a strict file against a
+   binder-blind one, even when the values coincide.
 It does not touch the Odd Ladder or the RH export (FRAMEWORK.md Addendum 6).
 """
 import json
@@ -332,6 +336,69 @@ def binder_blind(tmp):
     return good & ok
 
 
+def cli(*args):
+    r = subprocess.run([sys.executable, "-I", os.path.join(REPO, "tools", "reading_list_fingerprint.py")]
+                       + list(args), capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+
+def load_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def bulk_schemes(tmp):
+    """The cases of G. Returns True when all hold."""
+    names = os.path.join(tmp, "g-names.json")
+    with open(names, "w", encoding="utf-8") as f:
+        json.dump(["N", "D"], f)
+    out, api = {}, {}
+    for label, kw in (("base", {}), ("name", {"name": "k"})):
+        ix, _ = open_tiny(tmp, "g-" + label, binders(**kw))
+        folder = ix.folder
+        api[label] = {"all": RF.all_portable(ix), "all_blind": RF.all_portable(ix, True),
+                      "of": RF.portable_of(ix, ["N", "D"]), "of_blind": RF.portable_of(ix, ["N", "D"], True)}
+        ix.close()
+        for mode in ("all", "of"):
+            for blind in (False, True):
+                path = os.path.join(tmp, "g-%s-%s-%s.json" % (label, mode, "blind" if blind else "strict"))
+                args = [folder, "--all-portable", path] if mode == "all" else [folder, "--portable-of", names,
+                                                                              "--out", path]
+                code, text = cli(*(args + (["--binder-blind"] if blind else [])))
+                if code:
+                    print("FAIL  G. the command failed: %s" % text[-300:])
+                    return False
+                out[(label, mode, blind)] = path
+    good = True
+
+    def report(ok, what):
+        nonlocal good
+        print("%s  G. %s" % ("PASS" if ok else "FAIL", what))
+        good &= ok
+
+    for mode in ("all", "of"):
+        strict = load_json(out[("base", mode, False)])
+        blind = load_json(out[("base", mode, True)])
+        report(strict == api["base"][mode], "%s: strict output is still the bare map" % mode)
+        report(isinstance(blind, dict) and blind.get("binder_blind") is True
+               and blind.get("hashes") == api["base"][mode + "_blind"],
+               "%s: binder-blind output says so, and holds the blind hashes" % mode)
+        hashes = blind.get("hashes", {})
+        report(strict["N"] == hashes.get("N") and strict["D"] != hashes.get("D"),
+               "%s: the binder-free declaration has one value in both schemes, the other differs" % mode)
+        code, text = cli("--compare", out[("base", mode, False)], out[("base", mode, True)])
+        report(code != 0 and "mixed" in text, "%s: strict against binder-blind is refused (exit %s)" % (mode, code))
+        code, text = cli("--compare", out[("base", mode, True)], out[("name", mode, True)])
+        report(code == 0 and "differ 0" in text, "%s: blind against blind, a renamed binder: no difference" % mode)
+        code, text = cli("--compare", out[("base", mode, False)], out[("name", mode, False)])
+        report(code == 0 and "differ 1" in text, "%s: strict against strict, a renamed binder: one differs" % mode)
+    code, text = cli(os.path.join(tmp, "g-base"), "--portable-of", out[("base", "all", True)], "--out",
+                     os.path.join(tmp, "g-from-wrapped.json"))
+    report(code == 0 and load_json(os.path.join(tmp, "g-from-wrapped.json")) == api["base"]["all"],
+           "a binder-blind bulk file can name the declarations to hash")
+    return good
+
+
 def main():
     tmp = tempfile.mkdtemp()
     ok = True
@@ -376,6 +443,7 @@ def main():
         checks.append(("E. names-only hashes equal the whole-export ones (%d); an unknown name is refused" % len(some),
                        alone == {n: pa[n] for n in some} and refused))
         checks.append(("F. binder-blind hashes ignore binder names and kinds and nothing else", binder_blind(tmp)))
+        checks.append(("G. the bulk modes identify their scheme", bulk_schemes(tmp)))
         for label, good in checks:
             print("%s  %s" % ("PASS" if good else "FAIL", label))
             ok = ok and good
