@@ -46,6 +46,23 @@ def tiny(literal="5", binder="h"):
     return x.bytes()
 
 
+def tiny_binder(literal="5", binder="v"):
+    """def D : N -> N := fun (<binder> : N) => <literal>;  theorem Th : forall (h : D), D := D.
+    The binder is inside the definition, so it can be told apart from the literal."""
+    x = T.Export()
+    sort0 = x.expr(sort=0)
+    x.decl("axiom", x.name("N"), sort0)
+    n = x.const(x.name("N"))
+    dty = x.expr(forallE={"binderInfo": "default", "body": n, "name": x.name(binder), "type": n})
+    dval = x.expr(lam={"binderInfo": "default", "body": x.expr(natVal=literal), "name": x.name(binder), "type": n})
+    x.decl("def", x.name("D"), dty, dval)
+    d = x.const(x.name("D"))
+    ty = x.expr(forallE={"binderInfo": "default", "body": d, "name": x.name("h"), "type": d})
+    x.decl("thm", x.name("Th"), ty, d)
+    x.decl("thm", x.name("Other"), ty, d)
+    return x.bytes()
+
+
 def run(tmp, a, b):
     """(exit code, report) of "compare" on two saved records; a crash is exit None."""
     paths = []
@@ -110,6 +127,27 @@ def main():
             code, report = run(tmp, a, b)
             say(code == 1 and "Missing.constant" in json.dumps(report),
                 "4. an unresolved name on the %s side is reported and not clean (exit %s)" % (label, code))
+
+        # 5. Codex's second-round control for 3: a binder rename and a changed literal together,
+        # then only the binder put back. The definition's binder is inside the definition here.
+        inner = {}
+        for label, kw in (("base", {}), ("literal", {"literal": "6"}),
+                          ("mixed", {"literal": "6", "binder": "w"}), ("restored", {"literal": "6", "binder": "v"})):
+            ix, _ = T.open_tiny(tmp, "b-" + label, tiny_binder(**kw))
+            folder = ix.folder
+            ix.close()
+            inner[label] = SC.read(folder, ["Th", "Other"])
+        code, report = run(tmp, inner["restored"], inner["literal"])
+        say(code == 0 and report["Th"]["differ"] == [],
+            "5a. the mixed change with only its binder put back is the literal-only change (exit %s)" % code)
+        code, report = run(tmp, inner["base"], inner["restored"])
+        say(code == 1 and report["Th"]["differ"] == ["D"] and report["Th"]["statement_same"],
+            "5b. ... and still differs from the base in D, with the same top statement")
+        code, report = run(tmp, inner["mixed"], inner["restored"])
+        say(code == 1 and report["Th"]["differ"] == ["D"] and report["Th"]["statement_same"],
+            "5c. the binder alone is a difference in D")
+        code, report = run(tmp, inner["base"], inner["mixed"])
+        say(code == 1 and report["Th"]["differ"] == ["D"], "5d. the mixed change against the base: D differs")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("OK" if all(results) else "FAILED")
