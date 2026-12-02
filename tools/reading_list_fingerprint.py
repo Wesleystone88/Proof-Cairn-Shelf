@@ -4,9 +4,23 @@
     python -I tools/reading_list_fingerprint.py INDEX TOP [--json OUT.json]
     python -I tools/reading_list_fingerprint.py INDEX --all-portable OUT.json
     python -I tools/reading_list_fingerprint.py INDEX --portable-of NAMES.json --out OUT.json
+    python -I tools/reading_list_fingerprint.py --compare A.json B.json
 
 --portable-of hashes only the declaration lines named in NAMES.json (a JSON list,
 or the keys of an --all-portable file), for indexes too big for --all-portable.
+
+A bulk file made WITHOUT --binder-blind is a bare map {name: hash}, exactly as
+before. One made WITH it is {"binder_blind": true, "hashes": {name: hash}}, so the
+scheme is in the file even where two hashes happen to be equal. --compare sets two
+bulk files side by side and refuses (exit 2) to compare one scheme with the other.
+
+--binder-blind (A DRAFT, not adopted) goes with any of the three: the portable
+hashes are made exactly as below except that every binder name is replaced by one
+fixed placeholder and every binder kind by "default". lean4export merges
+expressions that differ only in those and keeps whichever it met first, so the
+ordinary portable hash can differ between exports with different contents. The
+ordinary fingerprint stays the default and is unchanged; the two kinds must not
+be compared with each other. The shelf-local fingerprint is the same either way.
 
 Written 2026-11-30 by Claude in chat; changed the same day by Claude Code after a
 review by Codex (the list hashes no longer include the top; an opaque's value is
@@ -61,6 +75,7 @@ BINDERS = IR.BINDERS
 NAME_KEYS = {"name", "induct", "ctor"}                 # a single name id
 NAME_LIST_KEYS = {"all", "levelParams"}                # a list of name ids
 EXPR_KEYS = {"type", "value", "rhs"}                   # an expression id
+BLIND_NAME = ["_"]                                     # every binder's name under --binder-blind
 
 
 def canon(obj):
@@ -75,8 +90,8 @@ def sha(b):
 class Portable:
     """Name-resolved forms, memoized."""
 
-    def __init__(self, ix):
-        self.ix = ix
+    def __init__(self, ix, binder_blind=False):
+        self.ix, self.binder_blind = ix, binder_blind
         self._names, self._levels, self._exprs = {0: []}, {0: "zero"}, {}
 
     def name(self, i):
@@ -150,10 +165,14 @@ class Portable:
         if kind == 3:
             return ["app", h[a], h[b]]
         if kind in (4, 5):
-            return ["lam" if kind == 4 else "forallE", BINDERS[flags], self.name(c), h[a], h[b]]
+            head = "lam" if kind == 4 else "forallE"
+            if self.binder_blind:
+                return [head, "default", BLIND_NAME, h[a], h[b]]
+            return [head, BINDERS[flags], self.name(c), h[a], h[b]]
         if kind == 6:
             body, nm = IR.LET.unpack_from(self.ix.f["let.rows"], 8 * c)
-            return ["letE", self.name(nm), bool(flags & 1), h[a], h[b], h[body]]
+            bound = BLIND_NAME if self.binder_blind else self.name(nm)
+            return ["letE", bound, bool(flags & 1), h[a], h[b], h[body]]
         if kind == 7:
             return ["proj", self.name(a), b, h[c]]
         if kind == 8:
@@ -294,17 +313,17 @@ def closure(ix, P, decls):
     return out
 
 
-def fingerprints(ix, top_full):
+def fingerprints(ix, top_full, binder_blind=False):
     p = RL.ReadingList(ix, top_full)
     entries = sorted(d for d in p.depth if d != p.top and ix.decl(d)[0] != THEOREM)
-    P = Portable(ix)
+    P = Portable(ix, binder_blind)
     hashes = sorted(P.declaration(d) for d in entries)
     statement = ix.decl(p.top)[0] in (THEOREM, OPAQUE)
     lines = closure(ix, P, entries)
     local = hashlib.sha256()
     for no in sorted(lines):
         local.update(lines[no] + b"\n")
-    return {
+    out = {
         "top": top_full,
         "index_fingerprint": ix.fingerprint,
         "declarations": len(entries),
@@ -314,13 +333,16 @@ def fingerprints(ix, top_full):
         "top_portable": P.declaration(p.top, statement),
         "top_portable_covers": "statement only" if statement else "the whole declaration",
     }
+    if binder_blind:
+        out["binder_blind"] = True
+    return out
 
 
-def all_portable(ix):
+def all_portable(ix, binder_blind=False):
     """{name of each declaration line: its portable hash}, for whole-export comparisons.
     Names that print alike (one part "A.B" and two parts "A", "B") get their parts
     appended, so that no declaration is dropped."""
-    P = Portable(ix)
+    P = Portable(ix, binder_blind)
     display = [ix.name_full(ix.decl(d)[1]) for d in range(ix.counts["decl"])]
     seen = {}
     for name in display:
@@ -334,7 +356,7 @@ def all_portable(ix):
     return out
 
 
-def portable_of(ix, names):
+def portable_of(ix, names, binder_blind=False):
     """{name: portable hash} for the named declaration lines only. A line goes by the
     name of its first constant. A name that is absent, or that two lines print
     alike, is an error, so nothing is silently skipped or guessed."""
@@ -348,32 +370,81 @@ def portable_of(ix, names):
     twice = sorted(n for n, r in rows.items() if len(r) > 1)
     if absent or twice:
         raise IR.BadIndex("not found: %s; printed by two lines: %s" % (absent[:10] or "none", twice[:10] or "none"))
-    P = Portable(ix)
+    P = Portable(ix, binder_blind)
     return {n: P.declaration(r[0]) for n, r in sorted(rows.items())}
+
+
+def bulk_file(hashes, binder_blind):
+    """What a bulk mode writes: the bare map for strict, a marked wrapper for binder-blind."""
+    return {"binder_blind": True, "hashes": hashes} if binder_blind else hashes
+
+
+def read_bulk(path):
+    """(binder_blind, {name: hash}) from a file written by a bulk mode."""
+    with open(path, encoding="utf-8") as f:
+        obj = json.load(f)
+    if not isinstance(obj, dict):
+        raise IR.BadIndex("%s is not a bulk fingerprint file" % path)
+    if set(obj) == {"binder_blind", "hashes"} and obj["binder_blind"] is True and isinstance(obj["hashes"], dict):
+        return True, obj["hashes"]
+    return False, obj
+
+
+def compare_bulk(path_a, path_b):
+    """{same, differ, only_a, only_b} for two bulk files of the same scheme; BadIndex otherwise."""
+    blind_a, a = read_bulk(path_a)
+    blind_b, b = read_bulk(path_b)
+    if blind_a != blind_b:
+        raise IR.BadIndex("mixed schemes: %s is %s and %s is %s; their hashes are not comparable"
+                          % (path_a, "binder-blind" if blind_a else "strict",
+                             path_b, "binder-blind" if blind_b else "strict"))
+    both = sorted(set(a) & set(b))
+    return {"binder_blind": blind_a, "same": sum(1 for n in both if a[n] == b[n]),
+            "differ": [n for n in both if a[n] != b[n]],
+            "only_a": sorted(set(a) - set(b)), "only_b": sorted(set(b) - set(a))}
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("index")
+    ap.add_argument("index", nargs="?")
     ap.add_argument("top", nargs="?")
     ap.add_argument("--json")
     ap.add_argument("--all-portable")
     ap.add_argument("--portable-of", metavar="NAMES.json")
     ap.add_argument("--out", help="where --portable-of writes")
+    ap.add_argument("--binder-blind", action="store_true", help="ignore binder names and kinds (a draft)")
+    ap.add_argument("--compare", nargs=2, metavar=("A.json", "B.json"), help="compare two bulk files")
     a = ap.parse_args(argv)
+    if a.compare:
+        try:
+            r = compare_bulk(*a.compare)
+        except IR.BadIndex as e:
+            print("refused: %s" % e)
+            return 2
+        print("%s: same %d, differ %d, only in the first %d, only in the second %d"
+              % ("binder-blind" if r["binder_blind"] else "strict", r["same"], len(r["differ"]),
+                 len(r["only_a"]), len(r["only_b"])))
+        for n in r["differ"][:20]:
+            print("  differs: %s" % n)
+        return 0
+    if not a.index:
+        ap.error("an INDEX is needed (or --compare A.json B.json)")
     ix = IR.Index(a.index)
     if a.portable_of:
         if not a.out:
             ap.error("--portable-of needs --out")
         with open(a.portable_of, encoding="utf-8") as f:
-            names = list(json.load(f))
+            given = json.load(f)
+        names = list(read_bulk(a.portable_of)[1] if isinstance(given, dict) else given)
         with open(a.out, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(portable_of(ix, names), f, ensure_ascii=False, sort_keys=True, indent=0)
+            json.dump(bulk_file(portable_of(ix, names, a.binder_blind), a.binder_blind), f,
+                      ensure_ascii=False, sort_keys=True, indent=0)
     if a.all_portable:
         with open(a.all_portable, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(all_portable(ix), f, ensure_ascii=False, sort_keys=True, indent=0)
+            json.dump(bulk_file(all_portable(ix, a.binder_blind), a.binder_blind), f,
+                      ensure_ascii=False, sort_keys=True, indent=0)
     if a.top:
-        out = fingerprints(ix, a.top)
+        out = fingerprints(ix, a.top, a.binder_blind)
         print(json.dumps(out, indent=1, sort_keys=True))
         if a.json:
             with open(a.json, "w", encoding="utf-8", newline="\n") as f:
