@@ -362,8 +362,40 @@ def t12(box):
     return True
 
 
+def t13(box):
+    """Codex's second-round control: a MANIFEST.json that names exactly the format's tables, but
+    as a list, or with entries that are not {bytes, sha256}, is CORRUPT; it must not abort the
+    run, and the good item after it is still reported."""
+    names = list(IR.FILES)
+    cases = (
+        ("a list of the table names", {"format": IR.FORMAT, "files": names}, False),
+        ("entries without bytes", {"format": IR.FORMAT, "files": {n: {"sha256": "0" * 64} for n in names}}, True),
+        ("entries that are not objects", {"format": IR.FORMAT, "files": {n: 5 for n in names}}, True),
+        ("a size that is not a number", {"format": IR.FORMAT,
+                                         "files": {n: {"bytes": "0", "sha256": "0" * 64} for n in names}}, True),
+    )
+    for label, record, present in cases:
+        root, made = box.new()
+        data = json.dumps(record, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        mp = put_bytes(root, "hollow/MANIFEST.json", data)
+        if present:
+            for n in names:
+                put_bytes(root, "hollow/" + n, b"")
+        put(root, "shelves/%s/items/aaa-hollow.json" % TOY, item(TOY, "index", mp, "a hollow index", "alice",
+            locations=[{"path": "hollow"}]))
+        try:
+            _, text = checked(root)
+        except Exception as e:
+            print("      %s: the check stopped with %s" % (label, type(e).__name__))
+            return False
+        if "CORRUPT  %s" % mp[:12] not in text or "OK       %s" % made["export"][:12] not in text:
+            print("      %s: not reported as CORRUPT followed by the good item: %r" % (label, text))
+            return False
+    return True
+
+
 def main():
-    tests = [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12]
+    tests = [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13]
     box = Box()
     ok = True
     try:
