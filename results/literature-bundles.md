@@ -78,3 +78,20 @@ How 176 comes about: 181 theorems have a name whose last part ends in `_of_liter
 - `zarhin_statement`
 - `published_results_arithmetic`
 - `every_character_of_literature_of_vWin` - reaches caraianiLocalGlobalDual, galoisRepOfPolarizedPairLit, localLanglandsExists
+
+## Follow-up (JOB 83, post hoc): theorems that apply a field projection to the bundle directly
+
+**This is a candidate explanation of Epstein's "4", found after the pre-registered count did not hold. It is not a test.** It was not pre-registered, E1 and E2 above are unchanged, and I chose the definition of "directly" after seeing the earlier counts.
+
+Set: the 198 theorems with an `OpenLiteratureStatements` binder, less the structure's own three field projections, which leaves **195**. Question: in the theorem's own proof term, is one of the structure's field projection functions applied to that binder itself, or is a `proj` taken of it, with no helper declaration in between? Tool: `tools/literature_direct.py` (new, no test beyond this run; Codex's review wanted). Index `D:\rh-index-pcs1` (`5a4ed377…`). Output `D:\literature-bundles\l1-direct.json` (sha256 begins `8c456687c5834b02`); receipt `results/literature-bundles-direct.receipt.json` (130 s wall, 63 s CPU, peak 4.1 GB).
+
+**Result: 4 of the 195.** No `proj` node on the binder; all four are applications of a projection function.
+
+| Theorem | Field projection applied to the binder |
+|---|---|
+| `local_langlands_recT_exists_of_literature` | `localLanglandsExists` |
+| `pair_u_of_literature` | `galoisRepOfPolarizedPairLit` |
+| `carU_local_global_of_literature` | `caraianiLocalGlobalDual` |
+| `literature_automorphy` (name does not end `_of_literature`) | `caraianiLocalGlobalDual` |
+
+Notes. Three of these are the three the investigation above already found; the fourth, `literature_automorphy`, is outside the 176 and was only on the wider set. `pair_u_of_literature` reaches two fields in all, but applies only one directly (the other goes through a helper). So under this reading the count is 4, equal to the claim; whether that is how the claim was counted, I do not know, and a count that fits after the fact is weak evidence.
