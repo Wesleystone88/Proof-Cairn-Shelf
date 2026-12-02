@@ -3,6 +3,11 @@
 
     python -I tests/check_release_claims.py
 
+Codex's batch 4 document check (docs.md) adds: the README says the same about the 2,448
+entries; neither document credits a stone that the stone rule has not earned (zero so far: a
+stone needs a check by someone other than the maker); the README says the six cuts read
+LEAN-CONFIRMED as checked by their maker; the release notes say v0.1.0 was folded in.
+
 Codex's fourth review: the sentence about the 2,448 entries must compare with the by-kind
 inventory and the upper-bound sentence in results/reading-list-rh.md. It must say
 declarations (the list holds axioms, inductive blocks, opaques and quotient entries as
@@ -42,6 +47,25 @@ def main():
         problems.append("the notes do not say the number is an upper bound")
     if re.search(r"you read|you must read|to read", line):
         problems.append("the notes say the reader must read them all")
+    readme = read("README.md")
+    rows = [r for r in readme.splitlines() if r.startswith("| Reading list |")]
+    row = rows[0] if len(rows) == 1 else ""
+    if "%s definitions" % total in readme:
+        problems.append("the README calls the %s entries definitions" % total)
+    if not (row and "%s declarations" % total in row and "upper bound" in row):
+        problems.append("the README's reading-list row does not say declarations and an upper bound")
+    if "definitions you must read" in readme.lower():
+        problems.append("the README says definitions you must read")
+    cat = [r for r in readme.splitlines() if r.startswith("| Catalogue and cairns |")]
+    if not (len(cat) == 1 and "LEAN-CONFIRMED" in cat[0] and "checked by their maker" in cat[0]):
+        problems.append("the README's catalogue row does not say the six cuts are LEAN-CONFIRMED, checked by their maker")
+    contributors = read("CONTRIBUTORS.md")
+    if "Every stage so far" in contributors or "Stones |" in contributors:
+        problems.append("CONTRIBUTORS.md credits a stone column or 'every stage so far'")
+    if "None laid yet" not in contributors or "Founder" not in contributors.replace("founder", "Founder"):
+        problems.append("CONTRIBUTORS.md must say no stone is laid yet, and keep the founder's credit")
+    if "v0.1.0 was never published" not in notes:
+        problems.append("the release notes do not say v0.1.0 was folded in")
     for problem in problems:
         print("FAIL  " + problem)
     if not problems:
