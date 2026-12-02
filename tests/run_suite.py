@@ -6,6 +6,10 @@
 The five ledger writers (run_all.py and run_stage*.py) get NEW names,
 results/suite-STAMP-<runner>-results.md, STAMP being the date and time. If any of
 those files exists, or the log folder given with --logs exists, nothing is run.
+The ledger writers are then told (PCS_LEDGER_EXCLUSIVE) to create their file
+exclusively, so a ledger that appears after that check, or that a second run with
+the same stamp is writing, is never written over: the writer fails and so does the
+suite. At most one run publishes each name.
 After the run, every file that was in results/ beforehand is hashed again; a
 changed or missing one makes the suite fail.
 
@@ -65,6 +69,10 @@ def steps(stamp, export, folder):
         ("spinefast", "tests/check_spine_fast.py", [index, "Ladder.odd_meets_gauss"], no_export),
         ("hostile", "tests/check_hostile.py", [], None),
         ("footprint", "tests/check_axiom_footprint.py", [], None),
+        ("statementcheck", "tests/check_statement_check.py", [], None),
+        ("modulelookup", "tests/check_module_of.py", [], None),
+        ("clausewatch", "tests/check_clause_watch.py", [], None),
+        ("runsuite", "tests/check_run_suite.py", [], None),
         ("docs", "tools/check_docs.py", [], None),
     ]
 
@@ -84,7 +92,7 @@ def main(argv=None):
     plan = [s for s in steps(stamp, a.ladder_export, a.ladder_folder)
             if os.path.exists(os.path.join(REPO, s[1]))]
     ledgers = [os.path.join(RESULTS, s[2][0]) for s in plan if s[1].startswith("tests/run_")]
-    taken = [p for p in ledgers + ([a.logs] if a.logs else []) if os.path.exists(p)]
+    taken = [p for p in ledgers + ([a.logs] if a.logs else []) if os.path.lexists(p)]
     if taken:
         print("refused, nothing run: already there: %s" % ", ".join(taken))
         return 2
@@ -104,7 +112,8 @@ def main(argv=None):
         log = os.path.join(logs, name + ".log")
         with open(log, "xb") as f:
             code = subprocess.call([sys.executable, "-I", os.path.join(REPO, script)] + args,
-                                   cwd=REPO, stdout=f, stderr=subprocess.STDOUT)
+                                   cwd=REPO, stdout=f, stderr=subprocess.STDOUT,
+                                   env=dict(os.environ, PCS_LEDGER_EXCLUSIVE="1"))
         with open(log, "rb") as f:
             text = f.read().decode("utf-8", "replace").replace("\r", "")
         if code:
