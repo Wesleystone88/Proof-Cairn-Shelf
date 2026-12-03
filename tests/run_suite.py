@@ -62,6 +62,7 @@ def steps(stamp, export, folder):
         ("readinglist", "tests/check_reading_list.py", [export], no_export),
         ("closure", "tests/check_closure_count.py", [index], no_export),
         ("spine", "tests/check_spine.py", [], None),
+        ("spinebelow", "tests/check_spine_below_share.py", [], None),
         ("fingerprint", "tests/check_reading_list_fingerprint.py", [], None),
         ("microscope", "samples/proof-microscope/tests/test_microscope.py", [], None),
         ("kernelcut", "tests/check_kernel_closure.py", [], None),
