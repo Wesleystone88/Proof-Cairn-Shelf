@@ -13,12 +13,15 @@ Counting rules are those of the pre-registration, not changed here:
   reached. Also reported: how many mention the binder at all in their proof term.
 
 HOW. For each such binder the theorem's value is walked with de Bruijn bookkeeping for the one
-variable. A `proj` whose structure is exactly that variable reaches a field. A variable that is
+variable: the domains of the later leading lambdas and the body under them (the same in every
+helper entered). A `proj` whose structure is exactly that variable reaches a field. A variable that is
 exactly the j-th argument of an application whose head is a constant C flows into C: C's value
 is walked the same way for its j-th binder (when C's value has fewer than j+1 lambdas, the
 remaining arguments pass on to the head of what its body applies). Any other bare occurrence of
 the variable (applied as a function, bound by a let, an argument of a non-constant head, an
-argument of a constant with no value) is counted as ESCAPED and listed, not as a use.
+argument of a constant with no value) is counted as ESCAPED and listed, not as a use. A theorem
+with no field reached and something escaped is reported UNRESOLVED (uses_bundle null), never as
+not using its bundle. A let alias is not followed: it escapes.
 Standard library only.
 """
 import argparse
@@ -72,6 +75,32 @@ class Walker:
                 i = self.strip(a)
             else:
                 return i, args[::-1]
+
+    def lambdas(self, value):
+        """([domain of each leading lambda], the body under them)."""
+        domains, body = [], self.strip(value)
+        while True:
+            k, _, ta, tb, _ = self.e(body)
+            if k != K_LAM:
+                return domains, body
+            domains.append(ta)
+            body = self.strip(tb)
+
+    def follow(self, value, j, via):
+        """What happens to the variable bound by the j-th leading lambda of `value`: in the domains of
+        the later leading lambdas (a dependent binder can name a field) and in the body. None when
+        the value has no j-th lambda. Returns (fields, escaped, mention)."""
+        domains, body = self.lambdas(value)
+        n = len(domains)
+        if j >= n:
+            return None
+        fields, esc, ment = set(), set(), False
+        for i, term, k in [(i, domains[i], i - 1 - j) for i in range(j + 1, n)] + [(n, body, n - 1 - j)]:
+            r = self.scan(term, k, via)
+            fields.update(r[0])
+            esc.update(r[1])
+            ment = ment or r[2]
+        return fields, esc, ment
 
     def value_of(self, name):
         d = self.decl_of.get(name)
@@ -174,18 +203,12 @@ class Walker:
                     % self.ix.name_full(cname))
         else:
             via = self.name_of_decl(d)
-            n = 0
-            body = self.strip(v)
-            while True:
-                kk, _, ta, tb, _ = self.e(body)
-                if kk != K_LAM:
-                    break
-                n += 1
-                body = self.strip(tb)
-            if j < n:
-                r = self.scan(body, n - 1 - j, via)
+            r = self.follow(v, j, via)
+            if r is not None:
                 fields.update(r[0]); esc.update(r[1])
             else:
+                domains, body = self.lambdas(v)
+                n = len(domains)
                 head, args = self.spine(body)
                 hk, _, ha, _, _ = self.e(head)
                 if hk == K_CONST:
@@ -238,24 +261,18 @@ def run(index, out, tree, any_name=False):
         if value == NONE:
             row["escaped"].append("no value")
         else:
-            body, n = w.strip(value), 0
-            lam = []
-            while True:
-                kk, _, ta, tb, _ = w.e(body)
-                if kk != K_LAM:
-                    break
-                n += 1
-                body = w.strip(tb)
             for b in binders:
-                if b >= n:
+                r = w.follow(value, b, name)
+                if r is None:
                     row["escaped"].append("binder %d is not a lambda of the value" % b)
                     continue
-                r = w.scan(body, n - 1 - b, name)
                 row["fields"] += [list(f) for f in r[0]]
                 row["escaped"] += sorted(r[1])
                 row["mentions"] = row["mentions"] or r[2]
         row["fields"] = sorted(map(list, {tuple(f) for f in row["fields"]}))
-        row["uses_bundle"] = bool(row["fields"])
+        # True: a field is reached. False: the flow was followed everywhere and none is.
+        # None: UNRESOLVED, some occurrence could not be followed; never "no field used".
+        row["uses_bundle"] = True if row["fields"] else (None if row["escaped"] else False)
         result["theorems"].append(row)
     result["names_ending_of_literature"] = len(suffix)
     result["names_ending_of_literature_list"] = sorted(suffix)
@@ -302,6 +319,8 @@ def main(argv=None):
     print("literature theorems (with a bundle binder):", len(th))
     print("use the bundle:", sum(1 for x in th if x["uses_bundle"]))
     print("mention the binder:", sum(1 for x in th if x["mentions"]))
+    print("unresolved (no field reached, but some occurrence not followed):",
+          sum(1 for x in th if x["uses_bundle"] is None))
     return 0
 
 
