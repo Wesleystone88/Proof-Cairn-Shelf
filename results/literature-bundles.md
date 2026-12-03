@@ -96,6 +96,25 @@ Set: the 198 theorems with an `OpenLiteratureStatements` binder, less the struct
 
 Notes. Three of these are the three the investigation above already found; the fourth, `literature_automorphy`, is outside the 176 and was only on the wider set. `pair_u_of_literature` reaches two fields in all, but applies only one directly (the other goes through a helper). So under this reading the count is 4, equal to the claim; whether that is how the claim was counted, I do not know, and a count that fits after the fact is weak evidence.
 
+### After Codex's batch 8 review (3 December 2026)
+
+**Still post hoc, still not a test**: the question was chosen after the counts were seen, and reviewing the tool does not change that.
+
+Review C20 found three faults in `tools/literature_direct.py` that could each have changed the count: it left out every theorem *named* under the structure, not exactly the three projections; it counted the binder in any argument slot of a projection application, not only as the receiver; and it dropped the domains of leading lambdas. All three were reproduced on a made-up export first (`tests/check_literature_direct.py`: 10 checks failed before the fix) and fixed. The tool now also keeps a term witness for each theorem, counts a raw `proj` only when it is of this structure, and lists a theorem whose binder it cannot line up as unresolved.
+
+Rerun on the same index: **set 195, direct users 4, unresolved 0. The count and the roster do not move.** The three declarations left out are exactly `O.caraianiLocalGlobalDual`, `O.galoisRepOfPolarizedPairLit`, `O.localLanglandsExists`. The only bundle structure among the binders is `UpperTheory.LiteratureTheorems.OpenLiteratureStatements`.
+
+| Theorem | 2 December | 3 December | Witness (every one: in the body, receiver slot 0, the receiver is the bundle binder) |
+|---|---|---|---|
+| `carU_local_global_of_literature` | `caraianiLocalGlobalDual` | `caraianiLocalGlobalDual` | `(O.caraianiLocalGlobalDual #0)` at argument 1 |
+| `literature_automorphy` | `caraianiLocalGlobalDual` | `caraianiLocalGlobalDual` | `(O.caraianiLocalGlobalDual #0)` at argument 8 |
+| `local_langlands_recT_exists_of_literature` | `localLanglandsExists` | `localLanglandsExists` | `(O.localLanglandsExists #0)` at the top of the body |
+| `pair_u_of_literature` | `galoisRepOfPolarizedPairLit` | `galoisRepOfPolarizedPairLit` | `(O.galoisRepOfPolarizedPairLit #0)` at argument 3 |
+
+In a witness, `#0` is the de Bruijn index at that place and points to the bundle binder; "argument 3" counts from 0 along the application the term sits in. Each of the three projection functions is `fun self => self.i` with nothing before `self`, so its receiver is argument 0; in the four witnesses the projection is applied to the binder and nothing else.
+
+"O" abbreviates `UpperTheory.LiteratureTheorems.OpenLiteratureStatements`, and theorem names are in `UpperTheory.LiteratureTheorems`. Output `D:/literature-bundles/batch8/l1-direct.json` (sha256 begins `d17b99b39310ede`), with expression ids; receipt `results/literature-bundles-direct-batch8.receipt.json` (124 s wall, 64 s CPU as sampled, peak 4.1 GB). "Direct" still means the theorem's own term only: no helper is followed and no `let` alias.
+
 ## After Codex's batch 7 fixes (2 December 2026)
 
 Review C15 found that the walk dropped the domains of leading lambdas, and that a flow it could not follow was reported as "no field used". Both were reproduced on a made-up export (`tests/check_literature_bundles.py`: 4 of 7 checks failed before the fix) and fixed. Rerun on the same index: **no count moves** (176; 8 use a field; 31 mention the binder; wider run 198, 16 including the three projections, 46), no theorem is unresolved, and both output files are byte for byte the earlier ones (`45a6f4b4…`, `8250b962…`). The pre-registered verdicts read as before. Receipts: `results/literature-bundles-batch7.receipt.json`, `results/literature-bundles-batch7-anyname.receipt.json`.
