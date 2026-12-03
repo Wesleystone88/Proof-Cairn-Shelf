@@ -19,7 +19,7 @@ Descriptive. Where `anyGeometry` sits in our index; James's claims are his, and 
 
 I read the archive named above, `lean.tar.gz` (239,275,554 bytes, sha256 recomputed in this pass: `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, the published value). I listed it and extracted three files into `D:/rh-archive-peek/`; no other file's contents were read, and nothing was built or run from it.
 
-**Nothing in the archive names a commit, as far as its headers and file names go.** It holds 175,190 entries, all regular files under `lean/`. There is no global tar header (where `git archive` writes the commit id), the gzip header carries no name or comment, its time and every file's time are zero, owners are blank, and no file name mentions git, a commit, a revision or a version, or contains a run of hex digits that looks like an id. I did not search inside the other files.
+**Nothing in the archive names a commit, as far as its headers and file names go.** It holds 175,190 entries, all regular files under `lean/`. There is no global tar header (where `git archive` writes the commit id), the gzip header carries no name or comment, its time and every file's time are zero, owners are blank, and no path has a `.git` entry or a part beginning "version", contains "commit" or "revision", or holds a mixed run of 8 to 40 hex digits that could be an id. I did not search inside the other files.
 
 **`anyGeometry` in the archive's source agrees with the index.** In `lean/src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/OverIx.lean`, inside `namespace GlobalTheory.Mem.Top.Bl`:
 
@@ -29,7 +29,7 @@ abbrev GeoP : Type 1 := ∀ D : D7, Formalism.L2.Pj.Core D → DivX D → Prop
 def anyGeometry : GeoP := fun _ _ _ => True
 ```
 
-The index has `anyGeometry : GeoP` as a lambda over three arguments (`D7`, `Core #0`, `DivX #1`) returning `True`, and `GeoP` as the matching function type into a sort; the source says that sort is `Prop`. The line setting `anyGeometry` is the one James quotes. `every_character_of_green_v_win` in `TopPlug.lean` has the hypotheses, conclusion and one-line body that the index shows. This is a reading of three declarations, not a comparison of the archive with the export as a whole.
+The index has `anyGeometry : GeoP` as a lambda over three arguments (`D7`, `Core #0`, `DivX #1`) returning `True`, and `GeoP` as the matching function type into a sort; the source says that sort is `Prop`. The line setting `anyGeometry` contains, word for word, what James quotes. `every_character_of_green_v_win` in `TopPlug.lean` has the hypotheses, conclusion and one-line body that the index shows. This is a reading of three declarations, not a comparison of the archive with the export as a whole.
 
 **What ties the archive to the export.** On 30 November we recorded that Sutherland's page lists this archive, with this sha256, in the table of the run (`results/stage5-v0.md` on `main`; the page was not re-read today). I did not rebuild the export from it.
 
