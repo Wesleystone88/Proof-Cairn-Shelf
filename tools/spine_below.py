@@ -55,6 +55,18 @@ def read_tree(path):
     return names, sizes, parents, h.hexdigest()
 
 
+def share(n, of):
+    """n of `of` as a percentage. The cutoffs are tested on the integers before anything is rounded;
+    a share below 1% that two decimals would print as 1.00% is given to four, rounded down."""
+    if 10000 * n < of:
+        return "under 0.01%"
+    text = "%.2f%%" % (100.0 * n / of)
+    if 100 * n < of and text >= "0.99":
+        t = n * 1000000 // of
+        return "%d.%04d%% (below 1%%)" % (t // 10000, t % 10000)
+    return text
+
+
 def check_tree(sizes, parents):
     """Every region must be 1 plus its children's regions."""
     total = [1] * len(sizes)
@@ -124,7 +136,7 @@ def main(argv=None):
     shown = kids[:a.list]
     wanted = {names[i] for i in shown + trunk + [i for lv in levels for i in lv] + stopped[:1]}
     fold = folder(a.index, wanted)
-    pct = lambda n, of: "%.2f%%" % (100.0 * n / of) if 10000 * n >= of else "under 0.01%"  # noqa: E731
+    pct = share
     cell = lambda i: "`%s`" % names[i]  # noqa: E731
     into = lambda i: "`%s`" % fold[names[i]] if fold[names[i]] != names[i] else "(itself)"  # noqa: E731
     num = lambda n: format(n, ",")  # noqa: E731
