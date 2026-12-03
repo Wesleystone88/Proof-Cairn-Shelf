@@ -74,6 +74,8 @@ def steps(stamp, export, folder):
         ("clausewatch", "tests/check_clause_watch.py", [], None),
         ("runsuite", "tests/check_run_suite.py", [], None),
         ("namesspeed", "tests/check_names_speed.py", [], None),
+        ("literature", "tests/check_literature_bundles.py", [], None),
+        ("factaudit", "tests/check_fact_audit.py", [], None),
         ("releaseclaims", "tests/check_release_claims.py", [], None),
         ("docs", "tools/check_docs.py", [], None),
     ]

@@ -8,6 +8,13 @@ Counting rule, as pre-registered: a Fact constant is a constant in the export wh
 the head constant `Fact`, and whose name is neither in Mathlib's name list nor in Lean's core.
 (The list in MODULES.tsv, made by tools/lean/ModuleOf.lean, already holds Init, Std and Lean
 names as well as Mathlib's and the other packages'; so one lookup serves both.)
+NAMES ARE NOT IDENTITIES. The list writes names part by part with no quoting, and so do this
+shelf's readers and spine trees, so two different constants can print alike (A.«b.c» and A.b.c).
+A constant whose spelling is in the list is therefore NOT known to be the listed constant: it is
+reported apart, in `unresolved_by_spelling`, not silently dropped. The count not in the list is a
+lower bound, and that count plus the unresolved ones the upper bound. A spine region is given only
+when the spelling belongs to one constant of the export and appears once in the tree; otherwise the
+row says `tree_unresolved`.
 "Head constant" is taken after the type's leading binders (forall) and metadata are peeled; a
 constant with such binders is a conditional instance, and is listed as such. Standard library only.
 """
@@ -65,7 +72,7 @@ def run(index, tsv, out, tree):
                 inlist.add(line.split(b"\t", 1)[0].decode("utf-8"))
     fact_ids = [i for i in (ix.find_names(["Fact"]).get("Fact"),) if i is not None]
     fact = fact_ids[0] if fact_ids else None
-    facts_all, rows = 0, []
+    facts_all, rows, listed = 0, [], []
     for d in range(ix.counts["decl"]):
         kind, nm, ty, val = ix.decl(d)[:4]
         for const in ix.decl_consts(d):
@@ -83,8 +90,6 @@ def run(index, tsv, out, tree):
                 continue
             facts_all += 1
             full = ix.name_full(const[0])
-            if full in inlist:
-                continue
             row = {"name": full, "decl_kind": IR.DECL_KINDS[kind], "conditional": binders > 0,
                    "proposition": render(w, ix, args[0], [240]) if args else "(none)"}
             # head constant of the proving term
@@ -102,12 +107,20 @@ def run(index, tsv, out, tree):
                 row["proof_head"] = ix.name_full(ha2) if hk2 == K_CONST else "(a %s)" % ["bvar", "sort", "const", "app", "lam", "forall", "let", "proj", "mdata"][hk2]
             else:
                 row["proof_head"] = "(no value: %s)" % IR.DECL_KINDS[kind]
-            rows.append(row)
+            (listed if full in inlist else rows).append(row)
     result = {"index_fingerprint": ix.fingerprint, "fact_constants_in_export_all": facts_all,
               "fact_constants_not_in_list": len(rows), "rows": rows,
+              "unresolved_by_spelling_count": len(listed), "unresolved_by_spelling": listed,
               "fact_found_in_export": fact is not None}
     if tree:
-        wanted = {r["name"] for r in rows}
+        every = rows + listed
+        wanted = {r["name"] for r in every}
+        owners = dict.fromkeys(wanted, 0)
+        for d in range(ix.counts["decl"]):
+            for const in ix.decl_consts(d):
+                full = ix.name_full(const[0])
+                if full in owners:
+                    owners[full] += 1
         reached = {}
         with open(tree, encoding="utf-8") as f:
             for line in f:
@@ -116,11 +129,15 @@ def run(index, tsv, out, tree):
                     continue
                 name, _, rest = s[3:].rpartition("` (")
                 if name in wanted:
-                    reached[name] = {"region": int(rest.rstrip(")\n")), "depth": (len(line) - len(s)) // 2}
-        for r in rows:
-            r["reached"] = r["name"] in reached
-            r["region"] = reached.get(r["name"], {}).get("region")
-            r["spine_depth"] = reached.get(r["name"], {}).get("depth")
+                    reached.setdefault(name, []).append(
+                        {"region": int(rest.rstrip(")\n")), "depth": (len(line) - len(s)) // 2})
+        for r in every:
+            at = reached.get(r["name"], [])
+            r["tree_unresolved"] = bool(at) and (owners[r["name"]] != 1 or len(at) != 1)
+            one = at[0] if at and not r["tree_unresolved"] else {}
+            r["reached"] = bool(at) if not r["tree_unresolved"] else None
+            r["region"] = one.get("region")
+            r["spine_depth"] = one.get("depth")
     with open(out, "x", encoding="utf-8", newline="\n") as f:
         json.dump(result, f, ensure_ascii=False, indent=1)
     return result
@@ -148,6 +165,8 @@ def main(argv=None):
         return 1
     print("Fact constants in the export (all):", r["fact_constants_in_export_all"])
     print("not in Mathlib's or Lean's name list:", r["fact_constants_not_in_list"])
+    print("spelled like a listed name, identity unresolved:", r["unresolved_by_spelling_count"])
+    print("rows whose spine region is unresolved:", sum(1 for x in r["rows"] if x.get("tree_unresolved")))
     return 0
 
 
