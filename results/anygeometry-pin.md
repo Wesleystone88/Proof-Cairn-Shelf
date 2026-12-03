@@ -13,6 +13,40 @@ Descriptive. Where `anyGeometry` sits in our index; James's claims are his, and 
 - No file I read there says which commit Sutherland's export was built from. `40e56bab` appears in none of the working files there; `anyGeometry` and `OverIx.lean` are not in the sparse copy (about 4.7% of the source files), so its source text cannot be compared here.
 - So: **`e50d0981…` is not `40e56bab`.** Whether the two differ in content, and which one the export matches, is not established. This machine also holds the unopened source archive (`lean.tar.gz`, sha256 `9631b4f0…`, equal to the published value); I did not open it, because this job allowed reading in `../rh-source` only.
 
+### Added 3 December 2026: what the source archive shows (JOB 103 of `prompts/CC-10-morning.md`)
+
+**Whether the export's source is `40e56bab`: still not established.** It is neither shown to be nor shown not to be.
+
+I read the archive named above, `lean.tar.gz` (239,275,554 bytes, sha256 recomputed in this pass: `9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc`, the published value). I listed it and extracted three files into `D:/rh-archive-peek/`; no other file's contents were read, and nothing was built or run from it.
+
+**Nothing in the archive names a commit, as far as its headers and file names go.** It holds 175,190 entries, all regular files under `lean/`. There is no global tar header (where `git archive` writes the commit id), the gzip header carries no name or comment, its time and every file's time are zero, owners are blank, and no file name mentions git, a commit, a revision or a version, or contains a run of hex digits that looks like an id. I did not search inside the other files.
+
+**`anyGeometry` in the archive's source agrees with the index.** In `lean/src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/OverIx.lean`, inside `namespace GlobalTheory.Mem.Top.Bl`:
+
+```lean
+abbrev GeoP : Type 1 := ∀ D : D7, Formalism.L2.Pj.Core D → DivX D → Prop
+
+def anyGeometry : GeoP := fun _ _ _ => True
+```
+
+The index has `anyGeometry : GeoP` as a lambda over three arguments (`D7`, `Core #0`, `DivX #1`) returning `True`, and `GeoP` as the matching function type into a sort; the source says that sort is `Prop`. The line setting `anyGeometry` is the one James quotes. `every_character_of_green_v_win` in `TopPlug.lean` has the hypotheses, conclusion and one-line body that the index shows. This is a reading of three declarations, not a comparison of the archive with the export as a whole.
+
+**What ties the archive to the export.** On 30 November we recorded that Sutherland's page lists this archive, with this sha256, in the table of the run (`results/stage5-v0.md` on `main`; the page was not re-read today). I did not rebuild the export from it.
+
+**Why `40e56bab` stays open.** The archive carries no commit id, and I have no copy of that commit to compare with. The same line of source can stand in many commits, so finding it does not identify one. The mirror commit `e50d0981…` is a different hash, in a different repository; nothing here compares it with the archive.
+
+**How someone with James's commit can compare these three files.** The git blob ids of the archive's copies are below; `git rev-parse 40e56bab:<path in that repository>` gives the ids there. Equal ids would show those files are identical, not that the whole source is.
+
+| File in the archive | Holds | Bytes | sha256 | git blob id |
+|---|---|---|---|---|
+| `lean/src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/OverIx.lean` | `GeoP`, `anyGeometry` | 2,613 | `b9ba78e313f6c7a601d87a1672429122d7f976a0afdd8bae8e4efed68a7215df` | `c5fd1ea624b8f2b29dc0f84e3261431f0e679c5c` |
+| `lean/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopPlug.lean` | `every_character_of_green_v_win` | 1,667 | `7d1d7972a4abe1284c5e4da9dd65a6eb605b06efb5e993b298fe5aaed88e9adf` | `c51cb6b5bd4bf2944ace89e00a2990da16bd519a` |
+| `lean/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/DefiniteSideCondition.lean` | `GlobalTheory.Fc.DefiniteSideCondition` | 4,565 | `4f1a7a434565fda3b4199f25bc0a4d932a6ecdc0dcb32250035c8731c3b693a4` | `20faffb511e2f7d2e6ad9e288307bc443d3c4174` |
+
+The paths also give what (b) could not: the source files of `GeoP`, `anyGeometry` and `every_character_of_green_v_win` are the first two above, if the export was built from this archive.
+
+Listing and listing receipt: `D:/rh-archive-peek/listing.txt` and `results/anygeometry-pin-archive.receipt.json` (16 s). `tar -tzf` lists the same number of entries; its output differs from the listing only on names with non-ASCII characters, which the Windows `tar` prints differently.
+
 ## (b) The declarations
 
 Every constant of the index with a name part `anyGeometry` or `GeoP`, and `every_character_of_green_v_win`: three constants, one declaration each. **Module:** the export records no modules, none of the three is in our Mathlib name list, and their names do not occur in our sparse copy of the source, so only the namespace is known.
