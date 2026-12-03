@@ -1,0 +1,49 @@
+{
+ "schema": "pcs-receipt/1",
+ "command": [
+  "python",
+  "-I",
+  "wt-lit/tools/literature_bundles.py",
+  "D:/rh-index-pcs1",
+  "D:/literature-bundles/batch7/l1-any.json",
+  "--tree",
+  "D:/rh-spine/spine-rh-tree.md",
+  "--any-name"
+ ],
+ "cwd": "C:\\Users\\timmy\\AppData\\Local\\Temp\\claude\\addb30bb445fd78a\\13237ce7-1a0e-4ae2-bb82-0d1f646d00b6\\scratchpad\\s9",
+ "started": {
+  "local": "2026-12-02T21:37:59-05:00",
+  "utc": "2026-12-03T02:37:59+00:00"
+ },
+ "finished": {
+  "local": "2026-12-02T21:40:19-05:00",
+  "utc": "2026-12-03T02:40:19+00:00"
+ },
+ "wall_seconds": 139.75,
+ "exit_code": 0,
+ "cpu_seconds": 72.828,
+ "peak_memory_bytes": 4432568320,
+ "threads_max": 5,
+ "processes_seen": 1,
+ "samples": 532,
+ "machine": {
+  "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "cores": 4,
+  "threads": 8,
+  "ram_bytes": 16993112064,
+  "os": "Windows-10-10.0.26200-SP0",
+  "python": "3.10.6",
+  "psutil": "7.0.0"
+ },
+ "energy_kwh_measured": null,
+ "energy_kwh_estimated": 0.000202,
+ "energy_kwh_estimated_bounds": {
+  "5W": 0.000101,
+  "15W": 0.000303
+ },
+ "assumption": "ESTIMATE, not a measurement: cpu_seconds x 10 W per busy thread (5 W and 15 W bounds given), meant to cover the CPU share, memory, power supply and cooling. One wall-meter reading would replace it. cpu_seconds is whole-tree CPU time, so one fully busy thread counts as one second per second.",
+ "result_sha256": {
+  "D:/literature-bundles/batch7/l1-any.json": "8250b9620f8add21c9b32dc8093980bf7a70feac102fcfac126dc070c6fd6d0e"
+ },
+ "limits": "Sampled 4 times a second: cpu_seconds can fall short by up to one interval per process (never above the true value); peak_memory_bytes sums resident sizes, so shared pages are counted once per process."
+}

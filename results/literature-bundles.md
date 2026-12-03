@@ -95,3 +95,11 @@ Set: the 198 theorems with an `OpenLiteratureStatements` binder, less the struct
 | `literature_automorphy` (name does not end `_of_literature`) | `caraianiLocalGlobalDual` |
 
 Notes. Three of these are the three the investigation above already found; the fourth, `literature_automorphy`, is outside the 176 and was only on the wider set. `pair_u_of_literature` reaches two fields in all, but applies only one directly (the other goes through a helper). So under this reading the count is 4, equal to the claim; whether that is how the claim was counted, I do not know, and a count that fits after the fact is weak evidence.
+
+## After Codex's batch 7 fixes (2 December 2026)
+
+Review C15 found that the walk dropped the domains of leading lambdas, and that a flow it could not follow was reported as "no field used". Both were reproduced on a made-up export (`tests/check_literature_bundles.py`: 4 of 7 checks failed before the fix) and fixed. Rerun on the same index: **no count moves** (176; 8 use a field; 31 mention the binder; wider run 198, 16 including the three projections, 46), no theorem is unresolved, and both output files are byte for byte the earlier ones (`45a6f4b4…`, `8250b962…`). The pre-registered verdicts read as before. Receipts: `results/literature-bundles-batch7.receipt.json`, `results/literature-bundles-batch7-anyname.receipt.json`.
+
+A correction to a sentence above: the walk does not follow a `let` alias; it records it as unfollowed (and now marks such a theorem unresolved). No theorem here has one.
+
+`tools/literature_direct.py` (the follow-up) does not use the changed code and was not rerun or changed; it strips leading lambdas without looking into their domains, as the old walk did.
