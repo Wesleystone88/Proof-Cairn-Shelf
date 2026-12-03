@@ -211,3 +211,19 @@ Lean abstracts a proof of a `Prop` out of a term as an auxiliary lemma named `_p
 - `LogUniqueAlt`: 1
 - `DeRhamPotentiallySemistable`: 1
 - `instFactPrimeValNat_development`: 1
+
+## After Codex's batch 7 fixes (2 December 2026)
+
+Review C15 found that constants were joined with the name list and the spine tree by their printed spelling, which does not identify a constant (the list writes `A.«b.c»` and `A.b.c` alike). Reproduced on a made-up export (`tests/check_fact_audit.py`) and fixed: a constant spelled like a listed one is now reported apart as **unresolved**, and a spine region is given only for a spelling that is unique in the export and in the tree. The list holds spellings only, so for this run none of the 32 excluded constants can be confirmed to be the listed one. Rerun on the same inputs:
+
+| | Before | After |
+|---|---|---|
+| `Fact` constants in the export | 672 | 672 |
+| Not in the name list | 640 | 640 (now a lower bound) |
+| Excluded because the spelling is listed | 32, excluded | 32, **unresolved**: the count is between 640 and 672 |
+| No leading binders, not in the list | 30 | 30 (with up to 10 more among the unresolved: 30 to 40) |
+| Reached by `riemannHypothesis` (of those not in the list) | 640 | 640, no region unresolved |
+
+The 640 rows are the same, with the same propositions and regions. **The pre-registered verdict reads the same:** neither 640 to 672 nor 30 to 40 is 54. Resolving the 32 would need a name list that records the parts of each name (a change to `tools/lean/ModuleOf.lean` and a new run over a compiled Mathlib); not done. The unresolved names are in `D:/fact-audit/batch7/l2.json`. Receipt: `results/fact-audit-batch7.receipt.json`.
+
+The `tools/literature_bundles.py` copy on this branch is the fixed one, identical to the one on `literature-bundles`.
