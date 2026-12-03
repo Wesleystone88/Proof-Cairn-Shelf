@@ -10,12 +10,16 @@ For each row of the "Known results" table of INDEX.md, its file (the `file` colu
 not used) is turned into a module name (`New/Reduction/Zeros/PrimeNumberTheorem` -> the module of that
 name). Reported, per file:
   defined      constants the module list (tools/lean/ModuleOf.lean on the same environment) gives to it
-  reached      of its declarations, those the export has and TOP reaches (rows of the spine tree)
+  reached      of its declarations, those TOP reaches (by this program's own walk from TOP)
   outside_use  distinct declarations OUTSIDE the file that use one of its declarations directly (the
                uses are the spine's own: tools/spine_c's walk, `A uses B` when B's name is in A's type
-               or value). Only declarations the export has can be counted: the export holds only what
-               TOP reaches.
+               or value). Only declarations TOP reaches are counted, as users and as reached. An export
+               can have several roots (Sernau's has five), so it can hold declarations that TOP does
+               not reach; they stay out of every count here except `defined`.
   largest      the largest spine region among its declarations
+The three inputs are joined by printed name, and a join that cannot be trusted stops the run: a name
+the module list gives two modules; two reached declarations that print alike; a reached declaration
+missing from the module list or from the spine tree.
 Standard library only.
 """
 import json
@@ -51,6 +55,8 @@ def main(argv):
         for line in f.read().split(b"\n"):
             if line:
                 n, m = line.decode("utf-8").split("\t")
+                if module_of.get(n, m) != m:
+                    sys.exit("the module list names %s twice, in %s and %s" % (n, module_of[n], m))
                 module_of[n] = m
                 per_module[m] = per_module.get(m, 0) + 1
     region = {}
@@ -65,6 +71,18 @@ def main(argv):
         name_of[d] = ix.name_full(ix.decl(d)[1])
     top_decl = [d for d, n in name_of.items() if n == top][0]
     uses = SF.walk(ix, top_decl)
+    reached = set(uses.at) | {top_decl}
+    spelled = {}
+    for d in sorted(reached):
+        n = name_of[d]
+        if n in spelled:
+            sys.exit("two reached declarations print alike: %s (rows %d and %d)" % (n, spelled[n], d))
+        spelled[n] = d
+    for what, have in (("module list", module_of), ("spine tree", region)):
+        missing = sorted(n for n in spelled if n not in have)
+        if missing:
+            sys.exit("%d reached declarations are missing from the %s, e.g. %s"
+                     % (len(missing), what, ", ".join(missing[:5])))
     mod_of_decl = {d: module_of.get(n) for d, n in name_of.items()}
     # users outside each module, per module: set of declaration rows
     outside = {}
@@ -83,7 +101,7 @@ def main(argv):
         result, file_ = cells[0], cells[1].strip("`")
         module = file_.replace("/", ".")
         decls = by_module.get(module, [])
-        reg = [(region.get(name_of[d], 0), name_of[d]) for d in decls]
+        reg = [(region[name_of[d]], name_of[d]) for d in decls]
         big = max(reg) if reg else (0, "")
         rows.append({"result": result, "file": file_, "module": module,
                      "in_module_list": module in per_module, "defined": per_module.get(module, 0),
