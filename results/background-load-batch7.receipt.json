@@ -1,0 +1,52 @@
+{
+ "schema": "pcs-receipt/1",
+ "command": [
+  "python",
+  "-I",
+  "-X",
+  "utf8",
+  "wt-bg/tools/background_load.py",
+  "D:/sernau-export/index",
+  "D:/sernau-spine/sernau-modules.tsv",
+  "D:/sernau-spine/spine-sernau-tree.md",
+  "C:/Users/timmy/OneDrive/Desktop/XPostCode/codex-lane/sernau-docs/INDEX.md",
+  "riemannHypothesis",
+  "D:/background-load/batch7/l3.json"
+ ],
+ "cwd": "C:\\Users\\timmy\\AppData\\Local\\Temp\\claude\\addb30bb445fd78a\\13237ce7-1a0e-4ae2-bb82-0d1f646d00b6\\scratchpad\\s9",
+ "started": {
+  "local": "2026-12-02T21:42:59-05:00",
+  "utc": "2026-12-03T02:42:59+00:00"
+ },
+ "finished": {
+  "local": "2026-12-02T21:43:45-05:00",
+  "utc": "2026-12-03T02:43:45+00:00"
+ },
+ "wall_seconds": 45.968,
+ "exit_code": 0,
+ "cpu_seconds": 12.094,
+ "peak_memory_bytes": 1492037632,
+ "threads_max": 14,
+ "processes_seen": 4,
+ "samples": 175,
+ "machine": {
+  "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "cores": 4,
+  "threads": 8,
+  "ram_bytes": 16993112064,
+  "os": "Windows-10-10.0.26200-SP0",
+  "python": "3.10.6",
+  "psutil": "7.0.0"
+ },
+ "energy_kwh_measured": null,
+ "energy_kwh_estimated": 3.4e-05,
+ "energy_kwh_estimated_bounds": {
+  "5W": 1.7e-05,
+  "15W": 5e-05
+ },
+ "assumption": "ESTIMATE, not a measurement: cpu_seconds x 10 W per busy thread (5 W and 15 W bounds given), meant to cover the CPU share, memory, power supply and cooling. One wall-meter reading would replace it. cpu_seconds is whole-tree CPU time, so one fully busy thread counts as one second per second.",
+ "result_sha256": {
+  "D:/background-load/batch7/l3.json": "a3149da94e5b9412ff23119db74ec86f6a92a205389970f738c08875a112f89b"
+ },
+ "limits": "Sampled 4 times a second: cpu_seconds can fall short by up to one interval per process (never above the true value); peak_memory_bytes sums resident sizes, so shared pages are counted once per process."
+}

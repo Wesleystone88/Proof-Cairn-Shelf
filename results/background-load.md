@@ -2,16 +2,17 @@
 
 **Weight inside this proof is not mathematical importance.** A file that many declarations use directly is one this particular Lean proof leans on; it says nothing about how deep or how famous the result is. **"Known in the literature" is the edition's own classification** (`INDEX.md`'s table "Known results"); I have not checked it.
 
-Run 2 December 2026 by Claude Code (launch L3 of `specs/rh-field-guide-2026-12-02.md`), descriptive only, nothing pre-registered. Tool: `tools/background_load.py` (new, on this branch, no test beyond this run; it uses `tools/spine_fast.py`'s walk). Inputs: the readable edition's export index (`D:\sernau-export\index`, fingerprint `d852456763f84224e2d684570f1bfeb7da29425340ec4194a4393bb74197c8b9`), the module list of the same environment (`D:\sernau-spine\sernau-modules.tsv`), the saved spine tree (`D:\sernau-spine\spine-sernau-tree.md`) and `C:\sernau\grh-lean\grh\INDEX.md` at `72fead10…`. Full output: `D:\background-load\l3.json`.
+Run 2 December 2026 by Claude Code (launch L3 of `specs/rh-field-guide-2026-12-02.md`), descriptive only, nothing pre-registered. Tool: `tools/background_load.py` (new; test `tests/check_background_load.py`; it uses `tools/spine_fast.py`'s walk). Inputs: the readable edition's export index (`D:\sernau-export\index`, fingerprint `d852456763f84224e2d684570f1bfeb7da29425340ec4194a4393bb74197c8b9`), the module list of the same environment (`D:\sernau-spine\sernau-modules.tsv`), the saved spine tree (`D:\sernau-spine\spine-sernau-tree.md`) and `C:\sernau\grh-lean\grh\INDEX.md` at `72fead10…`. Full output: `D:\background-load\l3.json`.
 
 ## What was counted
 
 - The table has **235 rows** (the task said 236; the file has one header row and 235 data rows) naming **218 different files**, taking the `file` column and ignoring `further files`: 210 of the files are in `src/Lib`, 8 in `src/New`. Every file was found in the module list.
 
-- **defined**: constants the module list gives to the file (everything Lean defines there, helper lemmas and generated names included). **reached**: of those, the declarations the export has, i.e. the ones `riemannHypothesis` reaches. The export holds only what the top reaches, so a declaration never used by the proof is not in it.
-- **outside use**: distinct declarations in other files that use one of this file's declarations *directly* (the spine's own relation: B's name appears in A's type or value). Only reached declarations can use anything here, so this counts users inside the proof, not in the whole edition.
+- **The export has five roots, not one.** It is the export of the five theorems of `src/Main.lean`, with 216,567 declarations in its index. This file counts only what the walk from `riemannHypothesis` reaches: 216,559, that theorem included. The other 8 are in the index and in no column here except `defined`; I have not listed which they are.
+- **defined**: constants the module list gives to the file (everything Lean defines there, helper lemmas and generated names included). **reached**: of those, the declarations `riemannHypothesis` reaches. A declaration it does not reach may still be in the export (through another of the five theorems) or in no export at all.
+- **outside use**: distinct declarations in other files that use one of this file's declarations *directly* (the spine's own relation: B's name appears in A's type or value). Only declarations `riemannHypothesis` reaches are counted as users, so this counts users inside the proof of that theorem, not in the whole export or edition.
 - **largest region**: the largest spine region among the file's reached declarations (structure, not an argument).
-- **riemannHypothesis reaches it**: yes for all 218 files (each has at least one reached declaration). That is the only sense in which the question can be answered from this export. How much of each file is reached is `reached` against `defined`.
+- **riemannHypothesis reaches it**: yes for all 218 files (each has at least one reached declaration). That is the only sense in which the question is answered here. How much of each file is reached is `reached` against `defined`.
 
 ## Summary
 
@@ -286,3 +287,7 @@ Rows that name the same file repeat that file's numbers. Result text is the edit
 | 233 | There are finitely many lattices between two given ones, and a lattice is determined by it... | `Lib/Weil/Periods/LatticeBounds` | 1 | 14 / 17 | 27 |
 | 234 | The passage from the half-plane to the critical line by the functional equation | `New/Main` | 1 | 4 / 7 | 8 |
 | 235 | Smoothness and Schur's orthogonality relations for vectors of a discrete series representa... | `New/Spanning/Bessel/SchurBound` | 1 | 15 / 22 | 45 |
+
+## After Codex's batch 7 fixes (2 December 2026)
+
+Review C18: the earlier text said the export holds only what `riemannHypothesis` reaches (corrected above; it has five roots), and the tool joined its three inputs by name without complaint. The tool now stops on an untrustworthy join. Rerun under the receipt wrapper on the same inputs (the `INDEX.md` table from the copy in `codex-lane/sernau-docs/`, since `C:/sernau` has been deleted): it did not stop, and **the output is byte for byte the earlier one** (`a3149da94e5b9412…`), so no number here moves. Receipt: `results/background-load-batch7.receipt.json`.
