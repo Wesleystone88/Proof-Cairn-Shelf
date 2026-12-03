@@ -4,21 +4,28 @@
     python tools/receipt.py --out RESULT.receipt.json [--result FILE]... [--measured-kwh X]
                             [--watts 10] -- COMMAND ARG...
 
-The receipt (JSON) holds the fields of section 2 of specs/L8-compute-receipts.md: the command,
-start and finish (local and UTC), wall seconds, CPU seconds of the whole process tree, peak memory
-of the whole tree, most threads at once, the machine, a measured energy (only if you pass
---measured-kwh from a meter, else null), an ESTIMATED energy with its assumption written next to it
+The receipt (JSON, schema pcs-receipt/2) holds the fields of section 2 of specs/L8-compute-receipts.md:
+the command, start and finish (local and UTC), wall seconds, the CPU seconds OBSERVED over the process
+tree, the SAMPLED peak memory and thread count of the tree, the machine, a measured energy (only if you
+pass --measured-kwh from a meter, else null), an ESTIMATED energy with its assumption written next to it
 (default 10 W per busy thread, plus the 5 W and 15 W bounds), and the sha256 of each --result file.
 
 How it measures (needs psutil; the user-site copy is found even under `python -I`):
-- It samples the command's process tree 4 times a second (the spec asks for at least once a second).
-- cpu_seconds adds up, for every process ever seen in the tree, the largest CPU time (user plus
-  system) a sample saw. A process that starts and ends between two samples is missed, and a process's
-  last fraction of a second before it exits can be missed too: the figure can fall short by up to one
-  sample interval per process, never above the true value. The receipt says so.
-- peak_memory_bytes is the largest sum of resident set sizes (Windows: working set) over the tree at
-  one sample. Shared pages are counted once per process, so it can overstate a tree that shares memory.
-- threads_max is the largest total thread count over the tree at one sample.
+- It samples the command's process tree, nominally every 0.25 s plus the time a scan takes (the spec asks
+  for at least once a second). It stops when the command itself exits.
+- observed_cpu_seconds adds up, for every process a sample saw, the largest CPU time (user plus system)
+  seen for it. It is NOT a lifetime total of the tree and no bound on the shortfall is claimed: a process
+  that starts and ends between two samples is missed altogether; the work of a process after its last
+  sample is missed (several threads can do much more than one interval of CPU in one interval); a
+  descendant that outlives the command is no longer followed; a scan that fails is skipped.
+- sampled_peak_memory_bytes is the largest sum of resident set sizes (Windows: working set) found by one
+  scan. A short allocation between scans is missed; shared pages are counted once per process; the reads
+  within a scan are not simultaneous.
+- sampled_threads_max is the largest total thread count found by one scan, with the same limits.
+- descendants_seen_still_running counts processes a sample saw that were still running when the command
+  had ended. A descendant no sample saw is not counted.
+Receipts written before 3 December 2026 (schema pcs-receipt/1) name these cpu_seconds, peak_memory_bytes
+and threads_max; their CPU figure is observed CPU in the same sense.
 Exit code: the command's own (127 if it could not be started; 130 if interrupted). A receipt is
 written in every case. The command's output is passed straight through.
 """
@@ -43,7 +50,7 @@ except ImportError:
     except ImportError:
         psutil = None
 
-SCHEMA = "pcs-receipt/1"
+SCHEMA = "pcs-receipt/2"
 INTERVAL = 0.25
 DEFAULT_WATTS = 10.0
 BOUNDS = (5.0, 15.0)
@@ -123,6 +130,20 @@ class Tree:
         self.peak_rss = max(self.peak_rss, rss)
         self.peak_threads = max(self.peak_threads, threads)
 
+    def still_running(self):
+        """How many processes seen below the root are running now."""
+        n = 0
+        for pid, created in self.seen:
+            if pid == self.root.pid:
+                continue
+            try:
+                p = psutil.Process(pid)
+                if p.create_time() == created and p.status() != psutil.STATUS_ZOMBIE:
+                    n += 1
+            except psutil.Error:
+                pass
+        return n
+
     def kill(self):
         try:
             procs = self.root.children(recursive=True) + [self.root]
@@ -188,6 +209,11 @@ def main(argv=None):
 
     code, wall, tree, started, finished, note = run(command)
     cpu = sum(tree.cpu.values()) if tree else 0.0
+    alive = tree.still_running() if tree else 0
+    accounting = ("observed by sampling, not a lifetime total: work between samples, after a process's last "
+                  "sample, or by processes no sample saw is not in it")
+    if alive:
+        accounting += "; PARTIAL: %d descendant(s) seen were still running when the command ended" % alive
 
     def kwh(w):
         return round(cpu * w / 3600.0 / 1000.0, 6)
@@ -203,31 +229,35 @@ def main(argv=None):
         "finished": stamp(finished),
         "wall_seconds": round(wall, 3),
         "exit_code": code,
-        "cpu_seconds": round(cpu, 3),
-        "peak_memory_bytes": tree.peak_rss if tree else None,
-        "threads_max": tree.peak_threads if tree else None,
+        "observed_cpu_seconds": round(cpu, 3),
+        "cpu_accounting": accounting,
+        "sample_interval_seconds": INTERVAL,
+        "sampled_peak_memory_bytes": tree.peak_rss if tree else None,
+        "sampled_threads_max": tree.peak_threads if tree else None,
+        "descendants_seen_still_running": alive,
         "processes_seen": len(tree.seen) if tree else 0,
         "samples": tree.samples if tree else 0,
         "machine": machine(),
         "energy_kwh_measured": a.measured_kwh,
         "energy_kwh_estimated": kwh(a.watts),
         "energy_kwh_estimated_bounds": {"%gW" % BOUNDS[0]: kwh(BOUNDS[0]), "%gW" % BOUNDS[1]: kwh(BOUNDS[1])},
-        "assumption": ("ESTIMATE, not a measurement: cpu_seconds x %g W per busy thread (5 W and 15 W bounds "
+        "assumption": ("ESTIMATE, not a measurement: observed_cpu_seconds x %g W per busy thread (5 W and 15 W bounds "
                        "given), meant to cover the CPU share, memory, power supply and cooling. One wall-meter "
-                       "reading would replace it. cpu_seconds is whole-tree CPU time, so one fully busy thread "
-                       "counts as one second per second." % a.watts),
+                       "reading would replace it. One fully busy thread that is sampled "
+                       "counts as one second per second; CPU the samples missed is missing from the estimate too." % a.watts),
         "result_sha256": results or None,
-        "limits": ("Sampled %d times a second: cpu_seconds can fall short by up to one interval per process "
-                   "(never above the true value); peak_memory_bytes sums resident sizes, so shared pages are "
-                   "counted once per process." % round(1 / INTERVAL)),
+        "limits": ("Sampled every %g s (nominal): observed_cpu_seconds is only what the samples saw, with no "
+                   "bound on what they missed; sampled_peak_memory_bytes and sampled_threads_max can miss short "
+                   "spikes; summed resident sizes count shared pages once per process." % INTERVAL),
     }
     if note:
         receipt["note"] = note
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(receipt, f, indent=1)
         f.write("\n")
-    print("receipt %s: exit %s, wall %.1f s, cpu %.1f s, peak %.0f MB"
-          % (a.out, code, wall, cpu, (receipt["peak_memory_bytes"] or 0) / 1e6), file=sys.stderr)
+    print("receipt %s: exit %s, wall %.1f s, observed cpu %.1f s, sampled peak %.0f MB%s"
+          % (a.out, code, wall, cpu, (receipt["sampled_peak_memory_bytes"] or 0) / 1e6,
+             ", %d descendant(s) still running" % alive if alive else ""), file=sys.stderr)
     return code
 
 
