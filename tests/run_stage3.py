@@ -64,7 +64,7 @@ def main():
         lines += ["", "## Failures", ""] + ["- %s: `%s`" % kv for kv in sorted(failed.items())]
     name = sys.argv[1] if len(sys.argv) > 1 else "stage3-results.md"
     out = os.path.join(REPO, "results", os.path.basename(name))
-    with open(out, "wb") as f:
+    with open(out, "xb" if os.environ.get("PCS_LEDGER_EXCLUSIVE") else "wb") as f:
         f.write(("\n".join(lines) + "\n").encode("utf-8"))
     print("%d of %d passed, %d skipped, %d failed; ledger: %s" % (
         n_pass, len(ids), len(skipped), len(failed), out))

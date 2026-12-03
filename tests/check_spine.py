@@ -13,6 +13,9 @@ C. Inputs from Codex's review (2026-11-30): a limited check must delete the
    LARGEST regions; a full check must delete the top too; every child of the
    top must be reported, and again with helper names folded.
 D. Two declarations sharing one expression: the direct uses, written by hand.
+E. No report is published when a requested check fails: neither JSON nor
+   Markdown is written if the deletion check or the comparison with path_find.py
+   disagrees (Codex's second review).
 Neither touches the Odd Ladder or the RH export (FRAMEWORK.md Addendum 6).
 """
 import os
@@ -246,11 +249,52 @@ def nested():
     return all(results)
 
 
+def no_report_on_failure():
+    """A forced disagreement in each check; the report paths must stay absent."""
+    import contextlib
+    import io
+    import path_find as PF
+    nodes = [("X", []), ("A", ["X"]), ("T", ["A"])]
+
+    def run(ix):
+        out = tempfile.mkdtemp()
+
+        def attempt(label):
+            j, m = os.path.join(out, label + ".json"), os.path.join(out, label + ".md")
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = SP.main([ix.folder, "T", "--json", j, "--md", m, "--brute-force"])
+            return code, os.path.exists(j), os.path.exists(m)
+
+        real_brute, real_paths = SP.brute_force, PF.Paths
+        try:
+            good = attempt("good")
+            SP.brute_force = lambda g, top, *a, **k: [(top, set(), set())]
+            deletion = attempt("deletion")
+            SP.brute_force = real_brute
+
+            class Fewer:
+                def __init__(self, *a):
+                    self.depth = {}
+
+            PF.Paths = Fewer
+            compared = attempt("compared")
+        finally:
+            SP.brute_force, PF.Paths = real_brute, real_paths
+            shutil.rmtree(out)
+        return good, deletion, compared
+
+    good, deletion, compared = on_index(nodes, run)
+    ok = check("E. when both checks pass, both reports are written", good == (0, True, True))
+    ok &= check("E. a deletion-check disagreement leaves no report", deletion == (1, False, False))
+    return ok & check("E. a path_find.py disagreement leaves no report", compared == (1, False, False))
+
+
 def main():
     bad = random_graphs()
     print("random graphs: %s" % ("all 300 match" if not bad else "%d DISAGREE" % bad))
     ok = euclid()
     ok = nested() and ok
+    ok = no_report_on_failure() and ok
     print("OK" if not bad and ok else "FAILED")
     return 0 if not bad and ok else 1
 

@@ -40,7 +40,7 @@ All three keep the four `Quot` constants. All 26 built-in names the closure rule
 | `irrational_sqrt_two` | `8959b0046a6f06c8f924b457c4ebd8b78319867f1ee70981674556ade25bc579` |
 | `Complex.exp_pi_mul_I` | `37efdbc8e61cd5ea07fe958c75a8f736af0bc995cc71ab465735a74fe6addc05` |
 
-The files are under `D:h-inner-cuts\`.
+The files are under `D:\rh-inner-cuts\`.
 
 ## The kernel check
 

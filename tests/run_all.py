@@ -84,7 +84,7 @@ def main():
     os.makedirs(os.path.join(REPO, "results"), exist_ok=True)
     name = sys.argv[1] if len(sys.argv) > 1 else "mvp-results.md"
     out = os.path.join(REPO, "results", os.path.basename(name))
-    with open(out, "wb") as f:
+    with open(out, "xb" if os.environ.get("PCS_LEDGER_EXCLUSIVE") else "wb") as f:
         f.write(("\n".join(lines) + "\n").encode("utf-8"))
     print("%d of %d passed; ledger written to %s" % (n_pass, len(ids), out))
     for t, m in sorted(failed.items()):

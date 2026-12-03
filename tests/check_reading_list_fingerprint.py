@@ -15,6 +15,14 @@ D. Inputs from Codex's review (2026-11-30), on tiny hand-built exports: the list
    shelf-local hash; inductive and constructor tops work; names that print alike
    are all kept; the re-emitter keeps declaration order; renumbering keeps every
    hash on awkward lines, and a changed binder name or metadata value does not.
+F. --binder-blind: two exports differing only in binder names and kinds have the
+   same binder-blind hashes and different strict ones, for a lambda, a forall and a
+   let; a changed binder type changes both; the shelf-local fingerprint is the same
+   with or without the option.
+G. The two bulk modes (--all-portable, --portable-of) say which scheme made a saved
+   file (Codex's fourth review): binder-blind files carry "binder_blind": true, strict
+   files stay bare maps as before, and --compare refuses to set a strict file against a
+   binder-blind one, even when the values coincide.
 It does not touch the Odd Ladder or the RH export (FRAMEWORK.md Addendum 6).
 """
 import json
@@ -284,6 +292,114 @@ def review_checks(tmp):
     return out
 
 
+def binders(name="h", kind="default", let_name="y", bound_type="N"):
+    """def D : forall (name : T), N := fun (name : T) => let let_name : N := name; let_name"""
+    x = Export()
+    sort0 = x.expr(sort=0)
+    for n in ("N", "M"):
+        x.decl("axiom", x.name(n), sort0)
+    n, t = x.const(x.name("N")), x.const(x.name(bound_type))
+    v0 = x.expr(bvar=0)
+    ty = x.expr(forallE={"binderInfo": kind, "body": n, "name": x.name(name), "type": t})
+    let = x.expr(letE={"body": v0, "name": x.name(let_name), "nondep": False, "type": n, "value": v0})
+    x.decl("def", x.name("D"), ty, x.expr(lam={"binderInfo": kind, "body": let, "name": x.name(name), "type": t}))
+    x.decl("thm", x.name("T"), x.expr(forallE={"binderInfo": kind, "body": x.const(x.name("D")),
+                                               "name": x.name(name), "type": x.const(x.name("D"))}), n)
+    return x.bytes()
+
+
+def binder_blind(tmp):
+    """The cases of F. Returns True when all hold."""
+    made = {}
+    for label, kw in (("base", {}), ("name", {"name": "k"}), ("kind", {"kind": "implicit"}),
+                      ("let", {"let_name": "z"}), ("type", {"bound_type": "M"})):
+        ix, _ = open_tiny(tmp, "bb-" + label, binders(**kw))
+        made[label] = {"strict": RF.portable_of(ix, ["D"])["D"], "blind": RF.portable_of(ix, ["D"], True)["D"],
+                       "list": RF.fingerprints(ix, "T"), "list_blind": RF.fingerprints(ix, "T", True)}
+        ix.close()
+    base, good = made["base"], True
+    for label, what in (("name", "a binder's name"), ("kind", "a binder's kind"), ("let", "a let's name")):
+        m = made[label]
+        ok = (m["strict"] != base["strict"] and m["blind"] == base["blind"]
+              and m["list"]["portable"] != base["list"]["portable"]
+              and m["list_blind"]["portable"] == base["list_blind"]["portable"])
+        print("%s  F. changing %s: strict hashes differ, binder-blind ones do not" % ("PASS" if ok else "FAIL", what))
+        good &= ok
+    m = made["type"]
+    ok = (m["strict"] != base["strict"] and m["blind"] != base["blind"]
+          and m["list_blind"]["portable"] != base["list_blind"]["portable"])
+    print("%s  F. changing a binder's type: both differ" % ("PASS" if ok else "FAIL"))
+    good &= ok
+    ok = (base["list"]["shelf_local"] == base["list_blind"]["shelf_local"] and "binder_blind" not in base["list"]
+          and base["list_blind"]["binder_blind"] is True and base["strict"] != base["blind"])
+    print("%s  F. the option changes only the portable hashes, and says so" % ("PASS" if ok else "FAIL"))
+    return good & ok
+
+
+def cli(*args):
+    r = subprocess.run([sys.executable, "-I", os.path.join(REPO, "tools", "reading_list_fingerprint.py")]
+                       + list(args), capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+
+def load_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def bulk_schemes(tmp):
+    """The cases of G. Returns True when all hold."""
+    names = os.path.join(tmp, "g-names.json")
+    with open(names, "w", encoding="utf-8") as f:
+        json.dump(["N", "D"], f)
+    out, api = {}, {}
+    for label, kw in (("base", {}), ("name", {"name": "k"})):
+        ix, _ = open_tiny(tmp, "g-" + label, binders(**kw))
+        folder = ix.folder
+        api[label] = {"all": RF.all_portable(ix), "all_blind": RF.all_portable(ix, True),
+                      "of": RF.portable_of(ix, ["N", "D"]), "of_blind": RF.portable_of(ix, ["N", "D"], True)}
+        ix.close()
+        for mode in ("all", "of"):
+            for blind in (False, True):
+                path = os.path.join(tmp, "g-%s-%s-%s.json" % (label, mode, "blind" if blind else "strict"))
+                args = [folder, "--all-portable", path] if mode == "all" else [folder, "--portable-of", names,
+                                                                              "--out", path]
+                code, text = cli(*(args + (["--binder-blind"] if blind else [])))
+                if code:
+                    print("FAIL  G. the command failed: %s" % text[-300:])
+                    return False
+                out[(label, mode, blind)] = path
+    good = True
+
+    def report(ok, what):
+        nonlocal good
+        print("%s  G. %s" % ("PASS" if ok else "FAIL", what))
+        good &= ok
+
+    for mode in ("all", "of"):
+        strict = load_json(out[("base", mode, False)])
+        blind = load_json(out[("base", mode, True)])
+        report(strict == api["base"][mode], "%s: strict output is still the bare map" % mode)
+        report(isinstance(blind, dict) and blind.get("binder_blind") is True
+               and blind.get("hashes") == api["base"][mode + "_blind"],
+               "%s: binder-blind output says so, and holds the blind hashes" % mode)
+        hashes = blind.get("hashes", {})
+        report(strict["N"] == hashes.get("N") and strict["D"] != hashes.get("D"),
+               "%s: the binder-free declaration has one value in both schemes, the other differs" % mode)
+        code, text = cli("--compare", out[("base", mode, False)], out[("base", mode, True)])
+        report(code != 0 and "mixed" in text, "%s: strict against binder-blind is refused (exit %s)" % (mode, code))
+        code, text = cli("--compare", out[("base", mode, True)], out[("name", mode, True)])
+        report(code == 0 and "differ 0" in text, "%s: blind against blind, a renamed binder: no difference" % mode)
+        code, text = cli("--compare", out[("base", mode, False)], out[("name", mode, False)])
+        want = "differ 2" if mode == "all" else "differ 1"       # D and T hold the binder; only D is asked for
+        report(code == 0 and want in text, "%s: strict against strict, a renamed binder: %s" % (mode, want))
+    code, text = cli(os.path.join(tmp, "g-base"), "--portable-of", out[("base", "all", True)], "--out",
+                     os.path.join(tmp, "g-from-wrapped.json"))
+    report(code == 0 and load_json(os.path.join(tmp, "g-from-wrapped.json")) == api["base"]["all"],
+           "a binder-blind bulk file can name the declarations to hash")
+    return good
+
+
 def main():
     tmp = tempfile.mkdtemp()
     ok = True
@@ -327,6 +443,8 @@ def main():
         six.close()
         checks.append(("E. names-only hashes equal the whole-export ones (%d); an unknown name is refused" % len(some),
                        alone == {n: pa[n] for n in some} and refused))
+        checks.append(("F. binder-blind hashes ignore binder names and kinds and nothing else", binder_blind(tmp)))
+        checks.append(("G. the bulk modes identify their scheme", bulk_schemes(tmp)))
         for label, good in checks:
             print("%s  %s" % ("PASS" if good else "FAIL", label))
             ok = ok and good

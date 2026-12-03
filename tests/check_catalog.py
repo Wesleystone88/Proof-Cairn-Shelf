@@ -22,7 +22,11 @@ Builds throwaway repositories with two shelves and checks:
  8. contributor names that would share a cairn file are refused, and a page whose
     contributor is gone is removed;
  9. the same bytes on two shelves keep their own maker;
-10. the committed schema files list the fields and methods the tool enforces.
+10. the committed schema files list the fields and methods the tool enforces;
+11. a literally repeated check earns nothing extra: the record is refused, while two
+    checks that differ are both counted (Codex's second review, catalogue);
+12. a folder whose MANIFEST.json lists no files is never OK as an index, even when
+    the item claims exactly those bytes (same review).
 Cases 4 to 9 include the inputs of Codex's review (2026-11-30).
 """
 import hashlib
@@ -37,6 +41,7 @@ from contextlib import redirect_stdout
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 import catalog as C        # noqa: E402
+import index_read as IR    # noqa: E402
 import shelf_stream as SS  # noqa: E402
 
 DAY = "2026-11-30"
@@ -168,17 +173,18 @@ def t2(box):
     put(root, "shelves/%s/items/paged.json" % TOY, item(TOY, "export", whole, "paged", "alice",
         locations=[{"store": "store", "page_table": table}]))
     data = b"rows\n"
-    manifest = json.dumps({"files": {"a.rows": {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}}},
-                          sort_keys=True, separators=(",", ":")).encode()
+    entry = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+    manifest = C.canon({"files": {name: entry for name in IR.FILES}, "format": IR.FORMAT})
     mp = put_bytes(root, "index/MANIFEST.json", manifest)
-    put_bytes(root, "index/a.rows", data)
+    for name in IR.FILES:
+        put_bytes(root, "index/" + name, data)
     put(root, "shelves/%s/items/index.json" % TOY, item(TOY, "index", mp, "an index", "alice",
         locations=[{"path": "index"}]))
     bad, text = checked(root)
     ok = (bad == 1 and "OK       %s" % p["export"][:12] in text and "CORRUPT  %s" % ("b" * 12) in text
           and "MISSING  %s" % ("a" * 12) in text and "OK       %s" % whole[:12] in text
           and "OK       %s" % mp[:12] in text)
-    put_bytes(root, "index/a.rows", b"rowz\n")
+    put_bytes(root, "index/" + IR.FILES[1], b"rowz\n")
     bad2, text2 = checked(root)
     return ok and bad2 == 2 and "CORRUPT  %s" % mp[:12] in text2
 
@@ -323,8 +329,73 @@ def t10(box):
             and set(m["$defs"]["check"]["properties"]["method"]["enum"]) == set(C.METHODS))
 
 
+def t11(box):
+    """Codex's control: duplicate Bob's matching check on Alice's item, changing nothing."""
+    where = "shelves/%s/items/answer.json" % TOY
+    once = chk("bob", "second tool")
+
+    def stones(checks):
+        root, _ = box.new()
+        put(root, where, item(TOY, "answer", "a" * 64, "an answer", "alice", checks=checks))
+        shelves, items = C.load(root)
+        page = sections(C.cairns(items, shelves)["bob"])["Stones"]
+        return page.count("checked alice's an answer")
+
+    try:
+        repeated = stones([once, dict(once)])
+    except C.CatalogError:
+        repeated = None                           # refused: nothing is earned
+    different = stones([once, chk("bob", "written test")])
+    return repeated in (None, 1) and different == 2
+
+
+def t12(box):
+    """Codex's control: MANIFEST.json holding only an empty files object, claimed by its own digest."""
+    for number, manifest in enumerate((b'{"files":{}}', b'{"files":{},"format":"pcs-index/1"}')):
+        root, _ = box.new()
+        mp = put_bytes(root, "hollow/MANIFEST.json", manifest)
+        put(root, "shelves/%s/items/hollow.json" % TOY, item(TOY, "index", mp, "a hollow index", "alice",
+            locations=[{"path": "hollow"}]))
+        _, text = checked(root)
+        if "OK       %s" % mp[:12] in text:
+            return False
+    return True
+
+
+def t13(box):
+    """Codex's second-round control: a MANIFEST.json that names exactly the format's tables, but
+    as a list, or with entries that are not {bytes, sha256}, is CORRUPT; it must not abort the
+    run, and the good item after it is still reported."""
+    names = list(IR.FILES)
+    cases = (
+        ("a list of the table names", {"format": IR.FORMAT, "files": names}, False),
+        ("entries without bytes", {"format": IR.FORMAT, "files": {n: {"sha256": "0" * 64} for n in names}}, True),
+        ("entries that are not objects", {"format": IR.FORMAT, "files": {n: 5 for n in names}}, True),
+        ("a size that is not a number", {"format": IR.FORMAT,
+                                         "files": {n: {"bytes": "0", "sha256": "0" * 64} for n in names}}, True),
+    )
+    for label, record, present in cases:
+        root, made = box.new()
+        data = json.dumps(record, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        mp = put_bytes(root, "hollow/MANIFEST.json", data)
+        if present:
+            for n in names:
+                put_bytes(root, "hollow/" + n, b"")
+        put(root, "shelves/%s/items/aaa-hollow.json" % TOY, item(TOY, "index", mp, "a hollow index", "alice",
+            locations=[{"path": "hollow"}]))
+        try:
+            _, text = checked(root)
+        except Exception as e:
+            print("      %s: the check stopped with %s" % (label, type(e).__name__))
+            return False
+        if "CORRUPT  %s" % mp[:12] not in text or "OK       %s" % made["export"][:12] not in text:
+            print("      %s: not reported as CORRUPT followed by the good item: %r" % (label, text))
+            return False
+    return True
+
+
 def main():
-    tests = [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10]
+    tests = [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13]
     box = Box()
     ok = True
     try:
