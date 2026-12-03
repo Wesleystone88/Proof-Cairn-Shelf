@@ -1,5 +1,13 @@
 # Build gate and watchdog (used for the Sernau build, 1 to 2 December 2026)
 
+## Known gaps, read before reuse
+
+Added 3 December 2026 from Codex's review C21, which read the saved files and ran nothing. The scripts are unchanged. Where the text below this list says otherwise, this list is right.
+
+1. **They can act on Lean or Lake processes that have nothing to do with your build.** `gate.ps1` takes every process named `lean` that it can see, including ones already running when it starts (an editor's, another project's), and may suspend them. `watch.ps1`, when it triggers, force-stops every process named `lake` or `lean` on the machine, and does not stop a build helper with another name. Neither script checks which build a process belongs to.
+2. **Processes can stay suspended if the gate stops.** The list of suspended processes exists only in the gate's memory. They are resumed only when the gate ends the orderly way (`STOP_GATE`); if it is killed or fails, that step is skipped and the list is lost. The final resume also ignores errors and the system's status codes, and finds processes again by process number, which may by then belong to another process. A newly started gate may count a still-suspended process as running and never resume it. After any stop, check for suspended `lean` processes yourself. The line `gate end` in the log does not show that everything was resumed.
+3. **The log holds two `KILL` records, and the saved `watch.ps1` explains only one.** `memwatch.log` has one at 00:24:29 (free commit 0.65 GB, C: 47.8 GB free) and one at 07:04:35 (free commit 0.31 GB, C: 14.7 GB free), both on 2 December. The second meets the saved script's disk rule (C: under 25 GB). The first meets neither of its rules, so it came from an earlier version of the watchdog, which was not kept. A `KILL` line is written before the stop is asked for; it does not show that every process ended. The text below, which says the watchdog stopped the build once, is incomplete.
+
 Two PowerShell scripts written to build Sernau's readable edition on a 15.8 GB Windows machine. They are kept for the record and for anyone building a large Lean project on a small machine. They were run from `C:\sernau`; the paths inside are that folder's, so edit them before reuse.
 
 - **`gate.ps1`**: Lake starts many `lean.exe` at once, and one that imports Mathlib commits about 5.5 GB. The gate watches for new `lean.exe` processes. If free commit is under the threshold (`$need`, 11 GB at first, 9 GB from 11:00 on 2 December) it *suspends* the new process, and *resumes* it when memory allows. It kills nothing and changes no system setting. Stop it by creating `C:\sernau\STOP_GATE`. Log: `gate.log`.
