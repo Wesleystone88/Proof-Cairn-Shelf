@@ -4,25 +4,27 @@ Run 2 December 2026 by Claude Code, after `results/fact-audit-prereg.md` (commit
 
 ## Result
 
-**E1: NOT HELD.** The claim is 54. The run finds **640** Fact constants (type's head constant `Fact` once leading binders are peeled), or **30** if the type itself must be `Fact _`. Under no reading in the table below is it 54. The 640 is made of 534 compiler-made `_proof_N` constants and 106 others.
+**E1: NOT HELD.** The claim is 54. The count of Fact constants (type's head constant `Fact` once leading binders are peeled) is **between 640 and 672**: 640 confirmed, and **32 more unresolved**, because they are spelled like a constant in Mathlib's or Lean's name list and a spelling does not identify a constant. If the type itself must be `Fact _`, it is **between 30 and 40**: 30 confirmed, 10 of the 32 unresolved. Under no reading in the table below can it be 54. The 640 confirmed are 534 compiler-made `_proof_N` constants and 106 others. (Headline, table and roster headings corrected on 3 December after Codex's review C22; how the 32 arose is in the last section.)
 
 The claim (Adriazola, docs/EXTERNAL_THEOREMS.md) counts `instance : Fact _` declarations. The export keeps no instance attribute, so this count is by type, as the pre-registration says; it counts every constant of type `Fact _`, which includes ones that are not declared as instances and compiler-made lemmas. I do not know how the reconstruction counted, and I have not tried to make our number agree with it. It is not an audit of whether each hides an input from a statement; the descriptive columns below do not test that either.
 
 ## The Fact constants under each reading
 
-| Reading of the rule | Count |
-|---|---|
-| Type's head constant is `Fact` after any leading binders (forall) are peeled (the reading used for the run; conditional instances included) | **640** |
-| The same, but the type itself is `Fact _` (no leading binders) | 30 |
-| First reading, leaving out compiler-made `_proof_N` constants | 106 |
-| First reading, last name part begins `inst` | 27 |
-| (All `Fact` constants in the export, including the 32 that are in Mathlib's or Lean's own name list) | 672 |
+"Confirmed": spelled like nothing in Mathlib's or Lean's name list. "With the unresolved": adding those of the 32 that fit the row.
+
+| Reading of the rule | Confirmed | With the unresolved |
+|---|---|---|
+| Type's head constant is `Fact` after any leading binders (forall) are peeled (the reading used for the run; conditional instances included) | **640** | **640 to 672** |
+| The same, but the type itself is `Fact _` (no leading binders) | 30 | 30 to 40 |
+| First reading, leaving out compiler-made `_proof_N` constants | 106 | 106 to 123 |
+| First reading, last name part begins `inst` | 27 | 27 to 30 |
+| All `Fact` constants in the export, listed spellings included | 672 | 672 |
 
 The pre-registered rule says "head constant `Fact`" without saying whether leading binders are peeled; I read it the first way and report the second beside it. **Neither is 54.**
 
 ## Reached by riemannHypothesis, and the spine
 
-- Reached: 640 of 640. Not reached: 0.
+- Reached: 640 of the 640 confirmed. Not reached: 0.
 - Region size: 510 of the 640 have region 1 (nothing hangs only from them); the largest are:
   - `GlobalTheory.RankOneChart.instFactRhsWLim_development`: region 1,252, depth 8, `Formalism.L2.SG.Pf.WB.RhsWLim`
   - `Formalism.L2.SG.Pf.CarrierT.factCoefCapAll`: region 69, depth 14, `Formalism.L2.SG.Pf.CarrierT.CoefCapAll`
@@ -33,7 +35,7 @@ The pre-registered rule says "head constant `Fact`" without saying whether leadi
   - `Reformulated.AutPerF.IsUnitBall.instFactNotIsUnitSubtypeMemValuationSubringCast`: region 2, depth 4, `(Not (IsUnit (Subtype #5 (fun #5, (Membership.mem #6 (Valuat...`
   - `Formalism.MainNotions.flipOneThree.InstM.fact`: region 2, depth 28, `(Nat.Prime (Formalism.MainNotions.flipOneThree.InstM.p #0))`
 
-## The 30 with no leading binders, in full
+## The 30 confirmed with no leading binders, in full (30 to 40: 10 more are unresolved by spelling)
 
 | Constant | Has leading binders | Proposition (shortened) | Head of the proving term | Spine region |
 |---|---|---|---|---|
@@ -68,7 +70,7 @@ The pre-registered rule says "head constant `Fact`" without saying whether leadi
 | `UpperTheory.Gal.Gen.MeanVal._proof_1` | no | `(LT.lt Real (Preorder.toLT Real (PartialOrder.toPreorder Real Real.partialOrder)...` | ZeroLEOneClass.factZeroLtOne | 1 |
 | `UpperTheory.Gal.Gen.InjAE._proof_1` | no | `(LT.lt Real (Preorder.toLT Real (PartialOrder.toPreorder Real Real.partialOrder)...` | ZeroLEOneClass.factZeroLtOne | 1 |
 
-## The 106 that are not compiler-made `_proof_N` constants, in full
+## The 106 confirmed that are not compiler-made `_proof_N` constants, in full (106 to 123 with the unresolved)
 
 | Constant | Has leading binders | Proposition (shortened) | Head of the proving term | Spine region |
 |---|---|---|---|---|
