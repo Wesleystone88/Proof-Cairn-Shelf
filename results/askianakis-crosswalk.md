@@ -218,3 +218,21 @@ the largest child while it holds at least half of its parent's region:
 - `dot-sample-arxiv-operations-3rows.csv`, G23: has further columns, so compared column by column; shared columns differing: none; `prerequisite_id` 700172, `consumer_id` 702927, as given (the file does not say what they number)
 
 The full arXiv `operations.csv` was not in the inbox and was not used.
+
+## Notes added after the run (written by hand, not by the tool)
+
+The receipt's sha256 for this file is that of the tool's own output, as committed just before these notes.
+
+- **Dot's example holds:** the A01 producer anchor, `ZeroFreeOfRpowWindow.lean#L11`, is
+  `Deduction.zeroFree_of_rpow_window`.
+- **Dot's two claims hold on our rerun:** 58 of 58 paper links equal the ledger's producers, and the 58 rows are
+  56 distinct ordered pairs. As a check on the row join, the IDs printed on pages 19-21 (read with `pdftotext`,
+  a check made once by hand) are the same 58 in the same order.
+- **Outside `riemannHypothesis`'s cone:** seven anchors, five declarations: `Claim.factor_ne_zero`,
+  `Claim.prim_zero`, `Claim.gamma_ne_zero`, `Claim.prim_reflect` (rows A17-A19, and A21's consumer is
+  `LFunction_ne_zero_of_half_lt_re`, another of the export's headline theorems). Not being in this cone says
+  nothing against an anchor; the export holds more than that one theorem's cone.
+- An anchor is placed as the declaration holding its line. That does not say which part of the declaration, or
+  which use of it, Askianakis's row is about.
+- The files read were extracted to `D:/rh-archive-peek/askianakis/`; nothing was built or run from them. The
+  paper's ancillary files were not fetched.
