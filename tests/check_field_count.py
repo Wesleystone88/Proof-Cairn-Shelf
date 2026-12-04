@@ -59,11 +59,23 @@ def define(x, parts, typ, value):
                    "type": typ, "value": value}})
 
 
+def named_pi(x, name, dom, body):
+    n = x.name((name,))
+    return x.expr(("pin", n, dom, body),
+                  {"forallE": {"binderInfo": "default", "body": body, "name": n, "type": dom}})
+
+
+def mdata(x, e):
+    return x.expr(("md", e), {"mdata": {"data": {}, "expr": e}})
+
+
 def structure(x):
     st = tuple(S.split("."))
     n, mk, rec = x.name(st), x.name(st + ("mk",)), x.name(st + ("rec",))
     B, T = x.const(st), x.type_()
-    mk_type = x.pi(T, x.pi(T, x.pi(T, B)))
+    mk_type = B
+    for f in reversed(FIELDS):                       # as Lean writes it: the binders carry the field names
+        mk_type = named_pi(x, f, T, mk_type)
     rec_type = x.pi(B, T)
     rhs = x.lam(T, x.lam(T, x.lam(T, x.bvar(0))))
     common = {"isUnsafe": False, "levelParams": []}
@@ -117,6 +129,161 @@ def fixture():
     reader(("unreached",), p0)
     x.thm("top", T, top)
     return x
+
+
+def wrappers(x, st, B):
+    for f in ("casesOn", "recOn"):
+        define(x, st + (f,), x.pi(B, x.type_()), x.lam(B, x.app(x.const(st + ("rec",)), x.bvar(0))))
+
+
+def c24_fixture():
+    """Review C24's controls: bare against applied; an accessor whose receiver is wrapped in metadata; a
+    projection-shaped helper beside the real accessors; two roots that print alike."""
+    x = tiny_export.Export()
+    x.axiom("True", x.prop())
+    x.axiom("True.intro", x.const("True"))
+    st = structure(x)
+    B, T, I = x.const(st), x.const("True"), x.const("True.intro")
+    for i, f in enumerate(FIELDS):
+        receiver = mdata(x, x.bvar(0)) if f == "beta" else x.bvar(0)
+        x.thm(st + (f,), x.pi(B, x.type_()), x.lam(B, x.proj(st, i, receiver)))
+    wrappers(x, st, B)
+    x.axiom("takes", T)
+    made = []
+
+    def reader(parts, value, typ=None):
+        x.thm(parts, x.pi(B, T) if typ is None else typ, x.lam(B, value))
+        made.append(parts)
+
+    v = x.bvar(0)
+    alpha, rec, cases = (x.const(st + (n,)) for n in ("alpha", "rec", "casesOn"))
+    takes = x.const("takes")
+    reader(st + ("gammaHelper",), x.proj(st, 2, v))
+    reader(("usesgamma",), x.app(x.const(st + ("gamma",)), v))
+    reader(("viabeta",), x.app(x.const(st + ("beta",)), v))
+    reader(("bareacc",), alpha)
+    reader(("appacc",), x.app(alpha, v))
+    reader(("passacc",), x.app(takes, alpha))
+    reader(("mdhead",), x.app(mdata(x, alpha), v))
+    reader(("bothacc",), x.app(x.app(takes, alpha), x.app(alpha, v)))
+    reader(("typeandvalue",), x.app(alpha, v), x.pi(B, x.app(alpha, v)))
+    # B.rec takes a motive, one minor premise and the structure; B.casesOn here takes a motive and the structure
+    reader(("barerec",), rec)
+    reader(("partrec",), x.app(x.app(rec, I), I))
+    reader(("fullrec",), x.app(x.app(x.app(rec, I), I), v))
+    reader(("barecases",), x.app(takes, cases))
+    reader(("partcases",), x.app(cases, I))
+    reader(("fullcases",), x.app(x.app(cases, I), v))
+    top = I
+    for parts in made:
+        top = x.app(top, x.const(parts))
+    x.thm("top", T, x.lam(B, top))
+    x.thm(("A", "b.c", "top"), T, x.lam(B, x.app(alpha, v)))
+    x.thm(("A", "b", "c", "top"), T, I)
+    return x
+
+
+def conflict_fixture():
+    """the declaration named alpha projects field 1: the name and the body disagree"""
+    x = tiny_export.Export()
+    x.axiom("True", x.prop())
+    x.axiom("True.intro", x.const("True"))
+    st = structure(x)
+    B = x.const(st)
+    x.thm(st + ("alpha",), x.pi(B, x.type_()), x.lam(B, x.proj(st, 1, x.bvar(0))))
+    x.thm("top", x.const("True"), x.app(x.const("True.intro"), x.const(st + ("alpha",))))
+    return x
+
+
+def c24_checks():
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools"))
+    import index_read as IR
+    with tempfile.TemporaryDirectory() as tmp:
+        index = c24_fixture().build(tmp)
+        ix = IR.Index(index, check=False)
+        proof = {"index_fingerprint": ix.fingerprint, "export_sha256": ix.source["sha256"],
+                 "tree": "an extracted fixture"}
+        ix.close()
+
+        def run(tag, *args, provenance=proof):
+            out, md = os.path.join(tmp, tag + ".json"), os.path.join(tmp, tag + ".md")
+            cmd = [sys.executable, "-I", "-X", "utf8", TOOL, index, out, md] + list(args)
+            if provenance is not None:
+                pf = os.path.join(tmp, tag + ".prov.json")
+                with open(pf, "w", encoding="utf-8") as f:
+                    json.dump(provenance, f)
+                cmd += ["--provenance", pf]
+            p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            return p, (json.load(open(out, encoding="utf-8")) if os.path.exists(out) else None)
+
+        p, res = run("main", "--top", "top")
+        check(p.returncode == 0 and res is not None,
+              "C24: a projection-shaped helper beside the accessors does not stop the count %s" % p.stderr[-300:])
+        if res is not None:
+            root = res["roots"][0]
+            fields = {f["field"]: f for f in root["fields"]}
+
+            def names(rows, key=None):
+                return sorted(d["name"].replace(S, "B") for d in rows if key is None or d.get(key))
+
+            got = [(a["field"], a["index"]) for a in res.get("accessors", [])]
+            check(got == [("alpha", 0), ("beta", 1), ("gamma", 2)],
+                  "C24 line 26: the three accessors and their indices come from the structure's data: %s" % got)
+            check(names(fields["gamma"]["declarations"]) == ["B.gammaHelper", "usesgamma"]
+                  and fields["gamma"]["with_accessor"]["all"] == 3,
+                  "C24 line 26: the helper is a reader, not an accessor: %s %s"
+                  % (names(fields["gamma"]["declarations"]), fields["gamma"]["with_accessor"]))
+            check(names(fields["beta"]["declarations"]) == ["viabeta"] and fields["beta"]["with_accessor"]["all"] == 2,
+                  "C24 line 26: a read through the accessor with a wrapped receiver is credited: %s"
+                  % names(fields["beta"]["declarations"]))
+            a = fields["alpha"]
+            check(names(a["declarations"]) == ["appacc", "bareacc", "bothacc", "mdhead", "passacc", "typeandvalue"]
+                  and a["line1"]["all"] == 6, "the pre-registered column still counts every occurrence: %s" % a["line1"])
+            check(names(a["declarations"], "applied") == ["appacc", "bothacc", "mdhead", "typeandvalue"]
+                  and a.get("applied_only", {}).get("all") == 4,
+                  "C24 line 25: applied accessor reads: %s" % names(a["declarations"], "applied"))
+            check(names(a["declarations"], "bare") == ["bareacc", "bothacc", "passacc"]
+                  and a.get("bare_mentions", {}).get("all") == 3,
+                  "C24 line 25: bare accessor mentions, one passed to a helper: %s" % names(a["declarations"], "bare"))
+            check(fields["gamma"].get("applied_only", {}).get("all") == 2
+                  and fields["gamma"].get("bare_mentions", {}).get("all") == 0, "a `proj` node is an applied read")
+            e = root["eliminator"]
+            check(e["counts"]["all"] == 6, "the pre-registered line 2 counts every occurrence: %s" % e["counts"])
+            check(names(e["declarations"], "applied") == ["fullcases", "fullrec"]
+                  and e.get("applied_only", {}).get("all") == 2,
+                  "C24 line 25: eliminators applied to the structure: %s" % names(e["declarations"], "applied"))
+            check(names(e["declarations"], "bare") == ["barecases", "barerec", "partcases", "partrec"]
+                  and e.get("bare_mentions", {}).get("all") == 4,
+                  "C24 line 25: bare or part-applied eliminators: %s" % names(e["declarations"], "bare"))
+            tree = res.get("tree")
+            check(isinstance(tree, dict) and tree.get("label") == "an extracted fixture"
+                  and tree.get("index_fingerprint") == proof["index_fingerprint"]
+                  and root.get("comparison") == "available",
+                  "C24 line 27: the tree's label comes from a record tied to the digests: %s" % tree)
+
+        p, res = run("alike", "--top", "A.b.c.top")
+        r = res["roots"][0] if res else {}
+        check(r.get("comparison", "").startswith("unavailable") and "fields" not in r
+              and sorted(r.get("print_alike", [])) == [["A", "b", "c", "top"], ["A", "b.c", "top"]],
+              "C24 line 27: two roots that print alike give no silent choice: %s" % (r or p.stderr[-300:]))
+        p, res = run("parts", "--top-parts", '["A","b.c","top"]', "--top-parts", '["A","b","c","top"]')
+        got = [(r["parts"], r["fields"][0]["line1"]["all"]) for r in res["roots"]] if res else p.stderr[-300:]
+        check(got == [(["A", "b.c", "top"], 1), (["A", "b", "c", "top"], 0)],
+              "C24 line 27: a root named by its parts is one unambiguous choice: %s" % got)
+        p, res = run("unlabelled", "--top", "top", provenance=None)
+        tree = res.get("tree") if res else None
+        check(isinstance(tree, dict) and tree.get("stated") is False and "nothing extracted" not in json.dumps(res)
+              and res["roots"][0].get("comparison", "").startswith("unavailable"),
+              "C24 line 27: with no provenance the run says so and offers no comparison: %s" % tree)
+        p, res = run("wrong", "--top", "top", provenance=dict(proof, export_sha256="0" * 64))
+        check(p.returncode != 0 and res is None, "C24 line 27: provenance for another export is refused")
+    with tempfile.TemporaryDirectory() as tmp:
+        index = conflict_fixture().build(tmp)
+        out = os.path.join(tmp, "o.json")
+        p = subprocess.run([sys.executable, "-I", TOOL, index, out, os.path.join(tmp, "o.md"), "--top", "top"],
+                           capture_output=True, text=True)
+        check(p.returncode != 0 and not os.path.exists(out) and "alpha" in p.stderr,
+              "C24 line 26: an accessor whose body projects another index is refused: %s" % p.stderr[-200:])
 
 
 def triple(a, o, j):
@@ -190,8 +357,9 @@ def main():
         ok = p.returncode == 0 and os.path.exists(missing[4])
         if ok:
             r = json.load(open(missing[4], encoding="utf-8"))["roots"]
-            ok = r[1] == {"top": "No.such_root", "in_index": False}
+            ok = r[1]["in_index"] is False and r[1].get("comparison", "").startswith("unavailable")
         check(ok, "a root that is not in the index is said to be so %s" % p.stderr[-300:])
+    c24_checks()
     print("%d failure(s)" % len(failures))
     return 1 if failures else 0
 
