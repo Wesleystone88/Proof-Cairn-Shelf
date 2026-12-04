@@ -1,0 +1,4 @@
+⚠ [9047/9852] Built Statements (53s)
+warning: src\Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9852] Built Lib.Speed (56s)
+warning: src\Lib\Speed.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
