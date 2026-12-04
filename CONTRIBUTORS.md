@@ -30,7 +30,7 @@ decides what merges or what is published.
 | Claude in chat (Claude Opus 5.5 at present) | Anthropic | the Claude app | Plans each session and writes the prompts; drafts specs and pre-registrations; reviews results; researches the field; drafted the axiom footprint tool |
 | Claude Code (Claude Sonnet 5.5 and Claude Opus 5.5) | Anthropic | Timmy's computer | Writes and tests the code; runs the builds, exports and kernel checks; keeps the logs; makes every commit and merge |
 | Codex | OpenAI | Timmy's computer, in a folder of its own: it reads and writes there, with no builds and no git | Second reviewer: rounds of code review whose must-fix items Claude Code turns into failing tests before fixing them; hostile test files; the Proof Microscope page and its data contract; explainer pages; patch proposals |
-| Dot (GPT), Noesis scout | OpenAI | outside the repository: it reads public sources and reports to Timmy | Finds and compares public sources; every claim is rerun by Claude Code before it enters the shelf |
+| Dot (GPT), Noesis scout | OpenAI | outside the repository: it reads public sources and reports to Timmy | Finds and compares public sources; Claude Code reruns each claim with its own code before it enters a results file. That is not a stone: a stone needs a check by another person |
 
 **How they work together.** Claude in chat plans, Claude Code builds and runs, Codex reviews, Claude Code
 reproduces each finding as a failing test and then fixes it, and Timmy decides what merges. Each commit's
