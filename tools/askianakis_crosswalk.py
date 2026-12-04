@@ -564,7 +564,9 @@ def main(argv=None):
             else:
                 where = places[tuple(v["parts"])]
                 row.update(resolved=where["in_index"], name_parts=v["parts"], source_kind=v["kind"],
-                           private=v["private"], source_lines=[v["first_line"], v["last_line"]], **where)
+                           private=v["private"], source_lines=[v["first_line"], v["last_line"]],
+                           name_on_the_line=str(v["parts"][-1]) in sources[path].split("
+")[line - 1], **where)
             anchor_rows.append(row)
 
     samples = []
@@ -575,6 +577,7 @@ def main(argv=None):
         recs = list(csv.DictReader(io.StringIO(data.decode("utf-8"), newline="")))
         own = ledger_bytes.split(b"\n")
         samples.append({"file": os.path.basename(path), "sha256": hashlib.sha256(data).hexdigest(),
+                        "same_columns_as_the_ledger": lines[0] == own[0],
                         "rows": [{"id": s["id"],
                                   "whole_record_identical_to_the_ledger": any(x in own for x in lines[1:]
                                                                              if x.startswith(s["id"].encode() + b",")),
@@ -655,7 +658,9 @@ def report(res):
             "They name %d distinct declarations: %d in `riemannHypothesis`'s cone, %d on the trunk." % (
                 len(distinct), sum(bool(r.get("in_cone")) for r in distinct.values()),
                 sum(bool(r.get("on_trunk")) for r in distinct.values())),
-            "%d further entries of those columns are not anchors into this commit." % len(res["not_anchors"]), "",
+            "%d further entries of those columns are not anchors into this commit." % len(res["not_anchors"]),
+            "For %d of the %d resolved anchors the anchor's own line holds the declaration's last name." % (
+                sum(r["name_on_the_line"] for r in got), len(got)), "",
             "A region is itself and everything only it leads to; depth counts from `riemannHypothesis`; the trunk follows",
             "the largest child while it holds at least half of its parent's region:",
             "", "`" + "` → `".join(res["trunk"]) + "`.", "",
@@ -678,8 +683,11 @@ def report(res):
         out += ["", "## Dot's sample rows", ""]
         for s in res["samples"]:
             for r in s["rows"]:
-                out.append("- `%s`, %s: whole record identical to the ledger's: %s; shared columns differing: %s%s" % (
-                    s["file"], r["id"], "yes" if r["whole_record_identical_to_the_ledger"] else "no",
+                out.append("- `%s`, %s: %s; shared columns differing: %s%s" % (
+                    s["file"], r["id"],
+                    "whole record identical to the ledger's, byte for byte: %s"
+                    % ("yes" if r["whole_record_identical_to_the_ledger"] else "no")
+                    if s["same_columns_as_the_ledger"] else "has further columns, so compared column by column",
                     ", ".join(r["shared_columns_differing"]) or "none",
                     "; `prerequisite_id` %s, `consumer_id` %s, as given (the file does not say what they number)" % (
                         r["as_given"]["prerequisite_id"], r["as_given"]["consumer_id"])
