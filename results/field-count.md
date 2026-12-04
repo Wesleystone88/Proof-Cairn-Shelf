@@ -44,3 +44,26 @@ Eliminator users:
 - none
 
 The declarations behind every line-1 number are listed in the JSON.
+
+## Notes added after the run (written by hand, not by the tool)
+
+The receipt's sha256 for this file is that of the tool's own output, as committed just before these notes.
+
+- The four declarations on line 1 are all theorems under `UpperTheory.LiteratureTheorems`, and each reads
+  through the field's accessor, in its proof, not in its statement:
+  `carU_local_global_of_literature` and `literature_automorphy` (`caraianiLocalGlobalDual`),
+  `local_langlands_recT_exists_of_literature` (`localLanglandsExists`),
+  `pair_u_of_literature` (`galoisRepOfPolarizedPairLit`).
+- The three accessors are in the cone. The only `proj` reads of the structure found are the ones inside them.
+- Line 2 is zero. This export declares no `OpenLiteratureStatements.casesOn` and no
+  `OpenLiteratureStatements.recOn`; it declares `.rec`, and no declaration in the cone invokes it.
+- The cone has 1,468,390 declarations. 200 of them use the structure's block or an accessor; those 200 were
+  walked for reads.
+- The counts are of declarations in Alpöge's proof as exported, at Lean 4.33.1. They say who reads a field
+  directly. They say nothing about how much of the proof depends on it.
+- Post hoc, as a check on the code: the same four names, with the same fields, are the direct users found by
+  the separate walker `tools/literature_direct.py` (results/literature-bundles.md), which looked only at
+  theorems with the structure as a binder.
+- No numbers from James's tool had been seen when these counts were committed. Nothing is compared here,
+  and no match is claimed. James's root theorem and exact filter list had not been named, so there is no
+  count from a James root.
