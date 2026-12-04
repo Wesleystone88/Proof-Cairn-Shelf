@@ -77,6 +77,7 @@ def steps(stamp, export, folder):
         ("runsuite", "tests/check_run_suite.py", [], None),
         ("namesspeed", "tests/check_names_speed.py", [], None),
         ("backgroundload", "tests/check_background_load.py", [], None),
+        ("receipt", "tests/check_receipt.py", [], None),
         ("releaseclaims", "tests/check_release_claims.py", [], None),
         ("docs", "tools/check_docs.py", [], None),
     ]
