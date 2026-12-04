@@ -183,7 +183,7 @@ The pre-registered rule says "head constant `Fact`" without saying whether leadi
 
 ## The 534 compiler-made `_proof_N` constants, summarised
 
-Lean abstracts a proof of a `Prop` out of a term as an auxiliary lemma named `_proof_N`; a `Fact _` instance inside a definition is such a term. They are listed in `D:act-audit\l2.json`, not here. By head of the proving term:
+Lean abstracts a proof of a `Prop` out of a term as an auxiliary lemma named `_proof_N`; a `Fact _` instance inside a definition is such a term. They are listed in `D:/fact-audit/l2.json`, not here. By head of the proving term:
 
 - `GroundTheory.PAdicHodge.IsPerfectoidField.fact_not_isUnit`: 116
 - `Formalism.BasicNotions.NData.lPrime`: 111
