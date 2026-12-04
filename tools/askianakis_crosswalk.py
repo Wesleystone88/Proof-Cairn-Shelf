@@ -565,8 +565,7 @@ def main(argv=None):
                 where = places[tuple(v["parts"])]
                 row.update(resolved=where["in_index"], name_parts=v["parts"], source_kind=v["kind"],
                            private=v["private"], source_lines=[v["first_line"], v["last_line"]],
-                           name_on_the_line=str(v["parts"][-1]) in sources[path].split("
-")[line - 1], **where)
+                           name_on_the_line=str(v["parts"][-1]) in sources[path].split("\n")[line - 1], **where)
             anchor_rows.append(row)
 
     samples = []
