@@ -5,6 +5,9 @@
 
 First case, three files under lean/: one matches, one has a changed byte, one has the wrong mode.
 Second case: every file matches (one executable, one empty, one with a non-ASCII name).
+Isolated cases (review C26 line 15): one matching file, then only its path, only one byte of its content, and
+only its owner-execute bit changed; then only a missing file and only an extra one; each must decide the
+verdict by itself.
 Third case: a file missing from the archive, a file extra in it, a symbolic link on both sides, an entry
 outside lean/, a path that appears twice, and a file hidden behind the tar's end-of-archive blocks.
 The blob ids of "hello\\n" and of the empty file are git's well-known ones, written out here.
@@ -98,6 +101,31 @@ def main():
                                           ("100644", "blob", blob(b"x\n"), name)])
         check(rc == 0 and r["every_file_matches"] is True and r["counts"]["matched"] == 3,
               "executable, empty and non-ASCII files all match: %s" % (r and r["counts"]))
+
+        # one dimension at a time: each alone must decide the verdict and the exit code
+        listing = [("100644", "blob", HELLO, "a.txt")]
+        for tag, entry, missing, extra, differs in (
+                ("unchanged", ("lean/a.txt", b"hello\n", 0o644), [], [], []),
+                ("pathonly", ("lean/b.txt", b"hello\n", 0o644), ["a.txt"], ["b.txt"], []),
+                ("blobonly", ("lean/a.txt", b"jello\n", 0o644), [], [], [("a.txt", ["blob"])]),
+                ("modeonly", ("lean/a.txt", b"hello\n", 0o744), [], [], [("a.txt", ["mode"])])):
+            rc, r, _ = run(tmp, tag, tar_bytes([entry]), listing)
+            same = tag == "unchanged"
+            got = r and (r["missing"], r["extra"], [(x["path"], x["differs"]) for x in r["different"]])
+            check(r is not None and got == (missing, extra, differs) and r["every_file_matches"] is same
+                  and rc == (0 if same else 1) and not any(r[k] for k in (
+                      "listing_not_regular", "archive_not_regular", "outside_prefix", "repeated_in_archive")),
+                  "%s alone: %s, verdict %s, exit %d" % (tag, got, r and r["every_file_matches"], rc))
+
+        # a changed path is both a missing and an extra file; each of those must also decide on its own
+        two = [("100644", "blob", HELLO, "a.txt"), ("100644", "blob", HELLO, "b.txt")]
+        a, b = ("lean/a.txt", b"hello\n", 0o644), ("lean/b.txt", b"hello\n", 0o644)
+        for tag, files, listed, missing, extra in (("missingonly", [a], two, ["b.txt"], []),
+                                                   ("extraonly", [a, b], two[:1], [], ["b.txt"])):
+            rc, r, _ = run(tmp, tag, tar_bytes(files), listed)
+            got = r and (r["missing"], r["extra"], r["different"])
+            check(got == (missing, extra, []) and r["every_file_matches"] is False and rc == 1,
+                  "%s alone: %s, verdict %s, exit %d" % (tag, got, r and r["every_file_matches"], rc))
 
         # 3: everything that is not a match
         tar = tar_bytes([("lean/a.txt", b"hello\n", 0o644), ("lean/a.txt", b"hello\n", 0o644),
