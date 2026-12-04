@@ -1,6 +1,6 @@
 Descriptive. Where `anyGeometry` sits in our index; James's claims are his, and this file makes no judgment on them.
 
-**Our commit is not established to be `40e56bab`.** The only commit our files record for Alpöge's proof is `e50d09817ad81469f737e8f637561e6ccf86c670`, which is not `40e56bab`; see (a). Everything under (b) and (c) is about our index, whatever that commit contains.
+**The inspected mirror checkout records `e50d09817ad81469f737e8f637561e6ccf86c670`. The source revision of the indexed export is unestablished, including whether it was `40e56bab`.** See (a). Everything under (b) and (c) is about our index.
 
 # Where `anyGeometry` sits
 
@@ -11,7 +11,7 @@ Descriptive. Where `anyGeometry` sits in our index; James's claims are his, and 
 - Our index (`D:/rh-index-pcs1`, fingerprint `5a4ed377f5628622…`) is of Sutherland's published export `solution.ndjson` (sha256 `5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e`, equal to the published value).
 - `../rh-source` is a shallow, sparse clone of `https://github.com/Deicyde/riemann-hypothesis.git` at `e50d09817ad81469f737e8f637561e6ccf86c670` (read from its ref files as plain files; no git command was run there). Its README calls the repository the submission, unmodified, plus what a comparator needs.
 - No file I read there says which commit Sutherland's export was built from. `40e56bab` appears in none of the working files there; `anyGeometry` and `OverIx.lean` are not in the sparse copy (about 4.7% of the source files), so its source text cannot be compared here.
-- So: **`e50d0981…` is not `40e56bab`.** Whether the two differ in content, and which one the export matches, is not established. This machine also holds the unopened source archive (`lean.tar.gz`, sha256 `9631b4f0…`, equal to the published value); I did not open it, because this job allowed reading in `../rh-source` only.
+- So: **the source revision of the indexed export is unestablished**, including whether it was `40e56bab`. `e50d0981…` is what the mirror checkout records; no record I have ties it, or any other revision, to the export's digest. This machine also holds the unopened source archive (`lean.tar.gz`, sha256 `9631b4f0…`, equal to the published value); I did not open it, because this job allowed reading in `../rh-source` only.
 
 ### Added 3 December 2026: what the source archive shows (JOB 103 of `prompts/CC-10-morning.md`)
 
@@ -47,6 +47,8 @@ The paths also give what (b) could not: the source files of `GeoP`, `anyGeometry
 
 Listing and listing receipt: `D:/rh-archive-peek/listing.txt` and `results/anygeometry-pin-archive.receipt.json` (16 s). `tar -tzf` lists the same number of entries; its output differs from the listing only on names with non-ASCII characters, which the Windows `tar` prints differently.
 
+Wording in the opening, (a), (b) and (c) corrected on 3 December 2026 after Codex's review C23; no figure changed.
+
 ## (b) The declarations
 
 Every constant of the index with a name part `anyGeometry` or `GeoP`, and `every_character_of_green_v_win`: three constants, one declaration each. **Module:** the export records no modules, none of the three is in our Mathlib name list, and their names do not occur in our sparse copy of the source, so only the namespace is known.
@@ -57,9 +59,18 @@ Every constant of the index with a name part `anyGeometry` or `GeoP`, and `every
 | `GlobalTheory.Mem.Top.Bl.GeoP` | definition | no (not met by the list's walk) | 1 | 7 | `UpperTheory.Lit.every_character_of_theta_integrals_local_matching` | 168 |
 | `UpperTheory.Top.every_character_of_green_v_win` | theorem | no (not met by the list's walk) | 23,523 | 7 | `UpperTheory.Lit.every_character_of_theta_integrals_local_matching` | 1 |
 
-The reading list holds the definitions the **statement** of `riemannHypothesis` leads to; its walk does not enter proofs. None of the three is met by it.
+The reading list's walk (`tools/reading_list.py`) starts at the **statement** of `riemannHypothesis`, not its proof. A declaration of theorem kind that it meets is listed apart and not entered: neither its proof nor its statement is walked. A definition that it meets is walked through both its type and its value, so **a proof written inline in a definition's value is walked** like the rest of the value (and so is a proof declared as a definition). None of the three is met at all: not on the list, and not among the theorems met.
 
-A region of 1 means the declaration alone: nothing is reached only through it. The immediate dominator is the lowest declaration every route from `riemannHypothesis` passes through; it need not use the declaration directly.
+On a made-up export built to show the difference (`tests/check_reading_list_inline.py`): definition `inline` passes a proof written inline, referring to `X`; definition `separate` passes a theorem `lemma` whose proof is the same, referring to `Y`. The statement of the top theorem mentions both definitions. The tool's output:
+
+```
+reading list:             A, P, Rel, X, inline, separate, use
+theorems met, not entered: lemma
+```
+
+`X` is on the list; `lemma` is met and not entered, so `Y` is not met.
+
+A region of 1 means the declaration alone: nothing is reached only through it. For a target, its immediate dominator is the closest **other** declaration to the target that every route from `riemannHypothesis` **to the target** passes through; it need not use the target directly.
 
 ### The path up the spine (the same above all three)
 
@@ -78,7 +89,7 @@ All three hang directly from `UpperTheory.Lit.every_character_of_theta_integrals
 
 ## (c) What `anyGeometry` is, and who mentions it
 
-**Body, as the index has it:** yes, it is a lambda of three arguments whose body is the constant `True`:
+**Body, as the index has it:** the indexed value is a three-argument lambda returning `True`:
 
 ```
 type  : GlobalTheory.Mem.Top.Bl.GeoP

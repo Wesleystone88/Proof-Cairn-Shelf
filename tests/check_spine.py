@@ -12,6 +12,8 @@ B. samples/translator/euclid-cone.ndjson: index it, run the spine from
 C. Inputs from Codex's review (2026-11-30): a limited check must delete the
    LARGEST regions; a full check must delete the top too; every child of the
    top must be reported, and again with helper names folded.
+C also holds the chain and diamond graphs of Codex's review C23, line 17: the immediate dominator of v is
+the nearest dominator of v other than v itself, on every route from the top TO v.
 D. Two declarations sharing one expression: the direct uses, written by hand.
 E. No report is published when a requested check fails: neither JSON nor
    Markdown is written if the deletion check or the comparison with path_find.py
@@ -238,10 +240,39 @@ def unions(count=300, seed=7):
     return check("C. folded union sizes equal the definition on %d random graphs" % count, not bad)
 
 
+def immediate_dominators():
+    """Chain and diamonds. idom(v) is the closest OTHER node to v that every route from the top to v passes
+    through: routes that never reach v do not matter, and it need not use v directly."""
+    ok = True
+    for label, edges, want in (
+            ("a chain T -> A -> V with a short side route T -> B", {"T": ["A", "B"], "A": ["V"]}, "A"),
+            ("a diamond T -> A, B -> V: the top, which does not use V", {"T": ["A", "B"], "A": ["V"], "B": ["V"]}, "T"),
+            ("a diamond below M: M, the nearest, not the top",
+             {"T": ["M"], "M": ["A", "B"], "A": ["V"], "B": ["V"]}, "M")):
+        nodes = ["T", "M", "A", "B", "V"]
+        uses = lambda u, edges=edges: edges.get(u, [])  # noqa: E731
+        idom, depth, reached = SP.dominators("T", nodes, uses)
+
+        def reachable(without):
+            seen, todo = set(), [] if without == "T" else ["T"]
+            while todo:
+                u = todo.pop()
+                if u not in seen:
+                    seen.add(u)
+                    todo += [v for v in uses(u) if v != without]
+            return seen
+
+        strict = [d for d in reached if d != "V" and "V" not in reachable(d)]
+        # the nearest is the one every other strict dominator of V also dominates
+        nearest = [d for d in strict if all(o == d or d not in reachable(o) for o in strict)]
+        ok &= check("C. %s (idom %s)" % (label, idom["V"]), idom["V"] == want and nearest == [want])
+    return ok
+
+
 def nested():
     """Run every added check, so one failure does not hide the next."""
     results = []
-    for f in (largest_first, top_alone, children_and_folding, shared_expression, unions):
+    for f in (largest_first, top_alone, immediate_dominators, children_and_folding, shared_expression, unions):
         try:
             results.append(f())
         except Exception as e:  # noqa: BLE001
