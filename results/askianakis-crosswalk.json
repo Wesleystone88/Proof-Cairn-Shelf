@@ -1,0 +1,4771 @@
+{
+ "descriptive": true,
+ "pdf_sha256": "e4b8f58c453f4ff3736dcf25a74c8bfdafb9ee722e80805fc60aaafe2f7c664a",
+ "ledger_sha256": "61ef00a6506aeeec0ef1de74fde17ec967e956b4c242872e602c70d6abc835da",
+ "ledger_records": 78,
+ "commit": "40e56bab026552e089d7afcfeff08d2defb9c005",
+ "archive_sha256": "9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc",
+ "inventory_rows": 58,
+ "inventory_distinct_pairs": 56,
+ "links": {
+  "rows_on_pages": 58,
+  "distinct_ids": 58,
+  "ids_equal_the_ledgers_A_and_G_rows": true,
+  "producers_agreeing": 58,
+  "lean_links_in_no_row": [],
+  "rows": [
+   {
+    "id": "A01",
+    "page": 19,
+    "ledger_line": 2,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ZeroFreeOfRpowWindow.lean#L11"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ZeroFreeOfRpowWindow.lean#L11",
+    "agrees": true
+   },
+   {
+    "id": "A02",
+    "page": 19,
+    "ledger_line": 3,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean#L68"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean#L68",
+    "agrees": true
+   },
+   {
+    "id": "A03",
+    "page": 19,
+    "ledger_line": 4,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiOfNeOne.lean#L65"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiOfNeOne.lean#L65",
+    "agrees": true
+   },
+   {
+    "id": "A04",
+    "page": 19,
+    "ledger_line": 5,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiModOne.lean#L115"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiModOne.lean#L115",
+    "agrees": true
+   },
+   {
+    "id": "A05",
+    "page": 19,
+    "ledger_line": 6,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LogDerivLocal.lean#L9"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LogDerivLocal.lean#L9",
+    "agrees": true
+   },
+   {
+    "id": "A06",
+    "page": 19,
+    "ledger_line": 7,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean#L248"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean#L248",
+    "agrees": true
+   },
+   {
+    "id": "A07",
+    "page": 19,
+    "ledger_line": 8,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean#L105"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean#L105",
+    "agrees": true
+   },
+   {
+    "id": "A08",
+    "page": 19,
+    "ledger_line": 9,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/WindowHypUOfWindowHyp.lean#L29"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/WindowHypUOfWindowHyp.lean#L29",
+    "agrees": true
+   },
+   {
+    "id": "A09",
+    "page": 19,
+    "ledger_line": 10,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean#L40"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean#L40",
+    "agrees": true
+   },
+   {
+    "id": "A10",
+    "page": 19,
+    "ledger_line": 11,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauTails.lean#L18"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauTails.lean#L18",
+    "agrees": true
+   },
+   {
+    "id": "A11",
+    "page": 19,
+    "ledger_line": 12,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauCoeff.lean#L10"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauCoeff.lean#L10",
+    "agrees": true
+   },
+   {
+    "id": "A12",
+    "page": 19,
+    "ledger_line": 13,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauNearest.lean#L36"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauNearest.lean#L36",
+    "agrees": true
+   },
+   {
+    "id": "A13",
+    "page": 19,
+    "ledger_line": 14,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauPoleAsym.lean#L19"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauPoleAsym.lean#L19",
+    "agrees": true
+   },
+   {
+    "id": "A14",
+    "page": 19,
+    "ledger_line": 15,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauDichotomy.lean#L24"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauDichotomy.lean#L24",
+    "agrees": true
+   },
+   {
+    "id": "A15",
+    "page": 19,
+    "ledger_line": 16,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean#L83"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean#L83",
+    "agrees": true
+   },
+   {
+    "id": "A16",
+    "page": 19,
+    "ledger_line": 17,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/CharFamilyLFunctionNeZeroOfOneLeRe.lean#L9"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/CharFamilyLFunctionNeZeroOfOneLeRe.lean#L9",
+    "agrees": true
+   },
+   {
+    "id": "A17",
+    "page": 19,
+    "ledger_line": 18,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean#L7"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean#L7",
+    "agrees": true
+   },
+   {
+    "id": "A18",
+    "page": 19,
+    "ledger_line": 19,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean#L35"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean#L35",
+    "agrees": true
+   },
+   {
+    "id": "A19",
+    "page": 20,
+    "ledger_line": 20,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean#L35"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean#L35",
+    "agrees": true
+   },
+   {
+    "id": "A20",
+    "page": 20,
+    "ledger_line": 21,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/GammaFactorNonvanishing/CritLine.lean#L29"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/GammaFactorNonvanishing/CritLine.lean#L29",
+    "agrees": true
+   },
+   {
+    "id": "A21",
+    "page": 20,
+    "ledger_line": 22,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Supplements/Kernels/MainTheorems.lean#L7"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Supplements/Kernels/MainTheorems.lean#L7",
+    "agrees": true
+   },
+   {
+    "id": "G01",
+    "page": 20,
+    "ledger_line": 23,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/TwistForm.lean#L14"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/TwistForm.lean#L14",
+    "agrees": true
+   },
+   {
+    "id": "G02",
+    "page": 20,
+    "ledger_line": 24,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/MeanSquareBounds/pairEx.lean#L112"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/MeanSquareBounds/pairEx.lean#L112",
+    "agrees": true
+   },
+   {
+    "id": "G03",
+    "page": 20,
+    "ledger_line": 25,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ShortNorms/Primes.lean#L5"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ShortNorms/Primes.lean#L5",
+    "agrees": true
+   },
+   {
+    "id": "G04",
+    "page": 20,
+    "ledger_line": 26,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/BaseChangeDescent/Strong.lean#L127"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/BaseChangeDescent/Strong.lean#L127",
+    "agrees": true
+   },
+   {
+    "id": "G05",
+    "page": 20,
+    "ledger_line": 27,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TypeConditions/WeightsConjBis.lean#L54"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TypeConditions/WeightsConjBis.lean#L54",
+    "agrees": true
+   },
+   {
+    "id": "G06",
+    "page": 20,
+    "ledger_line": 28,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean#L20"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean#L20",
+    "agrees": true
+   },
+   {
+    "id": "G07",
+    "page": 20,
+    "ledger_line": 29,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean#L4"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean#L4",
+    "agrees": true
+   },
+   {
+    "id": "G08",
+    "page": 20,
+    "ledger_line": 30,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/WeilBound/CoreStatements/PublishedTheorems/PoitouTateDuality/PoitouTateNineTerm/PoitouTateNormalisedHolds.lean#L13"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/WeilBound/CoreStatements/PublishedTheorems/PoitouTateDuality/PoitouTateNineTerm/PoitouTateNormalisedHolds.lean#L13",
+    "agrees": true
+   },
+   {
+    "id": "G09",
+    "page": 20,
+    "ledger_line": 31,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/PublishedTheorems/FerreroWashington.lean#L7"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/PublishedTheorems/FerreroWashington.lean#L7",
+    "agrees": true
+   },
+   {
+    "id": "G10",
+    "page": 20,
+    "ledger_line": 32,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/LayerLe.lean#L22"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/LayerLe.lean#L22",
+    "agrees": true
+   },
+   {
+    "id": "G11",
+    "page": 20,
+    "ledger_line": 33,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Exc.lean#L7"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Exc.lean#L7",
+    "agrees": true
+   },
+   {
+    "id": "G12",
+    "page": 20,
+    "ledger_line": 34,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Exc.lean#L7"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Exc.lean#L7",
+    "agrees": true
+   },
+   {
+    "id": "G13",
+    "page": 20,
+    "ledger_line": 35,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/FPropGKU.lean#L110"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/FPropGKU.lean#L110",
+    "agrees": true
+   },
+   {
+    "id": "G14",
+    "page": 20,
+    "ledger_line": 36,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/SumOut.lean#L50"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/SumOut.lean#L50",
+    "agrees": true
+   },
+   {
+    "id": "G15",
+    "page": 20,
+    "ledger_line": 37,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean#L5"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean#L5",
+    "agrees": true
+   },
+   {
+    "id": "G16",
+    "page": 20,
+    "ledger_line": 38,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickExists.lean#L85"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickExists.lean#L85",
+    "agrees": true
+   },
+   {
+    "id": "G17",
+    "page": 20,
+    "ledger_line": 39,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean#L13"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean#L13",
+    "agrees": true
+   },
+   {
+    "id": "G18",
+    "page": 20,
+    "ledger_line": 40,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AbelianVarietyTheory/Proofs/FoundationProofs/ExistsContinuousPadic.lean#L194"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AbelianVarietyTheory/Proofs/FoundationProofs/ExistsContinuousPadic.lean#L194",
+    "agrees": true
+   },
+   {
+    "id": "G19",
+    "page": 20,
+    "ledger_line": 41,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AbelianVarietyTheory/Definitions/Divisors/HilbertNinetyQuotientHomEqIff.lean#L107"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AbelianVarietyTheory/Definitions/Divisors/HilbertNinetyQuotientHomEqIff.lean#L107",
+    "agrees": true
+   },
+   {
+    "id": "G20",
+    "page": 20,
+    "ledger_line": 42,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AbelianVarietyTheory/BlockTheory/DivisorBase/WeilTensorModels.lean#L458"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AbelianVarietyTheory/BlockTheory/DivisorBase/WeilTensorModels.lean#L458",
+    "agrees": true
+   },
+   {
+    "id": "G21",
+    "page": 20,
+    "ledger_line": 43,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AbelianVarietyTheory/Proofs/TwistedOperators/BlkGLMem.lean#L103"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AbelianVarietyTheory/Proofs/TwistedOperators/BlkGLMem.lean#L103",
+    "agrees": true
+   },
+   {
+    "id": "G22",
+    "page": 20,
+    "ledger_line": 44,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/ThetaKernelMatchOnOppositeParabolic.lean#L79"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/ThetaKernelMatchOnOppositeParabolic.lean#L79",
+    "agrees": true
+   },
+   {
+    "id": "G23",
+    "page": 21,
+    "ledger_line": 45,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/WeilBound/ThetaLifts/LatticeBasics/HypothesesS.lean#L11"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/WeilBound/ThetaLifts/LatticeBasics/HypothesesS.lean#L11",
+    "agrees": true
+   },
+   {
+    "id": "G24",
+    "page": 21,
+    "ledger_line": 46,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/WeilBound/ThetaLifts/LatticeBasics/HypothesesE.lean#L43"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/WeilBound/ThetaLifts/LatticeBasics/HypothesesE.lean#L43",
+    "agrees": true
+   },
+   {
+    "id": "G25",
+    "page": 21,
+    "ledger_line": 47,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/SiegelEisensteinSecondTermHypotheses.lean#L44"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/SiegelEisensteinSecondTermHypotheses.lean#L44",
+    "agrees": true
+   },
+   {
+    "id": "G26",
+    "page": 21,
+    "ledger_line": 48,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/HodgeBundleWeights/ChowFormHeightComparison.lean#L11"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/HodgeBundleWeights/ChowFormHeightComparison.lean#L11",
+    "agrees": true
+   },
+   {
+    "id": "G27",
+    "page": 21,
+    "ledger_line": 49,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/HodgeBundleWeights/SmallSectionsInjectiveOfSelfIntersectionBound.lean#L20"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/HodgeBundleWeights/SmallSectionsInjectiveOfSelfIntersectionBound.lean#L20",
+    "agrees": true
+   },
+   {
+    "id": "G29",
+    "page": 21,
+    "ledger_line": 50,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GrowthBounds/CoarseMultiplicity/KeyMinorDvd.lean#L132"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GrowthBounds/CoarseMultiplicity/KeyMinorDvd.lean#L132",
+    "agrees": true
+   },
+   {
+    "id": "G30",
+    "page": 21,
+    "ledger_line": 51,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LatticeSlopes/LatticeSlopesProofs/SlopeInequality.lean#L111"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LatticeSlopes/LatticeSlopesProofs/SlopeInequality.lean#L111",
+    "agrees": true
+   },
+   {
+    "id": "G31",
+    "page": 21,
+    "ledger_line": 52,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SizeWindowBrackets/SChain.lean#L17"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SizeWindowBrackets/SChain.lean#L17",
+    "agrees": true
+   },
+   {
+    "id": "G32",
+    "page": 21,
+    "ledger_line": 53,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean#L122"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean#L122",
+    "agrees": true
+   },
+   {
+    "id": "G33",
+    "page": 21,
+    "ledger_line": 54,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/StronglyIrreducible.lean#L274"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/StronglyIrreducible.lean#L274",
+    "agrees": true
+   },
+   {
+    "id": "G34",
+    "page": 21,
+    "ledger_line": 55,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean#L283"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean#L283",
+    "agrees": true
+   },
+   {
+    "id": "G35",
+    "page": 21,
+    "ledger_line": 56,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/LipschitzWeightAndMinimum.lean#L507"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/LipschitzWeightAndMinimum.lean#L507",
+    "agrees": true
+   },
+   {
+    "id": "G49",
+    "page": 21,
+    "ledger_line": 57,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalRingCardinality/RhoDetPrimeEqMuTildeMulChiPow.lean#L76"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalRingCardinality/RhoDetPrimeEqMuTildeMulChiPow.lean#L76",
+    "agrees": true
+   },
+   {
+    "id": "G50",
+    "page": 21,
+    "ledger_line": 58,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalRingCardinality/Params.lean#L6"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalRingCardinality/Params.lean#L6",
+    "agrees": true
+   },
+   {
+    "id": "G51",
+    "page": 21,
+    "ledger_line": 59,
+    "paper_links": [
+     "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/BaseChangeDescent/BcBackOffT.lean#L26"
+    ],
+    "ledger_producer": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/BaseChangeDescent/BcBackOffT.lean#L26",
+    "agrees": true
+   }
+  ]
+ },
+ "files_extracted": 87,
+ "indented_declaration_lines_in_them": 0,
+ "anchors": [
+  {
+   "id": "A01",
+   "route": "original",
+   "operation": "Whole good windows at arbitrarily late scales",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ZeroFreeOfRpowWindow.lean",
+   "line": 11,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "zeroFree_of_rpow_window"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    11,
+    14
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140198,
+   "declaration": "Deduction.zeroFree_of_rpow_window",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 106,
+   "depth": 11,
+   "immediate_dominator": "UpperTheory.Comparison₂.formB",
+   "on_trunk": false
+  },
+  {
+   "id": "A01",
+   "route": "original",
+   "operation": "Whole good windows at arbitrarily late scales",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/PrimitiveCosets/Imports.lean",
+   "line": 8,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "Comparison₂",
+    "formB"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    8,
+    19
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140199,
+   "declaration": "UpperTheory.Comparison₂.formB",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 127,
+   "depth": 10,
+   "immediate_dominator": "UpperTheory.Top.zeroFreeAll_of_topG",
+   "on_trunk": false
+  },
+  {
+   "id": "A02",
+   "route": "original",
+   "operation": "Choose the loss after seeing the alleged zero",
+   "column": "producer",
+   "path": "src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean",
+   "line": 68,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "HC",
+    "level_of_tiedWin"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    68,
+    81
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 137881,
+   "declaration": "Formalism.HC.level_of_tiedWin",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 4,
+   "depth": 12,
+   "immediate_dominator": "Formalism.HC.zeroFreeOn_of_tiedWin",
+   "on_trunk": false
+  },
+  {
+   "id": "A02",
+   "route": "original",
+   "operation": "Choose the loss after seeing the alleged zero",
+   "column": "consumer",
+   "path": "src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean",
+   "line": 83,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "HC",
+    "zeroFreeOn_of_tiedWin"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    83,
+    88
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 137882,
+   "declaration": "Formalism.HC.zeroFreeOn_of_tiedWin",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 7,
+   "depth": 11,
+   "immediate_dominator": "Formalism.HC.zeroFreeOn_of_tiedWin_cyc",
+   "on_trunk": false
+  },
+  {
+   "id": "A03",
+   "route": "original",
+   "operation": "Smooth a prime-power cutoff and transform the ramp",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiOfNeOne.lean",
+   "line": 65,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "mellin_Gchi_of_ne_one_ramp"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    65,
+    114
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140127,
+   "declaration": "Deduction.mellin_Gchi_of_ne_one_ramp",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 9,
+   "depth": 16,
+   "immediate_dominator": "Deduction.mellin_Gchi_of_ne_one",
+   "on_trunk": false
+  },
+  {
+   "id": "A03",
+   "route": "original",
+   "operation": "Smooth a prime-power cutoff and transform the ramp",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiOfNeOne.lean",
+   "line": 116,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "mellin_Gchi_of_ne_one"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    116,
+    142
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140129,
+   "declaration": "Deduction.mellin_Gchi_of_ne_one",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 11,
+   "depth": 15,
+   "immediate_dominator": "Deduction.poleData_char",
+   "on_trunk": false
+  },
+  {
+   "id": "A04",
+   "route": "original",
+   "operation": "Center the sum to cancel the unwanted pole at one",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/mellinGchiModOne.lean",
+   "line": 115,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "mellin_Gchi_modOne"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    115,
+    199
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140116,
+   "declaration": "Deduction.mellin_Gchi_modOne",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 9,
+   "depth": 15,
+   "immediate_dominator": "Deduction.poleData_char",
+   "on_trunk": false
+  },
+  {
+   "id": "A04",
+   "route": "original",
+   "operation": "Center the sum to cancel the unwanted pole at one",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean",
+   "line": 137,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "poleData_char"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    137,
+    239
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140130,
+   "declaration": "Deduction.poleData_char",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 28,
+   "depth": 14,
+   "immediate_dominator": "Deduction.poleData",
+   "on_trunk": false
+  },
+  {
+   "id": "A05",
+   "route": "original",
+   "operation": "Read a zero and its multiplicity as a simple pole",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LogDerivLocal.lean",
+   "line": 9,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "logDeriv_local"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    9,
+    39
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140053,
+   "declaration": "Deduction.logDeriv_local",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 2,
+   "depth": 16,
+   "immediate_dominator": "Deduction.poleData_abstract",
+   "on_trunk": false
+  },
+  {
+   "id": "A05",
+   "route": "original",
+   "operation": "Read a zero and its multiplicity as a simple pole",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean",
+   "line": 22,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "poleData_abstract"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    22,
+    89
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140055,
+   "declaration": "Deduction.poleData_abstract",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 4,
+   "depth": 15,
+   "immediate_dominator": "Deduction.poleData_char",
+   "on_trunk": false
+  },
+  {
+   "id": "A06",
+   "route": "original",
+   "operation": "Keep shared zeros visible in a positive character combination",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean",
+   "line": 248,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "poleData"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    248,
+    400
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140131,
+   "declaration": "Deduction.poleData",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 55,
+   "depth": 13,
+   "immediate_dominator": "Deduction.lemmaL",
+   "on_trunk": false
+  },
+  {
+   "id": "A06",
+   "route": "original",
+   "operation": "Keep shared zeros visible in a positive character combination",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/lemmaL.lean",
+   "line": 13,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "lemmaL"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    13,
+    22
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140195,
+   "declaration": "Deduction.lemmaL",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 102,
+   "depth": 12,
+   "immediate_dominator": "Deduction.zeroFree_of_rpow_window",
+   "on_trunk": false
+  },
+  {
+   "id": "A07",
+   "route": "original",
+   "operation": "Keep one target inside a family and return to it",
+   "column": "producer",
+   "path": "src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean",
+   "line": 105,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "HC",
+    "Level",
+    "ofSub"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    103,
+    114
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 137857,
+   "declaration": "Formalism.HC.Level.ofSub",
+   "kind": "def",
+   "in_cone": true,
+   "region": 1,
+   "depth": 9,
+   "immediate_dominator": "UpperTheory.Top.zero_free_all_of_green_v_win",
+   "on_trunk": false
+  },
+  {
+   "id": "A07",
+   "route": "original",
+   "operation": "Keep one target inside a family and return to it",
+   "column": "consumer",
+   "path": "src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean",
+   "line": 121,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "HC",
+    "Level",
+    "cyc"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    121,
+    121
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 137858,
+   "declaration": "Formalism.HC.Level.cyc",
+   "kind": "def",
+   "in_cone": true,
+   "region": 1,
+   "depth": 9,
+   "immediate_dominator": "UpperTheory.Top.zero_free_all_of_green_v_win",
+   "on_trunk": false
+  },
+  {
+   "id": "A08",
+   "route": "original",
+   "operation": "Move to log scale and differentiate a Laplace transform",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/WindowHypUOfWindowHyp.lean",
+   "line": 29,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "windowHypU_of_windowHyp"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    29,
+    56
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140194,
+   "declaration": "Deduction.windowHypU_of_windowHyp",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 3,
+   "depth": 13,
+   "immediate_dominator": "Deduction.lemmaL",
+   "on_trunk": false
+  },
+  {
+   "id": "A08",
+   "route": "original",
+   "operation": "Move to log scale and differentiate a Laplace transform",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/lemmaL.lean",
+   "line": 13,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "lemmaL"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    13,
+    22
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140195,
+   "declaration": "Deduction.lemmaL",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 102,
+   "depth": 12,
+   "immediate_dominator": "Deduction.zeroFree_of_rpow_window",
+   "on_trunk": false
+  },
+  {
+   "id": "A09",
+   "route": "original",
+   "operation": "Aim the peak of a high moment at the middle of the window",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean",
+   "line": 40,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "landau_window_key"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    40,
+    73
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140156,
+   "declaration": "Deduction.landau_window_key",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 16,
+   "depth": 14,
+   "immediate_dominator": "Deduction.landau_window",
+   "on_trunk": false
+  },
+  {
+   "id": "A09",
+   "route": "original",
+   "operation": "Aim the peak of a high moment at the middle of the window",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean",
+   "line": 83,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "landau_window"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    83,
+    166
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140191,
+   "declaration": "Deduction.landau_window",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 37,
+   "depth": 13,
+   "immediate_dominator": "Deduction.lemmaL",
+   "on_trunk": false
+  },
+  {
+   "id": "A10",
+   "route": "original",
+   "operation": "Budget both tails separately from the favorable interval",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauTails.lean",
+   "line": 18,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "landau_tails_chernoff"
+   ],
+   "source_kind": "lemma",
+   "private": false,
+   "source_lines": [
+    18,
+    60
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140135,
+   "declaration": "Deduction.landau_tails_chernoff",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 3,
+   "depth": 16,
+   "immediate_dominator": "Deduction.landau_tails",
+   "on_trunk": false
+  },
+  {
+   "id": "A10",
+   "route": "original",
+   "operation": "Budget both tails separately from the favorable interval",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauTails.lean",
+   "line": 80,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "landau_tails"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    80,
+    131
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140137,
+   "declaration": "Deduction.landau_tails",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 5,
+   "depth": 15,
+   "immediate_dominator": "Deduction.landau_window_key",
+   "on_trunk": false
+  },
+  {
+   "id": "A11",
+   "route": "original",
+   "operation": "Use an upper bound even when negative excursions are huge",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauCoeff.lean",
+   "line": 10,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "landau_coeff"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    10,
+    28
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140155,
+   "declaration": "Deduction.landau_coeff",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 6,
+   "depth": 15,
+   "immediate_dominator": "Deduction.landau_window_key",
+   "on_trunk": false
+  },
+  {
+   "id": "A11",
+   "route": "original",
+   "operation": "Use an upper bound even when negative excursions are huge",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean",
+   "line": 40,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "landau_window_key"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    40,
+    73
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140156,
+   "declaration": "Deduction.landau_window_key",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 16,
+   "depth": 14,
+   "immediate_dominator": "Deduction.landau_window",
+   "on_trunk": false
+  },
+  {
+   "id": "A12",
+   "route": "original",
+   "operation": "Move the center to separate competing poles",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauNearest.lean",
+   "line": 36,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "landau_nearest"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    36,
+    109
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140174,
+   "declaration": "Deduction.landau_nearest",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 2,
+   "depth": 14,
+   "immediate_dominator": "Deduction.landau_window",
+   "on_trunk": false
+  },
+  {
+   "id": "A12",
+   "route": "original",
+   "operation": "Move the center to separate competing poles",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean",
+   "line": 83,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "landau_window"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    83,
+    166
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140191,
+   "declaration": "Deduction.landau_window",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 37,
+   "depth": 13,
+   "immediate_dominator": "Deduction.lemmaL",
+   "on_trunk": false
+  },
+  {
+   "id": "A13",
+   "route": "original",
+   "operation": "Subtract the nearest principal part and bound the analytic remainder",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauPoleAsym.lean",
+   "line": 19,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "landau_pole_asym"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    19,
+    79
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140188,
+   "declaration": "Deduction.landau_pole_asym",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 2,
+   "depth": 14,
+   "immediate_dominator": "Deduction.landau_window",
+   "on_trunk": false
+  },
+  {
+   "id": "A13",
+   "route": "original",
+   "operation": "Subtract the nearest principal part and bound the analytic remainder",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean",
+   "line": 83,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "landau_window"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    83,
+    166
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140191,
+   "declaration": "Deduction.landau_window",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 37,
+   "depth": 13,
+   "immediate_dominator": "Deduction.lemmaL",
+   "on_trunk": false
+  },
+  {
+   "id": "A14",
+   "route": "original",
+   "operation": "Handle a real pole and an off-axis pole separately",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/LandauDichotomy.lean",
+   "line": 24,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "landau_dichotomy"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    24,
+    87
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140165,
+   "declaration": "Deduction.landau_dichotomy",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 2,
+   "depth": 14,
+   "immediate_dominator": "Deduction.landau_window",
+   "on_trunk": false
+  },
+  {
+   "id": "A14",
+   "route": "original",
+   "operation": "Handle a real pole and an off-axis pole separately",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean",
+   "line": 83,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "landau_window"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    83,
+    166
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140191,
+   "declaration": "Deduction.landau_window",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 37,
+   "depth": 13,
+   "immediate_dominator": "Deduction.lemmaL",
+   "on_trunk": false
+  },
+  {
+   "id": "A15",
+   "route": "original",
+   "operation": "Make both estimates concern the same order and compare rates",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean",
+   "line": 83,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "landau_window"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    83,
+    166
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140191,
+   "declaration": "Deduction.landau_window",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 37,
+   "depth": 13,
+   "immediate_dominator": "Deduction.lemmaL",
+   "on_trunk": false
+  },
+  {
+   "id": "A15",
+   "route": "original",
+   "operation": "Make both estimates concern the same order and compare rates",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/lemmaL.lean",
+   "line": 13,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "lemmaL"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    13,
+    22
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140195,
+   "declaration": "Deduction.lemmaL",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 102,
+   "depth": 12,
+   "immediate_dominator": "Deduction.zeroFree_of_rpow_window",
+   "on_trunk": false
+  },
+  {
+   "id": "A16",
+   "route": "original",
+   "operation": "Give the boundary at real part one its own argument",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/CharFamilyLFunctionNeZeroOfOneLeRe.lean",
+   "line": 9,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "charFamily_LFunction_ne_zero_of_one_le_re"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    9,
+    20
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140013,
+   "declaration": "Deduction.charFamily_LFunction_ne_zero_of_one_le_re",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 1,
+   "depth": 13,
+   "immediate_dominator": "Deduction.lemmaL",
+   "on_trunk": false
+  },
+  {
+   "id": "A16",
+   "route": "original",
+   "operation": "Give the boundary at real part one its own argument",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/lemmaL.lean",
+   "line": 13,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "lemmaL"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    13,
+    22
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 140195,
+   "declaration": "Deduction.lemmaL",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 102,
+   "depth": 12,
+   "immediate_dominator": "Deduction.zeroFree_of_rpow_window",
+   "on_trunk": false
+  },
+  {
+   "id": "A17",
+   "route": "original",
+   "operation": "Descend to the conductor and restore nonzero Euler factors",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean",
+   "line": 7,
+   "resolved": true,
+   "name_parts": [
+    "Claim",
+    "factor_ne_zero"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    7,
+    21
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1468400,
+   "declaration": "Claim.factor_ne_zero",
+   "kind": "thm",
+   "in_cone": false
+  },
+  {
+   "id": "A17",
+   "route": "original",
+   "operation": "Descend to the conductor and restore nonzero Euler factors",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean",
+   "line": 23,
+   "resolved": true,
+   "name_parts": [
+    "Claim",
+    "prim_zero"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    23,
+    33
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1468401,
+   "declaration": "Claim.prim_zero",
+   "kind": "thm",
+   "in_cone": false
+  },
+  {
+   "id": "A18",
+   "route": "original",
+   "operation": "Reflect a primitive zero and keep track of its character",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean",
+   "line": 35,
+   "resolved": true,
+   "name_parts": [
+    "Claim",
+    "gamma_ne_zero"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    35,
+    40
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1468402,
+   "declaration": "Claim.gamma_ne_zero",
+   "kind": "thm",
+   "in_cone": false
+  },
+  {
+   "id": "A18",
+   "route": "original",
+   "operation": "Reflect a primitive zero and keep track of its character",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean",
+   "line": 42,
+   "resolved": true,
+   "name_parts": [
+    "Claim",
+    "prim_reflect"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    42,
+    57
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1468403,
+   "declaration": "Claim.prim_reflect",
+   "kind": "thm",
+   "in_cone": false
+  },
+  {
+   "id": "A19",
+   "route": "original",
+   "operation": "Check the completion factor on the exact domain",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean",
+   "line": 35,
+   "resolved": true,
+   "name_parts": [
+    "Claim",
+    "gamma_ne_zero"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    35,
+    40
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1468402,
+   "declaration": "Claim.gamma_ne_zero",
+   "kind": "thm",
+   "in_cone": false
+  },
+  {
+   "id": "A19",
+   "route": "original",
+   "operation": "Check the completion factor on the exact domain",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean",
+   "line": 42,
+   "resolved": true,
+   "name_parts": [
+    "Claim",
+    "prim_reflect"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    42,
+    57
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1468403,
+   "declaration": "Claim.prim_reflect",
+   "kind": "thm",
+   "in_cone": false
+  },
+  {
+   "id": "A20",
+   "route": "original",
+   "operation": "Specialize at modulus one and inspect ζ’s boundary exceptions",
+   "column": "producer",
+   "path": "src/Formalism/GammaFactorNonvanishing/CritLine.lean",
+   "line": 29,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "VW",
+    "rh_of_every"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    29,
+    32
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 53442,
+   "declaration": "Formalism.VW.rh_of_every",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 7,
+   "depth": 2,
+   "immediate_dominator": "rhOfAll",
+   "on_trunk": false
+  },
+  {
+   "id": "A20",
+   "route": "original",
+   "operation": "Specialize at modulus one and inspect ζ’s boundary exceptions",
+   "column": "consumer",
+   "path": "src/Supplements/Kernels/MainTheorems.lean",
+   "line": 9,
+   "resolved": true,
+   "name_parts": [
+    "rhOfAll"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    9,
+    9
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1468388,
+   "declaration": "rhOfAll",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 1417175,
+   "depth": 1,
+   "immediate_dominator": "riemannHypothesis",
+   "on_trunk": true
+  },
+  {
+   "id": "A21",
+   "route": "original",
+   "operation": "Recover the five target statements from a common half-plane",
+   "column": "producer",
+   "path": "src/Supplements/Kernels/MainTheorems.lean",
+   "line": 7,
+   "resolved": true,
+   "name_parts": [
+    "allChi"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    7,
+    7
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1468387,
+   "declaration": "allChi",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 1414945,
+   "depth": 2,
+   "immediate_dominator": "rhOfAll",
+   "on_trunk": true
+  },
+  {
+   "id": "A21",
+   "route": "original",
+   "operation": "Recover the five target statements from a common half-plane",
+   "column": "consumer",
+   "path": "src/Main.lean",
+   "line": 8,
+   "resolved": true,
+   "name_parts": [
+    "LFunction_ne_zero_of_half_lt_re"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    8,
+    8
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1468394,
+   "declaration": "LFunction_ne_zero_of_half_lt_re",
+   "kind": "thm",
+   "in_cone": false
+  },
+  {
+   "id": "G01",
+   "route": "original",
+   "operation": "Keep ψ while the cyclotomic host changes",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/CharacterBoxes/TwistForm.lean",
+   "line": 14,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "Top",
+    "TwistForm"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    14,
+    17
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 232119,
+   "declaration": "UpperTheory.Top.TwistForm",
+   "kind": "def",
+   "in_cone": true,
+   "region": 1,
+   "depth": 12,
+   "immediate_dominator": "UpperTheory.T3.supplyOfAdmOf",
+   "on_trunk": false
+  },
+  {
+   "id": "G01",
+   "route": "original",
+   "operation": "Keep ψ while the cyclotomic host changes",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean",
+   "line": 13,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "T3",
+    "supplyOfAdmOf"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    13,
+    135
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 234531,
+   "declaration": "UpperTheory.T3.supplyOfAdmOf",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 1706,
+   "depth": 11,
+   "immediate_dominator": "UpperTheory.Top.supplyOfAdm",
+   "on_trunk": false
+  },
+  {
+   "id": "G02",
+   "route": "original",
+   "operation": "Select auxiliary primes with several simultaneous requirements",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/MeanSquareBounds/pairEx.lean",
+   "line": 112,
+   "resolved": true,
+   "name_parts": [
+    "QH",
+    "pairEx"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    112,
+    169
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 234501,
+   "declaration": "QH.pairEx",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 1276,
+   "depth": 12,
+   "immediate_dominator": "UpperTheory.T3.supplyOfAdmOf",
+   "on_trunk": false
+  },
+  {
+   "id": "G02",
+   "route": "original",
+   "operation": "Select auxiliary primes with several simultaneous requirements",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean",
+   "line": 13,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "T3",
+    "supplyOfAdmOf"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    13,
+    135
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 234531,
+   "declaration": "UpperTheory.T3.supplyOfAdmOf",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 1706,
+   "depth": 11,
+   "immediate_dominator": "UpperTheory.Top.supplyOfAdm",
+   "on_trunk": false
+  },
+  {
+   "id": "G03",
+   "route": "original",
+   "operation": "Supply prime norms and controlling estimates over short intervals",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/ShortNorms/Primes.lean",
+   "line": 5,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "T3",
+    "shortNorm"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    5,
+    5
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 237496,
+   "declaration": "UpperTheory.T3.shortNorm",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 510,
+   "depth": 7,
+   "immediate_dominator": "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+   "on_trunk": false
+  },
+  {
+   "id": "G03",
+   "route": "original",
+   "operation": "Supply prime norms and controlling estimates over short intervals",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/CharacterBoxes/HostOfField.lean",
+   "line": 8,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "Top",
+    "hostOfField"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    8,
+    15
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 239579,
+   "declaration": "UpperTheory.Top.hostOfField",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 830,
+   "depth": 11,
+   "immediate_dominator": "UpperTheory.Top.supplyOfAdm",
+   "on_trunk": false
+  },
+  {
+   "id": "G04",
+   "route": "original",
+   "operation": "Realize many local specifications in one automorphic representation",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/BaseChangeDescent/Strong.lean",
+   "line": 127,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "Gal",
+    "Desc",
+    "desc_of"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    127,
+    139
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1329522,
+   "declaration": "UpperTheory.Gal.Desc.desc_of",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 6,
+   "depth": 6,
+   "immediate_dominator": "UpperTheory.Gal.Desc.desc",
+   "on_trunk": false
+  },
+  {
+   "id": "G04",
+   "route": "original",
+   "operation": "Realize many local specifications in one automorphic representation",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/BaseChangeDescent/BcBackOffT.lean",
+   "line": 28,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "Gal",
+    "Desc",
+    "desc"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    28,
+    29
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1329711,
+   "declaration": "UpperTheory.Gal.Desc.desc",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 11,
+   "depth": 5,
+   "immediate_dominator": "UpperTheory.Gal.Desc.descOffT",
+   "on_trunk": false
+  },
+  {
+   "id": "G05",
+   "route": "original",
+   "operation": "Attach an ℓ-adic Galois representation and compare it place by place",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TypeConditions/WeightsConjBis.lean",
+   "line": 54,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "GalStar",
+    "PropsB"
+   ],
+   "source_kind": "structure",
+   "private": false,
+   "source_lines": [
+    54,
+    67
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 84295,
+   "declaration": "UpperTheory.GalStar.PropsB",
+   "kind": "inductive",
+   "in_cone": true,
+   "region": 1,
+   "depth": 4,
+   "immediate_dominator": "UpperTheory.FinalTheorems.everyCharacter",
+   "on_trunk": false
+  },
+  {
+   "id": "G05",
+   "route": "original",
+   "operation": "Attach an ℓ-adic Galois representation and compare it place by place",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TypeConditions/WeightsConjBis.lean",
+   "line": 69,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "GalStar",
+    "Row0b"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    69,
+    73
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 84296,
+   "declaration": "UpperTheory.GalStar.Row0b",
+   "kind": "def",
+   "in_cone": true,
+   "region": 1,
+   "depth": 4,
+   "immediate_dominator": "UpperTheory.FinalTheorems.everyCharacter",
+   "on_trunk": false
+  },
+  {
+   "id": "G06",
+   "route": "original",
+   "operation": "Use congruences and integral realizations to pass between automorphic weights",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean",
+   "line": 20,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "Gal",
+    "Int",
+    "coreAll_of"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    20,
+    22
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1379353,
+   "declaration": "UpperTheory.Gal.Int.coreAll_of",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 2694,
+   "depth": 8,
+   "immediate_dominator": "UpperTheory.Gal.Int.galoisLocalGlobal_of_geometry_lift",
+   "on_trunk": false
+  },
+  {
+   "id": "G06",
+   "route": "original",
+   "operation": "Use congruences and integral realizations to pass between automorphic weights",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean",
+   "line": 27,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "Gal",
+    "Int",
+    "galoisLocalGlobal_of_geometry_lift"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    27,
+    28
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1381635,
+   "declaration": "UpperTheory.Gal.Int.galoisLocalGlobal_of_geometry_lift",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 8068,
+   "depth": 7,
+   "immediate_dominator": "UpperTheory.Gal.Int.galoisLocalGlobalStrong_of_geometry_lift",
+   "on_trunk": false
+  },
+  {
+   "id": "G07",
+   "route": "original",
+   "operation": "Extract usable local information from a large Galois image",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean",
+   "line": 4,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "One",
+    "vwin_of_row"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    4,
+    5
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1373282,
+   "declaration": "UpperTheory.One.vwin_of_row",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 92705,
+   "depth": 5,
+   "immediate_dominator": "UpperTheory.FinalTheorems.everyCharacter_of_row",
+   "on_trunk": false
+  },
+  {
+   "id": "G07",
+   "route": "original",
+   "operation": "Extract usable local information from a large Galois image",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean",
+   "line": 7,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "FinalTheorems",
+    "everyCharacter_of_row"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    7,
+    8
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1373283,
+   "declaration": "UpperTheory.FinalTheorems.everyCharacter_of_row",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 983217,
+   "depth": 4,
+   "immediate_dominator": "UpperTheory.FinalTheorems.everyCharacter",
+   "on_trunk": true
+  },
+  {
+   "id": "G08",
+   "route": "original",
+   "operation": "Bound a locally trivial global cohomology group by duality",
+   "column": "producer",
+   "path": "src/Development/WeilBound/CoreStatements/PublishedTheorems/PoitouTateDuality/PoitouTateNineTerm/PoitouTateNormalisedHolds.lean",
+   "line": 13,
+   "resolved": true,
+   "name_parts": [
+    "PositivityTheory",
+    "Lit1",
+    "PTN",
+    "nineAddFS_V"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    13,
+    16
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1027107,
+   "declaration": "PositivityTheory.Lit1.PTN.nineAddFS_V",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 133,
+   "depth": 6,
+   "immediate_dominator": "PositivityTheory.Lit1.PTN.poitouTateNormalised_holds",
+   "on_trunk": false
+  },
+  {
+   "id": "G08",
+   "route": "original",
+   "operation": "Bound a locally trivial global cohomology group by duality",
+   "column": "consumer",
+   "path": "src/Development/WeilBound/CoreStatements/PublishedTheorems/PoitouTateDuality/PoitouTateNineTerm/PoitouTateNormalisedHolds.lean",
+   "line": 18,
+   "resolved": true,
+   "name_parts": [
+    "PositivityTheory",
+    "Lit1",
+    "PTN",
+    "poitouTateNormalised_holds"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    18,
+    19
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1027108,
+   "declaration": "PositivityTheory.Lit1.PTN.poitouTateNormalised_holds",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 502,
+   "depth": 5,
+   "immediate_dominator": "UpperTheory.FinalTheorems.everyCharacter_of_row",
+   "on_trunk": false
+  },
+  {
+   "id": "G09",
+   "route": "original",
+   "operation": "Control every layer by passing to a cyclotomic tower",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/PublishedTheorems/FerreroWashington.lean",
+   "line": 7,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "V",
+    "Published",
+    "FerreroWashington"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    7,
+    11
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1273578,
+   "declaration": "UpperTheory.V.Published.FerreroWashington",
+   "kind": "def",
+   "in_cone": true,
+   "region": 1,
+   "depth": 11,
+   "immediate_dominator": "UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+   "on_trunk": false
+  },
+  {
+   "id": "G09",
+   "route": "original",
+   "operation": "Control every layer by passing to a cyclotomic tower",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/GaloisLibrary/FerreroWashingtonIndex/FerreroWashington.lean",
+   "line": 104,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "V",
+    "FW",
+    "ferreroWashington"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    104,
+    119
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1274138,
+   "declaration": "UpperTheory.V.FW.ferreroWashington",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 348,
+   "depth": 11,
+   "immediate_dominator": "UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+   "on_trunk": false
+  },
+  {
+   "id": "G10",
+   "route": "original",
+   "operation": "Split the obstruction by parity and treat 2 separately",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/LayerLe.lean",
+   "line": 22,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "V",
+    "HV",
+    "PlusLe"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    22,
+    25
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1344661,
+   "declaration": "UpperTheory.V.HV.PlusLe",
+   "kind": "def",
+   "in_cone": true,
+   "region": 2,
+   "depth": 16,
+   "immediate_dominator": "UpperTheory.V.HV.pointHV_of_counts",
+   "on_trunk": false
+  },
+  {
+   "id": "G10",
+   "route": "original",
+   "operation": "Split the obstruction by parity and treat 2 separately",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/FinalLe.lean",
+   "line": 86,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "V",
+    "HV",
+    "sumIn"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    86,
+    263
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1344845,
+   "declaration": "UpperTheory.V.HV.sumIn",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 75,
+   "depth": 16,
+   "immediate_dominator": "UpperTheory.V.HV.pointHV_of_counts",
+   "on_trunk": false
+  },
+  {
+   "id": "G11",
+   "route": "original",
+   "operation": "At most one bounded integer can approach a fixed ℓ-adic center this closely",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Exc.lean",
+   "line": 7,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "V",
+    "Win",
+    "exc"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    7,
+    42
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1344341,
+   "declaration": "UpperTheory.V.Win.exc",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 9,
+   "depth": 14,
+   "immediate_dominator": "UpperTheory.V.Win.thmBab_of",
+   "on_trunk": false
+  },
+  {
+   "id": "G11",
+   "route": "original",
+   "operation": "At most one bounded integer can approach a fixed ℓ-adic center this closely",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/PartA.lean",
+   "line": 24,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "V",
+    "Win",
+    "partA"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    24,
+    78
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1344353,
+   "declaration": "UpperTheory.V.Win.partA",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 11,
+   "depth": 14,
+   "immediate_dominator": "UpperTheory.V.Win.thmBab_of",
+   "on_trunk": false
+  },
+  {
+   "id": "G12",
+   "route": "original",
+   "operation": "Choose an entire good interval after excluding exceptional twists",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Exc.lean",
+   "line": 7,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "V",
+    "Win",
+    "exc"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    7,
+    42
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1344341,
+   "declaration": "UpperTheory.V.Win.exc",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 9,
+   "depth": 14,
+   "immediate_dominator": "UpperTheory.V.Win.thmBab_of",
+   "on_trunk": false
+  },
+  {
+   "id": "G12",
+   "route": "original",
+   "operation": "Choose an entire good interval after excluding exceptional twists",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/PartA.lean",
+   "line": 24,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "V",
+    "Win",
+    "partA"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    24,
+    78
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1344353,
+   "declaration": "UpperTheory.V.Win.partA",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 11,
+   "depth": 14,
+   "immediate_dominator": "UpperTheory.V.Win.thmBab_of",
+   "on_trunk": false
+  },
+  {
+   "id": "G13",
+   "route": "original",
+   "operation": "Pay for all coefficient primes with one nonzero integer",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/FPropGKU.lean",
+   "line": 110,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "V",
+    "Z",
+    "J",
+    "propGK_of_numberU3U_of_oneCharU"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    110,
+    172
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1346216,
+   "declaration": "UpperTheory.V.Z.J.propGK_of_numberU3U_of_oneCharU",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 15,
+   "depth": 12,
+   "immediate_dominator": "UpperTheory.V.Z.J.count_i_of_printed_bound_k_kato_automorphy",
+   "on_trunk": false
+  },
+  {
+   "id": "G13",
+   "route": "original",
+   "operation": "Pay for all coefficient primes with one nonzero integer",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/LinkedUnlE.lean",
+   "line": 49,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "V",
+    "Z",
+    "J",
+    "count_i_of_printed_bound_k_kato_automorphy"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    49,
+    54
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1348639,
+   "declaration": "UpperTheory.V.Z.J.count_i_of_printed_bound_k_kato_automorphy",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 1023,
+   "depth": 11,
+   "immediate_dominator": "UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+   "on_trunk": false
+  },
+  {
+   "id": "G14",
+   "route": "original",
+   "operation": "Separate the exceptional coefficient primes and sum the complementary cases",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/SumOut.lean",
+   "line": 50,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "V",
+    "HV",
+    "sumOut"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    49,
+    231
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1344920,
+   "declaration": "UpperTheory.V.HV.sumOut",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 15,
+   "depth": 16,
+   "immediate_dominator": "UpperTheory.V.HV.pointHV_of_counts",
+   "on_trunk": false
+  },
+  {
+   "id": "G14",
+   "route": "original",
+   "operation": "Separate the exceptional coefficient primes and sum the complementary cases",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/JointWinOfCounts.lean",
+   "line": 16,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "V",
+    "HV",
+    "pointHV_of_counts"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    16,
+    18
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1344921,
+   "declaration": "UpperTheory.V.HV.pointHV_of_counts",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 205,
+   "depth": 15,
+   "immediate_dominator": "UpperTheory.V.HV.thmHV_of_counts",
+   "on_trunk": false
+  },
+  {
+   "id": "G15",
+   "route": "original",
+   "operation": "Transport a window, its rank scale and its cutoff together",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean",
+   "line": 5,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "Top",
+    "winPairs"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    5,
+    81
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 232972,
+   "declaration": "UpperTheory.Top.winPairs",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 3,
+   "depth": 12,
+   "immediate_dominator": "UpperTheory.T3.supplyOfAdmOf",
+   "on_trunk": false
+  },
+  {
+   "id": "G15",
+   "route": "original",
+   "operation": "Transport a window, its rank scale and its cutoff together",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean",
+   "line": 13,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "T3",
+    "supplyOfAdmOf"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    13,
+    135
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 234531,
+   "declaration": "UpperTheory.T3.supplyOfAdmOf",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 1706,
+   "depth": 11,
+   "immediate_dominator": "UpperTheory.Top.supplyOfAdm",
+   "on_trunk": false
+  },
+  {
+   "id": "G16",
+   "route": "original",
+   "operation": "Build a dense progression-free set by encoding a sphere",
+   "column": "producer",
+   "path": "src/Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickExists.lean",
+   "line": 85,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "FrobeniusOrbits",
+    "ThickExists",
+    "noRel_image"
+   ],
+   "source_kind": "lemma",
+   "private": false,
+   "source_lines": [
+    85,
+    144
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 145814,
+   "declaration": "Formalism.FrobeniusOrbits.ThickExists.noRel_image",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 3,
+   "depth": 8,
+   "immediate_dominator": "Formalism.FrobeniusOrbits.hostThickExists",
+   "on_trunk": false
+  },
+  {
+   "id": "G16",
+   "route": "original",
+   "operation": "Build a dense progression-free set by encoding a sphere",
+   "column": "consumer",
+   "path": "src/Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickExists.lean",
+   "line": 181,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "FrobeniusOrbits",
+    "hostThickExists"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    179,
+    334
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 145818,
+   "declaration": "Formalism.FrobeniusOrbits.hostThickExists",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 33,
+   "depth": 7,
+   "immediate_dominator": "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+   "on_trunk": false
+  },
+  {
+   "id": "G17",
+   "route": "original",
+   "operation": "Use one arithmetic host to satisfy both estimates",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean",
+   "line": 13,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "T3",
+    "supplyOfAdmOf"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    13,
+    135
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 234531,
+   "declaration": "UpperTheory.T3.supplyOfAdmOf",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 1706,
+   "depth": 11,
+   "immediate_dominator": "UpperTheory.Top.supplyOfAdm",
+   "on_trunk": false
+  },
+  {
+   "id": "G17",
+   "route": "original",
+   "operation": "Use one arithmetic host to satisfy both estimates",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/CharacterBoxes/HostOfField.lean",
+   "line": 17,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "Top",
+    "supplyOfAdm"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    17,
+    23
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 239580,
+   "declaration": "UpperTheory.Top.supplyOfAdm",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 2584,
+   "depth": 10,
+   "immediate_dominator": "UpperTheory.Top.supplyChi",
+   "on_trunk": false
+  },
+  {
+   "id": "G18",
+   "route": "original",
+   "operation": "Use the local field attached to a place",
+   "column": "producer",
+   "path": "src/Development/AbelianVarietyTheory/Proofs/FoundationProofs/ExistsContinuousPadic.lean",
+   "line": 194,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "LocalData",
+    "isLocalField"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    194,
+    206
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 80259,
+   "declaration": "GlobalTheory.LocalData.isLocalField",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 1,
+   "depth": 4,
+   "immediate_dominator": "UpperTheory.FinalTheorems.everyCharacter",
+   "on_trunk": false
+  },
+  {
+   "id": "G18",
+   "route": "original",
+   "operation": "Use the local field attached to a place",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/RecTExists.lean",
+   "line": 20,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "Zero",
+    "LLC",
+    "recTExists"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    20,
+    66
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1255069,
+   "declaration": "UpperTheory.Zero.LLC.recTExists",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 595,
+   "depth": 4,
+   "immediate_dominator": "UpperTheory.FinalTheorems.everyCharacter",
+   "on_trunk": false
+  },
+  {
+   "id": "G19",
+   "route": "original",
+   "operation": "Transfer a form through a theta kernel and identify its period",
+   "column": "producer",
+   "path": "src/Development/AbelianVarietyTheory/Definitions/Divisors/HilbertNinetyQuotientHomEqIff.lean",
+   "line": 107,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "WeilM",
+    "thetaSum"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    107,
+    108
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 106702,
+   "declaration": "GlobalTheory.WeilM.thetaSum",
+   "kind": "def",
+   "in_cone": true,
+   "region": 1,
+   "depth": 4,
+   "immediate_dominator": "UpperTheory.FinalTheorems.everyCharacter",
+   "on_trunk": false
+  },
+  {
+   "id": "G19",
+   "route": "original",
+   "operation": "Transfer a form through a theta kernel and identify its period",
+   "column": "consumer",
+   "path": "src/Development/AbelianVarietyTheory/BlockTheory/DivisorBase/WeilTensorModels.lean",
+   "line": 286,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "IndefiniteRowSideFullHecke",
+    "WeilTensorModels",
+    "theta"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    286,
+    286
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 106703,
+   "declaration": "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.theta",
+   "kind": "def",
+   "in_cone": true,
+   "region": 1,
+   "depth": 4,
+   "immediate_dominator": "UpperTheory.FinalTheorems.everyCharacter",
+   "on_trunk": false
+  },
+  {
+   "id": "G20",
+   "route": "original",
+   "operation": "Match test functions in a common quotient, place by place",
+   "column": "producer",
+   "path": "src/Development/AbelianVarietyTheory/BlockTheory/DivisorBase/WeilTensorModels.lean",
+   "line": 458,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "IndefiniteRowSideFullHecke",
+    "WeilTensorModels",
+    "IsFinMaps"
+   ],
+   "source_kind": "structure",
+   "private": false,
+   "source_lines": [
+    458,
+    470
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 106812,
+   "declaration": "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.IsFinMaps",
+   "kind": "inductive",
+   "in_cone": true,
+   "region": 1,
+   "depth": 6,
+   "immediate_dominator": "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+   "on_trunk": false
+  },
+  {
+   "id": "G20",
+   "route": "original",
+   "operation": "Match test functions in a common quotient, place by place",
+   "column": "consumer",
+   "path": "src/Development/AbelianVarietyTheory/BlockTheory/DivisorBase/WeilTensorModels.lean",
+   "line": 493,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "IndefiniteRowSideFullHecke",
+    "WeilTensorModels",
+    "IsMatched"
+   ],
+   "source_kind": "structure",
+   "private": false,
+   "source_lines": [
+    493,
+    496
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 106813,
+   "declaration": "GlobalTheory.IndefiniteRowSideFullHecke.WeilTensorModels.IsMatched",
+   "kind": "inductive",
+   "in_cone": true,
+   "region": 1,
+   "depth": 6,
+   "immediate_dominator": "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+   "on_trunk": false
+  },
+  {
+   "id": "G21",
+   "route": "original",
+   "operation": "Regularize a representative while preserving the information tested downstream",
+   "column": "producer",
+   "path": "src/Development/AbelianVarietyTheory/Proofs/TwistedOperators/BlkGLMem.lean",
+   "line": 103,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "SquareComm",
+    "finRel"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    103,
+    104
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 317659,
+   "declaration": "GlobalTheory.SquareComm.finRel",
+   "kind": "def",
+   "in_cone": true,
+   "region": 1,
+   "depth": 8,
+   "immediate_dominator": "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound",
+   "on_trunk": false
+  },
+  {
+   "id": "G21",
+   "route": "original",
+   "operation": "Regularize a representative while preserving the information tested downstream",
+   "column": "consumer",
+   "path": "src/Development/AbelianVarietyTheory/Statements/HeckeThetaIntegrals/ThetaIntegralsAgree.lean",
+   "line": 36,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "SquareSt",
+    "ThetaIntegralsAgree"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    36,
+    43
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 317661,
+   "declaration": "GlobalTheory.SquareSt.ThetaIntegralsAgree",
+   "kind": "def",
+   "in_cone": true,
+   "region": 1,
+   "depth": 8,
+   "immediate_dominator": "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound",
+   "on_trunk": false
+  },
+  {
+   "id": "G22",
+   "route": "original",
+   "operation": "Turn the graph of matched pairs into a single nonzero scalar",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/ThetaKernelMatchOnOppositeParabolic.lean",
+   "line": 79,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "SquareAgree",
+    "theta_kernels_agree_up_to_scalar"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    79,
+    175
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 323208,
+   "declaration": "GlobalTheory.SquareAgree.theta_kernels_agree_up_to_scalar",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 13,
+   "depth": 10,
+   "immediate_dominator": "GlobalTheory.T.twisted_theta_kernels_agree_up_to_scalar",
+   "on_trunk": false
+  },
+  {
+   "id": "G22",
+   "route": "original",
+   "operation": "Turn the graph of matched pairs into a single nonzero scalar",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/ThetaKernelMatchOnOppositeParabolic.lean",
+   "line": 189,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "T",
+    "twisted_theta_kernels_agree_up_to_scalar"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    188,
+    203
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 323209,
+   "declaration": "GlobalTheory.T.twisted_theta_kernels_agree_up_to_scalar",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 14,
+   "depth": 9,
+   "immediate_dominator": "GlobalTheory.SquareAgree.twisted_theta_integrals_agree",
+   "on_trunk": false
+  },
+  {
+   "id": "G23",
+   "route": "original",
+   "operation": "Compute a theta average from an Eisenstein special value, with its normalization",
+   "column": "producer",
+   "path": "src/Development/WeilBound/ThetaLifts/LatticeBasics/HypothesesS.lean",
+   "line": 11,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "ThK",
+    "Dbl",
+    "SiegelWeilStd"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    11,
+    21
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1041020,
+   "declaration": "GlobalTheory.ThK.Dbl.SiegelWeilStd",
+   "kind": "def",
+   "in_cone": true,
+   "region": 1,
+   "depth": 7,
+   "immediate_dominator": "UpperTheory.LiteratureTheorems.theta_integrals_agree_and_local_matching_of_literature",
+   "on_trunk": false
+  },
+  {
+   "id": "G23",
+   "route": "original",
+   "operation": "Compute a theta average from an Eisenstein special value, with its normalization",
+   "column": "consumer",
+   "path": "src/Development/WeilBound/ThetaLifts/Reductions/FiniteClosure/TheoremKOfMod.lean",
+   "line": 26,
+   "resolved": true,
+   "name_parts": [
+    "PositivityTheory",
+    "ThKR",
+    "theoremK_head2"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    26,
+    27
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1054984,
+   "declaration": "PositivityTheory.ThKR.theoremK_head2",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 11543,
+   "depth": 7,
+   "immediate_dominator": "UpperTheory.LiteratureTheorems.theta_integrals_agree_and_local_matching_of_literature",
+   "on_trunk": false
+  },
+  {
+   "id": "G24",
+   "route": "original",
+   "operation": "Continue an Eisenstein family past its half-plane of convergence",
+   "column": "producer",
+   "path": "src/Development/WeilBound/ThetaLifts/LatticeBasics/HypothesesE.lean",
+   "line": 43,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "ThK",
+    "Dbl",
+    "IsGrowForm"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    43,
+    44
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1041014,
+   "declaration": "GlobalTheory.ThK.Dbl.IsGrowForm",
+   "kind": "def",
+   "in_cone": true,
+   "region": 1,
+   "depth": 4,
+   "immediate_dominator": "UpperTheory.FinalTheorems.everyCharacter",
+   "on_trunk": false
+  },
+  {
+   "id": "G24",
+   "route": "original",
+   "operation": "Continue an Eisenstein family past its half-plane of convergence",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/ThetaParseval/ThetaKernels/ThkBaseEisCont.lean",
+   "line": 17,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "ThK",
+    "Dbl",
+    "eisContinues_of_k"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    17,
+    55
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1467799,
+   "declaration": "GlobalTheory.ThK.Dbl.eisContinues_of_k",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 3,
+   "depth": 8,
+   "immediate_dominator": "UpperTheory.TP.tools_holds_k",
+   "on_trunk": false
+  },
+  {
+   "id": "G25",
+   "route": "original",
+   "operation": "Choose a common grid and ensure that its tests separate the required data",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/SiegelEisensteinSecondTermHypotheses.lean",
+   "line": 44,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "Lit",
+    "nonempty_hyps_definite_side_of_closed_bound"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    44,
+    68
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 956807,
+   "declaration": "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 451610,
+   "depth": 7,
+   "immediate_dominator": "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+   "on_trunk": true
+  },
+  {
+   "id": "G25",
+   "route": "original",
+   "operation": "Choose a common grid and ensure that its tests separate the required data",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/SiegelEisensteinSecondTermHypotheses.lean",
+   "line": 69,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "Lit",
+    "every_character_of_theta_integrals_local_matching"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    69,
+    73
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 956811,
+   "declaration": "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 543325,
+   "depth": 6,
+   "immediate_dominator": "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+   "on_trunk": true
+  },
+  {
+   "id": "G26",
+   "route": "original",
+   "operation": "Compare a self-intersection with a height via a Chow form",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/HodgeBundleWeights/ChowFormHeightComparison.lean",
+   "line": 11,
+   "resolved": true,
+   "name_parts": [
+    "ChowFormHeightComparison₂",
+    "chow_form_height_comparison"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    11,
+    12
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1125419,
+   "declaration": "ChowFormHeightComparison₂.chow_form_height_comparison",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 151,
+   "depth": 7,
+   "immediate_dominator": "SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt",
+   "on_trunk": false
+  },
+  {
+   "id": "G26",
+   "route": "original",
+   "operation": "Compare a self-intersection with a height via a Chow form",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopCovolSlim2Use.lean",
+   "line": 16,
+   "resolved": true,
+   "name_parts": [
+    "SelfIntersectionVolumeEstimates",
+    "topCovolSlim2_use_alt_alt"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    15,
+    22
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1186805,
+   "declaration": "SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 80720,
+   "depth": 6,
+   "immediate_dominator": "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+   "on_trunk": false
+  },
+  {
+   "id": "G27",
+   "route": "original",
+   "operation": "Count small lattice elements by small sections",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/HodgeBundleWeights/SmallSectionsInjectiveOfSelfIntersectionBound.lean",
+   "line": 20,
+   "resolved": true,
+   "name_parts": [
+    "PositivityTheory",
+    "Xj7N",
+    "Inj",
+    "small_sections_injective_of_self_intersection_bound"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    19,
+    74
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1125511,
+   "declaration": "PositivityTheory.Xj7N.Inj.small_sections_injective_of_self_intersection_bound",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 85,
+   "depth": 8,
+   "immediate_dominator": "PositivityTheory.Xj7N.small_sections_injective",
+   "on_trunk": false
+  },
+  {
+   "id": "G27",
+   "route": "original",
+   "operation": "Count small lattice elements by small sections",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/HodgeBundleWeights/SmallSectionsInjective.lean",
+   "line": 13,
+   "resolved": true,
+   "name_parts": [
+    "PositivityTheory",
+    "Xj7N",
+    "small_sections_injective"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    13,
+    14
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1125783,
+   "declaration": "PositivityTheory.Xj7N.small_sections_injective",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 318,
+   "depth": 7,
+   "immediate_dominator": "SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt",
+   "on_trunk": false
+  },
+  {
+   "id": "G29",
+   "route": "original",
+   "operation": "Force a divisor in a minor by reducing the two products",
+   "column": "producer",
+   "path": "src/Formalism/SharpRestriction/GrowthBounds/CoarseMultiplicity/KeyMinorDvd.lean",
+   "line": 132,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "MainNotions",
+    "ColumnSystems",
+    "Pf",
+    "key_minor_dvd"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    132,
+    155
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 197465,
+   "declaration": "Formalism.MainNotions.ColumnSystems.Pf.key_minor_dvd",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 1,
+   "depth": 9,
+   "immediate_dominator": "Formalism.MainNotions.ColumnSystems.Pf.kW_ord",
+   "on_trunk": false
+  },
+  {
+   "id": "G29",
+   "route": "original",
+   "operation": "Force a divisor in a minor by reducing the two products",
+   "column": "consumer",
+   "path": "src/Formalism/SharpRestriction/GrowthBounds/CoarseMultiplicity/KeyMinorDvd.lean",
+   "line": 157,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "MainNotions",
+    "ColumnSystems",
+    "Pf",
+    "kW_ord"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    157,
+    220
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 197466,
+   "declaration": "Formalism.MainNotions.ColumnSystems.Pf.kW_ord",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 5,
+   "depth": 8,
+   "immediate_dominator": "Formalism.MainNotions.ColumnSystems.Pf.key3Ord",
+   "on_trunk": false
+  },
+  {
+   "id": "G30",
+   "route": "original",
+   "operation": "Convert divisibility and metric size into a slope inequality",
+   "column": "producer",
+   "path": "src/Formalism/LatticeSlopes/LatticeSlopesProofs/SlopeInequality.lean",
+   "line": 111,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "F",
+    "slopeInequality_of"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    111,
+    191
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 134675,
+   "declaration": "Formalism.F.slopeInequality_of",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 3,
+   "depth": 14,
+   "immediate_dominator": "Formalism.F.degree_le_rank_mul_maxSlope_of_injective",
+   "on_trunk": false
+  },
+  {
+   "id": "G30",
+   "route": "original",
+   "operation": "Convert divisibility and metric size into a slope inequality",
+   "column": "consumer",
+   "path": "src/Formalism/LatticeSlopes/LatticeSlopesProofs/OrthSum.lean",
+   "line": 84,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "F",
+    "degree_le_rank_mul_maxSlope_of_injective"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    84,
+    100
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 134676,
+   "declaration": "Formalism.F.degree_le_rank_mul_maxSlope_of_injective",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 4,
+   "depth": 13,
+   "immediate_dominator": "Formalism.F.slope_le_max_maxSlope",
+   "on_trunk": false
+  },
+  {
+   "id": "G31",
+   "route": "original",
+   "operation": "Repeat lifts to buy multiplicity, balancing two opposing costs",
+   "column": "producer",
+   "path": "src/Formalism/SizeWindowBrackets/SChain.lean",
+   "line": 17,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "LFunctionChainParameters",
+    "LChain",
+    "SizeData₂"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    17,
+    19
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 137685,
+   "declaration": "Formalism.LFunctionChainParameters.LChain.SizeData₂",
+   "kind": "def",
+   "in_cone": true,
+   "region": 1,
+   "depth": 9,
+   "immediate_dominator": "UpperTheory.Top.zero_free_all_of_green_v_win",
+   "on_trunk": false
+  },
+  {
+   "id": "G31",
+   "route": "original",
+   "operation": "Repeat lifts to buy multiplicity, balancing two opposing costs",
+   "column": "consumer",
+   "path": "src/Formalism/SharpRestriction/GlobalSchurBounds/TieGlobal.lean",
+   "line": 97,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "MainNotions",
+    "ChainTied"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    97,
+    114
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 137718,
+   "declaration": "Formalism.MainNotions.ChainTied",
+   "kind": "def",
+   "in_cone": true,
+   "region": 1,
+   "depth": 9,
+   "immediate_dominator": "UpperTheory.Top.zero_free_all_of_green_v_win",
+   "on_trunk": false
+  },
+  {
+   "id": "G32",
+   "route": "original",
+   "operation": "Identify the main term under two descriptions before bounding excess",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean",
+   "line": 122,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "CharacterBalance",
+    "askExp"
+   ],
+   "source_kind": "lemma",
+   "private": false,
+   "source_lines": [
+    122,
+    196
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 138527,
+   "declaration": "Deduction.CharacterBalance.askExp",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 36,
+   "depth": 16,
+   "immediate_dominator": "Deduction.ch_balance",
+   "on_trunk": false
+  },
+  {
+   "id": "G32",
+   "route": "original",
+   "operation": "Identify the main term under two descriptions before bounding excess",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean",
+   "line": 200,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "ch_balance"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    200,
+    260
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 138546,
+   "declaration": "Deduction.ch_balance",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 66,
+   "depth": 15,
+   "immediate_dominator": "Deduction.CharacterBalanceMoves.core",
+   "on_trunk": false
+  },
+  {
+   "id": "G33",
+   "route": "original",
+   "operation": "Fourier-invert a Frobenius class indicator and separate bad primes",
+   "column": "producer",
+   "path": "src/Formalism/SizeWindowBrackets/ChainSlopeWindows/StronglyIrreducible.lean",
+   "line": 274,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "LFunctionChainParameters",
+    "characterSumData",
+    "ortho_coset"
+   ],
+   "source_kind": "lemma",
+   "private": false,
+   "source_lines": [
+    273,
+    304
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 138505,
+   "declaration": "Formalism.LFunctionChainParameters.characterSumData.ortho_coset",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 6,
+   "depth": 18,
+   "immediate_dominator": "Formalism.LFunctionChainParameters.characterSumData.orthogonality_ramified",
+   "on_trunk": false
+  },
+  {
+   "id": "G33",
+   "route": "original",
+   "operation": "Fourier-invert a Frobenius class indicator and separate bad primes",
+   "column": "consumer",
+   "path": "src/Formalism/SizeWindowBrackets/ChainSlopeWindows/StronglyIrreducible.lean",
+   "line": 311,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "LFunctionChainParameters",
+    "characterSumData",
+    "orthogonality_ramified"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    311,
+    316
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 138506,
+   "declaration": "Formalism.LFunctionChainParameters.characterSumData.orthogonality_ramified",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 8,
+   "depth": 17,
+   "immediate_dominator": "Deduction.CharacterBalance.askExp",
+   "on_trunk": false
+  },
+  {
+   "id": "G34",
+   "route": "original",
+   "operation": "Average over a subgroup, keep its annihilator and bound extra survivors",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean",
+   "line": 283,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "CharacterBalanceMoves",
+    "core"
+   ],
+   "source_kind": "lemma",
+   "private": false,
+   "source_lines": [
+    283,
+    338
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 138556,
+   "declaration": "Deduction.CharacterBalanceMoves.core",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 134,
+   "depth": 14,
+   "immediate_dominator": "Deduction.ch_core",
+   "on_trunk": false
+  },
+  {
+   "id": "G34",
+   "route": "original",
+   "operation": "Average over a subgroup, keep its annihilator and bound extra survivors",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean",
+   "line": 343,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "ch_core"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    342,
+    442
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 138566,
+   "declaration": "Deduction.ch_core",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 197,
+   "depth": 13,
+   "immediate_dominator": "UpperTheory.Comparison₂.core_gm",
+   "on_trunk": false
+  },
+  {
+   "id": "G35",
+   "route": "original",
+   "operation": "Normalize a bracket and account for every ε loss",
+   "column": "producer",
+   "path": "src/Formalism/SizeWindowBrackets/ChainSlopeWindows/LipschitzWeightAndMinimum.lean",
+   "line": 507,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "LFunctionChainParameters",
+    "ThickSetMeanBounds",
+    "proposition_size_bound"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    507,
+    592
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 138565,
+   "declaration": "Formalism.LFunctionChainParameters.ThickSetMeanBounds.proposition_size_bound",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 9,
+   "depth": 14,
+   "immediate_dominator": "Deduction.ch_core",
+   "on_trunk": false
+  },
+  {
+   "id": "G35",
+   "route": "original",
+   "operation": "Normalize a bracket and account for every ε loss",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean",
+   "line": 343,
+   "resolved": true,
+   "name_parts": [
+    "Deduction",
+    "ch_core"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    342,
+    442
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 138566,
+   "declaration": "Deduction.ch_core",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 197,
+   "depth": 13,
+   "immediate_dominator": "UpperTheory.Comparison₂.core_gm",
+   "on_trunk": false
+  },
+  {
+   "id": "G49",
+   "route": "original",
+   "operation": "Package one coherent system of spaces, lattices, periods and local valuations",
+   "column": "producer",
+   "path": "src/Formalism/LocalRingCardinality/RhoDetPrimeEqMuTildeMulChiPow.lean",
+   "line": 76,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "BasicNotions",
+    "D7"
+   ],
+   "source_kind": "structure",
+   "private": false,
+   "source_lines": [
+    76,
+    334
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 87328,
+   "declaration": "Formalism.BasicNotions.D7",
+   "kind": "inductive",
+   "in_cone": true,
+   "region": 1,
+   "depth": 5,
+   "immediate_dominator": "UpperTheory.FinalTheorems.everyCharacter_of_row",
+   "on_trunk": false
+  },
+  {
+   "id": "G49",
+   "route": "original",
+   "operation": "Package one coherent system of spaces, lattices, periods and local valuations",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/HodgeBundleWeights/VolumeEstimateHypotheses.lean",
+   "line": 10,
+   "resolved": true,
+   "name_parts": [
+    "SelfIntersectionVolumeEstimates",
+    "SmallSectionsInject"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    10,
+    10
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1075283,
+   "declaration": "SelfIntersectionVolumeEstimates.SmallSectionsInject",
+   "kind": "def",
+   "in_cone": true,
+   "region": 3,
+   "depth": 7,
+   "immediate_dominator": "SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt",
+   "on_trunk": false
+  },
+  {
+   "id": "G50",
+   "route": "original",
+   "operation": "Enforce permissible ranks, parities and signatures before a lift",
+   "column": "producer",
+   "path": "src/Formalism/LocalRingCardinality/Params.lean",
+   "line": 6,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "BasicNotions",
+    "Ranks"
+   ],
+   "source_kind": "structure",
+   "private": false,
+   "source_lines": [
+    6,
+    22
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 86311,
+   "declaration": "Formalism.BasicNotions.Ranks",
+   "kind": "inductive",
+   "in_cone": true,
+   "region": 1,
+   "depth": 5,
+   "immediate_dominator": "UpperTheory.FinalTheorems.everyCharacter_of_row",
+   "on_trunk": false
+  },
+  {
+   "id": "G50",
+   "route": "original",
+   "operation": "Enforce permissible ranks, parities and signatures before a lift",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/HodgeBundleWeights/VolumeEstimateHypotheses.lean",
+   "line": 10,
+   "resolved": true,
+   "name_parts": [
+    "SelfIntersectionVolumeEstimates",
+    "SmallSectionsInject"
+   ],
+   "source_kind": "def",
+   "private": false,
+   "source_lines": [
+    10,
+    10
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1075283,
+   "declaration": "SelfIntersectionVolumeEstimates.SmallSectionsInject",
+   "kind": "def",
+   "in_cone": true,
+   "region": 3,
+   "depth": 7,
+   "immediate_dominator": "SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt",
+   "on_trunk": false
+  },
+  {
+   "id": "G51",
+   "route": "original",
+   "operation": "Use base change to transfer automorphic information between fields",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/BaseChangeDescent/BcBackOffT.lean",
+   "line": 26,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "Gal",
+    "Desc",
+    "weakAll"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    26,
+    26
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1329710,
+   "declaration": "UpperTheory.Gal.Desc.weakAll",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 2,
+   "depth": 6,
+   "immediate_dominator": "UpperTheory.Gal.Desc.desc",
+   "on_trunk": false
+  },
+  {
+   "id": "G51",
+   "route": "original",
+   "operation": "Use base change to transfer automorphic information between fields",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/BaseChangeDescent/BcBackOffT.lean",
+   "line": 28,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "Gal",
+    "Desc",
+    "desc"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    28,
+    29
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1329711,
+   "declaration": "UpperTheory.Gal.Desc.desc",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 11,
+   "depth": 5,
+   "immediate_dominator": "UpperTheory.Gal.Desc.descOffT",
+   "on_trunk": false
+  },
+  {
+   "id": "R01",
+   "route": "original",
+   "operation": "Coordinatewise localization of a finite free lattice",
+   "column": "producer",
+   "path": "src/Formalism/LocalToGlobal/Columns/StdLatUnimodular.lean",
+   "line": 558,
+   "resolved": true,
+   "name_parts": [
+    "Formalism",
+    "L2",
+    "Col",
+    "mem_localization_standardLattice"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    558,
+    574
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 124665,
+   "declaration": "Formalism.L2.Col.mem_localization_standardLattice",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 1,
+   "depth": 6,
+   "immediate_dominator": "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+   "on_trunk": false
+  },
+  {
+   "id": "R01",
+   "route": "original",
+   "operation": "Coordinatewise localization of a finite free lattice",
+   "column": "consumer",
+   "path": "src/Development/AbelianVarietyTheory/Definitions/GlobalTwisting/RedPEqZeroOfDiv.lean",
+   "line": 131,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "TopStep",
+    "mem_stdAt"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    131,
+    131
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 240142,
+   "declaration": "GlobalTheory.TopStep.mem_stdAt",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 1,
+   "depth": 7,
+   "immediate_dominator": "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+   "on_trunk": false
+  },
+  {
+   "id": "R02",
+   "route": "original",
+   "operation": "Common denominator in the twelfth-power toric period",
+   "column": "producer",
+   "path": "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/PowerValuationLowerBoundSumPowTwelveStatement.lean",
+   "line": 6,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "T",
+    "powerValuationLowerBound_sum_pow_twelve"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    5,
+    7
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1031859,
+   "declaration": "GlobalTheory.T.powerValuationLowerBound_sum_pow_twelve",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 4,
+   "depth": 15,
+   "immediate_dominator": "GlobalTheory.ToricDenomRow.toricDenominator",
+   "on_trunk": false
+  },
+  {
+   "id": "R02",
+   "route": "original",
+   "operation": "Common denominator in the twelfth-power toric period",
+   "column": "consumer",
+   "path": "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ToricDenominatorOfZetaDenominators.lean",
+   "line": 39,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "ToricDenomRow",
+    "toricDenominator"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    39,
+    95
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1031861,
+   "declaration": "GlobalTheory.ToricDenomRow.toricDenominator",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 37,
+   "depth": 14,
+   "immediate_dominator": "GlobalTheory.JoinFun.joinOut_of_lat",
+   "on_trunk": false
+  },
+  {
+   "id": "R03",
+   "route": "original",
+   "operation": "Determinant units from germs in local frames",
+   "column": "producer",
+   "path": "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/LbIsoOfCoboundary.lean",
+   "line": 112,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "FlagHodge",
+    "isUnit_allDet"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    112,
+    121
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1106709,
+   "declaration": "GlobalTheory.FlagHodge.isUnit_allDet",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 2,
+   "depth": 8,
+   "immediate_dominator": "GlobalTheory.FlagHodge.lbIso_detOm_Llam",
+   "on_trunk": false
+  },
+  {
+   "id": "R03",
+   "route": "original",
+   "operation": "Determinant units from germs in local frames",
+   "column": "consumer",
+   "path": "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/LbIsoOfCoboundary.lean",
+   "line": 123,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "FlagHodge",
+    "lbIso_detOm_Llam"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    123,
+    158
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1106714,
+   "declaration": "GlobalTheory.FlagHodge.lbIso_detOm_Llam",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 27,
+   "depth": 7,
+   "immediate_dominator": "SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt",
+   "on_trunk": false
+  },
+  {
+   "id": "R04",
+   "route": "original",
+   "operation": "Cayley transfer for a unitary centralizer",
+   "column": "producer",
+   "path": "src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/CenterLocalUnitaryGroupFinitePlaceScalar.lean",
+   "line": 37,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "CenterLocU",
+    "cayley_unitary"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    37,
+    57
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 621064,
+   "declaration": "GlobalTheory.CenterLocU.cayley_unitary",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 2,
+   "depth": 33,
+   "immediate_dominator": "GlobalTheory.CenterLocU.scalar_of_comm_UJ",
+   "on_trunk": false
+  },
+  {
+   "id": "R04",
+   "route": "original",
+   "operation": "Cayley transfer for a unitary centralizer",
+   "column": "consumer",
+   "path": "src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/CenterLocalUnitaryGroupFinitePlaceScalar.lean",
+   "line": 144,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "CenterLocU",
+    "scalar_of_comm_UJ"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    144,
+    172
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 621069,
+   "declaration": "GlobalTheory.CenterLocU.scalar_of_comm_UJ",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 13,
+   "depth": 32,
+   "immediate_dominator": "GlobalTheory.CenterLocU.center_scalar_loc",
+   "on_trunk": false
+  },
+  {
+   "id": "R05",
+   "route": "original",
+   "operation": "Full residual matrix span over the original residue field",
+   "column": "producer",
+   "path": "src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/BigImageThirdCondition.lean",
+   "line": 24,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "AdmGThreeRest",
+    "litBurnside_host"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    24,
+    38
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 888666,
+   "declaration": "GlobalTheory.AdmGThreeRest.litBurnside_host",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 1,
+   "depth": 20,
+   "immediate_dominator": "GlobalTheory.AdmGThreeRest.main_alt_alt",
+   "on_trunk": false
+  },
+  {
+   "id": "R05",
+   "route": "original",
+   "operation": "Full residual matrix span over the original residue field",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/ImportsExtraTer.lean",
+   "line": 13,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "AdmGThreeRest",
+    "main_alt_alt"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    13,
+    18
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 888667,
+   "declaration": "GlobalTheory.AdmGThreeRest.main_alt_alt",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 2,
+   "depth": 19,
+   "immediate_dominator": "GlobalTheory.T.admG3_of_isRankR_of_lStar_lt",
+   "on_trunk": false
+  },
+  {
+   "id": "B01",
+   "route": "original pilot",
+   "operation": "Separate characteristic polynomials on the selected Iwahori double coset",
+   "column": "producer",
+   "path": "src/Development/AutomorphicArithmetic/IntegralCasts/CapelliIdentities/SeparableOfNewtonPolygon.lean",
+   "line": 116,
+   "resolved": true,
+   "name_parts": [
+    "UpperTheory",
+    "separable_of_newton_polygon"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    116,
+    177
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1318022,
+   "declaration": "UpperTheory.separable_of_newton_polygon",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 29,
+   "depth": 8,
+   "immediate_dominator": "_private.Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.DoubleCosetSeparation.0.UpperTheory.Reformulated.B.DoubleCosetSeparation.sep",
+   "on_trunk": false
+  },
+  {
+   "id": "B01",
+   "route": "original pilot",
+   "operation": "Separate characteristic polynomials on the selected Iwahori double coset",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicArithmetic/IntegralCasts/CapelliIdentities/DoubleCosetSeparation.lean",
+   "line": 51,
+   "resolved": true,
+   "name_parts": [
+    "_private",
+    "Development",
+    "AutomorphicArithmetic",
+    "IntegralCasts",
+    "CapelliIdentities",
+    "DoubleCosetSeparation",
+    0,
+    "UpperTheory",
+    "Reformulated",
+    "B",
+    "DoubleCosetSeparation",
+    "sep"
+   ],
+   "source_kind": "theorem",
+   "private": true,
+   "source_lines": [
+    51,
+    66
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1318036,
+   "declaration": "_private.Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.DoubleCosetSeparation.0.UpperTheory.Reformulated.B.DoubleCosetSeparation.sep",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 43,
+   "depth": 7,
+   "immediate_dominator": "UpperTheory.Reformulated.B.DoubleCosetSeparation.dcosSep",
+   "on_trunk": false
+  },
+  {
+   "id": "B02",
+   "route": "original pilot",
+   "operation": "Restrict a closed formal system with one Artin–Rees shift",
+   "column": "producer",
+   "path": "src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/ArtinReesClosedSystem.lean",
+   "line": 334,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "CompanionTheory",
+    "GE",
+    "Comb",
+    "restrict_alg"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    334,
+    340
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1253621,
+   "declaration": "GlobalTheory.CompanionTheory.GE.Comb.restrict_alg",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 77,
+   "depth": 13,
+   "immediate_dominator": "GlobalTheory.T.artin_rees_closed_system",
+   "on_trunk": false
+  },
+  {
+   "id": "B02",
+   "route": "original pilot",
+   "operation": "Restrict a closed formal system with one Artin–Rees shift",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/ArtinReesClosedSystemStatement.lean",
+   "line": 6,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "T",
+    "artin_rees_closed_system"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    5,
+    7
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1253622,
+   "declaration": "GlobalTheory.T.artin_rees_closed_system",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 78,
+   "depth": 12,
+   "immediate_dominator": "GlobalTheory.CompanionTheory.GE.statement_bot",
+   "on_trunk": false
+  },
+  {
+   "id": "B03",
+   "route": "original pilot",
+   "operation": "Choose one linear finite projection and pass it to the mass comparison",
+   "column": "producer",
+   "path": "src/GroundTheory/HeightsAndTheta/Heights/ComplexAnalyticSets/PLinearNoetherNormalization.lean",
+   "line": 60,
+   "resolved": true,
+   "name_parts": [
+    "GroundTheory",
+    "Heights₂",
+    "Heights",
+    "ComplexSets",
+    "LinearNoetherNormalization",
+    "proof"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    60,
+    171
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1187050,
+   "declaration": "GroundTheory.Heights₂.Heights.ComplexSets.LinearNoetherNormalization.proof",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 5,
+   "depth": 6,
+   "immediate_dominator": "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+   "on_trunk": false
+  },
+  {
+   "id": "B03",
+   "route": "original pilot",
+   "operation": "Choose one linear finite projection and pass it to the mass comparison",
+   "column": "consumer",
+   "path": "src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/SheetIdentityAll.lean",
+   "line": 397,
+   "resolved": true,
+   "name_parts": [
+    "GlobalTheory",
+    "CompanionTheory",
+    "VarLelong",
+    "regMassNearSmall"
+   ],
+   "source_kind": "theorem",
+   "private": false,
+   "source_lines": [
+    397,
+    413
+   ],
+   "name_on_the_line": true,
+   "in_index": true,
+   "decl": 1190894,
+   "declaration": "GlobalTheory.CompanionTheory.VarLelong.regMassNearSmall",
+   "kind": "thm",
+   "in_cone": true,
+   "region": 318,
+   "depth": 6,
+   "immediate_dominator": "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+   "on_trunk": false
+  }
+ ],
+ "not_anchors": [
+  {
+   "id": "R06",
+   "column": "producer_source",
+   "value": "15286 15287 698202 698203",
+   "reason": "not a file-and-line anchor"
+  },
+  {
+   "id": "R06",
+   "column": "consumer_source",
+   "value": "555072 555558",
+   "reason": "not a file-and-line anchor"
+  },
+  {
+   "id": "R07",
+   "column": "producer_source",
+   "value": "475433 475689",
+   "reason": "not a file-and-line anchor"
+  },
+  {
+   "id": "R07",
+   "column": "consumer_source",
+   "value": "511795 500574 499756 502100",
+   "reason": "not a file-and-line anchor"
+  },
+  {
+   "id": "R08",
+   "column": "producer_source",
+   "value": "475612 475198",
+   "reason": "not a file-and-line anchor"
+  },
+  {
+   "id": "R08",
+   "column": "consumer_source",
+   "value": "511432 511737 500574 502100",
+   "reason": "not a file-and-line anchor"
+  },
+  {
+   "id": "C01",
+   "column": "producer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L38-L99",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C01",
+   "column": "consumer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L147-L167",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C02",
+   "column": "producer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean#L215-L239",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C02",
+   "column": "consumer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L92-L155",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C03",
+   "column": "producer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L134-L178",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C03",
+   "column": "consumer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L75-L92",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C04",
+   "column": "producer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L118-L169",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C04",
+   "column": "consumer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L78-L92",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C05",
+   "column": "producer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L88-L111 | https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean#L16-L40",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C05",
+   "column": "consumer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L78-L92",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C06",
+   "column": "producer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L16-L71",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C06",
+   "column": "consumer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L118-L146",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C07",
+   "column": "producer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L60-L92",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C07",
+   "column": "consumer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L118-L146",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C08",
+   "column": "producer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L208-L249",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C08",
+   "column": "consumer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L157",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C09",
+   "column": "producer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L66-L111 | https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L147-L206",
+   "reason": "a link into another repository"
+  },
+  {
+   "id": "C09",
+   "column": "consumer_source",
+   "value": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L24-L37",
+   "reason": "a link into another repository"
+  }
+ ],
+ "samples": [
+  {
+   "file": "dot-sample-github-operations-3rows.csv",
+   "sha256": "2e1962b31498bf7f28fb7dd1ddff4447e9dfd4456bb4ac38a4568aaa1010db62",
+   "same_columns_as_the_ledger": true,
+   "rows": [
+    {
+     "id": "A01",
+     "whole_record_identical_to_the_ledger": true,
+     "shared_columns_differing": [],
+     "as_given": {}
+    },
+    {
+     "id": "A19",
+     "whole_record_identical_to_the_ledger": true,
+     "shared_columns_differing": [],
+     "as_given": {}
+    },
+    {
+     "id": "G23",
+     "whole_record_identical_to_the_ledger": true,
+     "shared_columns_differing": [],
+     "as_given": {}
+    }
+   ]
+  },
+  {
+   "file": "dot-sample-arxiv-operations-3rows.csv",
+   "sha256": "7af0d6eec1b1c7b7aea7689b5f6873bd9be8377aedee87cfa40304be38b07703",
+   "same_columns_as_the_ledger": false,
+   "rows": [
+    {
+     "id": "A01",
+     "whole_record_identical_to_the_ledger": false,
+     "shared_columns_differing": [],
+     "as_given": {
+      "prerequisite_id": "519471",
+      "consumer_id": "552455",
+      "historical_limit": "A signed oscillation in each sufficiently late power interval contradicts an everywhere-small upper bound there. Kaczorowski–Pintz establish this implication under their own Mellin and real-axis assumptions. The construction that supplies favorable windows for the same arithmetic sum is separate.",
+      "source_lines": "[\"Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ZeroFreeOfRpowWindow.lean#L11\",\"Development/AutomorphicArithmetic/PrimitiveCosets/WindowInequalityOfArtinInputs.lean#L17\"]"
+     }
+    },
+    {
+     "id": "A19",
+     "whole_record_identical_to_the_ledger": false,
+     "shared_columns_differing": [],
+     "as_given": {
+      "prerequisite_id": "514583",
+      "consumer_id": "514584",
+      "historical_limit": "Earlier rigorous zero computations use the correct parity-dependent archimedean completion and work where its factors preserve the zeros under consideration.",
+      "source_lines": "[\"Development/AutomorphicArithmetic/CharacterBoxes/ClaimStrip.lean#L35\",\"Formalism/GammaFactorNonvanishing/RhOfRight.lean#L5\"]"
+     }
+    },
+    {
+     "id": "G23",
+     "whole_record_identical_to_the_ledger": false,
+     "shared_columns_differing": [],
+     "as_given": {
+      "prerequisite_id": "700172",
+      "consumer_id": "702927",
+      "historical_limit": "The Siegel–Weil and Rallis formulas already evaluate normalized theta integrals via Eisenstein values or Laurent coefficients. The model-change scalar, measures and boundary multiplier have to be tracked anew.",
+      "source_lines": "[\"Development/WeilBound/ThetaLifts/LatticeBasics/HypothesesS.lean#L11\",\"Development/WeilBound/CoreStatements/AutomorphicKernels/SiegelWeilFormula/SiegelWeilStandard/SiegelWeilStd.lean#L8\",\"Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean#L561\"]"
+     }
+    }
+   ]
+  }
+ ],
+ "index_fingerprint": "5a4ed377f562862271d3628ad5d7ac5f7b1e7c9e2d22821e25efca322f59fc54",
+ "export_sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e",
+ "tree_sha256": "d5c16f124e111cee862abe04b7c63e55e1c20b7e93c66821319b6a0c37bf80ac",
+ "trunk": [
+  "riemannHypothesis",
+  "rhOfAll",
+  "allChi",
+  "UpperTheory.FinalTheorems.everyCharacter",
+  "UpperTheory.FinalTheorems.everyCharacter_of_row",
+  "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+  "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+  "UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound"
+ ],
+ "tree_nodes": 1468390
+}
