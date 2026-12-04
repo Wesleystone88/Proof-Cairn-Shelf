@@ -1,0 +1,182 @@
+{
+ "structure": "UpperTheory.LiteratureTheorems.OpenLiteratureStatements",
+ "index_fingerprint": "5a4ed377f562862271d3628ad5d7ac5f7b1e7c9e2d22821e25efca322f59fc54",
+ "export_sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e",
+ "lean_version": "4.33.1",
+ "tree": "the full export the index was built from; nothing extracted or rewritten",
+ "fields_in_structure": 3,
+ "accessors": [
+  {
+   "field": "caraianiLocalGlobalDual",
+   "index": 0,
+   "decl": 1007142
+  },
+  {
+   "field": "localLanglandsExists",
+   "index": 1,
+   "decl": 960931
+  },
+  {
+   "field": "galoisRepOfPolarizedPairLit",
+   "index": 2,
+   "decl": 961907
+  }
+ ],
+ "roots": [
+  {
+   "top": "riemannHypothesis",
+   "in_index": true,
+   "cone_declarations": 1468390,
+   "structure_in_cone": true,
+   "declarations_walked_for_reads": 200,
+   "fields": [
+    {
+     "field": "caraianiLocalGlobalDual",
+     "index": 0,
+     "line1": {
+      "all": 2,
+      "named_ours": 2,
+      "named_james": 2
+     },
+     "with_accessor": {
+      "all": 3,
+      "named_ours": 3,
+      "named_james": 3
+     },
+     "accessor_in_cone": true,
+     "value_only": {
+      "all": 2,
+      "named_ours": 2,
+      "named_james": 2
+     },
+     "in_value_and_not_type": {
+      "all": 2,
+      "named_ours": 2,
+      "named_james": 2
+     },
+     "declarations": [
+      {
+       "name": "UpperTheory.LiteratureTheorems.carU_local_global_of_literature",
+       "decl": 1007143,
+       "kind": "thm",
+       "named_ours": true,
+       "named_james": true,
+       "in_type": false,
+       "in_value": true,
+       "via": [
+        "accessor"
+       ]
+      },
+      {
+       "name": "UpperTheory.LiteratureTheorems.literature_automorphy",
+       "decl": 1021242,
+       "kind": "thm",
+       "named_ours": true,
+       "named_james": true,
+       "in_type": false,
+       "in_value": true,
+       "via": [
+        "accessor"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "localLanglandsExists",
+     "index": 1,
+     "line1": {
+      "all": 1,
+      "named_ours": 1,
+      "named_james": 1
+     },
+     "with_accessor": {
+      "all": 2,
+      "named_ours": 2,
+      "named_james": 2
+     },
+     "accessor_in_cone": true,
+     "value_only": {
+      "all": 1,
+      "named_ours": 1,
+      "named_james": 1
+     },
+     "in_value_and_not_type": {
+      "all": 1,
+      "named_ours": 1,
+      "named_james": 1
+     },
+     "declarations": [
+      {
+       "name": "UpperTheory.LiteratureTheorems.local_langlands_recT_exists_of_literature",
+       "decl": 960932,
+       "kind": "thm",
+       "named_ours": true,
+       "named_james": true,
+       "in_type": false,
+       "in_value": true,
+       "via": [
+        "accessor"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "galoisRepOfPolarizedPairLit",
+     "index": 2,
+     "line1": {
+      "all": 1,
+      "named_ours": 1,
+      "named_james": 1
+     },
+     "with_accessor": {
+      "all": 2,
+      "named_ours": 2,
+      "named_james": 2
+     },
+     "accessor_in_cone": true,
+     "value_only": {
+      "all": 1,
+      "named_ours": 1,
+      "named_james": 1
+     },
+     "in_value_and_not_type": {
+      "all": 1,
+      "named_ours": 1,
+      "named_james": 1
+     },
+     "declarations": [
+      {
+       "name": "UpperTheory.LiteratureTheorems.pair_u_of_literature",
+       "decl": 961908,
+       "kind": "thm",
+       "named_ours": true,
+       "named_james": true,
+       "in_type": false,
+       "in_value": true,
+       "via": [
+        "accessor"
+       ]
+      }
+     ]
+    }
+   ],
+   "eliminator": {
+    "counts": {
+     "all": 0,
+     "named_ours": 0,
+     "named_james": 0
+    },
+    "declarations": [],
+    "left_out_wrappers_in_cone": []
+   },
+   "recOn": {
+    "counts": {
+     "all": 0,
+     "named_ours": 0,
+     "named_james": 0
+    },
+    "declarations": []
+   }
+  }
+ ]
+}
