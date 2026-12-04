@@ -57,3 +57,20 @@ Eliminator users:
 - none
 
 The declarations behind every line-1 number are listed in the JSON.
+
+## Notes added after the run (written by hand, not by the tool)
+
+The receipt's sha256 for this file is that of the tool's own output, as committed just before these notes.
+
+- This is the second run, with the counter changed after Codex's review C24 (lines 25-27). The first run and
+  its report stay as committed: [field-count.md](field-count.md).
+- **No pre-registered number moved.** For every field, line 1, "+ accessor" and value only are the same under
+  all three filters, with the same declarations behind them; the eliminator line and `.recOn` are zero in both;
+  the cone is 1,468,390 declarations in both.
+- All four reads are applied (the accessor given the structure); there is no bare mention of an accessor or an
+  eliminator in the cone. The two new columns are descriptive and were added after the first counts were seen.
+- The accessors and their field indices now come from the constructor's own field binders; each of the three
+  bodies was also checked to project that index.
+- "Comparison: available" means only that the tree is stated and the root is one constant. Nothing is compared
+  here with James's numbers, and no match is claimed. Before any comparison, James's Lean version, tree, root
+  axioms and exact filter are still to be recorded, as the pre-registration says.
