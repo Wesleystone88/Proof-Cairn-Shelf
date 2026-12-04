@@ -1,6 +1,6 @@
 # Below `rhOfAll` in the spine of `riemannHypothesis`
 
-**A region is structure, not a mathematical argument.** It says which declarations every route from the top passes through. A large region is not by itself an important idea, and nothing here checks the mathematics.
+**A region is structure, not a mathematical argument.** It says which declarations every route from the top to another declaration passes through. A large region is not by itself an important idea, and nothing here checks the mathematics.
 
 2026-12-01. The spine was run again to save its tree; its report is **identical** to the published
 [spine-rh.md](spine-rh.md) and `spine-rh.json` apart from the time taken. Brute force (deleting a declaration

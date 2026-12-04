@@ -1,6 +1,6 @@
 # The spine of Sernau's readable edition
 
-**A region is structure, not a mathematical argument.** It says which declarations every route from the top passes through. A large region is not by itself an important idea, and nothing here checks the mathematics. All of this is descriptive; I predicted nothing (Codex's prospective guesses are compared in the last section).
+**A region is structure, not a mathematical argument.** It says which declarations every route from the top to another declaration passes through. A large region is not by itself an important idea, and nothing here checks the mathematics. All of this is descriptive; I predicted nothing (Codex's prospective guesses are compared in the last section).
 
 Run 2 December 2026 on the readable edition of the proof (lsernau/grh-lean `72fead10…`, folder `grh`, Lean v4.35.0, Mathlib `56a00585…`), built on this machine (`results/sernau-check.md` on branch `sernau-check`). Index of its export: `D:\sernau-export\index`, fingerprint `d852456763f84224e2d684570f1bfeb7da29425340ec4194a4393bb74197c8b9`. Made with `tools/spine_fast.py` (the C walker) from `riemannHypothesis`, with `--tree`; the tree is `D:\sernau-spine\spine-sernau-tree.md` (16,993,107 bytes, on this machine only); the part below `New.grh` by `tools/spine_below.py` (that tool needs a parent, so it cannot start at the top); the rest read from the tree. Modules by `tools/lean/ModuleOf.lean` run in this environment (`D:\sernau-spine\sernau-modules.tsv`: 861,750 constants from 11,779 modules, 71,219,901 bytes, no collision). The brute-force check of the dominator tree was not run on this tree.
 
@@ -134,7 +134,7 @@ I found no row where I disagree with C18. I did not check any guess by deleting 
 
 ### The four reached declarations of `New.Main`
 
-"Parent" is the immediate dominator in the spine, which in general need not be a direct use; here I checked the index: `riemannHypothesis` uses `New.zeta_zeros_on_line` directly, and that theorem uses the three auxiliary lemmas directly.
+"Parent" is the immediate dominator in the spine: the closest other declaration to the target that every route from `riemannHypothesis` to the target passes through. In general it need not use the target directly; here I checked the index: `riemannHypothesis` uses `New.zeta_zeros_on_line` directly, and that theorem uses the three auxiliary lemmas directly.
 
 | Declaration | Region | Parent | Depth |
 |---|---|---|---|

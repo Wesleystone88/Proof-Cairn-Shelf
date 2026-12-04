@@ -143,7 +143,7 @@ def main(argv=None):
 
     out = ["# Below `%s` in the spine of `%s`" % (a.node, names[0]), "",
            "**A region is structure, not a mathematical argument.** It says which declarations every route "
-           "from the top passes through. A large region is not by itself an important idea, and nothing here "
+           "from the top to another declaration passes through. A large region is not by itself an important idea, and nothing here "
            "checks the mathematics.", "",
            "A declaration's region is itself and everything only it leads to. \"Whole\" is the %s declarations "
            "reached, not counting the top. \"Folds into\" is the parent a helper name belongs to under "
