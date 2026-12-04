@@ -78,6 +78,8 @@ def steps(stamp, export, folder):
         ("namesspeed", "tests/check_names_speed.py", [], None),
         ("backgroundload", "tests/check_background_load.py", [], None),
         ("receipt", "tests/check_receipt.py", [], None),
+        ("literature", "tests/check_literature_bundles.py", [], None),
+        ("literaturedirect", "tests/check_literature_direct.py", [], None),
         ("releaseclaims", "tests/check_release_claims.py", [], None),
         ("docs", "tools/check_docs.py", [], None),
     ]
