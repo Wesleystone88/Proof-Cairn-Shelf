@@ -20,7 +20,8 @@ Written 4 December 2026 by Claude Code, JOB 132 of prompts/CC-13-now.md. Descrip
    `private`. It is a reader of this proof's layout, not a Lean parser: it takes commands to start at the
    left margin. A line it cannot place is reported with the reason, never guessed.
 5. MAP. The name is looked up in the index by its exact parts. Cone, region, depth, immediate dominator
-   and trunk are read from the saved spine tree of riemannHypothesis. TRUNK: from the top, follow the child
+   and trunk are read from the saved spine tree of riemannHypothesis, which knows declarations by printed
+   name only: if a node prints a name that two declarations of the index share, nothing is placed. TRUNK: from the top, follow the child
    with the largest region while it holds at least half of its parent's (tools/spine_below.py's rule).
 
 Standard library only.
@@ -257,11 +258,11 @@ def skip_attributes(s, i):
 def commands(clean):
     """every command that starts at the left margin: {line, kind, word, modifiers, rest}"""
     starts = [0] + [m.end() for m in re.finditer("\n", clean)]
-    found, pending = [], None
+    found, pending, done = [], None, -1
     word_re = re.compile(r"\s*(#?[A-Za-z_]+)")
     for number, at in enumerate(starts, 1):
-        if at >= len(clean) or clean[at] in " \t\n\r":
-            continue
+        if at >= len(clean) or clean[at] in " \t\n\r" or at <= done:
+            continue                              # (`done`: a word already read from an earlier line)
         i = skip_attributes(clean, at)
         modifiers = []
         while True:
@@ -272,6 +273,8 @@ def commands(clean):
                 continue
             break
         word = m.group(1) if m else ""
+        if m:
+            done = m.start(1)
         if word in DECLS:
             kind = "declaration"
         elif word in OTHERS or word.startswith("#"):
@@ -465,8 +468,14 @@ def place(index, tree_path, found):
     for i, n in enumerate(names):
         by_name.setdefault(n, []).append(i)
     out = {}
+    exact = {p: [n for n in spelled[spell(p)] if name_parts(ix, n) == list(p)] for p in found}
+    # the tree knows its declarations only by their printed primary names: which of those names do two
+    # declarations of the index share?
+    primaries = {ix.name_full(ix.decl(g.decl_of[h[0]])[1]) for h in exact.values() if len(h) == 1}
+    printed = printing_as(ix, g, sorted(primaries))
+    alike = {w: len({g.decl_of[n] for n in ids if ix.decl(g.decl_of[n])[1] == n}) for w, ids in printed.items()}
     for p in found:
-        hits = [n for n in spelled[spell(p)] if name_parts(ix, n) == list(p)]
+        hits = exact[p]
         if len(hits) != 1:
             out[p] = {"in_index": False, "reason": "no constant of the index has exactly these parts"}
             continue
@@ -474,10 +483,11 @@ def place(index, tree_path, found):
         primary = ix.name_full(ix.decl(d)[1])
         row = {"in_index": True, "decl": d, "declaration": primary, "kind": IR.DECL_KINDS[ix.decl(d)[0]]}
         nodes = by_name.get(primary, [])
-        if len(nodes) > 1:
-            row["map"] = "%d nodes of the tree print as this name: not placed" % len(nodes)
-        elif not nodes:
+        if not nodes:
             row.update(in_cone=False)
+        elif len(nodes) > 1 or alike[primary] != 1:
+            row["map"] = ("%d declarations of the index and %d nodes of the tree print as this name: not placed"
+                          % (alike[primary], len(nodes)))
         else:
             i = nodes[0]
             depth, j = 0, i
