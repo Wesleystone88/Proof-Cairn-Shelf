@@ -462,3 +462,24 @@ Rows that did not hold at their pin:
 - not fetched: `https://arxiv.org/src/2612.00887v1/anc/operations.csv`
 - not fetched: `JustRH-Lean/JustRHLean/Criterion.lean`
 - not fetched: `JustRH-Lean/JustRHLean.lean`
+
+## Notes added after the run (written by hand, not by the tool)
+
+The receipt's sha256 for this file is that of the tool's own output, as committed just before these notes.
+
+- **Dot's pins, on our check:** 154 of 155 pins hold as exact quotations. The one that does not is the source-file
+  pin of report line 168: it writes lines 598-635, its link says 596-635, and the words are at line 597, inside the
+  link's range and just above the written one. The row's second pin, PDF page 9, holds.
+- **The trunk:** ten of the declarations are on our trunk. `New.Variety.Model.exists_galois_rep`, which the report
+  lists as the requested endpoint past the last step holding at least half, is not.
+- "No external label found" in the table means no held label pinned outside the Lean source files. Literature
+  pointers are not counted as labels; `New.GaloisRep.Attached.isLabelledAt` and `New.GaloisRep.sphericalCompat_std`
+  have pointers and no outside label.
+- This is about the rows the report gives. We did not search the sources for further labels, so "no external label
+  found" is not a statement that none exists.
+- The report's own offshoot selection (its section "Dot's derivation, unverified") was not rerun.
+- Twelve listed files were not fetched: eight JustRH section files and its pinning ledger, the two JustRH-Lean files,
+  and the arXiv ancillary CSV, which is blocked to our tools. Three further JustRH section files and `main.pdf` were
+  fetched for the `open-steps` job and their listed values are equal.
+- Sources downloaded on 5 December are in `D:/l5-pins/` with `fetch-record.json`; Sernau's files are read from
+  `D:/grh-lean-check/` at `72fead10`. Nothing was built.
