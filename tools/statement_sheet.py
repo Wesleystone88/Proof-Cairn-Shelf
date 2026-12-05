@@ -64,7 +64,7 @@ HANDOFFS = [
          "lemma exists_chainDeterminant_one_div_eq"),
         ("chained height", "New/Determinant/Twist/LongForms.lean", 174, 204, "lemma heightLe_chainDeterminant_one_div")]),
     ("Theorem C → prime remainder.", [
-        ("Exact consumer", "New/Reduction/MainInequality.lean", 96, 146, "integral_forms_long h_indep h_many h_index h_cov")]),
+        ("Exact consumer", "New/Reduction/MainInequality.lean", 96, 156, "integral_forms_long h_indep h_many h_index h_cov")]),
 ]
 
 
