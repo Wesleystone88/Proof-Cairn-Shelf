@@ -6,6 +6,8 @@ Run 2 December 2026 by Claude Code, after `results/fact-audit-prereg.md` (commit
 
 **E1: NOT HELD.** The claim is 54. The count of Fact constants (type's head constant `Fact` once leading binders are peeled) is **between 640 and 672**: 640 confirmed, and **32 more unresolved**, because they are spelled like a constant in Mathlib's or Lean's name list and a spelling does not identify a constant. If the type itself must be `Fact _`, it is **between 30 and 40**: 30 confirmed, 10 of the 32 unresolved. Under no reading in the table below can it be 54. The 640 confirmed are 534 compiler-made `_proof_N` constants and 106 others. (Headline, table and roster headings corrected on 3 December after Codex's review C22; how the 32 arose is in the last section.)
 
+**NOT HELD means that our pre-registered prediction failed, not that Adriazola's 54 is refuted:** our count is of declarations in the export whose type has head `Fact` (type level), the 54 is a source-level count of `instance : Fact _` declarations, and the two count different things.
+
 The claim (Adriazola, docs/EXTERNAL_THEOREMS.md) counts `instance : Fact _` declarations. The export keeps no instance attribute, so this count is by type, as the pre-registration says; it counts every constant of type `Fact _`, which includes ones that are not declared as instances and compiler-made lemmas. I do not know how the reconstruction counted, and I have not tried to make our number agree with it. It is not an audit of whether each hides an input from a statement; the descriptive columns below do not test that either.
 
 ## The Fact constants under each reading
