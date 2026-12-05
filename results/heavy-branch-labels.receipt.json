@@ -1,0 +1,60 @@
+{
+ "schema": "pcs-receipt/2",
+ "command": [
+  "python",
+  "-I",
+  "-X",
+  "utf8",
+  "tools/heavy_labels.py",
+  "results/heavy-branch-pins.json",
+  "results/heavy-branch-sources.json",
+  "--index",
+  "D:/sernau-export/index",
+  "--tree",
+  "D:/sernau-spine/spine-sernau-tree.md",
+  "--out",
+  "results/heavy-branch-labels.json",
+  "--md",
+  "results/heavy-branch-labels.md"
+ ],
+ "cwd": "C:\\Users\\timmy\\OneDrive\\Desktop\\XPostCode\\proof-cairn-shelf",
+ "started": {
+  "local": "2026-12-05T16:41:08-05:00",
+  "utc": "2026-12-05T21:41:08+00:00"
+ },
+ "finished": {
+  "local": "2026-12-05T16:41:17-05:00",
+  "utc": "2026-12-05T21:41:17+00:00"
+ },
+ "wall_seconds": 9.0,
+ "exit_code": 0,
+ "observed_cpu_seconds": 8.0,
+ "cpu_accounting": "observed by sampling, not a lifetime total: work between samples, after a process's last sample, or by processes no sample saw is not in it",
+ "sample_interval_seconds": 0.25,
+ "sampled_peak_memory_bytes": 208666624,
+ "sampled_threads_max": 10,
+ "descendants_seen_still_running": 0,
+ "processes_seen": 5,
+ "samples": 35,
+ "machine": {
+  "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "cores": 4,
+  "threads": 8,
+  "ram_bytes": 16993112064,
+  "os": "Windows-10-10.0.26300-SP0",
+  "python": "3.10.6",
+  "psutil": "7.0.0"
+ },
+ "energy_kwh_measured": null,
+ "energy_kwh_estimated": 2.2e-05,
+ "energy_kwh_estimated_bounds": {
+  "5W": 1.1e-05,
+  "15W": 3.3e-05
+ },
+ "assumption": "ESTIMATE, not a measurement: observed_cpu_seconds x 10 W per busy thread (5 W and 15 W bounds given), meant to cover the CPU share, memory, power supply and cooling. One wall-meter reading would replace it. One fully busy thread that is sampled counts as one second per second; CPU the samples missed is missing from the estimate too.",
+ "result_sha256": {
+  "results/heavy-branch-labels.json": "80b3a3f1a7ab05eb588835f344947c708ddc1d147ebf31e0a611e64c105e52ec",
+  "results/heavy-branch-labels.md": "bcab8051ab02823e68f64f2e39190777c045e8f8fe176e7ff8f837b8542e3478"
+ },
+ "limits": "Sampled every 0.25 s (nominal): observed_cpu_seconds is only what the samples saw, with no bound on what they missed; sampled_peak_memory_bytes and sampled_threads_max can miss short spikes; summed resident sizes count shared pages once per process."
+}

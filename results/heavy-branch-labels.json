@@ -1,0 +1,1828 @@
+{
+ "descriptive": true,
+ "report_sha256": "f233b715f46f3a8a05f0187c562007ea289e32ab26b80248d18846e2c3451a67",
+ "declarations": [
+  {
+   "declaration": "New.Data.integral_forms_long",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "Theorem C: integral forms are long.",
+     "pin": "[LongForms.lean, lines 208-214](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L208-L214)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L208-L214",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau GUIDE.md",
+     "label": "integral forms are long",
+     "pin": "[GUIDE.md, line 13](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L13)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L13",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community GUIDE.md",
+     "label": "integral forms are long",
+     "pin": "[GUIDE.md, line 13](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md#L13)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md#L13",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau INDEX.md",
+     "label": "Theorem C, the lower bound",
+     "pin": "[INDEX.md, line 18](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L18)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L18",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community INDEX.md",
+     "label": "Theorem C, the lower bound",
+     "pin": "[INDEX.md, line 18](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L18)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L18",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau CONTENTS.md",
+     "label": "Theorem C",
+     "pin": "[CONTENTS.md, line 274](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L274)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L274",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community CONTENTS.md",
+     "label": "Theorem C",
+     "pin": "[CONTENTS.md, line 272](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L272)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L272",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "nasqret tour, names compact counterpart",
+     "label": "integral forms are long",
+     "pin": "[tour.pdf, p. 11 (not on p. 59)](https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf#page=11)",
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf#page=11",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Rubinstein outline",
+     "label": "Integral forms are long: Theorem C",
+     "pin": "[rh-outline.pdf, p. 40](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=40)",
+     "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=40",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "literature": [],
+   "in_index": true,
+   "decl": 216183,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 54710,
+   "depth": 6,
+   "immediate_dominator": "New.star_inequality",
+   "on_trunk": true,
+   "external_label": true,
+   "docstring": "/-- **Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with\n`n ≥ (1 - 4 / b²) d`. Suppose that `y` has index at most `δ`: there are `δ_l ≥ 0` with\n`∑ δ_l log l ≤ δ` such that for each `ι` an `ι`-integral matrix, with determinant of valuation at\nmost `δ_l`, takes `y` to forms integral at `ι`. Suppose that `y` has covolume at most `c`: the Gram\ndeterminant of every conjugate of the untwisted lift `D.Θ 1 y` is at most `exp c` in absolute value.\nThen `c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)`. -/",
+   "docstring_pin": "[LongForms.lean, lines 208-213](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L208-L213)"
+  },
+  {
+   "declaration": "New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "Single lifts at good twists.",
+     "pin": "[LongForms.lean, lines 136-139](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L136-L139)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L136-L139",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "nasqret tour, topic-level; compact note titles",
+     "label": "ratio of lift volumes",
+     "pin": "[tour.pdf, p. 60 (not on p. 38, 39, 40)](https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf#page=60)",
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf#page=60",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Rubinstein outline, topic-level",
+     "label": "One lift and Hecke L-values",
+     "pin": "[rh-outline.pdf, p. 41](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41)",
+     "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "literature": [],
+   "in_index": true,
+   "decl": 214406,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 49424,
+   "depth": 7,
+   "immediate_dominator": "New.Data.integral_forms_long",
+   "on_trunk": true,
+   "external_label": true,
+   "docstring": "/-- **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each\nprime `l` and `ι : ℂ ≃ ℚ̄_l`, with small ratios such that for `1 ≤ j ≤ m` the family\n`Z_j(1) / Z_j(ξ_ι ^ j)` has height at most `d (f a log⁴ b / m - k D.directionAmount)`. -/",
+   "docstring_pin": "[LongForms.lean, lines 136-138](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L136-L138)"
+  },
+  {
+   "declaration": "New.exists_isRegularFamily",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "Twists with few congruences.",
+     "pin": "[FitTwistsExist.lean, lines 514-517](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L514-L517)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L514-L517",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau INDEX.md",
+     "label": "m-fold twists",
+     "pin": "[INDEX.md, line 71](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L71)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L71",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community INDEX.md",
+     "label": "m-fold twists",
+     "pin": "[INDEX.md, line 71](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L71)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L71",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau CONTENTS.md",
+     "label": "m-fold twists",
+     "pin": "[CONTENTS.md, line 361](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L361)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L361",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community CONTENTS.md",
+     "label": "m-fold twists",
+     "pin": "[CONTENTS.md, line 359](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L359)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L359",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community GUIDE.md",
+     "label": "one logarithmic bound γ_ℓ",
+     "pin": "[GUIDE.md, line 109](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md#L109)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md#L109",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau module docstring",
+     "label": "family of `m`-fold twists",
+     "pin": "[FitTwistsExist.lean, lines 12-13](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L12-L13)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L12-L13",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "nasqret tour, related compact `exists_isFitFamily`",
+     "label": "fit families exist",
+     "pin": "[tour.pdf, p. 42 (not on p. 60)](https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf#page=42)",
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf#page=42",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Rubinstein outline, topic-level",
+     "label": "The choice of twists",
+     "pin": "[rh-outline.pdf, p. 41](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41)",
+     "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "literature": [
+    {
+     "source": "Sernau REFERENCES.md (FitTwistsExist module; work found, no place given)",
+     "label": "Mazur-Tate",
+     "pin": "[REFERENCES.md, line 160](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L160)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L160",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community REFERENCES.md (FitTwistsExist module; work found, no place given)",
+     "label": "Mazur-Tate",
+     "pin": "[REFERENCES.md, line 160](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L160)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L160",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau source literature note (Prasanna, Integrality of a ratio of Petersson norms, 2006; related work)",
+     "label": "Prasanna",
+     "pin": "[FitTwistsExist.lean, lines 40-41](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L40-L41)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L40-L41",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau source literature note (Klosin, Congruences among modular forms on U(2,2) and the Bloch–Kato conjecture, 2009; related work)",
+     "label": "Klosin",
+     "pin": "[FitTwistsExist.lean, lines 41-42](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L41-L42)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L41-L42",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau source literature note (Mazur–Rubin, Ranks of twists of elliptic curves, 2010; related work)",
+     "label": "Mazur–Rubin",
+     "pin": "[FitTwistsExist.lean, line 42](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L42)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L42",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "in_index": true,
+   "decl": 211775,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 45792,
+   "depth": 8,
+   "immediate_dominator": "New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div",
+   "on_trunk": true,
+   "external_label": true,
+   "docstring": "/-- **Twists with few congruences.** All data `D` have a regular family of `m`-fold twists `θ κ`,\none for each pair `κ` of a prime `ℓ` and an isomorphism `ℂ ≃ ℚ̄_ℓ`. The modulus of `θ κ` is prime to\n`ℓ`. -/",
+   "docstring_pin": "[FitTwistsExist.lean, lines 514-516](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L514-L516)"
+  },
+  {
+   "declaration": "New.Selmer.exists_mFoldTwist_hasDenominatorsLe",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "few congruences at one prime",
+     "pin": "[FitTwistsExist.lean, lines 466-475](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L466-L475)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L466-L475",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau module docstring",
+     "label": "one prime and one isomorphism",
+     "pin": "[FitTwistsExist.lean, line 17](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L17)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L17",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "nasqret tour, topic-level",
+     "label": "A denominator is a congruence",
+     "pin": "[tour.pdf, p. 43](https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf#page=43)",
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf#page=43",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Rubinstein outline, topic-level",
+     "label": "Denominators",
+     "pin": "[rh-outline.pdf, p. 41](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41)",
+     "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "literature": [],
+   "in_index": true,
+   "decl": 211729,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 44632,
+   "depth": 9,
+   "immediate_dominator": "New.exists_isRegularFamily",
+   "on_trunk": true,
+   "external_label": true,
+   "docstring": "/-- **A twist with few congruences at one prime.** For a prime `ℓ` and `ι : ℂ ≃ ℚ̄_ℓ` there is an\n`m`-fold twist `τ` (`D.MFoldTwist`) with three properties, where `ϑ = τ ^ j` (`τ.powTwist j`) and\n`j : D.LiftIndex`, so `1 ≤ j ≤ m`. The product `τ.normQ` of the norms of the places in the set `Q`\nof `τ` is prime to `ℓ`. Take each ramified pair `p = (ν, z)` (`p.IsRamified`: the tame part of `ν`\nis nontrivial exactly at the places dividing `D.piM`, of norm `p₀ p₁`) and each sign `s`. The\ninverse of `p.ratio ϑ s = |L(z, (ν ϑ ^ s)⁻¹)| / |L(z, ν⁻¹)|` (partial `L`-values) has norm at most\n`ℓ ^ e` under `ι.ιℓ`, where `e = twistError ℓ D = (4 f + 3) r v_ℓ(D.chosenGroupOrder) + 2 ^ (-ℓ)`.\nFor each `j`, `D.HasDenominatorsLe ι.ιℓ ϑ j β` holds, with `exp β` equal to `ℓ ^ clearingBound D ℓ`\ntimes the `ℓ`-part of the number of classes `StdClasses` of `U(1)` at level `D.chosenLevel`. -/",
+   "docstring_pin": "[FitTwistsExist.lean, lines 466-474](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L466-L474)"
+  },
+  {
+   "declaration": "New.GaloisRep.sphericalCompat_of_odd",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "each has an attached representation.",
+     "pin": "[OddRank.lean, lines 412-418](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L412-L418)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L412-L418",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau INDEX.md",
+     "label": "odd-rank",
+     "pin": "[INDEX.md, line 244](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L244)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L244",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community INDEX.md",
+     "label": "odd-rank",
+     "pin": "[INDEX.md, line 242](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L242)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L242",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau CONTENTS.md",
+     "label": "descent",
+     "pin": "[CONTENTS.md, line 834](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L834)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L834",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community CONTENTS.md",
+     "label": "descent",
+     "pin": "[CONTENTS.md, line 839](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L839)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L839",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau module docstring",
+     "label": "a stably unramified CM field",
+     "pin": "[OddRank.lean, lines 22-26](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L22-L26)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L22-L26",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "literature": [
+    {
+     "source": "Sernau REFERENCES.md (OddRank module not covered in comparison)",
+     "label": "`Lib/GaloisRep/Main/OddRank`*",
+     "pin": "[REFERENCES.md, line 282](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L282)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L282",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau source literature note (Chenevier–Harris)",
+     "label": "Thm 3.2.3",
+     "pin": "[OddRank.lean, lines 50-51](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L50-L51)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L50-L51",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau source literature note (Labesse)",
+     "label": "Cor. 5.3",
+     "pin": "[OddRank.lean, lines 51-52](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L51-L52)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L51-L52",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau source literature note (BLGGT)",
+     "label": "Thm 2.1.1.",
+     "pin": "[OddRank.lean, lines 52-53](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L52-L53)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L52-L53",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "in_index": true,
+   "decl": 201292,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 32974,
+   "depth": 10,
+   "immediate_dominator": "New.Selmer.exists_mFoldTwist_hasDenominatorsLe",
+   "on_trunk": true,
+   "external_label": true,
+   "docstring": "/-- Let `a` be odd, `E` a CM field containing a primitive 5040th root of unity, and `w` any finite\nplace. Then eigenforms of any weight on the standard definite unitary group of rank `a` satisfy\n`New.GaloisRep.SphericalCompat` at `w`: each has an attached representation. If the form is\nspherical at `w`, every representation attached to its Hecke polynomials satisfies the local\nconditions `IsCompatibleAt` at the places of `Ω` over `w`: it is good there, has the jumps of the\nweight, and at a split `w` the Hecke polynomial kills geometric Frobenius elements. -/",
+   "docstring_pin": "[OddRank.lean, lines 412-417](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L412-L417)"
+  },
+  {
+   "declaration": "New.GaloisRep.sphericalCompat_of_split",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "attached Galois representation.",
+     "pin": "[SplitCase.lean, lines 560-567](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L560-L567)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L560-L567",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau CONTENTS.md",
+     "label": "the split case",
+     "pin": "[CONTENTS.md, line 833](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L833)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L833",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community CONTENTS.md",
+     "label": "the split case",
+     "pin": "[CONTENTS.md, line 838](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L838)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L838",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau module docstring",
+     "label": "a spherical place `u`",
+     "pin": "[SplitCase.lean, lines 16-17](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L16-L17)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L16-L17",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "literature": [
+    {
+     "source": "Sernau source literature note",
+     "label": "see `Lib.GaloisRep.Main.OddRank`",
+     "pin": "[SplitCase.lean, line 40](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L40)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L40",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "in_index": true,
+   "decl": 201260,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 32693,
+   "depth": 11,
+   "immediate_dominator": "New.GaloisRep.sphericalCompat_of_odd",
+   "on_trunk": true,
+   "external_label": true,
+   "docstring": "/-- Let `E` be a CM field containing a primitive 5040th root of unity and `ℚ(√−D)`, with\n`D ≡ 3 mod 4`, and let `a` be odd. Suppose `u` and every place above `ℓ` lie over primes of `ℚ(√−D)`\nthat split (`New.GaloisRep.IsSplitPrimeToDisc`). Then every eigenform of any weight on the standard\ndefinite unitary group of rank `a` has an attached Galois representation. If the form is spherical\nat `u`, every representation attached to its Hecke polynomials satisfies the local conditions\n`IsCompatibleAt` at every place of `Ω` over `u` (`New.GaloisRep.SphericalCompat`): it is good there,\nhas the jumps of the weight and, if `u` is split, the Hecke polynomial kills geometric Frobenius. -/",
+   "docstring_pin": "[SplitCase.lean, lines 560-566](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L560-L566)"
+  },
+  {
+   "declaration": "_private.Lib.GaloisRep.Main.SplitCase.0.New.GaloisRep.exists_rep_of_free_weight",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "be free at the others",
+     "pin": "[SplitCase.lean, lines 455-463](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L455-L463)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L455-L463",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "literature": [],
+   "in_index": true,
+   "decl": 201202,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 32106,
+   "depth": 12,
+   "immediate_dominator": "New.GaloisRep.sphericalCompat_of_split",
+   "on_trunk": true,
+   "external_label": false,
+   "docstring": "/-- Let `a` be odd, and let `v` and `x` lie over the split place of `QuadField D` below `z`, apart\nfrom `u` and from each other. Let `u` lie over a split place of `QuadField D` prime to `D`, and let\n`u = z` if `u` is above `ℓ`. Let the level `K` with character `χ` have the cuspidal type `ϑ` at `v`,\nand let the form `g` of type `χ` and weight `μ` have Hecke polynomials `Q` off `U`. Let `μ` agree\nwith `κ` at the infinite places that induce `u` or its conjugate and be free at the others (the\nintegers `-∑_{j < h < a} (μ_h + 1)` satisfy `New.HasNoSmallRelations`). Then a continuous\nrepresentation has characteristic polynomials `Q` at most Frobenius elements and, if `u` and its\nconjugate are off `U`, satisfies the spherical clause at `u` with the jumps of `κ`. -/",
+   "docstring_pin": "[SplitCase.lean, lines 455-462](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L455-L462)"
+  },
+  {
+   "declaration": "New.GaloisRep.exists_rep_of_cuspidal_type",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "cohomological cuspidal forms",
+     "pin": "[SeedRepresentation.lean, lines 813-822](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L813-L822)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L813-L822",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau CONTENTS.md",
+     "label": "free jumps",
+     "pin": "[CONTENTS.md, line 832](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L832)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L832",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community CONTENTS.md",
+     "label": "free jumps",
+     "pin": "[CONTENTS.md, line 837](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L837)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L837",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau module docstring",
+     "label": "Hecke polynomials",
+     "pin": "[SeedRepresentation.lean, lines 16-18](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L16-L18)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L16-L18",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "literature": [
+    {
+     "source": "Sernau source literature note",
+     "label": "see `Lib.GaloisRep.Main.OddRank`",
+     "pin": "[SeedRepresentation.lean, line 42](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L42)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L42",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "in_index": true,
+   "decl": 201197,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 32096,
+   "depth": 13,
+   "immediate_dominator": "_private.Lib.GaloisRep.Main.SplitCase.0.New.GaloisRep.exists_rep_of_free_weight",
+   "on_trunk": true,
+   "external_label": true,
+   "docstring": "/-- A weak form of a case of the theorem on Galois representations attached to cohomological\ncuspidal forms, in odd rank `a`. Let `f` be a form of weight `κ` on the definite unitary group,\nspherical off `S` with Hecke polynomials `P` (`hP`), that transforms at a split place `w₀ ∈ S` by a\ncuspidal type `χ` of the matrices `≡ 1` modulo `w₀` (`localCongruence (Fin a) w₀ 0`). Let `v`, the\nplace of `ε`, lie with its conjugate outside `S` and over the place of `QuadField d` below `w₀`, and\nlet `κ` have `a` free jumps `e i` at `ε` (`HasNoSmallRelations`). Then some continuous `r` of rank\n`a` has characteristic polynomials `ιℓ (P w)` along the filter `mostFrobenii E` and satisfies\n`IsSphericalAbove` with exactly the jumps of `κ` at a given place `w'` as in `hw'`, if `w'` and its\nconjugate lie outside `S`. -/",
+   "docstring_pin": "[SeedRepresentation.lean, lines 813-821](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L813-L821)"
+  },
+  {
+   "declaration": "_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "one embedding",
+     "pin": "[SeedRepresentation.lean, lines 676-682](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L676-L682)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L676-L682",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "literature": [],
+   "in_index": true,
+   "decl": 200983,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 31880,
+   "depth": 14,
+   "immediate_dominator": "New.GaloisRep.exists_rep_of_cuspidal_type",
+   "on_trunk": true,
+   "external_label": false,
+   "docstring": "/-- The representation for one embedding. Under the hypotheses of\n`New.GaloisRep.exists_rep_of_cuspidal_type` other than the free jumps, for each complex embedding\n`τ₀` of `E` some continuous representation satisfies `IsSphericalAbove` at the places of the\nFrobenius data along `mostFrobenii E`, at `v`, and at `w'` if `w'` and its conjugate are outside\n`S`: the jumps of `κ` at `τ₀` occur among its jumps, with no condition at the other embeddings, and\n`ιℓ (P w)` kills its Frobenius elements. -/",
+   "docstring_pin": "[SeedRepresentation.lean, lines 676-681](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L676-L681)"
+  },
+  {
+   "declaration": "_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_pel",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "cohomology of a PEL model",
+     "pin": "[SeedRepresentation.lean, lines 507-514](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L507-L514)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L507-L514",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "literature": [],
+   "in_index": true,
+   "decl": 200849,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 31114,
+   "depth": 15,
+   "immediate_dominator": "_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding",
+   "on_trunk": true,
+   "external_label": false,
+   "docstring": "/-- Galois representations from the cohomology of a PEL model: for PEL data `D` with neat level,\n`D.β = betaK d`, good at the safe places, a safe place `v`, and a multiset `J` of nonnegative\nintegers each occurring in weight `ν + 1` for `θ`, some continuous representation satisfies\n`IsSphericalAbove` at every safe place `w`: the members of `J` occur among its jumps at the\nembedding `algebraMap E ℂ`, with no condition at the other embeddings, and the Hecke polynomial of\n`ιℓ ∘ θ w` kills its geometric Frobenius elements. The model lives over the localisation at the\nintegers that lie in no safe place. -/",
+   "docstring_pin": "[SeedRepresentation.lean, lines 507-513](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L507-L513)"
+  },
+  {
+   "declaration": "New.Variety.Model.exists_galois_rep",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "cut out of the cohomology of the model `X`",
+     "pin": "[Eigenspace.lean, lines 682-689](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L682-L689)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L682-L689",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau GUIDE.md",
+     "label": "Shimura varieties",
+     "pin": "[GUIDE.md, line 30](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L30)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L30",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community GUIDE.md",
+     "label": "Shimura varieties",
+     "pin": "[GUIDE.md, line 54](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md#L54)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md#L54",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau INDEX.md",
+     "label": "Hecke eigensystem",
+     "pin": "[INDEX.md, line 300](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L300)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L300",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community INDEX.md",
+     "label": "Hecke eigensystem",
+     "pin": "[INDEX.md, line 297](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L297)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L297",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau CONTENTS.md",
+     "label": "Hecke eigensystems",
+     "pin": "[CONTENTS.md, line 1036](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L1036)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L1036",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community CONTENTS.md",
+     "label": "Hecke eigensystems",
+     "pin": "[CONTENTS.md, line 1044](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L1044)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L1044",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau module docstring",
+     "label": "cohomology of `Z`",
+     "pin": "[Eigenspace.lean, lines 44-48](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L44-L48)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L44-L48",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "literature": [
+    {
+     "source": "Sernau REFERENCES.md (Eigenspace module not covered in comparison)",
+     "label": "`Lib/Shimura/Eigenspace`*",
+     "pin": "[REFERENCES.md, line 311](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L311)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L311",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau source literature note",
+     "label": "cuspidal forms on `GL_n` (Shin)",
+     "pin": "[Eigenspace.lean, lines 53-55](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L53-L55)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L53-L55",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau source literature note (Deligne)",
+     "label": "Thm 4.9",
+     "pin": "[Eigenspace.lean, lines 99-102](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L99-L102)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L99-L102",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau source literature note (Harris–Taylor)",
+     "label": "ch. VII",
+     "pin": "[Eigenspace.lean, lines 99-102](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L99-L102)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L99-L102",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau source literature note (Wedhorn)",
+     "label": "Congruence relations",
+     "pin": "[Eigenspace.lean, lines 99-102](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L99-L102)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L99-L102",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "in_index": true,
+   "decl": 200848,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 13708,
+   "depth": 16,
+   "immediate_dominator": "_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_pel",
+   "on_trunk": false,
+   "external_label": true,
+   "docstring": "/-- The Galois representation cut out of the cohomology of the model `X` by the system `θ` of Hecke\neigenvalues. Let `R` be the localization of `𝓞 E` at `M`, prime to every safe place, and `J` a set\nof weights `h ≥ 0` in which `θ` occurs (`New.Variety.OccursInWeight`: no combination `c` of Hecke\nwords with `c(θ) = 1` makes every `b * c(τ)` `h`-null). Some continuous `ℓ`-adic representation `ρ`\nthen satisfies `IsSphericalAbove` at each safe place `w`: `ρ` is unramified or crystalline above\n`w`, has each `h ∈ J` as a jump at `algebraMap E ℂ`, and the Hecke polynomial of `θ` at `w` kills\ngeometric Frobenius. -/",
+   "docstring_pin": "[Eigenspace.lean, lines 682-688](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L682-L688)"
+  },
+  {
+   "declaration": "New.Selmer.denominatorLe_clearingBound",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "pairings with the forms integral at all places above `ℓ`",
+     "pin": "[DenominatorBound.lean, lines 1316-1321](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/DenominatorBound.lean#L1316-L1321)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/DenominatorBound.lean#L1316-L1321",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau INDEX.md (module label)",
+     "label": "denominators",
+     "pin": "[INDEX.md, line 77](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L77)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L77",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community INDEX.md (module label)",
+     "label": "denominators",
+     "pin": "[INDEX.md, line 77](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L77)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L77",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau CONTENTS.md (module label)",
+     "label": "denominators",
+     "pin": "[CONTENTS.md, line 387](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L387)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L387",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community CONTENTS.md (module label)",
+     "label": "denominators",
+     "pin": "[CONTENTS.md, line 386](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L386)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L386",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "nasqret compact notes, related `denominatorLe_rowBudget`",
+     "label": "the denominator of the projection to lifts",
+     "pin": "[fit-twists.pdf, p. 3 (not on p. 25)](https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/fit-twists.pdf#page=3)",
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/fit-twists.pdf#page=3",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "literature": [
+    {
+     "source": "Sernau REFERENCES.md (module listed among citations outside check)",
+     "label": "`New/Congruences/FirstOrder/DenominatorBound`",
+     "pin": "[REFERENCES.md, line 332](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L332)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L332",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community REFERENCES.md (module listed among citations outside check)",
+     "label": "`New/Congruences/FirstOrder/DenominatorBound`",
+     "pin": "[REFERENCES.md, line 329](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L329)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L329",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "in_index": true,
+   "decl": 211598,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 3626,
+   "depth": 10,
+   "immediate_dominator": "New.Selmer.exists_mFoldTwist_hasDenominatorsLe",
+   "on_trunk": false,
+   "external_label": true,
+   "docstring": "/-- Denominators for a good twist. Let `ι.ιℓ` be the isomorphism from `ℂ` to the algebraic closure\nof `ℚ_ℓ` that `ι` chooses, and `ψ = ϑ.invAvatar` the `ℓ`-adic avatar of `ϑ⁻¹` for it. Let\n`β = clearingBound D ℓ`, the sum of the local losses, the error terms and the valuation of\n`D.chosenGroupOrder`; the small number `twistError ℓ D` is one of these terms. Assume: (i) the set\n`ϑ.Q` is auxiliary for `ψ` and the places above `ℓ` and the level (`badPlaces D ℓ`), with\nramification at most `twistError ℓ D` (`IsAuxTwist`); (ii) `Z` is spanned by lift generators\n(`IsLiftGenerator`): vectors of `Z` of a type `c` that forms a lift setting inside the image of `E`,\neach lifting Hecke eigenvalues `z` with a main summand `R` for some pair `V` with\n`O.u1Char = V.u1Char * ϑ.toAutChar`, where the Selmer group of `ψ R` with divisible coefficients has\nlength at most `twistError ℓ D`. Then `DenominatorLe` holds for `E` and `Z` with exponent `β log ℓ`:\nsome operator on `Z` with determinant of `ℓ`-adic norm at least\n`exp (-(finrank ℂ Z * (card r * (β * log ℓ))))` takes the projection to `Z` of each form integral at\n`ι.ιℓ` and orthogonal to the false lifts to a form that is integral at `ι.ιℓ` and has integral\npairings with the forms integral at all places above `ℓ`. -/",
+   "docstring_pin": "[DenominatorBound.lean, lines 1307-1320](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/DenominatorBound.lean#L1307-L1320)"
+  },
+  {
+   "declaration": "New.Data.heightLe_liftDeterminant_ratio",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "The cost of one lift",
+     "pin": "[LiftVolumeHeight.lean, lines 722-729](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean#L722-L729)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean#L722-L729",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau INDEX.md (module label)",
+     "label": "cost of one lift",
+     "pin": "[INDEX.md, line 64](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L64)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L64",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community INDEX.md (module label)",
+     "label": "cost of one lift",
+     "pin": "[INDEX.md, line 64](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L64)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L64",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau CONTENTS.md (module label)",
+     "label": "one lift",
+     "pin": "[CONTENTS.md, line 324](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L324)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L324",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community CONTENTS.md (module label)",
+     "label": "one lift",
+     "pin": "[CONTENTS.md, line 322](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L322)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L322",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "nasqret compact notes, related `Data.heightLe_liftVolume_ratio`",
+     "label": "the height of a ratio of lift volumes",
+     "pin": "[lift-volume-height.pdf, p. 2 (not on p. 28)](https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/lift-volume-height.pdf#page=2)",
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/lift-volume-height.pdf#page=2",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "literature": [
+    {
+     "source": "Sernau REFERENCES.md (module listed among citations outside check)",
+     "label": "`New/OneLift/LiftVolumeHeight`",
+     "pin": "[REFERENCES.md, line 350](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L350)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L350",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community REFERENCES.md (module listed among citations outside check)",
+     "label": "`New/OneLift/LiftVolumeHeight`",
+     "pin": "[REFERENCES.md, line 347](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L347)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L347",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "in_index": true,
+   "decl": 214405,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 2539,
+   "depth": 8,
+   "immediate_dominator": "New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div",
+   "on_trunk": false,
+   "external_label": true,
+   "docstring": "/-- The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio\n`Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`.\nHere `d = D.targetDim` is the dimension of the good forms, `k = D.k = D.r + 1 - D.m`,\n`log b = D.logB` is a parameter, `denominatorBudget = D.denominatorBudget` is the budget for\ndenominators and `directionAmount = D.directionAmount` is the sum over the infinite places `σ`, of\nweight `κ = D.weight σ`, of `D.jetSize κ = log κ! + κ log (M / Ω)`, the size of a derivative of\norder `κ`, less the prime sum `D.primeSum κ σ` that measures its divisibility. -/",
+   "docstring_pin": "[LiftVolumeHeight.lean, lines 722-728](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean#L722-L728)"
+  },
+  {
+   "declaration": "New.Exchange.exchange_identity",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "the theta integral of `(x, Φ)` over `[U(V)]` is `c` times that of `(v, Ψ)`",
+     "pin": "[TheoremForPartners.lean, lines 1041-1051](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/TheoremForPartners.lean#L1041-L1051)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/TheoremForPartners.lean#L1041-L1051",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau INDEX.md (module label)",
+     "label": "matched functions",
+     "pin": "[INDEX.md, line 59](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L59)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L59",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community INDEX.md (module label)",
+     "label": "matched functions",
+     "pin": "[INDEX.md, line 59](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L59)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L59",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau CONTENTS.md (module label)",
+     "label": "matched functions",
+     "pin": "[CONTENTS.md, line 292](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L292)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L292",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community CONTENTS.md (module label)",
+     "label": "matched functions",
+     "pin": "[CONTENTS.md, line 290](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L290)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L290",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau GUIDE.md",
+     "label": "complementary rank",
+     "pin": "[GUIDE.md, line 60](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L60)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L60",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community GUIDE.md",
+     "label": "complementary rank",
+     "pin": "[GUIDE.md, line 84](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md#L84)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md#L84",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "nasqret compact notes, related `exchange_theorem`",
+     "label": "Theorem 1 (the exchange theorem)",
+     "pin": "[exchange-theorem.pdf, p. 3 (not on p. 31)](https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/exchange-theorem.pdf#page=3)",
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/exchange-theorem.pdf#page=3",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "literature": [
+    {
+     "source": "Sernau REFERENCES.md (Erez; module citation; work found, no place given)",
+     "label": "Erez",
+     "pin": "[REFERENCES.md, line 76](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L76)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L76",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community REFERENCES.md (Erez; module citation; compared, place confirmed)",
+     "label": "1.1",
+     "pin": "[REFERENCES.md, line 75](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L75)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L75",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau REFERENCES.md (Gan–Qiu–Takeda; module citation; work found, no place given)",
+     "label": "Gan–Qiu–Takeda",
+     "pin": "[REFERENCES.md, line 91](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L91)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L91",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community REFERENCES.md (Gan–Qiu–Takeda; module citation; compared, place confirmed)",
+     "label": "8.1(ii)",
+     "pin": "[REFERENCES.md, line 91](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L91)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L91",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau REFERENCES.md (Snitz; module citation; work found, no place given)",
+     "label": "Snitz",
+     "pin": "[REFERENCES.md, line 216](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L216)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L216",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community REFERENCES.md (Snitz; module citation; compared, place confirmed)",
+     "label": "Main Theorem",
+     "pin": "[REFERENCES.md, line 215](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L215)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L215",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "in_index": true,
+   "decl": 206437,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 2155,
+   "depth": 7,
+   "immediate_dominator": "New.Data.integral_forms_long",
+   "on_trunk": false,
+   "external_label": true,
+   "docstring": "/-- Let `W`, `V`, `V'` have ranks `|n| = |b| + |a|` (split by `σ`), `|a| = |b| + 2e`, `|b|`. Let `W`\nhave as many negative signs `q` as `V` and `V'` together, with `2q + 2 ≤ |n| ≤ 2 μ + 2q`, and let\n`v` be a real Schwartz vector for `(V', W)`. There are `C > 0` and a Schwartz vector `x` for\n`(W, V)`, chosen before `𝔪` and `ν`, such that every character `ν` of `[U(1)]` of weight `μ` that is\ntame for `(𝔪, χ)` has a number `c` as follows. Its size is `‖c‖² = C * lValueProd 𝔪.places ν e ≠ 0`.\nFor all `α`, `α'` such that the characters `α.spaceChar |a|` of `V` and `α'.spaceChar |b|` of `V'`\nhave product inverse to the base change `x ↦ ν (x / x̄)`, and all matched functions `Φ`, `Ψ` modulo\n`𝔪`, the theta integral of `(x, Φ)` over `[U(V)]` is `c` times that of `(v, Ψ)` over `[U(V')]`, as\nfunctions on `U(W)`. The character of `W` is `rankTwist ν⁻¹ n = ν⁻¹ υ ^ (|n| / 2)`, and `modDatum`\nputs a function modulo `𝔪` at the primes of `𝔪` and the vacuum at the other finite places. -/",
+   "docstring_pin": "[TheoremForPartners.lean, lines 1041-1050](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/TheoremForPartners.lean#L1041-L1050)"
+  },
+  {
+   "declaration": "CategoryTheory.IsGrothendieckAbelian.enoughInjectives",
+   "labels": [
+    {
+     "source": "Mathlib declaration docstring",
+     "label": "A Grothendieck abelian category has enough injectives.",
+     "pin": "[EnoughInjectives.lean, lines 378-380](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/EnoughInjectives.lean#L378-L380)",
+     "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/EnoughInjectives.lean#L378-L380",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "literature": [],
+   "in_index": true,
+   "decl": 194566,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 2072,
+   "depth": 17,
+   "immediate_dominator": "New.Variety.Model.exists_galois_rep",
+   "on_trunk": false,
+   "external_label": false,
+   "docstring": "/-- A Grothendieck abelian category has enough injectives. -/",
+   "docstring_pin": "[EnoughInjectives.lean, lines 378-378](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/EnoughInjectives.lean#L378-L378)"
+  },
+  {
+   "declaration": "New.Variety.ThetaNull.nonempty_universalFamily",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "Existence of the universal family.",
+     "pin": "[UniversalFamily.lean, lines 496-503](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean#L496-L503)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean#L496-L503",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau INDEX.md (module label)",
+     "label": "theta-null embedding",
+     "pin": "[INDEX.md, line 309](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L309)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L309",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community INDEX.md (module label)",
+     "label": "theta-null embedding",
+     "pin": "[INDEX.md, line 306](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L306)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L306",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau CONTENTS.md (module label)",
+     "label": "theta family",
+     "pin": "[CONTENTS.md, line 1080](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L1080)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L1080",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community CONTENTS.md (module label)",
+     "label": "theta family",
+     "pin": "[CONTENTS.md, line 1088](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L1088)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L1088",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "literature": [
+    {
+     "source": "Sernau REFERENCES.md (Mumford, equations defining abelian varieties II; module citation; place confirmed at second hand)",
+     "label": "Mumford",
+     "pin": "[REFERENCES.md, line 171](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L171)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L171",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community REFERENCES.md (Mumford, equations defining abelian varieties II; module citation; place confirmed at second hand)",
+     "label": "Mumford",
+     "pin": "[REFERENCES.md, line 171](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L171)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L171",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau REFERENCES.md (Mumford, equations defining abelian varieties I; module citation; work found, no place given)",
+     "label": "Mumford",
+     "pin": "[REFERENCES.md, line 173](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L173)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L173",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community REFERENCES.md (Mumford, equations defining abelian varieties I; module citation; work found, no place given)",
+     "label": "Mumford",
+     "pin": "[REFERENCES.md, line 173](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L173)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L173",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "in_index": true,
+   "decl": 187029,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 1784,
+   "depth": 16,
+   "immediate_dominator": "_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_pel",
+   "on_trunk": false,
+   "external_label": true,
+   "docstring": "/-- Existence of the universal family. Let `R` be the localisation of `𝓞 E` at a submonoid of\nnon-zero-divisors, and let `D` be good (`New.PEL.IsGoodAt`) at the contraction to `𝓞 E` of every\nmaximal ideal of `R`. Then there is a theta family (an abelian scheme with `𝓞 E`-action, a line\nbundle with point-separating coordinates and level points) over an `R`-scheme `S`, projective and\nsmooth of relative dimension `card D.Index - 1`. It comes with a dense set of complex points indexed\nby pairs of an analytic family of tori `f` and a parameter `b`, at which the fibres are uniformised\nby the tori, holomorphically in `b` on the domain of `f`. -/",
+   "docstring_pin": "[UniversalFamily.lean, lines 496-502](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean#L496-L502)"
+  },
+  {
+   "declaration": "New.exists_length_shaOdd_le",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "an upper bound for the length at finite level",
+     "pin": "[OddSha.lean, lines 635-645](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/OddSha.lean#L635-L645)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/OddSha.lean#L635-L645",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau INDEX.md (module label)",
+     "label": "odd cocycle module",
+     "pin": "[INDEX.md, line 95](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L95)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L95",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community INDEX.md (module label)",
+     "label": "odd cocycle module",
+     "pin": "[INDEX.md, line 95](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L95)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L95",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau CONTENTS.md (module label)",
+     "label": "odd part",
+     "pin": "[CONTENTS.md, line 702](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L702)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L702",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community CONTENTS.md (module label)",
+     "label": "odd part",
+     "pin": "[CONTENTS.md, line 707](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L707)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L707",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau GUIDE.md",
+     "label": "odd classes over cyclotomic fields",
+     "pin": "[GUIDE.md, line 30](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L30)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L30",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community GUIDE.md",
+     "label": "odd classes over cyclotomic fields",
+     "pin": "[GUIDE.md, line 54](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md#L54)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md#L54",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "nasqret compact notes, topic-level Input 4",
+     "label": "a bound for the odd part of Tate–Shafarevich groups",
+     "pin": "[fit-twists.pdf, p. 16 (not on p. 23)](https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/fit-twists.pdf#page=16)",
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/fit-twists.pdf#page=16",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "literature": [
+    {
+     "source": "Sernau REFERENCES.md (Mazur–Wiles; module citation; work found, no place given)",
+     "label": "Mazur",
+     "pin": "[REFERENCES.md, line 29](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L29)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L29",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community REFERENCES.md (Mazur–Wiles; module citation; work found, no place given)",
+     "label": "Mazur",
+     "pin": "[REFERENCES.md, line 28](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L28)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L28",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau REFERENCES.md (Greither, class groups of abelian fields; module citation; compared, place confirmed)",
+     "label": "Greither",
+     "pin": "[REFERENCES.md, line 55](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L55)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L55",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community REFERENCES.md (Greither, class groups of abelian fields; module citation; compared, place confirmed)",
+     "label": "Greither",
+     "pin": "[REFERENCES.md, line 53](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L53)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L53",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "in_index": true,
+   "decl": 162960,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 598,
+   "depth": 9,
+   "immediate_dominator": "New.exists_isRegularFamily",
+   "on_trunk": false,
+   "external_label": true,
+   "docstring": "/-- For a CM field `E` inside `ℚ(μ_N)` (`h_sub`) and `t : ℕ` there is an integer `X ≠ 0`, at most\n`2 ^ (4 (N + t + 3) ^ 27) · h_E` (`h_E` the class number), such that the following holds for each\nprime `l`, each `O` with `PadicIntegerRing O l` (a discrete valuation ring finite and free over\n`ℤ_l`, with valuation `addVal O`) and enough roots of unity for the characters mod `N`, and each\n`e < t` and `n`. The length over `O` of `shaOdd l E O e n` is at most `addVal O X`. For `e ≠ 0` this\nis the module of continuous cocycles `Gal(Ω/E) → O / lⁿ(-e)`, not taken modulo coboundaries, that\nare unramified off `l`, vanish on `shaLocalSet l E e` and are odd; for `e = 0` it is the everywhere\nunramified continuous homomorphisms.\n\nFor large `l` a bound of this kind follows from the Iwasawa main conjecture of Mazur and Wiles; only\nan upper bound for the length at finite level, by an integer of explicit size, is proved. -/",
+   "docstring_pin": "[OddSha.lean, lines 634-644](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/OddSha.lean#L634-L644)"
+  },
+  {
+   "declaration": "New.GaloisRep.IsSplitPrimeToDisc.exists_place_above_ne",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "neither v nor its conjugate equals a or b.",
+     "pin": "[QuadraticStep.lean, lines 70-73](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/QuadraticStep.lean#L70-L73)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/QuadraticStep.lean#L70-L73",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau CONTENTS.md (module label)",
+     "label": "prescribed splitting",
+     "pin": "[CONTENTS.md, line 829](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L829)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L829",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community CONTENTS.md (module label)",
+     "label": "prescribed splitting",
+     "pin": "[CONTENTS.md, line 834](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L834)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L834",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "literature": [],
+   "in_index": true,
+   "decl": 168157,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 345,
+   "depth": 12,
+   "immediate_dominator": "New.GaloisRep.sphericalCompat_of_split",
+   "on_trunk": false,
+   "external_label": true,
+   "docstring": "/-- Let E contain a primitive 5040th root of unity and contain K = ℚ(√−d), let u be a split place of\nK prime to d (`New.GaloisRep.IsSplitPrimeToDisc`), and let a, b be places of E. Then some place v of\nE lies above u such that neither v nor its conjugate equals a or b. -/",
+   "docstring_pin": "[QuadraticStep.lean, lines 70-72](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/QuadraticStep.lean#L70-L72)"
+  },
+  {
+   "declaration": "New.Variety.exists_isCoefficientSystem",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "The proof compares traces directly",
+     "pin": "[WeightOccurs.lean, lines 629-638](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Transfer/WeightOccurs.lean#L629-L638)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Transfer/WeightOccurs.lean#L629-L638",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "Sernau INDEX.md (module label)",
+     "label": "unitary inner forms",
+     "pin": "[INDEX.md, line 314](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L314)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L314",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community INDEX.md (module label)",
+     "label": "unitary inner forms",
+     "pin": "[INDEX.md, line 311](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L311)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L311",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau CONTENTS.md (module label)",
+     "label": "Coefficient systems",
+     "pin": "[CONTENTS.md, line 1097](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L1097)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L1097",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community CONTENTS.md (module label)",
+     "label": "Coefficient systems",
+     "pin": "[CONTENTS.md, line 1105](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L1105)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L1105",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "literature": [
+    {
+     "source": "Sernau REFERENCES.md (module listed among citations outside check)",
+     "label": "`Lib/Shimura/Transfer/WeightOccurs`*",
+     "pin": "[REFERENCES.md, line 316](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L316)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L316",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community REFERENCES.md (module listed among citations outside check)",
+     "label": "`Lib/Shimura/Transfer/WeightOccurs`*",
+     "pin": "[REFERENCES.md, line 313](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L313)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L313",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau source literature note (Labesse; Moeglin–Waldspurger)",
+     "label": "Labesse and to Moeglin–Waldspurger",
+     "pin": "[WeightOccurs.lean, lines 636-638](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Transfer/WeightOccurs.lean#L636-L638)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Transfer/WeightOccurs.lean#L636-L638",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "in_index": true,
+   "decl": 169033,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 268,
+   "depth": 15,
+   "immediate_dominator": "_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding",
+   "on_trunk": false,
+   "external_label": true,
+   "docstring": "/-- Let `a` be odd, `i` an embedding of the imaginary quadratic field `QuadField d₀` in `E` and `s₀`\na complex embedding of `QuadField d₀`. A weight `κ` extends to a representation `ξ` of\n`GL (Fin a) E` on which the scalars from `(QuadField d₀)ˣ` (through `i`) act through exponents `A`\nwith `A s₀ = μ`, and whose test eigenforms occur in the weights `z + μ` for `z` a jump of `κ` at an\nembedding over `s₀`, for some `N` (`New.Variety.IsCoefficientSystem`). The proof compares traces\ndirectly and does not pass through automorphic representations of `GL_n`.\n\nIn the literature the same occurrence follows from the description, due to Labesse and to\nMoeglin–Waldspurger, of automorphic representations of unitary groups via `GL_n`. -/",
+   "docstring_pin": "[WeightOccurs.lean, lines 629-637](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Transfer/WeightOccurs.lean#L629-L637)"
+  },
+  {
+   "declaration": "New.GaloisRep.exists_weak_baseChange",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "weak base change of `f` with empty exceptional set",
+     "pin": "[OddRank.lean, lines 268-272](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L268-L272)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L268-L272",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    },
+    {
+     "source": "nasqret guide, original-archive topic-level",
+     "label": "transferred by base change",
+     "pin": "[proof-guide.tex, lines 627-630](https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.tex#L627-L630)",
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.tex#L627-L630",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    }
+   ],
+   "literature": [],
+   "in_index": true,
+   "decl": 167789,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 261,
+   "depth": 11,
+   "immediate_dominator": "New.GaloisRep.sphericalCompat_of_odd",
+   "on_trunk": false,
+   "external_label": true,
+   "docstring": "/-- Let `μ` be the character of a step `E' / E` (`New.IsStep`: a CM extension of prime degree with\nan idele character), with `E'` stably unramified (`New.HasPrimitiveRoot5040`), and `f` a nonzero\nform of weight `κ` over `E`. Some eigenform `F` over `E'`, of the pulled back weight, is a weak\nbase change of `f` with empty exceptional set (`New.IsWeakBaseChange`). -/",
+   "docstring_pin": "[OddRank.lean, lines 268-271](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L268-L271)"
+  },
+  {
+   "declaration": "New.GaloisRep.Attached.isLabelledAt",
+   "labels": [],
+   "literature": [
+    {
+     "source": "Sernau source literature note (Caraiani; not a REFERENCES.md association)",
+     "label": "Barnet-Lamb–Gee–Geraghty–Taylor, Caraiani",
+     "pin": "[LabelCompatibility.lean, lines 486-492](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean#L486-L492)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean#L486-L492",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "in_index": true,
+   "decl": 202751,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 174,
+   "depth": 10,
+   "immediate_dominator": "New.Selmer.exists_mFoldTwist_hasDenominatorsLe",
+   "on_trunk": false,
+   "external_label": false,
+   "docstring": "/-- Let the Galois representation `r` be attached to the Hecke polynomials `P` of the eigenform `f`\nof weight `κ`, which has the label `c` (of degree `d`), `χ l`, `t l` at the split place `w`\n(`New.HasProductLabel`), and let `A` lie above `w`. Then (a) `r` is of finite type at `A` (finite on\ninertia, or potentially crystalline above `ℓ`), (b) it has the Hodge–Tate jumps of `κ`, and (c) if\n`σ` has tame exponent `a` at level `d!` (`New.GaloisRep.IsTameExponent`), then\n`∏ x, (X - ιℓ ((T ^ a) x))` kills the action of `σ` (`New.GaloisRep.PolyKillsAt`), the product being\nover the roots `x` in `K` of `c * ∏ l, (X - x_l) ^ t l`, where `x_l = New.charName T (χ l)`.\n\nThis is local-global compatibility at tame level, away from `ℓ` and at `ℓ`, restricted to inertia at\na split place and to depth-zero types.\n\nClause (c) is a weak form of what this compatibility (Barnet-Lamb–Gee–Geraghty–Taylor, Caraiani)\ngives together with the description of the inertial parameters of depth-zero representations of\n`GL_n` (see Emerton–Gee–Herzig). -/",
+   "docstring_pin": "[LabelCompatibility.lean, lines 478-491](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean#L478-L491)"
+  },
+  {
+   "declaration": "New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "One representation from one for each embedding.",
+     "pin": "[SeedRepresentation.lean, lines 308-317](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L308-L317)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L308-L317",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "literature": [],
+   "in_index": true,
+   "decl": 201196,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 109,
+   "depth": 14,
+   "immediate_dominator": "New.GaloisRep.exists_rep_of_cuspidal_type",
+   "on_trunk": false,
+   "external_label": false,
+   "docstring": "/-- One representation from one for each embedding. Let `P w` be monic of degree `a` along the\nfilter `mostFrobenii E` (each nonempty open set of the Galois group has a nonempty open part whose\nFrobenii have the property at almost all places).\nLet the `a` jumps of `κ` at `ε` be free integers `e i` (`HasNoSmallRelations`), with\nthe place of `ε` in `F`. Suppose that for each embedding `τ₀` some continuous `ρ`, eventually along\nthose places and `F`, satisfies `IsSphericalAbove` with `OccursIn`: it is good above `w`, the jumps\nof `κ` at `τ₀` occur in `ρ`, and `P w` kills its geometric Frobenii. Then one continuous `r` of rank\n`a` has characteristic polynomial `P w` along `mostFrobenii E` and, eventually along `F`, exactly\nthe jumps of `κ`. -/",
+   "docstring_pin": "[SeedRepresentation.lean, lines 308-316](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L308-L316)"
+  },
+  {
+   "declaration": "New.GaloisRep.sphericalCompat_std",
+   "labels": [],
+   "literature": [
+    {
+     "source": "Sernau REFERENCES.md (AllRanks module; work found, no place given)",
+     "label": "automorphic Galois representations, II",
+     "pin": "[REFERENCES.md, line 89](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L89)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L89",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau REFERENCES.md (AllRanks module; work found, no place given)",
+     "label": "some compact Shimura varieties",
+     "pin": "[REFERENCES.md, line 194](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L194)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L194",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau REFERENCES.md (AllRanks module; work found, no place given)",
+     "label": "change of weight",
+     "pin": "[REFERENCES.md, line 221](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L221)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L221",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community REFERENCES.md (AllRanks module; compared, place confirmed)",
+     "label": "Theorem 3.2.3 (pp. 66–67)",
+     "pin": "[REFERENCES.md, line 89](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L89)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L89",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community REFERENCES.md (AllRanks module; work found, no place given)",
+     "label": "some compact Shimura varieties",
+     "pin": "[REFERENCES.md, line 194](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L194)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L194",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Community REFERENCES.md (AllRanks module; work found, no place given)",
+     "label": "change of weight",
+     "pin": "[REFERENCES.md, line 220](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L220)",
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L220",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": false
+    },
+    {
+     "source": "Sernau source literature note",
+     "label": "Shin, Chenevier–Harris, Barnet-Lamb–Gee–Geraghty–Taylor",
+     "pin": "[AllRanks.lean, lines 35-38](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/AllRanks.lean#L35-L38)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/AllRanks.lean#L35-L38",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "in_index": true,
+   "decl": 201766,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 89,
+   "depth": 10,
+   "immediate_dominator": "New.Selmer.exists_mFoldTwist_hasDenominatorsLe",
+   "on_trunk": false,
+   "external_label": false,
+   "docstring": "/-- Let `E` be a CM field with Weil data (a primitive 5040th root of unity, an element ȷ, an idele α\nand a splitting character υ), and let `n` be nonempty. Then `SphericalCompat E n (card n) w` holds:\nfor every eigenform `f` of weight `κ` on the standard definite unitary space of rank `card n`, with\nHecke polynomials `P`, some representation is attached to `P`. If `f` is spherical at `w` (fixed by\n`K_w`), every representation attached to `P` satisfies `IsCompatibleAt` at each place of `Ω` over\n`w`: it is unramified or crystalline there, has the jumps of `κ` in rank `card n`, and, if `w` is\nsplit, `ιℓ` of the Hecke polynomial kills every geometric Frobenius.\n\nA weak analogue of the Galois representations attached to conjugate self-dual cohomological cuspidal\nrepresentations of GL_n (Shin, Chenevier–Harris, Barnet-Lamb–Gee–Geraghty–Taylor): forms on definite\nU(n), given Weil data, with local compatibility only at spherical places. -/",
+   "docstring_pin": "[AllRanks.lean, lines 454-464](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/AllRanks.lean#L454-L464)"
+  },
+  {
+   "declaration": "New.HasNoSmallRelations.exists_mem_jumps",
+   "labels": [
+    {
+     "source": "Sernau declaration docstring",
+     "label": "contain a free family of `a` integers.",
+     "pin": "[SplitCase.lean, lines 236-239](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L236-L239)",
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L236-L239",
+     "verdict": "match",
+     "differs": [],
+     "in_lean_source": true
+    }
+   ],
+   "literature": [],
+   "in_index": true,
+   "decl": 168307,
+   "kind": "thm",
+   "in_cone": true,
+   "region": 3,
+   "depth": 13,
+   "immediate_dominator": "_private.Lib.GaloisRep.Main.SplitCase.0.New.GaloisRep.exists_rep_of_free_weight",
+   "on_trunk": false,
+   "external_label": false,
+   "docstring": "/-- Let `κ_h` be the entries of the weight `κ` at the infinite place of `σ`. If the `a` integers\n`-∑_{j < h < a} (κ_h + 1)`, for `j < a`, form a free family (`New.HasNoSmallRelations`), then the\njumps of `κ` at `σ` contain a free family of `a` integers. -/",
+   "docstring_pin": "[SplitCase.lean, lines 236-238](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L236-L238)"
+  }
+ ],
+ "region_rows": [
+  {
+   "source": "Rubinstein outline, branch-level",
+   "label": "compatibility of Frobenius",
+   "pin": "[rh-outline.pdf, p. 41](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41)",
+   "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41",
+   "verdict": "match",
+   "differs": [],
+   "in_lean_source": false,
+   "declaration": "`New.GaloisRep.sphericalCompat_of_odd` / `New.GaloisRep.sphericalCompat_of_split` region",
+   "literature": false
+  },
+  {
+   "source": "nasqret guide, original-archive topic-level",
+   "label": "holomorphic Lefschetz fixed-point formula",
+   "pin": "[proof-guide.tex, lines 625-629](https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.tex#L625-L629)",
+   "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.tex#L625-L629",
+   "verdict": "match",
+   "differs": [],
+   "in_lean_source": false,
+   "declaration": "Geometric input / `New.Variety.Model.exists_galois_rep` region",
+   "literature": false
+  },
+  {
+   "source": "Rubinstein outline, topic-level",
+   "label": "Shimura varieties and p-adic Hodge theory",
+   "pin": "[rh-outline.pdf, p. 41](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41)",
+   "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41",
+   "verdict": "match",
+   "differs": [],
+   "in_lean_source": false,
+   "declaration": "`New.Variety.Model.exists_galois_rep` region",
+   "literature": false
+  },
+  {
+   "source": "nasqret tour, related compact `exists_anticyclotomic_twist`",
+   "label": "Short Selmer groups after one twist",
+   "pin": "[tour.pdf, p. 44 (not on p. 60)](https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf#page=44)",
+   "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf#page=44",
+   "verdict": "match",
+   "differs": [],
+   "in_lean_source": false,
+   "declaration": "Selmer/twist side region",
+   "literature": false
+  },
+  {
+   "source": "Askianakis G04, original-archive topic-level",
+   "label": "local specifications",
+   "pin": "[2612.00887v1, p. 20](https://arxiv.org/pdf/2612.00887v1#page=20)",
+   "url": "https://arxiv.org/pdf/2612.00887v1#page=20",
+   "verdict": "match",
+   "differs": [],
+   "in_lean_source": false,
+   "declaration": "Automorphic realization",
+   "literature": false
+  },
+  {
+   "source": "Askianakis G05, original-archive topic-level",
+   "label": "compare it place by place",
+   "pin": "[2612.00887v1, p. 20](https://arxiv.org/pdf/2612.00887v1#page=20)",
+   "url": "https://arxiv.org/pdf/2612.00887v1#page=20",
+   "verdict": "match",
+   "differs": [],
+   "in_lean_source": false,
+   "declaration": "Galois attachment / local compatibility",
+   "literature": false
+  },
+  {
+   "source": "Askianakis G06, original-archive topic-level",
+   "label": "pass between automorphic weights",
+   "pin": "[2612.00887v1, p. 20](https://arxiv.org/pdf/2612.00887v1#page=20)",
+   "url": "https://arxiv.org/pdf/2612.00887v1#page=20",
+   "verdict": "match",
+   "differs": [],
+   "in_lean_source": false,
+   "declaration": "Weight-correction/congruence region",
+   "literature": false
+  },
+  {
+   "source": "Askianakis G07, original-archive topic-level",
+   "label": "a large Galois image",
+   "pin": "[2612.00887v1, p. 20](https://arxiv.org/pdf/2612.00887v1#page=20)",
+   "url": "https://arxiv.org/pdf/2612.00887v1#page=20",
+   "verdict": "match",
+   "differs": [],
+   "in_lean_source": false,
+   "declaration": "Large-image region",
+   "literature": false
+  },
+  {
+   "source": "Askianakis G08, original-archive topic-level",
+   "label": "global cohomology group by duality",
+   "pin": "[2612.00887v1, p. 20](https://arxiv.org/pdf/2612.00887v1#page=20)",
+   "url": "https://arxiv.org/pdf/2612.00887v1#page=20",
+   "verdict": "match",
+   "differs": [],
+   "in_lean_source": false,
+   "declaration": "Duality/cohomology region",
+   "literature": false
+  },
+  {
+   "source": "Askianakis G51, original-archive topic-level",
+   "label": "transfer automorphic information between fields",
+   "pin": "[2612.00887v1, p. 21](https://arxiv.org/pdf/2612.00887v1#page=21)",
+   "url": "https://arxiv.org/pdf/2612.00887v1#page=21",
+   "verdict": "match",
+   "differs": [],
+   "in_lean_source": false,
+   "declaration": "Base-change region",
+   "literature": false
+  }
+ ],
+ "index_fingerprint": "d852456763f84224e2d684570f1bfeb7da29425340ec4194a4393bb74197c8b9",
+ "export_sha256": "a28b40e7e90aa8477b01294d0afce119d1756d42b582c17a009f85694493396e",
+ "tree_sha256": "3761208d4e0f12203a6e16e8071bc12cb06b207bdac5fd188e6329c9d5e1470e",
+ "trunk": [
+  "riemannHypothesis",
+  "New.grh",
+  "New.eventually_primeRemainder_le_rpow",
+  "New.eventually_primeRemainder_natCast_le",
+  "New.Data.primeRemainder_le",
+  "New.star_inequality",
+  "New.Data.integral_forms_long",
+  "New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div",
+  "New.exists_isRegularFamily",
+  "New.Selmer.exists_mFoldTwist_hasDenominatorsLe",
+  "New.GaloisRep.sphericalCompat_of_odd",
+  "New.GaloisRep.sphericalCompat_of_split",
+  "_private.Lib.GaloisRep.Main.SplitCase.0.New.GaloisRep.exists_rep_of_free_weight",
+  "New.GaloisRep.exists_rep_of_cuspidal_type",
+  "_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding",
+  "_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_pel"
+ ],
+ "tree_nodes": 216559
+}
