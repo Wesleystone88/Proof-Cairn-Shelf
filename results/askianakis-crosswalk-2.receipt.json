@@ -1,0 +1,74 @@
+{
+ "schema": "pcs-receipt/2",
+ "command": [
+  "python",
+  "-I",
+  "-X",
+  "utf8",
+  "tools/askianakis_crosswalk.py",
+  "--pdf",
+  "D:/askianakis/pdf/2612.00887v1.pdf",
+  "--pages",
+  "19-21",
+  "--ledger",
+  "D:/askianakis/ledger/operations.csv",
+  "--archive",
+  "D:/rh-source-archive/lean.tar.gz",
+  "--listing",
+  "D:/src-compare/40e56bab.lstree",
+  "--extract",
+  "D:/rh-archive-peek/askianakis-c27",
+  "--index",
+  "D:/rh-index-pcs1",
+  "--tree",
+  "D:/rh-spine/spine-rh-tree.md",
+  "--out",
+  "results/askianakis-crosswalk-2.json",
+  "--md",
+  "results/askianakis-crosswalk-2.md",
+  "--sample",
+  "C:/Users/timmy/OneDrive/Desktop/XPostCode/inbox/dot-sample-github-operations-3rows.csv",
+  "--sample",
+  "C:/Users/timmy/OneDrive/Desktop/XPostCode/inbox/dot-sample-arxiv-operations-3rows.csv"
+ ],
+ "cwd": "C:\\Users\\timmy\\OneDrive\\Desktop\\XPostCode\\proof-cairn-shelf",
+ "started": {
+  "local": "2026-12-05T16:00:32-05:00",
+  "utc": "2026-12-05T21:00:32+00:00"
+ },
+ "finished": {
+  "local": "2026-12-05T16:01:05-05:00",
+  "utc": "2026-12-05T21:01:05+00:00"
+ },
+ "wall_seconds": 32.11,
+ "exit_code": 0,
+ "observed_cpu_seconds": 27.516,
+ "cpu_accounting": "observed by sampling, not a lifetime total: work between samples, after a process's last sample, or by processes no sample saw is not in it",
+ "sample_interval_seconds": 0.25,
+ "sampled_peak_memory_bytes": 1155547136,
+ "sampled_threads_max": 4,
+ "descendants_seen_still_running": 0,
+ "processes_seen": 1,
+ "samples": 122,
+ "machine": {
+  "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "cores": 4,
+  "threads": 8,
+  "ram_bytes": 16993112064,
+  "os": "Windows-10-10.0.26300-SP0",
+  "python": "3.10.6",
+  "psutil": "7.0.0"
+ },
+ "energy_kwh_measured": null,
+ "energy_kwh_estimated": 7.6e-05,
+ "energy_kwh_estimated_bounds": {
+  "5W": 3.8e-05,
+  "15W": 0.000115
+ },
+ "assumption": "ESTIMATE, not a measurement: observed_cpu_seconds x 10 W per busy thread (5 W and 15 W bounds given), meant to cover the CPU share, memory, power supply and cooling. One wall-meter reading would replace it. One fully busy thread that is sampled counts as one second per second; CPU the samples missed is missing from the estimate too.",
+ "result_sha256": {
+  "results/askianakis-crosswalk-2.json": "4494f3d65d75b4178b23f7b646147bc67010321ee282f17129fa66cd6567102b",
+  "results/askianakis-crosswalk-2.md": "1684e198bfe9bce9dc49f1f70f6901092c0c7f42b3f7cc07bb22ec2d3d5e1063"
+ },
+ "limits": "Sampled every 0.25 s (nominal): observed_cpu_seconds is only what the samples saw, with no bound on what they missed; sampled_peak_memory_bytes and sampled_threads_max can miss short spikes; summed resident sizes count shared pages once per process."
+}
