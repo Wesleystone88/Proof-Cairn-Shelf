@@ -1,0 +1,4492 @@
+{
+ "report_sha256": "f233b715f46f3a8a05f0187c562007ea289e32ab26b80248d18846e2c3451a67",
+ "rows": [
+  {
+   "report_line": 16,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Data.integral_forms_long`",
+   "source": "Sernau declaration docstring",
+   "label": "Theorem C: integral forms are long.",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L208-L214",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean",
+     "kind": "lines",
+     "written": [
+      208,
+      214
+     ],
+     "fragment": [
+      208,
+      214
+     ],
+     "sha256": "5362af78145743ae817599d98ecd64fe8de952c6493b255ddb17385bbed9d55a",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 17,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div`",
+   "source": "Sernau declaration docstring",
+   "label": "Single lifts at good twists.",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L136-L139",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean",
+     "kind": "lines",
+     "written": [
+      136,
+      139
+     ],
+     "fragment": [
+      136,
+      139
+     ],
+     "sha256": "5362af78145743ae817599d98ecd64fe8de952c6493b255ddb17385bbed9d55a",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 18,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.exists_isRegularFamily`",
+   "source": "Sernau declaration docstring",
+   "label": "Twists with few congruences.",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L514-L517",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean",
+     "kind": "lines",
+     "written": [
+      514,
+      517
+     ],
+     "fragment": [
+      514,
+      517
+     ],
+     "sha256": "64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 19,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Selmer.exists_mFoldTwist_hasDenominatorsLe`",
+   "source": "Sernau declaration docstring",
+   "label": "few congruences at one prime",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L466-L475",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean",
+     "kind": "lines",
+     "written": [
+      466,
+      475
+     ],
+     "fragment": [
+      466,
+      475
+     ],
+     "sha256": "64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 20,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_odd`",
+   "source": "Sernau declaration docstring",
+   "label": "each has an attached representation.",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L412-L418",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean",
+     "kind": "lines",
+     "written": [
+      412,
+      418
+     ],
+     "fragment": [
+      412,
+      418
+     ],
+     "sha256": "2133bad98bf9b5088339a20f85a5ac959194e289cbed8db17cd91037524ce9de",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 21,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_split`",
+   "source": "Sernau declaration docstring",
+   "label": "attached Galois representation.",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L560-L567",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean",
+     "kind": "lines",
+     "written": [
+      560,
+      567
+     ],
+     "fragment": [
+      560,
+      567
+     ],
+     "sha256": "0f8efbc46b46097867412483847e6462ce9cbcd7b6fc734140f4549fc2b98c73",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 22,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`_private.Lib.GaloisRep.Main.SplitCase.0.New.GaloisRep.exists_rep_of_free_weight`",
+   "source": "Sernau declaration docstring",
+   "label": "be free at the others",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L455-L463",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean",
+     "kind": "lines",
+     "written": [
+      455,
+      463
+     ],
+     "fragment": [
+      455,
+      463
+     ],
+     "sha256": "0f8efbc46b46097867412483847e6462ce9cbcd7b6fc734140f4549fc2b98c73",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 23,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.GaloisRep.exists_rep_of_cuspidal_type`",
+   "source": "Sernau declaration docstring",
+   "label": "cohomological cuspidal forms",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L813-L822",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+     "kind": "lines",
+     "written": [
+      813,
+      822
+     ],
+     "fragment": [
+      813,
+      822
+     ],
+     "sha256": "21879ce0e2935e1a1c1a57116f7b66c8c0a5ee0d22195c3bb78ee7ccc71731c0",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 24,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding`",
+   "source": "Sernau declaration docstring",
+   "label": "one embedding",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L676-L682",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+     "kind": "lines",
+     "written": [
+      676,
+      682
+     ],
+     "fragment": [
+      676,
+      682
+     ],
+     "sha256": "21879ce0e2935e1a1c1a57116f7b66c8c0a5ee0d22195c3bb78ee7ccc71731c0",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 25,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_pel`",
+   "source": "Sernau declaration docstring",
+   "label": "cohomology of a PEL model",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L507-L514",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+     "kind": "lines",
+     "written": [
+      507,
+      514
+     ],
+     "fragment": [
+      507,
+      514
+     ],
+     "sha256": "21879ce0e2935e1a1c1a57116f7b66c8c0a5ee0d22195c3bb78ee7ccc71731c0",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 26,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Variety.Model.exists_galois_rep`",
+   "source": "Sernau declaration docstring",
+   "label": "cut out of the cohomology of the model `X`",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L682-L689",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean",
+     "kind": "lines",
+     "written": [
+      682,
+      689
+     ],
+     "fragment": [
+      682,
+      689
+     ],
+     "sha256": "da34f10eeef2d7f21f394022c6e2d789a1231406ff285362775c1828665dfbe4",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 27,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Data.integral_forms_long`",
+   "source": "Sernau GUIDE.md",
+   "label": "integral forms are long",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L13",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md",
+     "kind": "lines",
+     "written": [
+      13,
+      13
+     ],
+     "fragment": [
+      13,
+      13
+     ],
+     "sha256": "80dee66ef3ffa75353276286dd9807e63b222118b26f69783ed50aad8843b320",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 28,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Data.integral_forms_long`",
+   "source": "Community GUIDE.md",
+   "label": "integral forms are long",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md#L13",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md",
+     "kind": "lines",
+     "written": [
+      13,
+      13
+     ],
+     "fragment": [
+      13,
+      13
+     ],
+     "sha256": "2e9b3219f9db2b329bb65bfd07e6ec2e34c566d020a88f043a10d24ec3ee207e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 29,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Data.integral_forms_long`",
+   "source": "Sernau INDEX.md",
+   "label": "Theorem C, the lower bound",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L18",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md",
+     "kind": "lines",
+     "written": [
+      18,
+      18
+     ],
+     "fragment": [
+      18,
+      18
+     ],
+     "sha256": "993d99ce31d1cae06e4d0b47c5a19a14559a6b3fee647619b29be88c535808ee",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 30,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Data.integral_forms_long`",
+   "source": "Community INDEX.md",
+   "label": "Theorem C, the lower bound",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L18",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md",
+     "kind": "lines",
+     "written": [
+      18,
+      18
+     ],
+     "fragment": [
+      18,
+      18
+     ],
+     "sha256": "9a5ee378e57c03e42bb98a5df043f5c988da0f8359d108a74250c895f1d5aeea",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 31,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Data.integral_forms_long`",
+   "source": "Sernau CONTENTS.md",
+   "label": "Theorem C",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L274",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      274,
+      274
+     ],
+     "fragment": [
+      274,
+      274
+     ],
+     "sha256": "a3925cf9a93a4745a35eeb30d3df51978927cb5eb92fc3a58473db2eaabe374e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 32,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Data.integral_forms_long`",
+   "source": "Community CONTENTS.md",
+   "label": "Theorem C",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L272",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      272,
+      272
+     ],
+     "fragment": [
+      272,
+      272
+     ],
+     "sha256": "7e38f5fc93f5571a9608b779f18ca871f670ebb439dc5116282d2d72ed038575",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 33,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.exists_isRegularFamily`",
+   "source": "Sernau INDEX.md",
+   "label": "m-fold twists",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L71",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md",
+     "kind": "lines",
+     "written": [
+      71,
+      71
+     ],
+     "fragment": [
+      71,
+      71
+     ],
+     "sha256": "993d99ce31d1cae06e4d0b47c5a19a14559a6b3fee647619b29be88c535808ee",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 34,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.exists_isRegularFamily`",
+   "source": "Community INDEX.md",
+   "label": "m-fold twists",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L71",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md",
+     "kind": "lines",
+     "written": [
+      71,
+      71
+     ],
+     "fragment": [
+      71,
+      71
+     ],
+     "sha256": "9a5ee378e57c03e42bb98a5df043f5c988da0f8359d108a74250c895f1d5aeea",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 35,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.exists_isRegularFamily`",
+   "source": "Sernau CONTENTS.md",
+   "label": "m-fold twists",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L361",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      361,
+      361
+     ],
+     "fragment": [
+      361,
+      361
+     ],
+     "sha256": "a3925cf9a93a4745a35eeb30d3df51978927cb5eb92fc3a58473db2eaabe374e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 36,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.exists_isRegularFamily`",
+   "source": "Community CONTENTS.md",
+   "label": "m-fold twists",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L359",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      359,
+      359
+     ],
+     "fragment": [
+      359,
+      359
+     ],
+     "sha256": "7e38f5fc93f5571a9608b779f18ca871f670ebb439dc5116282d2d72ed038575",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 37,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_odd`",
+   "source": "Sernau INDEX.md",
+   "label": "odd-rank",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L244",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md",
+     "kind": "lines",
+     "written": [
+      244,
+      244
+     ],
+     "fragment": [
+      244,
+      244
+     ],
+     "sha256": "993d99ce31d1cae06e4d0b47c5a19a14559a6b3fee647619b29be88c535808ee",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 38,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_odd`",
+   "source": "Community INDEX.md",
+   "label": "odd-rank",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L242",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md",
+     "kind": "lines",
+     "written": [
+      242,
+      242
+     ],
+     "fragment": [
+      242,
+      242
+     ],
+     "sha256": "9a5ee378e57c03e42bb98a5df043f5c988da0f8359d108a74250c895f1d5aeea",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 39,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_odd`",
+   "source": "Sernau CONTENTS.md",
+   "label": "descent",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L834",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      834,
+      834
+     ],
+     "fragment": [
+      834,
+      834
+     ],
+     "sha256": "a3925cf9a93a4745a35eeb30d3df51978927cb5eb92fc3a58473db2eaabe374e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 40,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_odd`",
+   "source": "Community CONTENTS.md",
+   "label": "descent",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L839",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      839,
+      839
+     ],
+     "fragment": [
+      839,
+      839
+     ],
+     "sha256": "7e38f5fc93f5571a9608b779f18ca871f670ebb439dc5116282d2d72ed038575",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 41,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_split`",
+   "source": "Sernau CONTENTS.md",
+   "label": "the split case",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L833",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      833,
+      833
+     ],
+     "fragment": [
+      833,
+      833
+     ],
+     "sha256": "a3925cf9a93a4745a35eeb30d3df51978927cb5eb92fc3a58473db2eaabe374e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 42,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_split`",
+   "source": "Community CONTENTS.md",
+   "label": "the split case",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L838",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      838,
+      838
+     ],
+     "fragment": [
+      838,
+      838
+     ],
+     "sha256": "7e38f5fc93f5571a9608b779f18ca871f670ebb439dc5116282d2d72ed038575",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 43,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.GaloisRep.exists_rep_of_cuspidal_type`",
+   "source": "Sernau CONTENTS.md",
+   "label": "free jumps",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L832",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      832,
+      832
+     ],
+     "fragment": [
+      832,
+      832
+     ],
+     "sha256": "a3925cf9a93a4745a35eeb30d3df51978927cb5eb92fc3a58473db2eaabe374e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 44,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.GaloisRep.exists_rep_of_cuspidal_type`",
+   "source": "Community CONTENTS.md",
+   "label": "free jumps",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L837",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      837,
+      837
+     ],
+     "fragment": [
+      837,
+      837
+     ],
+     "sha256": "7e38f5fc93f5571a9608b779f18ca871f670ebb439dc5116282d2d72ed038575",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 45,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Variety.Model.exists_galois_rep`",
+   "source": "Sernau GUIDE.md",
+   "label": "Shimura varieties",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L30",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md",
+     "kind": "lines",
+     "written": [
+      30,
+      30
+     ],
+     "fragment": [
+      30,
+      30
+     ],
+     "sha256": "80dee66ef3ffa75353276286dd9807e63b222118b26f69783ed50aad8843b320",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 46,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Variety.Model.exists_galois_rep`",
+   "source": "Community GUIDE.md",
+   "label": "Shimura varieties",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md#L54",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md",
+     "kind": "lines",
+     "written": [
+      54,
+      54
+     ],
+     "fragment": [
+      54,
+      54
+     ],
+     "sha256": "2e9b3219f9db2b329bb65bfd07e6ec2e34c566d020a88f043a10d24ec3ee207e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 47,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Variety.Model.exists_galois_rep`",
+   "source": "Sernau INDEX.md",
+   "label": "Hecke eigensystem",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L300",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md",
+     "kind": "lines",
+     "written": [
+      300,
+      300
+     ],
+     "fragment": [
+      300,
+      300
+     ],
+     "sha256": "993d99ce31d1cae06e4d0b47c5a19a14559a6b3fee647619b29be88c535808ee",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 48,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Variety.Model.exists_galois_rep`",
+   "source": "Community INDEX.md",
+   "label": "Hecke eigensystem",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L297",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md",
+     "kind": "lines",
+     "written": [
+      297,
+      297
+     ],
+     "fragment": [
+      297,
+      297
+     ],
+     "sha256": "9a5ee378e57c03e42bb98a5df043f5c988da0f8359d108a74250c895f1d5aeea",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 49,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Variety.Model.exists_galois_rep`",
+   "source": "Sernau CONTENTS.md",
+   "label": "Hecke eigensystems",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L1036",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      1036,
+      1036
+     ],
+     "fragment": [
+      1036,
+      1036
+     ],
+     "sha256": "a3925cf9a93a4745a35eeb30d3df51978927cb5eb92fc3a58473db2eaabe374e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 50,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Variety.Model.exists_galois_rep`",
+   "source": "Community CONTENTS.md",
+   "label": "Hecke eigensystems",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L1044",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      1044,
+      1044
+     ],
+     "fragment": [
+      1044,
+      1044
+     ],
+     "sha256": "7e38f5fc93f5571a9608b779f18ca871f670ebb439dc5116282d2d72ed038575",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 51,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.exists_isRegularFamily`",
+   "source": "Community GUIDE.md",
+   "label": "one logarithmic bound γ_ℓ",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md#L109",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md",
+     "kind": "lines",
+     "written": [
+      109,
+      109
+     ],
+     "fragment": [
+      109,
+      109
+     ],
+     "sha256": "2e9b3219f9db2b329bb65bfd07e6ec2e34c566d020a88f043a10d24ec3ee207e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 52,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.exists_isRegularFamily`",
+   "source": "Sernau module docstring",
+   "label": "family of `m`-fold twists",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L12-L13",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean",
+     "kind": "lines",
+     "written": [
+      12,
+      13
+     ],
+     "fragment": [
+      12,
+      13
+     ],
+     "sha256": "64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 53,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Selmer.exists_mFoldTwist_hasDenominatorsLe`",
+   "source": "Sernau module docstring",
+   "label": "one prime and one isomorphism",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L17",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean",
+     "kind": "lines",
+     "written": [
+      17,
+      17
+     ],
+     "fragment": [
+      17,
+      17
+     ],
+     "sha256": "64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 54,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_odd`",
+   "source": "Sernau module docstring",
+   "label": "a stably unramified CM field",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L22-L26",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean",
+     "kind": "lines",
+     "written": [
+      22,
+      26
+     ],
+     "fragment": [
+      22,
+      26
+     ],
+     "sha256": "2133bad98bf9b5088339a20f85a5ac959194e289cbed8db17cd91037524ce9de",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 55,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_split`",
+   "source": "Sernau module docstring",
+   "label": "a spherical place `u`",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L16-L17",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean",
+     "kind": "lines",
+     "written": [
+      16,
+      17
+     ],
+     "fragment": [
+      16,
+      17
+     ],
+     "sha256": "0f8efbc46b46097867412483847e6462ce9cbcd7b6fc734140f4549fc2b98c73",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 56,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.GaloisRep.exists_rep_of_cuspidal_type`",
+   "source": "Sernau module docstring",
+   "label": "Hecke polynomials",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L16-L18",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+     "kind": "lines",
+     "written": [
+      16,
+      18
+     ],
+     "fragment": [
+      16,
+      18
+     ],
+     "sha256": "21879ce0e2935e1a1c1a57116f7b66c8c0a5ee0d22195c3bb78ee7ccc71731c0",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 57,
+   "group": "Readable declarations and repository docs",
+   "declaration": "`New.Variety.Model.exists_galois_rep`",
+   "source": "Sernau module docstring",
+   "label": "cohomology of `Z`",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L44-L48",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean",
+     "kind": "lines",
+     "written": [
+      44,
+      48
+     ],
+     "fragment": [
+      44,
+      48
+     ],
+     "sha256": "da34f10eeef2d7f21f394022c6e2d789a1231406ff285362775c1828665dfbe4",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 63,
+   "group": "Literature pointers",
+   "declaration": "`New.GaloisRep.sphericalCompat_std`",
+   "source": "Sernau REFERENCES.md (AllRanks module; work found, no place given)",
+   "label": "automorphic Galois representations, II",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L89",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      89,
+      89
+     ],
+     "fragment": [
+      89,
+      89
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 64,
+   "group": "Literature pointers",
+   "declaration": "`New.GaloisRep.sphericalCompat_std`",
+   "source": "Sernau REFERENCES.md (AllRanks module; work found, no place given)",
+   "label": "some compact Shimura varieties",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L194",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      194,
+      194
+     ],
+     "fragment": [
+      194,
+      194
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 65,
+   "group": "Literature pointers",
+   "declaration": "`New.GaloisRep.sphericalCompat_std`",
+   "source": "Sernau REFERENCES.md (AllRanks module; work found, no place given)",
+   "label": "change of weight",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L221",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      221,
+      221
+     ],
+     "fragment": [
+      221,
+      221
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 66,
+   "group": "Literature pointers",
+   "declaration": "`New.GaloisRep.sphericalCompat_std`",
+   "source": "Community REFERENCES.md (AllRanks module; compared, place confirmed)",
+   "label": "Theorem 3.2.3 (pp. 66–67)",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L89",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      89,
+      89
+     ],
+     "fragment": [
+      89,
+      89
+     ],
+     "sha256": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 67,
+   "group": "Literature pointers",
+   "declaration": "`New.GaloisRep.sphericalCompat_std`",
+   "source": "Community REFERENCES.md (AllRanks module; work found, no place given)",
+   "label": "some compact Shimura varieties",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L194",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      194,
+      194
+     ],
+     "fragment": [
+      194,
+      194
+     ],
+     "sha256": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 68,
+   "group": "Literature pointers",
+   "declaration": "`New.GaloisRep.sphericalCompat_std`",
+   "source": "Community REFERENCES.md (AllRanks module; work found, no place given)",
+   "label": "change of weight",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L220",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      220,
+      220
+     ],
+     "fragment": [
+      220,
+      220
+     ],
+     "sha256": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 69,
+   "group": "Literature pointers",
+   "declaration": "`New.exists_isRegularFamily`",
+   "source": "Sernau REFERENCES.md (FitTwistsExist module; work found, no place given)",
+   "label": "Mazur-Tate",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L160",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      160,
+      160
+     ],
+     "fragment": [
+      160,
+      160
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 70,
+   "group": "Literature pointers",
+   "declaration": "`New.exists_isRegularFamily`",
+   "source": "Community REFERENCES.md (FitTwistsExist module; work found, no place given)",
+   "label": "Mazur-Tate",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L160",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      160,
+      160
+     ],
+     "fragment": [
+      160,
+      160
+     ],
+     "sha256": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 71,
+   "group": "Literature pointers",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_odd`",
+   "source": "Sernau REFERENCES.md (OddRank module not covered in comparison)",
+   "label": "`Lib/GaloisRep/Main/OddRank`*",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L282",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      282,
+      282
+     ],
+     "fragment": [
+      282,
+      282
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 72,
+   "group": "Literature pointers",
+   "declaration": "`New.Variety.Model.exists_galois_rep`",
+   "source": "Sernau REFERENCES.md (Eigenspace module not covered in comparison)",
+   "label": "`Lib/Shimura/Eigenspace`*",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L311",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      311,
+      311
+     ],
+     "fragment": [
+      311,
+      311
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 73,
+   "group": "Literature pointers",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_odd`",
+   "source": "Sernau source literature note (Chenevier–Harris)",
+   "label": "Thm 3.2.3",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L50-L51",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean",
+     "kind": "lines",
+     "written": [
+      50,
+      51
+     ],
+     "fragment": [
+      50,
+      51
+     ],
+     "sha256": "2133bad98bf9b5088339a20f85a5ac959194e289cbed8db17cd91037524ce9de",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 74,
+   "group": "Literature pointers",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_odd`",
+   "source": "Sernau source literature note (Labesse)",
+   "label": "Cor. 5.3",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L51-L52",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean",
+     "kind": "lines",
+     "written": [
+      51,
+      52
+     ],
+     "fragment": [
+      51,
+      52
+     ],
+     "sha256": "2133bad98bf9b5088339a20f85a5ac959194e289cbed8db17cd91037524ce9de",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 75,
+   "group": "Literature pointers",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_odd`",
+   "source": "Sernau source literature note (BLGGT)",
+   "label": "Thm 2.1.1.",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L52-L53",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean",
+     "kind": "lines",
+     "written": [
+      52,
+      53
+     ],
+     "fragment": [
+      52,
+      53
+     ],
+     "sha256": "2133bad98bf9b5088339a20f85a5ac959194e289cbed8db17cd91037524ce9de",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 76,
+   "group": "Literature pointers",
+   "declaration": "`New.GaloisRep.exists_rep_of_cuspidal_type`",
+   "source": "Sernau source literature note",
+   "label": "see `Lib.GaloisRep.Main.OddRank`",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L42",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+     "kind": "lines",
+     "written": [
+      42,
+      42
+     ],
+     "fragment": [
+      42,
+      42
+     ],
+     "sha256": "21879ce0e2935e1a1c1a57116f7b66c8c0a5ee0d22195c3bb78ee7ccc71731c0",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 77,
+   "group": "Literature pointers",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_split`",
+   "source": "Sernau source literature note",
+   "label": "see `Lib.GaloisRep.Main.OddRank`",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L40",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean",
+     "kind": "lines",
+     "written": [
+      40,
+      40
+     ],
+     "fragment": [
+      40,
+      40
+     ],
+     "sha256": "0f8efbc46b46097867412483847e6462ce9cbcd7b6fc734140f4549fc2b98c73",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 78,
+   "group": "Literature pointers",
+   "declaration": "`New.Variety.Model.exists_galois_rep`",
+   "source": "Sernau source literature note",
+   "label": "cuspidal forms on `GL_n` (Shin)",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L53-L55",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean",
+     "kind": "lines",
+     "written": [
+      53,
+      55
+     ],
+     "fragment": [
+      53,
+      55
+     ],
+     "sha256": "da34f10eeef2d7f21f394022c6e2d789a1231406ff285362775c1828665dfbe4",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 79,
+   "group": "Literature pointers",
+   "declaration": "`New.Variety.Model.exists_galois_rep`",
+   "source": "Sernau source literature note (Deligne)",
+   "label": "Thm 4.9",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L99-L102",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean",
+     "kind": "lines",
+     "written": [
+      99,
+      102
+     ],
+     "fragment": [
+      99,
+      102
+     ],
+     "sha256": "da34f10eeef2d7f21f394022c6e2d789a1231406ff285362775c1828665dfbe4",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 80,
+   "group": "Literature pointers",
+   "declaration": "`New.Variety.Model.exists_galois_rep`",
+   "source": "Sernau source literature note (Harris–Taylor)",
+   "label": "ch. VII",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L99-L102",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean",
+     "kind": "lines",
+     "written": [
+      99,
+      102
+     ],
+     "fragment": [
+      99,
+      102
+     ],
+     "sha256": "da34f10eeef2d7f21f394022c6e2d789a1231406ff285362775c1828665dfbe4",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 81,
+   "group": "Literature pointers",
+   "declaration": "`New.Variety.Model.exists_galois_rep`",
+   "source": "Sernau source literature note (Wedhorn)",
+   "label": "Congruence relations",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L99-L102",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean",
+     "kind": "lines",
+     "written": [
+      99,
+      102
+     ],
+     "fragment": [
+      99,
+      102
+     ],
+     "sha256": "da34f10eeef2d7f21f394022c6e2d789a1231406ff285362775c1828665dfbe4",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 82,
+   "group": "Literature pointers",
+   "declaration": "`New.GaloisRep.Attached.isLabelledAt`",
+   "source": "Sernau source literature note (Caraiani; not a REFERENCES.md association)",
+   "label": "Barnet-Lamb–Gee–Geraghty–Taylor, Caraiani",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean#L486-L492",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean",
+     "kind": "lines",
+     "written": [
+      486,
+      492
+     ],
+     "fragment": [
+      486,
+      492
+     ],
+     "sha256": "607234ce0f462bf208b1f007b0be62bbab2ee2caf2133c16d3d4154b3736201d",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 83,
+   "group": "Literature pointers",
+   "declaration": "`New.GaloisRep.sphericalCompat_std`",
+   "source": "Sernau source literature note",
+   "label": "Shin, Chenevier–Harris, Barnet-Lamb–Gee–Geraghty–Taylor",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/AllRanks.lean#L35-L38",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/AllRanks.lean",
+     "kind": "lines",
+     "written": [
+      35,
+      38
+     ],
+     "fragment": [
+      35,
+      38
+     ],
+     "sha256": "d57769cd85bc5eca23c8d410186784c664837489c63fc8ab8026077dd0e1730b",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 84,
+   "group": "Literature pointers",
+   "declaration": "`New.exists_isRegularFamily`",
+   "source": "Sernau source literature note (Prasanna, Integrality of a ratio of Petersson norms, 2006; related work)",
+   "label": "Prasanna",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L40-L41",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean",
+     "kind": "lines",
+     "written": [
+      40,
+      41
+     ],
+     "fragment": [
+      40,
+      41
+     ],
+     "sha256": "64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 85,
+   "group": "Literature pointers",
+   "declaration": "`New.exists_isRegularFamily`",
+   "source": "Sernau source literature note (Klosin, Congruences among modular forms on U(2,2) and the Bloch–Kato conjecture, 2009; related work)",
+   "label": "Klosin",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L41-L42",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean",
+     "kind": "lines",
+     "written": [
+      41,
+      42
+     ],
+     "fragment": [
+      41,
+      42
+     ],
+     "sha256": "64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 86,
+   "group": "Literature pointers",
+   "declaration": "`New.exists_isRegularFamily`",
+   "source": "Sernau source literature note (Mazur–Rubin, Ranks of twists of elliptic curves, 2010; related work)",
+   "label": "Mazur–Rubin",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L42",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean",
+     "kind": "lines",
+     "written": [
+      42,
+      42
+     ],
+     "fragment": [
+      42,
+      42
+     ],
+     "sha256": "64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 92,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Selmer.denominatorLe_clearingBound`",
+   "source": "Sernau declaration docstring",
+   "label": "pairings with the forms integral at all places above `ℓ`",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/DenominatorBound.lean#L1316-L1321",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/DenominatorBound.lean",
+     "kind": "lines",
+     "written": [
+      1316,
+      1321
+     ],
+     "fragment": [
+      1316,
+      1321
+     ],
+     "sha256": "7fc890a7d72698cd8601e5fcc9d2c24b95477a6c30997a12a9f2fd8d4e74025a",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 93,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Data.heightLe_liftDeterminant_ratio`",
+   "source": "Sernau declaration docstring",
+   "label": "The cost of one lift",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean#L722-L729",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean",
+     "kind": "lines",
+     "written": [
+      722,
+      729
+     ],
+     "fragment": [
+      722,
+      729
+     ],
+     "sha256": "1e21d272619650067be57b0967309a2ac76a3eb98fb607358137e48c6efe627d",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 94,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Exchange.exchange_identity`",
+   "source": "Sernau declaration docstring",
+   "label": "the theta integral of `(x, Φ)` over `[U(V)]` is `c` times that of `(v, Ψ)`",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/TheoremForPartners.lean#L1041-L1051",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/TheoremForPartners.lean",
+     "kind": "lines",
+     "written": [
+      1041,
+      1051
+     ],
+     "fragment": [
+      1041,
+      1051
+     ],
+     "sha256": "f91196d8ace91c861738992c2937641ec5b23502a6453555e7fcbd332251c948",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 95,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.ThetaNull.nonempty_universalFamily`",
+   "source": "Sernau declaration docstring",
+   "label": "Existence of the universal family.",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean#L496-L503",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean",
+     "kind": "lines",
+     "written": [
+      496,
+      503
+     ],
+     "fragment": [
+      496,
+      503
+     ],
+     "sha256": "495bf700ef14ee6ff1f071e4677279e07daabfdd39af769c5812b87ffba94bfe",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 96,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.exists_length_shaOdd_le`",
+   "source": "Sernau declaration docstring",
+   "label": "an upper bound for the length at finite level",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/OddSha.lean#L635-L645",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/OddSha.lean",
+     "kind": "lines",
+     "written": [
+      635,
+      645
+     ],
+     "fragment": [
+      635,
+      645
+     ],
+     "sha256": "26ba33da866ad6d208b6450f13c750706222ae0f33a04d6c035ff3205ca1a709",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 97,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.GaloisRep.IsSplitPrimeToDisc.exists_place_above_ne`",
+   "source": "Sernau declaration docstring",
+   "label": "neither v nor its conjugate equals a or b.",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/QuadraticStep.lean#L70-L73",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/QuadraticStep.lean",
+     "kind": "lines",
+     "written": [
+      70,
+      73
+     ],
+     "fragment": [
+      70,
+      73
+     ],
+     "sha256": "a7c65f43e9ac7891f5993fb097b34896bc5ef9f3d9193080567348456beac4e0",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 98,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.exists_isCoefficientSystem`",
+   "source": "Sernau declaration docstring",
+   "label": "The proof compares traces directly",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Transfer/WeightOccurs.lean#L629-L638",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Transfer/WeightOccurs.lean",
+     "kind": "lines",
+     "written": [
+      629,
+      638
+     ],
+     "fragment": [
+      629,
+      638
+     ],
+     "sha256": "c27e912566f8273c22e174d4641336c54fd3861e96668e868266a3f71571bdb2",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 99,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.GaloisRep.exists_weak_baseChange`",
+   "source": "Sernau declaration docstring",
+   "label": "weak base change of `f` with empty exceptional set",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L268-L272",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean",
+     "kind": "lines",
+     "written": [
+      268,
+      272
+     ],
+     "fragment": [
+      268,
+      272
+     ],
+     "sha256": "2133bad98bf9b5088339a20f85a5ac959194e289cbed8db17cd91037524ce9de",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 100,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding`",
+   "source": "Sernau declaration docstring",
+   "label": "One representation from one for each embedding.",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L308-L317",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+     "kind": "lines",
+     "written": [
+      308,
+      317
+     ],
+     "fragment": [
+      308,
+      317
+     ],
+     "sha256": "21879ce0e2935e1a1c1a57116f7b66c8c0a5ee0d22195c3bb78ee7ccc71731c0",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 101,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.HasNoSmallRelations.exists_mem_jumps`",
+   "source": "Sernau declaration docstring",
+   "label": "contain a free family of `a` integers.",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L236-L239",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean",
+     "kind": "lines",
+     "written": [
+      236,
+      239
+     ],
+     "fragment": [
+      236,
+      239
+     ],
+     "sha256": "0f8efbc46b46097867412483847e6462ce9cbcd7b6fc734140f4549fc2b98c73",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 102,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Selmer.denominatorLe_clearingBound`",
+   "source": "Sernau INDEX.md (module label)",
+   "label": "denominators",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L77",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md",
+     "kind": "lines",
+     "written": [
+      77,
+      77
+     ],
+     "fragment": [
+      77,
+      77
+     ],
+     "sha256": "993d99ce31d1cae06e4d0b47c5a19a14559a6b3fee647619b29be88c535808ee",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 103,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Selmer.denominatorLe_clearingBound`",
+   "source": "Community INDEX.md (module label)",
+   "label": "denominators",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L77",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md",
+     "kind": "lines",
+     "written": [
+      77,
+      77
+     ],
+     "fragment": [
+      77,
+      77
+     ],
+     "sha256": "9a5ee378e57c03e42bb98a5df043f5c988da0f8359d108a74250c895f1d5aeea",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 104,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Data.heightLe_liftDeterminant_ratio`",
+   "source": "Sernau INDEX.md (module label)",
+   "label": "cost of one lift",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L64",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md",
+     "kind": "lines",
+     "written": [
+      64,
+      64
+     ],
+     "fragment": [
+      64,
+      64
+     ],
+     "sha256": "993d99ce31d1cae06e4d0b47c5a19a14559a6b3fee647619b29be88c535808ee",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 105,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Data.heightLe_liftDeterminant_ratio`",
+   "source": "Community INDEX.md (module label)",
+   "label": "cost of one lift",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L64",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md",
+     "kind": "lines",
+     "written": [
+      64,
+      64
+     ],
+     "fragment": [
+      64,
+      64
+     ],
+     "sha256": "9a5ee378e57c03e42bb98a5df043f5c988da0f8359d108a74250c895f1d5aeea",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 106,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Exchange.exchange_identity`",
+   "source": "Sernau INDEX.md (module label)",
+   "label": "matched functions",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L59",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md",
+     "kind": "lines",
+     "written": [
+      59,
+      59
+     ],
+     "fragment": [
+      59,
+      59
+     ],
+     "sha256": "993d99ce31d1cae06e4d0b47c5a19a14559a6b3fee647619b29be88c535808ee",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 107,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Exchange.exchange_identity`",
+   "source": "Community INDEX.md (module label)",
+   "label": "matched functions",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L59",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md",
+     "kind": "lines",
+     "written": [
+      59,
+      59
+     ],
+     "fragment": [
+      59,
+      59
+     ],
+     "sha256": "9a5ee378e57c03e42bb98a5df043f5c988da0f8359d108a74250c895f1d5aeea",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 108,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.ThetaNull.nonempty_universalFamily`",
+   "source": "Sernau INDEX.md (module label)",
+   "label": "theta-null embedding",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L309",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md",
+     "kind": "lines",
+     "written": [
+      309,
+      309
+     ],
+     "fragment": [
+      309,
+      309
+     ],
+     "sha256": "993d99ce31d1cae06e4d0b47c5a19a14559a6b3fee647619b29be88c535808ee",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 109,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.ThetaNull.nonempty_universalFamily`",
+   "source": "Community INDEX.md (module label)",
+   "label": "theta-null embedding",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L306",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md",
+     "kind": "lines",
+     "written": [
+      306,
+      306
+     ],
+     "fragment": [
+      306,
+      306
+     ],
+     "sha256": "9a5ee378e57c03e42bb98a5df043f5c988da0f8359d108a74250c895f1d5aeea",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 110,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.exists_length_shaOdd_le`",
+   "source": "Sernau INDEX.md (module label)",
+   "label": "odd cocycle module",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L95",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md",
+     "kind": "lines",
+     "written": [
+      95,
+      95
+     ],
+     "fragment": [
+      95,
+      95
+     ],
+     "sha256": "993d99ce31d1cae06e4d0b47c5a19a14559a6b3fee647619b29be88c535808ee",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 111,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.exists_length_shaOdd_le`",
+   "source": "Community INDEX.md (module label)",
+   "label": "odd cocycle module",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L95",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md",
+     "kind": "lines",
+     "written": [
+      95,
+      95
+     ],
+     "fragment": [
+      95,
+      95
+     ],
+     "sha256": "9a5ee378e57c03e42bb98a5df043f5c988da0f8359d108a74250c895f1d5aeea",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 112,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.exists_isCoefficientSystem`",
+   "source": "Sernau INDEX.md (module label)",
+   "label": "unitary inner forms",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md#L314",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md",
+     "kind": "lines",
+     "written": [
+      314,
+      314
+     ],
+     "fragment": [
+      314,
+      314
+     ],
+     "sha256": "993d99ce31d1cae06e4d0b47c5a19a14559a6b3fee647619b29be88c535808ee",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 113,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.exists_isCoefficientSystem`",
+   "source": "Community INDEX.md (module label)",
+   "label": "unitary inner forms",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md#L311",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/INDEX.md",
+     "kind": "lines",
+     "written": [
+      311,
+      311
+     ],
+     "fragment": [
+      311,
+      311
+     ],
+     "sha256": "9a5ee378e57c03e42bb98a5df043f5c988da0f8359d108a74250c895f1d5aeea",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 114,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Selmer.denominatorLe_clearingBound`",
+   "source": "Sernau CONTENTS.md (module label)",
+   "label": "denominators",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L387",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      387,
+      387
+     ],
+     "fragment": [
+      387,
+      387
+     ],
+     "sha256": "a3925cf9a93a4745a35eeb30d3df51978927cb5eb92fc3a58473db2eaabe374e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 115,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Selmer.denominatorLe_clearingBound`",
+   "source": "Community CONTENTS.md (module label)",
+   "label": "denominators",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L386",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      386,
+      386
+     ],
+     "fragment": [
+      386,
+      386
+     ],
+     "sha256": "7e38f5fc93f5571a9608b779f18ca871f670ebb439dc5116282d2d72ed038575",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 116,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Data.heightLe_liftDeterminant_ratio`",
+   "source": "Sernau CONTENTS.md (module label)",
+   "label": "one lift",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L324",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      324,
+      324
+     ],
+     "fragment": [
+      324,
+      324
+     ],
+     "sha256": "a3925cf9a93a4745a35eeb30d3df51978927cb5eb92fc3a58473db2eaabe374e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 117,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Data.heightLe_liftDeterminant_ratio`",
+   "source": "Community CONTENTS.md (module label)",
+   "label": "one lift",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L322",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      322,
+      322
+     ],
+     "fragment": [
+      322,
+      322
+     ],
+     "sha256": "7e38f5fc93f5571a9608b779f18ca871f670ebb439dc5116282d2d72ed038575",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 118,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Exchange.exchange_identity`",
+   "source": "Sernau CONTENTS.md (module label)",
+   "label": "matched functions",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L292",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      292,
+      292
+     ],
+     "fragment": [
+      292,
+      292
+     ],
+     "sha256": "a3925cf9a93a4745a35eeb30d3df51978927cb5eb92fc3a58473db2eaabe374e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 119,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Exchange.exchange_identity`",
+   "source": "Community CONTENTS.md (module label)",
+   "label": "matched functions",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L290",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      290,
+      290
+     ],
+     "fragment": [
+      290,
+      290
+     ],
+     "sha256": "7e38f5fc93f5571a9608b779f18ca871f670ebb439dc5116282d2d72ed038575",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 120,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.ThetaNull.nonempty_universalFamily`",
+   "source": "Sernau CONTENTS.md (module label)",
+   "label": "theta family",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L1080",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      1080,
+      1080
+     ],
+     "fragment": [
+      1080,
+      1080
+     ],
+     "sha256": "a3925cf9a93a4745a35eeb30d3df51978927cb5eb92fc3a58473db2eaabe374e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 121,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.ThetaNull.nonempty_universalFamily`",
+   "source": "Community CONTENTS.md (module label)",
+   "label": "theta family",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L1088",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      1088,
+      1088
+     ],
+     "fragment": [
+      1088,
+      1088
+     ],
+     "sha256": "7e38f5fc93f5571a9608b779f18ca871f670ebb439dc5116282d2d72ed038575",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 122,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.exists_length_shaOdd_le`",
+   "source": "Sernau CONTENTS.md (module label)",
+   "label": "odd part",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L702",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      702,
+      702
+     ],
+     "fragment": [
+      702,
+      702
+     ],
+     "sha256": "a3925cf9a93a4745a35eeb30d3df51978927cb5eb92fc3a58473db2eaabe374e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 123,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.exists_length_shaOdd_le`",
+   "source": "Community CONTENTS.md (module label)",
+   "label": "odd part",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L707",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      707,
+      707
+     ],
+     "fragment": [
+      707,
+      707
+     ],
+     "sha256": "7e38f5fc93f5571a9608b779f18ca871f670ebb439dc5116282d2d72ed038575",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 124,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.GaloisRep.IsSplitPrimeToDisc.exists_place_above_ne`",
+   "source": "Sernau CONTENTS.md (module label)",
+   "label": "prescribed splitting",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L829",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      829,
+      829
+     ],
+     "fragment": [
+      829,
+      829
+     ],
+     "sha256": "a3925cf9a93a4745a35eeb30d3df51978927cb5eb92fc3a58473db2eaabe374e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 125,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.GaloisRep.IsSplitPrimeToDisc.exists_place_above_ne`",
+   "source": "Community CONTENTS.md (module label)",
+   "label": "prescribed splitting",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L834",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      834,
+      834
+     ],
+     "fragment": [
+      834,
+      834
+     ],
+     "sha256": "7e38f5fc93f5571a9608b779f18ca871f670ebb439dc5116282d2d72ed038575",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 126,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.exists_isCoefficientSystem`",
+   "source": "Sernau CONTENTS.md (module label)",
+   "label": "Coefficient systems",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md#L1097",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      1097,
+      1097
+     ],
+     "fragment": [
+      1097,
+      1097
+     ],
+     "sha256": "a3925cf9a93a4745a35eeb30d3df51978927cb5eb92fc3a58473db2eaabe374e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 127,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.exists_isCoefficientSystem`",
+   "source": "Community CONTENTS.md (module label)",
+   "label": "Coefficient systems",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md#L1105",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/CONTENTS.md",
+     "kind": "lines",
+     "written": [
+      1105,
+      1105
+     ],
+     "fragment": [
+      1105,
+      1105
+     ],
+     "sha256": "7e38f5fc93f5571a9608b779f18ca871f670ebb439dc5116282d2d72ed038575",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 128,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Exchange.exchange_identity`",
+   "source": "Sernau GUIDE.md",
+   "label": "complementary rank",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L60",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md",
+     "kind": "lines",
+     "written": [
+      60,
+      60
+     ],
+     "fragment": [
+      60,
+      60
+     ],
+     "sha256": "80dee66ef3ffa75353276286dd9807e63b222118b26f69783ed50aad8843b320",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 129,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Exchange.exchange_identity`",
+   "source": "Community GUIDE.md",
+   "label": "complementary rank",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md#L84",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md",
+     "kind": "lines",
+     "written": [
+      84,
+      84
+     ],
+     "fragment": [
+      84,
+      84
+     ],
+     "sha256": "2e9b3219f9db2b329bb65bfd07e6ec2e34c566d020a88f043a10d24ec3ee207e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 130,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.exists_length_shaOdd_le`",
+   "source": "Sernau GUIDE.md",
+   "label": "odd classes over cyclotomic fields",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md#L30",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md",
+     "kind": "lines",
+     "written": [
+      30,
+      30
+     ],
+     "fragment": [
+      30,
+      30
+     ],
+     "sha256": "80dee66ef3ffa75353276286dd9807e63b222118b26f69783ed50aad8843b320",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 131,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.exists_length_shaOdd_le`",
+   "source": "Community GUIDE.md",
+   "label": "odd classes over cyclotomic fields",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md#L54",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/GUIDE.md",
+     "kind": "lines",
+     "written": [
+      54,
+      54
+     ],
+     "fragment": [
+      54,
+      54
+     ],
+     "sha256": "2e9b3219f9db2b329bb65bfd07e6ec2e34c566d020a88f043a10d24ec3ee207e",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 132,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Exchange.exchange_identity`",
+   "source": "Sernau REFERENCES.md (Erez; module citation; work found, no place given)",
+   "label": "Erez",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L76",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      76,
+      76
+     ],
+     "fragment": [
+      76,
+      76
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 133,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Exchange.exchange_identity`",
+   "source": "Community REFERENCES.md (Erez; module citation; compared, place confirmed)",
+   "label": "1.1",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L75",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      75,
+      75
+     ],
+     "fragment": [
+      75,
+      75
+     ],
+     "sha256": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 134,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Exchange.exchange_identity`",
+   "source": "Sernau REFERENCES.md (Gan–Qiu–Takeda; module citation; work found, no place given)",
+   "label": "Gan–Qiu–Takeda",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L91",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      91,
+      91
+     ],
+     "fragment": [
+      91,
+      91
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 135,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Exchange.exchange_identity`",
+   "source": "Community REFERENCES.md (Gan–Qiu–Takeda; module citation; compared, place confirmed)",
+   "label": "8.1(ii)",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L91",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      91,
+      91
+     ],
+     "fragment": [
+      91,
+      91
+     ],
+     "sha256": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 136,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Exchange.exchange_identity`",
+   "source": "Sernau REFERENCES.md (Snitz; module citation; work found, no place given)",
+   "label": "Snitz",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L216",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      216,
+      216
+     ],
+     "fragment": [
+      216,
+      216
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 137,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Exchange.exchange_identity`",
+   "source": "Community REFERENCES.md (Snitz; module citation; compared, place confirmed)",
+   "label": "Main Theorem",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L215",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      215,
+      215
+     ],
+     "fragment": [
+      215,
+      215
+     ],
+     "sha256": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 138,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.ThetaNull.nonempty_universalFamily`",
+   "source": "Sernau REFERENCES.md (Mumford, equations defining abelian varieties II; module citation; place confirmed at second hand)",
+   "label": "Mumford",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L171",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      171,
+      171
+     ],
+     "fragment": [
+      171,
+      171
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 139,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.ThetaNull.nonempty_universalFamily`",
+   "source": "Community REFERENCES.md (Mumford, equations defining abelian varieties II; module citation; place confirmed at second hand)",
+   "label": "Mumford",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L171",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      171,
+      171
+     ],
+     "fragment": [
+      171,
+      171
+     ],
+     "sha256": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 140,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.ThetaNull.nonempty_universalFamily`",
+   "source": "Sernau REFERENCES.md (Mumford, equations defining abelian varieties I; module citation; work found, no place given)",
+   "label": "Mumford",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L173",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      173,
+      173
+     ],
+     "fragment": [
+      173,
+      173
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 141,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.ThetaNull.nonempty_universalFamily`",
+   "source": "Community REFERENCES.md (Mumford, equations defining abelian varieties I; module citation; work found, no place given)",
+   "label": "Mumford",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L173",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      173,
+      173
+     ],
+     "fragment": [
+      173,
+      173
+     ],
+     "sha256": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 142,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.exists_length_shaOdd_le`",
+   "source": "Sernau REFERENCES.md (Mazur–Wiles; module citation; work found, no place given)",
+   "label": "Mazur",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L29",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      29,
+      29
+     ],
+     "fragment": [
+      29,
+      29
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 143,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.exists_length_shaOdd_le`",
+   "source": "Community REFERENCES.md (Mazur–Wiles; module citation; work found, no place given)",
+   "label": "Mazur",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L28",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      28,
+      28
+     ],
+     "fragment": [
+      28,
+      28
+     ],
+     "sha256": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 144,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.exists_length_shaOdd_le`",
+   "source": "Sernau REFERENCES.md (Greither, class groups of abelian fields; module citation; compared, place confirmed)",
+   "label": "Greither",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L55",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      55,
+      55
+     ],
+     "fragment": [
+      55,
+      55
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 145,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.exists_length_shaOdd_le`",
+   "source": "Community REFERENCES.md (Greither, class groups of abelian fields; module citation; compared, place confirmed)",
+   "label": "Greither",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L53",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      53,
+      53
+     ],
+     "fragment": [
+      53,
+      53
+     ],
+     "sha256": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 146,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Selmer.denominatorLe_clearingBound`",
+   "source": "Sernau REFERENCES.md (module listed among citations outside check)",
+   "label": "`New/Congruences/FirstOrder/DenominatorBound`",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L332",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      332,
+      332
+     ],
+     "fragment": [
+      332,
+      332
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 147,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Selmer.denominatorLe_clearingBound`",
+   "source": "Community REFERENCES.md (module listed among citations outside check)",
+   "label": "`New/Congruences/FirstOrder/DenominatorBound`",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L329",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      329,
+      329
+     ],
+     "fragment": [
+      329,
+      329
+     ],
+     "sha256": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 148,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Data.heightLe_liftDeterminant_ratio`",
+   "source": "Sernau REFERENCES.md (module listed among citations outside check)",
+   "label": "`New/OneLift/LiftVolumeHeight`",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L350",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      350,
+      350
+     ],
+     "fragment": [
+      350,
+      350
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 149,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Data.heightLe_liftDeterminant_ratio`",
+   "source": "Community REFERENCES.md (module listed among citations outside check)",
+   "label": "`New/OneLift/LiftVolumeHeight`",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L347",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      347,
+      347
+     ],
+     "fragment": [
+      347,
+      347
+     ],
+     "sha256": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 150,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.exists_isCoefficientSystem`",
+   "source": "Sernau REFERENCES.md (module listed among citations outside check)",
+   "label": "`Lib/Shimura/Transfer/WeightOccurs`*",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md#L316",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      316,
+      316
+     ],
+     "fragment": [
+      316,
+      316
+     ],
+     "sha256": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 151,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.exists_isCoefficientSystem`",
+   "source": "Community REFERENCES.md (module listed among citations outside check)",
+   "label": "`Lib/Shimura/Transfer/WeightOccurs`*",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md#L313",
+     "base": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/REFERENCES.md",
+     "kind": "lines",
+     "written": [
+      313,
+      313
+     ],
+     "fragment": [
+      313,
+      313
+     ],
+     "sha256": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 152,
+   "group": "Largest offshoot roots",
+   "declaration": "`New.Variety.exists_isCoefficientSystem`",
+   "source": "Sernau source literature note (Labesse; Moeglin–Waldspurger)",
+   "label": "Labesse and to Moeglin–Waldspurger",
+   "pins": [
+    {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Transfer/WeightOccurs.lean#L636-L638",
+     "base": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Transfer/WeightOccurs.lean",
+     "kind": "lines",
+     "written": [
+      636,
+      638
+     ],
+     "fragment": [
+      636,
+      638
+     ],
+     "sha256": "c27e912566f8273c22e174d4641336c54fd3861e96668e868266a3f71571bdb2",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 153,
+   "group": "Largest offshoot roots",
+   "declaration": "`CategoryTheory.IsGrothendieckAbelian.enoughInjectives`",
+   "source": "Mathlib declaration docstring",
+   "label": "A Grothendieck abelian category has enough injectives.",
+   "pins": [
+    {
+     "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/EnoughInjectives.lean#L378-L380",
+     "base": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/EnoughInjectives.lean",
+     "kind": "lines",
+     "written": [
+      378,
+      380
+     ],
+     "fragment": [
+      378,
+      380
+     ],
+     "sha256": "e2c8acd7499ef6ccc4710d8a7a9ca88633669d186214e19e767b6e90afb8b4e3",
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 159,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "`New.Data.integral_forms_long`",
+   "source": "nasqret tour, names compact counterpart",
+   "label": "integral forms are long",
+   "pins": [
+    {
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf#page=11",
+     "base": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf",
+     "kind": "pages",
+     "written": [
+      11,
+      59
+     ],
+     "fragment": [
+      11
+     ],
+     "sha256": "be36f090d2c4f1b58b4e3d17cff07a1e5938081d0cb89234775a2e4f0ad29c8b",
+     "pages_in_file": 62,
+     "found_on": [
+      11
+     ],
+     "not_on": [
+      59
+     ],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 160,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "`New.Data.integral_forms_long`",
+   "source": "Rubinstein outline",
+   "label": "Integral forms are long: Theorem C",
+   "pins": [
+    {
+     "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=40",
+     "base": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf",
+     "kind": "pages",
+     "written": [
+      40
+     ],
+     "fragment": [
+      40
+     ],
+     "sha256": "b12aadc904568f7d8c15f68b5b9d1d4a944c411eb4cd947cf031b2088802ca14",
+     "pages_in_file": 49,
+     "found_on": [
+      40
+     ],
+     "not_on": [],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 161,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "`New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div`",
+   "source": "nasqret tour, topic-level; compact note titles",
+   "label": "ratio of lift volumes",
+   "pins": [
+    {
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf#page=60",
+     "base": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf",
+     "kind": "pages",
+     "written": [
+      38,
+      39,
+      40,
+      60
+     ],
+     "fragment": [
+      60
+     ],
+     "sha256": "be36f090d2c4f1b58b4e3d17cff07a1e5938081d0cb89234775a2e4f0ad29c8b",
+     "pages_in_file": 62,
+     "found_on": [
+      60
+     ],
+     "not_on": [
+      38,
+      39,
+      40
+     ],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 162,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "`New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div`",
+   "source": "Rubinstein outline, topic-level",
+   "label": "One lift and Hecke L-values",
+   "pins": [
+    {
+     "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41",
+     "base": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf",
+     "kind": "pages",
+     "written": [
+      41
+     ],
+     "fragment": [
+      41
+     ],
+     "sha256": "b12aadc904568f7d8c15f68b5b9d1d4a944c411eb4cd947cf031b2088802ca14",
+     "pages_in_file": 49,
+     "found_on": [
+      41
+     ],
+     "not_on": [],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 163,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "`New.exists_isRegularFamily`",
+   "source": "nasqret tour, related compact `exists_isFitFamily`",
+   "label": "fit families exist",
+   "pins": [
+    {
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf#page=42",
+     "base": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf",
+     "kind": "pages",
+     "written": [
+      42,
+      60
+     ],
+     "fragment": [
+      42
+     ],
+     "sha256": "be36f090d2c4f1b58b4e3d17cff07a1e5938081d0cb89234775a2e4f0ad29c8b",
+     "pages_in_file": 62,
+     "found_on": [
+      42
+     ],
+     "not_on": [
+      60
+     ],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 164,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "`New.exists_isRegularFamily`",
+   "source": "Rubinstein outline, topic-level",
+   "label": "The choice of twists",
+   "pins": [
+    {
+     "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41",
+     "base": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf",
+     "kind": "pages",
+     "written": [
+      41
+     ],
+     "fragment": [
+      41
+     ],
+     "sha256": "b12aadc904568f7d8c15f68b5b9d1d4a944c411eb4cd947cf031b2088802ca14",
+     "pages_in_file": 49,
+     "found_on": [
+      41
+     ],
+     "not_on": [],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 165,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "`New.Selmer.exists_mFoldTwist_hasDenominatorsLe`",
+   "source": "nasqret tour, topic-level",
+   "label": "A denominator is a congruence",
+   "pins": [
+    {
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf#page=43",
+     "base": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf",
+     "kind": "pages",
+     "written": [
+      43
+     ],
+     "fragment": [
+      43
+     ],
+     "sha256": "be36f090d2c4f1b58b4e3d17cff07a1e5938081d0cb89234775a2e4f0ad29c8b",
+     "pages_in_file": 62,
+     "found_on": [
+      43
+     ],
+     "not_on": [],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 166,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "`New.Selmer.exists_mFoldTwist_hasDenominatorsLe`",
+   "source": "Rubinstein outline, topic-level",
+   "label": "Denominators",
+   "pins": [
+    {
+     "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41",
+     "base": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf",
+     "kind": "pages",
+     "written": [
+      41
+     ],
+     "fragment": [
+      41
+     ],
+     "sha256": "b12aadc904568f7d8c15f68b5b9d1d4a944c411eb4cd947cf031b2088802ca14",
+     "pages_in_file": 49,
+     "found_on": [
+      41
+     ],
+     "not_on": [],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 167,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "`New.GaloisRep.sphericalCompat_of_odd` / `New.GaloisRep.sphericalCompat_of_split` region",
+   "source": "Rubinstein outline, branch-level",
+   "label": "compatibility of Frobenius",
+   "pins": [
+    {
+     "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41",
+     "base": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf",
+     "kind": "pages",
+     "written": [
+      41
+     ],
+     "fragment": [
+      41
+     ],
+     "sha256": "b12aadc904568f7d8c15f68b5b9d1d4a944c411eb4cd947cf031b2088802ca14",
+     "pages_in_file": 49,
+     "found_on": [
+      41
+     ],
+     "not_on": [],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 168,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "Galois-representation region",
+   "source": "nasqret guide, original-archive topic-level",
+   "label": "The automorphic foundation",
+   "pins": [
+    {
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.tex#L596-L635",
+     "base": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.tex",
+     "kind": "lines",
+     "written": [
+      598,
+      635
+     ],
+     "fragment": [
+      596,
+      635
+     ],
+     "sha256": "424e733ed5786ec3b67c4416b9a25840e47f55c645d1d274734e05b0b334fcf3",
+     "pin_disagrees_with_its_url": true,
+     "elsewhere": [
+      "597"
+     ],
+     "verdict": "not found",
+     "differs": []
+    },
+    {
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.pdf#page=9",
+     "base": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.pdf",
+     "kind": "pages",
+     "written": [
+      9,
+      10
+     ],
+     "fragment": [
+      9
+     ],
+     "sha256": "dbb2668e85f83d52c3faf9e7f752cd000b4b3f94a5157de8bb22e8e74444d1fa",
+     "pages_in_file": 11,
+     "found_on": [
+      9
+     ],
+     "not_on": [
+      10
+     ],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "not found"
+  },
+  {
+   "report_line": 169,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "Geometric input / `New.Variety.Model.exists_galois_rep` region",
+   "source": "nasqret guide, original-archive topic-level",
+   "label": "holomorphic Lefschetz fixed-point formula",
+   "pins": [
+    {
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.tex#L625-L629",
+     "base": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.tex",
+     "kind": "lines",
+     "written": [
+      625,
+      629
+     ],
+     "fragment": [
+      625,
+      629
+     ],
+     "sha256": "424e733ed5786ec3b67c4416b9a25840e47f55c645d1d274734e05b0b334fcf3",
+     "verdict": "match",
+     "differs": []
+    },
+    {
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.pdf#page=9",
+     "base": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.pdf",
+     "kind": "pages",
+     "written": [
+      9
+     ],
+     "fragment": [
+      9
+     ],
+     "sha256": "dbb2668e85f83d52c3faf9e7f752cd000b4b3f94a5157de8bb22e8e74444d1fa",
+     "pages_in_file": 11,
+     "found_on": [
+      9
+     ],
+     "not_on": [],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 170,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "`New.Variety.Model.exists_galois_rep` region",
+   "source": "Rubinstein outline, topic-level",
+   "label": "Shimura varieties and p-adic Hodge theory",
+   "pins": [
+    {
+     "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41",
+     "base": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf",
+     "kind": "pages",
+     "written": [
+      41
+     ],
+     "fragment": [
+      41
+     ],
+     "sha256": "b12aadc904568f7d8c15f68b5b9d1d4a944c411eb4cd947cf031b2088802ca14",
+     "pages_in_file": 49,
+     "found_on": [
+      41
+     ],
+     "not_on": [],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 171,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "Selmer/twist side region",
+   "source": "nasqret tour, related compact `exists_anticyclotomic_twist`",
+   "label": "Short Selmer groups after one twist",
+   "pins": [
+    {
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf#page=44",
+     "base": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/paper/tour.pdf",
+     "kind": "pages",
+     "written": [
+      44,
+      60
+     ],
+     "fragment": [
+      44
+     ],
+     "sha256": "be36f090d2c4f1b58b4e3d17cff07a1e5938081d0cb89234775a2e4f0ad29c8b",
+     "pages_in_file": 62,
+     "found_on": [
+      44
+     ],
+     "not_on": [
+      60
+     ],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 172,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "Automorphic realization",
+   "source": "Askianakis G04, original-archive topic-level",
+   "label": "local specifications",
+   "pins": [
+    {
+     "url": "https://arxiv.org/pdf/2612.00887v1#page=20",
+     "base": "https://arxiv.org/pdf/2612.00887v1",
+     "kind": "pages",
+     "written": [
+      20
+     ],
+     "fragment": [
+      20
+     ],
+     "sha256": "e4b8f58c453f4ff3736dcf25a74c8bfdafb9ee722e80805fc60aaafe2f7c664a",
+     "pages_in_file": 24,
+     "found_on": [
+      20
+     ],
+     "not_on": [],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 173,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "Galois attachment / local compatibility",
+   "source": "Askianakis G05, original-archive topic-level",
+   "label": "compare it place by place",
+   "pins": [
+    {
+     "url": "https://arxiv.org/pdf/2612.00887v1#page=20",
+     "base": "https://arxiv.org/pdf/2612.00887v1",
+     "kind": "pages",
+     "written": [
+      20
+     ],
+     "fragment": [
+      20
+     ],
+     "sha256": "e4b8f58c453f4ff3736dcf25a74c8bfdafb9ee722e80805fc60aaafe2f7c664a",
+     "pages_in_file": 24,
+     "found_on": [
+      20
+     ],
+     "not_on": [],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 174,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "Weight-correction/congruence region",
+   "source": "Askianakis G06, original-archive topic-level",
+   "label": "pass between automorphic weights",
+   "pins": [
+    {
+     "url": "https://arxiv.org/pdf/2612.00887v1#page=20",
+     "base": "https://arxiv.org/pdf/2612.00887v1",
+     "kind": "pages",
+     "written": [
+      20
+     ],
+     "fragment": [
+      20
+     ],
+     "sha256": "e4b8f58c453f4ff3736dcf25a74c8bfdafb9ee722e80805fc60aaafe2f7c664a",
+     "pages_in_file": 24,
+     "found_on": [
+      20
+     ],
+     "not_on": [],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 175,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "Large-image region",
+   "source": "Askianakis G07, original-archive topic-level",
+   "label": "a large Galois image",
+   "pins": [
+    {
+     "url": "https://arxiv.org/pdf/2612.00887v1#page=20",
+     "base": "https://arxiv.org/pdf/2612.00887v1",
+     "kind": "pages",
+     "written": [
+      20
+     ],
+     "fragment": [
+      20
+     ],
+     "sha256": "e4b8f58c453f4ff3736dcf25a74c8bfdafb9ee722e80805fc60aaafe2f7c664a",
+     "pages_in_file": 24,
+     "found_on": [
+      20
+     ],
+     "not_on": [],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 176,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "Duality/cohomology region",
+   "source": "Askianakis G08, original-archive topic-level",
+   "label": "global cohomology group by duality",
+   "pins": [
+    {
+     "url": "https://arxiv.org/pdf/2612.00887v1#page=20",
+     "base": "https://arxiv.org/pdf/2612.00887v1",
+     "kind": "pages",
+     "written": [
+      20
+     ],
+     "fragment": [
+      20
+     ],
+     "sha256": "e4b8f58c453f4ff3736dcf25a74c8bfdafb9ee722e80805fc60aaafe2f7c664a",
+     "pages_in_file": 24,
+     "found_on": [
+      20
+     ],
+     "not_on": [],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 177,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "Base-change region",
+   "source": "Askianakis G51, original-archive topic-level",
+   "label": "transfer automorphic information between fields",
+   "pins": [
+    {
+     "url": "https://arxiv.org/pdf/2612.00887v1#page=21",
+     "base": "https://arxiv.org/pdf/2612.00887v1",
+     "kind": "pages",
+     "written": [
+      21
+     ],
+     "fragment": [
+      21
+     ],
+     "sha256": "e4b8f58c453f4ff3736dcf25a74c8bfdafb9ee722e80805fc60aaafe2f7c664a",
+     "pages_in_file": 24,
+     "found_on": [
+      21
+     ],
+     "not_on": [],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 178,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "`New.Exchange.exchange_identity`",
+   "source": "nasqret compact notes, related `exchange_theorem`",
+   "label": "Theorem 1 (the exchange theorem)",
+   "pins": [
+    {
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/exchange-theorem.pdf#page=3",
+     "base": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/exchange-theorem.pdf",
+     "kind": "pages",
+     "written": [
+      3,
+      31
+     ],
+     "fragment": [
+      3
+     ],
+     "sha256": "72ac172397f8049c3710f2771e9a8f0cf158317fbdd42eb35e3bbd68ad02cc0f",
+     "pages_in_file": 33,
+     "found_on": [
+      3
+     ],
+     "not_on": [
+      31
+     ],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 179,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "`New.Data.heightLe_liftDeterminant_ratio`",
+   "source": "nasqret compact notes, related `Data.heightLe_liftVolume_ratio`",
+   "label": "the height of a ratio of lift volumes",
+   "pins": [
+    {
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/lift-volume-height.pdf#page=2",
+     "base": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/lift-volume-height.pdf",
+     "kind": "pages",
+     "written": [
+      2,
+      28
+     ],
+     "fragment": [
+      2
+     ],
+     "sha256": "f1831b3a54789b6cd6e9dca99f1dbef93e138f708ee5141032655e4e9196ba2e",
+     "pages_in_file": 30,
+     "found_on": [
+      2
+     ],
+     "not_on": [
+      28
+     ],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 180,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "`New.Selmer.denominatorLe_clearingBound`",
+   "source": "nasqret compact notes, related `denominatorLe_rowBudget`",
+   "label": "the denominator of the projection to lifts",
+   "pins": [
+    {
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/fit-twists.pdf#page=3",
+     "base": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/fit-twists.pdf",
+     "kind": "pages",
+     "written": [
+      3,
+      25
+     ],
+     "fragment": [
+      3
+     ],
+     "sha256": "607292907a3af2ca8a31c4bdb9e811b479d98ba3a6ebad039465ab23a2dcf6fd",
+     "pages_in_file": 28,
+     "found_on": [
+      3
+     ],
+     "not_on": [
+      25
+     ],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 181,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "`New.exists_length_shaOdd_le`",
+   "source": "nasqret compact notes, topic-level Input 4",
+   "label": "a bound for the odd part of Tate–Shafarevich groups",
+   "pins": [
+    {
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/fit-twists.pdf#page=16",
+     "base": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/writeup/browse/notes/fit-twists.pdf",
+     "kind": "pages",
+     "written": [
+      16,
+      23
+     ],
+     "fragment": [
+      16
+     ],
+     "sha256": "607292907a3af2ca8a31c4bdb9e811b479d98ba3a6ebad039465ab23a2dcf6fd",
+     "pages_in_file": 28,
+     "found_on": [
+      16
+     ],
+     "not_on": [
+      23
+     ],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  },
+  {
+   "report_line": 182,
+   "group": "Public expositions and original-archive crosswalks",
+   "declaration": "`New.GaloisRep.exists_weak_baseChange`",
+   "source": "nasqret guide, original-archive topic-level",
+   "label": "transferred by base change",
+   "pins": [
+    {
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.tex#L627-L630",
+     "base": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.tex",
+     "kind": "lines",
+     "written": [
+      627,
+      630
+     ],
+     "fragment": [
+      627,
+      630
+     ],
+     "sha256": "424e733ed5786ec3b67c4416b9a25840e47f55c645d1d274734e05b0b334fcf3",
+     "verdict": "match",
+     "differs": []
+    },
+    {
+     "url": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.pdf#page=9",
+     "base": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/guide/proof-guide.pdf",
+     "kind": "pages",
+     "written": [
+      9
+     ],
+     "fragment": [
+      9
+     ],
+     "sha256": "dbb2668e85f83d52c3faf9e7f752cd000b4b3f94a5157de8bb22e8e74444d1fa",
+     "pages_in_file": 11,
+     "found_on": [
+      9
+     ],
+     "not_on": [],
+     "verdict": "match",
+     "differs": []
+    }
+   ],
+   "verdict": "match"
+  }
+ ],
+ "hashes": [
+  {
+   "name": "community/CONTENTS.md",
+   "listed": "7e38f5fc93f5571a9608b779f18ca871f670ebb439dc5116282d2d72ed038575",
+   "ours": "7e38f5fc93f5571a9608b779f18ca871f670ebb439dc5116282d2d72ed038575",
+   "verdict": "equal"
+  },
+  {
+   "name": "community/GUIDE.md",
+   "listed": "2e9b3219f9db2b329bb65bfd07e6ec2e34c566d020a88f043a10d24ec3ee207e",
+   "ours": "2e9b3219f9db2b329bb65bfd07e6ec2e34c566d020a88f043a10d24ec3ee207e",
+   "verdict": "equal"
+  },
+  {
+   "name": "community/INDEX.md",
+   "listed": "9a5ee378e57c03e42bb98a5df043f5c988da0f8359d108a74250c895f1d5aeea",
+   "ours": "9a5ee378e57c03e42bb98a5df043f5c988da0f8359d108a74250c895f1d5aeea",
+   "verdict": "equal"
+  },
+  {
+   "name": "community/REFERENCES.md",
+   "listed": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+   "ours": "a54fe03160a6e81b5330a1d2fd123c54b6c08e786e2e0d3eb37a11674f091ef6",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/CONTENTS.md",
+   "listed": "a3925cf9a93a4745a35eeb30d3df51978927cb5eb92fc3a58473db2eaabe374e",
+   "ours": "a3925cf9a93a4745a35eeb30d3df51978927cb5eb92fc3a58473db2eaabe374e",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/GUIDE.md",
+   "listed": "80dee66ef3ffa75353276286dd9807e63b222118b26f69783ed50aad8843b320",
+   "ours": "80dee66ef3ffa75353276286dd9807e63b222118b26f69783ed50aad8843b320",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/INDEX.md",
+   "listed": "993d99ce31d1cae06e4d0b47c5a19a14559a6b3fee647619b29be88c535808ee",
+   "ours": "993d99ce31d1cae06e4d0b47c5a19a14559a6b3fee647619b29be88c535808ee",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/REFERENCES.md",
+   "listed": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+   "ours": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean",
+   "listed": "607234ce0f462bf208b1f007b0be62bbab2ee2caf2133c16d3d4154b3736201d",
+   "ours": "607234ce0f462bf208b1f007b0be62bbab2ee2caf2133c16d3d4154b3736201d",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/src/Lib/GaloisRep/Main/AllRanks.lean",
+   "listed": "d57769cd85bc5eca23c8d410186784c664837489c63fc8ab8026077dd0e1730b",
+   "ours": "d57769cd85bc5eca23c8d410186784c664837489c63fc8ab8026077dd0e1730b",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/src/Lib/GaloisRep/Main/OddRank.lean",
+   "listed": "2133bad98bf9b5088339a20f85a5ac959194e289cbed8db17cd91037524ce9de",
+   "ours": "2133bad98bf9b5088339a20f85a5ac959194e289cbed8db17cd91037524ce9de",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+   "listed": "21879ce0e2935e1a1c1a57116f7b66c8c0a5ee0d22195c3bb78ee7ccc71731c0",
+   "ours": "21879ce0e2935e1a1c1a57116f7b66c8c0a5ee0d22195c3bb78ee7ccc71731c0",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/src/Lib/GaloisRep/Main/SplitCase.lean",
+   "listed": "0f8efbc46b46097867412483847e6462ce9cbcd7b6fc734140f4549fc2b98c73",
+   "ours": "0f8efbc46b46097867412483847e6462ce9cbcd7b6fc734140f4549fc2b98c73",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/src/Lib/Shimura/Eigenspace.lean",
+   "listed": "da34f10eeef2d7f21f394022c6e2d789a1231406ff285362775c1828665dfbe4",
+   "ours": "da34f10eeef2d7f21f394022c6e2d789a1231406ff285362775c1828665dfbe4",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/src/New/Congruences/FitTwistsExist.lean",
+   "listed": "64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c",
+   "ours": "64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/src/New/Determinant/Twist/LongForms.lean",
+   "listed": "5362af78145743ae817599d98ecd64fe8de952c6493b255ddb17385bbed9d55a",
+   "ours": "5362af78145743ae817599d98ecd64fe8de952c6493b255ddb17385bbed9d55a",
+   "verdict": "equal"
+  },
+  {
+   "name": "shelf-spine.md",
+   "listed": "2c560e9167818fab3f54ffe2c1db107e08943550c01e4535ec786c6a9b318250",
+   "ours": "2c560e9167818fab3f54ffe2c1db107e08943550c01e4535ec786c6a9b318250",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/src/Lib/Cyclotomic/OddSha.lean",
+   "listed": "26ba33da866ad6d208b6450f13c750706222ae0f33a04d6c035ff3205ca1a709",
+   "ours": "26ba33da866ad6d208b6450f13c750706222ae0f33a04d6c035ff3205ca1a709",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/src/Lib/GaloisRep/Main/QuadraticStep.lean",
+   "listed": "a7c65f43e9ac7891f5993fb097b34896bc5ef9f3d9193080567348456beac4e0",
+   "ours": "a7c65f43e9ac7891f5993fb097b34896bc5ef9f3d9193080567348456beac4e0",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean",
+   "listed": "495bf700ef14ee6ff1f071e4677279e07daabfdd39af769c5812b87ffba94bfe",
+   "ours": "495bf700ef14ee6ff1f071e4677279e07daabfdd39af769c5812b87ffba94bfe",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/src/Lib/Shimura/Transfer/WeightOccurs.lean",
+   "listed": "c27e912566f8273c22e174d4641336c54fd3861e96668e868266a3f71571bdb2",
+   "ours": "c27e912566f8273c22e174d4641336c54fd3861e96668e868266a3f71571bdb2",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/src/New/Congruences/FirstOrder/DenominatorBound.lean",
+   "listed": "7fc890a7d72698cd8601e5fcc9d2c24b95477a6c30997a12a9f2fd8d4e74025a",
+   "ours": "7fc890a7d72698cd8601e5fcc9d2c24b95477a6c30997a12a9f2fd8d4e74025a",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/src/New/Determinant/Exchange/TheoremForPartners.lean",
+   "listed": "f91196d8ace91c861738992c2937641ec5b23502a6453555e7fcbd332251c948",
+   "ours": "f91196d8ace91c861738992c2937641ec5b23502a6453555e7fcbd332251c948",
+   "verdict": "equal"
+  },
+  {
+   "name": "sernau/grh/src/New/OneLift/LiftVolumeHeight.lean",
+   "listed": "1e21d272619650067be57b0967309a2ac76a3eb98fb607358137e48c6efe627d",
+   "ours": "1e21d272619650067be57b0967309a2ac76a3eb98fb607358137e48c6efe627d",
+   "verdict": "equal"
+  },
+  {
+   "name": "operations.csv",
+   "listed": "61ef00a6506aeeec0ef1de74fde17ec967e956b4c242872e602c70d6abc835da",
+   "ours": "61ef00a6506aeeec0ef1de74fde17ec967e956b4c242872e602c70d6abc835da",
+   "verdict": "equal"
+  },
+  {
+   "name": "ask.pdf",
+   "listed": "e4b8f58c453f4ff3736dcf25a74c8bfdafb9ee722e80805fc60aaafe2f7c664a",
+   "ours": "e4b8f58c453f4ff3736dcf25a74c8bfdafb9ee722e80805fc60aaafe2f7c664a",
+   "verdict": "equal"
+  },
+  {
+   "name": "nasqret-guide.pdf",
+   "listed": "dbb2668e85f83d52c3faf9e7f752cd000b4b3f94a5157de8bb22e8e74444d1fa",
+   "ours": "dbb2668e85f83d52c3faf9e7f752cd000b4b3f94a5157de8bb22e8e74444d1fa",
+   "verdict": "equal"
+  },
+  {
+   "name": "nasqret-tour.pdf",
+   "listed": "be36f090d2c4f1b58b4e3d17cff07a1e5938081d0cb89234775a2e4f0ad29c8b",
+   "ours": "be36f090d2c4f1b58b4e3d17cff07a1e5938081d0cb89234775a2e4f0ad29c8b",
+   "verdict": "equal"
+  },
+  {
+   "name": "rubinstein.pdf",
+   "listed": "b12aadc904568f7d8c15f68b5b9d1d4a944c411eb4cd947cf031b2088802ca14",
+   "ours": "b12aadc904568f7d8c15f68b5b9d1d4a944c411eb4cd947cf031b2088802ca14",
+   "verdict": "equal"
+  },
+  {
+   "name": "exchange-theorem.pdf",
+   "listed": "72ac172397f8049c3710f2771e9a8f0cf158317fbdd42eb35e3bbd68ad02cc0f",
+   "ours": "72ac172397f8049c3710f2771e9a8f0cf158317fbdd42eb35e3bbd68ad02cc0f",
+   "verdict": "equal"
+  },
+  {
+   "name": "lift-volume-height.pdf",
+   "listed": "f1831b3a54789b6cd6e9dca99f1dbef93e138f708ee5141032655e4e9196ba2e",
+   "ours": "f1831b3a54789b6cd6e9dca99f1dbef93e138f708ee5141032655e4e9196ba2e",
+   "verdict": "equal"
+  },
+  {
+   "name": "fit-twists.pdf",
+   "listed": "607292907a3af2ca8a31c4bdb9e811b479d98ba3a6ebad039465ab23a2dcf6fd",
+   "ours": "607292907a3af2ca8a31c4bdb9e811b479d98ba3a6ebad039465ab23a2dcf6fd",
+   "verdict": "equal"
+  },
+  {
+   "name": "EnoughInjectives.lean",
+   "listed": "e2c8acd7499ef6ccc4710d8a7a9ca88633669d186214e19e767b6e90afb8b4e3",
+   "ours": "e2c8acd7499ef6ccc4710d8a7a9ca88633669d186214e19e767b6e90afb8b4e3",
+   "verdict": "equal"
+  },
+  {
+   "name": "JustRH/main.pdf",
+   "listed": "fb94d963f03c82694a6c261c1abe6888fed3b4868542938823bcdbf3dd773e2a",
+   "ours": "fb94d963f03c82694a6c261c1abe6888fed3b4868542938823bcdbf3dd773e2a",
+   "verdict": "equal"
+  },
+  {
+   "name": "JustRH/sec2_criterion.tex",
+   "listed": "efd91c6d6b6b90b8005eacf87cb8155a8a16ffb7a15c503e3071baa8bbdca586",
+   "verdict": "not fetched"
+  },
+  {
+   "name": "JustRH/sec6_arithmetic_bound.tex",
+   "listed": "f5fa01cf9b83f9d5962f824c617bc9623a0aa627e7ed1ca6d326c80dd4e9c7be",
+   "ours": "f5fa01cf9b83f9d5962f824c617bc9623a0aa627e7ed1ca6d326c80dd4e9c7be",
+   "verdict": "equal"
+  },
+  {
+   "name": "JustRH/sec8_inert_kernel.tex",
+   "listed": "f27d06b2d58e35d9c6ff6d2b8686b297b653776f91e7569405f9c3544fb93c6b",
+   "ours": "f27d06b2d58e35d9c6ff6d2b8686b297b653776f91e7569405f9c3544fb93c6b",
+   "verdict": "equal"
+  },
+  {
+   "name": "JustRH/sec10_chain_divisibility.tex",
+   "listed": "a6bf5b51a53479e0ab8ad1b637d46396b0202ac41449cde8434d7eb5543d27db",
+   "verdict": "not fetched"
+  },
+  {
+   "name": "JustRH/sec11_integral_lifts.tex",
+   "listed": "82dcf3b71c36a74a2660ec2543c6019a828c15f00917defb82c3afd19667d7c0",
+   "verdict": "not fetched"
+  },
+  {
+   "name": "JustRH/sec12_inert_gain.tex",
+   "listed": "4ed3b004b0c8a927fe278688ecddb39e9aa10e99b1e931efdc7e8040344726c7",
+   "verdict": "not fetched"
+  },
+  {
+   "name": "JustRH/sec13_period_slopes.tex",
+   "listed": "88609a041b30158be2c6b7314a33f1aac50c65282c9ebb446a00eff27ecce85e",
+   "verdict": "not fetched"
+  },
+  {
+   "name": "JustRH/sec14_bessel_periods.tex",
+   "listed": "64a30dc64f347e3506e30d9f75b0008e241824683257d6d3185b8145312bea34",
+   "ours": "64a30dc64f347e3506e30d9f75b0008e241824683257d6d3185b8145312bea34",
+   "verdict": "equal"
+  },
+  {
+   "name": "JustRH/sec15_heights.tex",
+   "listed": "074eeb3c80972ffc55703129000c6dfd87c44c829d7cb17160250b2c99f685f3",
+   "verdict": "not fetched"
+  },
+  {
+   "name": "JustRH/sec17_twisted_defect.tex",
+   "listed": "a95ae18a776f0984353704588fbc6d6926d6b676e5946299f9f4225da5ec0e55",
+   "verdict": "not fetched"
+  },
+  {
+   "name": "JustRH/sec18_assembly.tex",
+   "listed": "69fa3d81ecc701983bbd07ac8ae3ff17ff99ddfde1d4b5c72e25438e399e48a3",
+   "verdict": "not fetched"
+  },
+  {
+   "name": "JustRH/docs/Lean_Pinning_Ledger_Sernau.md",
+   "listed": "0b662c322d3f4c83ce57ade93f00126b5f214c985c37a912eb15d184677d6e1c",
+   "verdict": "not fetched"
+  },
+  {
+   "name": "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/JointWinOfCounts.lean",
+   "listed": "3c71cf0dabc617e3d1ab9fc04939c311e4242912407cdfbc71c8e0764563d558",
+   "ours": "3c71cf0dabc617e3d1ab9fc04939c311e4242912407cdfbc71c8e0764563d558",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/SumOut.lean",
+   "listed": "4cb9dc9c0dca0804fcb4cb68deeb0cacb0b47c32f8fec59084d240646754bc28",
+   "ours": "4cb9dc9c0dca0804fcb4cb68deeb0cacb0b47c32f8fec59084d240646754bc28",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/FPropGKU.lean",
+   "listed": "c3f14dafdc1a3657be28733e7924a8d72f6e72cb7a0e1dcd766860597b56b76a",
+   "ours": "c3f14dafdc1a3657be28733e7924a8d72f6e72cb7a0e1dcd766860597b56b76a",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/LinkedUnlE.lean",
+   "listed": "107b75233150ebd8a27bd37ae350a295996a79c863f3d469a925c0f1f78fd0a7",
+   "ours": "107b75233150ebd8a27bd37ae350a295996a79c863f3d469a925c0f1f78fd0a7",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean",
+   "listed": "d2df45a5cf337190ae6f885e8e43056ae4e804ae8da250a2ab0abd64b1ca7080",
+   "ours": "d2df45a5cf337190ae6f885e8e43056ae4e804ae8da250a2ab0abd64b1ca7080",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/HostOfField.lean",
+   "listed": "cd70757dd71088386ae322de0a4ce80adaeec30c2fcfe5f2ae03ae2b69e515b9",
+   "ours": "cd70757dd71088386ae322de0a4ce80adaeec30c2fcfe5f2ae03ae2b69e515b9",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean",
+   "listed": "a5f71e107087e37b2c598709795b0f56c0a6741cf1e8ab99ee1f97e2fce0fe34",
+   "ours": "a5f71e107087e37b2c598709795b0f56c0a6741cf1e8ab99ee1f97e2fce0fe34",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean",
+   "listed": "b70c2177d57dfcd03f82784741813b7c6e6b525c69ffec5cae5527f03013a364",
+   "ours": "b70c2177d57dfcd03f82784741813b7c6e6b525c69ffec5cae5527f03013a364",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/WeilBound/CoreStatements/PublishedTheorems/PoitouTateDuality/PoitouTateNineTerm/PoitouTateNormalisedHolds.lean",
+   "listed": "f5ed6740be7890f37d9601452e52ecf1e820edb4be40ef8c5342afc30ed67edd",
+   "ours": "f5ed6740be7890f37d9601452e52ecf1e820edb4be40ef8c5342afc30ed67edd",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GlobalSchurBounds/TieGlobal.lean",
+   "listed": "065799d1ade7de2b196ce5fc384596059f85f5ea952b5582f5040b2807c65b6d",
+   "ours": "065799d1ade7de2b196ce5fc384596059f85f5ea952b5582f5040b2807c65b6d",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SizeWindowBrackets/SChain.lean",
+   "listed": "fbd9601bd93a72f7004d6de3f67737755a588631035c760f3e7f063c4c4a197f",
+   "ours": "fbd9601bd93a72f7004d6de3f67737755a588631035c760f3e7f063c4c4a197f",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean",
+   "listed": "4e40251f0b3ffa1dc4d2f90cbb212d9dc0ed5f6fdf8a0d21d49f157cce04005c",
+   "ours": "4e40251f0b3ffa1dc4d2f90cbb212d9dc0ed5f6fdf8a0d21d49f157cce04005c",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean",
+   "listed": "eb7eaf3c1a7a7d91978d4c85e4be3e44526250f69aabf5507b8b0281eff7d6d3",
+   "ours": "eb7eaf3c1a7a7d91978d4c85e4be3e44526250f69aabf5507b8b0281eff7d6d3",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean",
+   "listed": "b6b285737cc0c306f380442eae279fd3127693c1074e7978d80f8ffd14f4078e",
+   "ours": "b6b285737cc0c306f380442eae279fd3127693c1074e7978d80f8ffd14f4078e",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://arxiv.org/src/2612.00887v1/anc/operations.csv",
+   "listed": "a7598f8578e7a0818bb6b2dee6fb6ef73f2d94ae39cfe7b986791047596d5681",
+   "verdict": "not fetched"
+  },
+  {
+   "name": "Shelf/results/sernau-spine.md",
+   "listed": "2c560e9167818fab3f54ffe2c1db107e08943550c01e4535ec786c6a9b318250",
+   "ours": "2c560e9167818fab3f54ffe2c1db107e08943550c01e4535ec786c6a9b318250",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://arxiv.org/pdf/2612.03144v1",
+   "listed": "cc52385651353778acc526edd33bfad1943b1b43c2a19d4a2696fbf4c81eccc0",
+   "ours": "cc52385651353778acc526edd33bfad1943b1b43c2a19d4a2696fbf4c81eccc0",
+   "verdict": "equal"
+  },
+  {
+   "name": "JustRH-Lean/JustRHLean/Criterion.lean",
+   "listed": "6112bb1e4a01bfcbee6a6b20925df5f2534d2600763fbf2cbc0574d5839c2753",
+   "verdict": "not fetched"
+  },
+  {
+   "name": "JustRH-Lean/JustRHLean.lean",
+   "listed": "ba2724cd4d7d306145f4ca027f2dc513a7a46fc9ddd603b6693fa0aea006cafe",
+   "verdict": "not fetched"
+  }
+ ]
+}
