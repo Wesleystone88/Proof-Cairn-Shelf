@@ -67,3 +67,80 @@ The receipt's sha256 for this file is that of the tool's own output, as committe
 - No numbers from James's tool had been seen when these counts were committed. Nothing is compared here,
   and no match is claimed. James's root theorem and exact filter list had not been named, so there is no
   count from a James root.
+
+## Outside comparison (closed, 5 December 2026)
+
+Added after everything above, which is unchanged, as is the pre-registration.
+
+**The other counter.** jackyreaps (James) built a per-field counter in meta-codex (`Core/FieldProjection.lean`)
+to the agreed rule. He ran his tools on `lsernau/grh-lean` at `72fead10` (Sernau's editions), not on Alpöge's
+original, and said he would not build the original.
+
+**The structure in Sernau's editions.** Sernau's readable edition `grh/` has no declaration named
+`OpenLiteratureStatements`: we found this in our index of it on 4 December (session 13). James confirmed it with
+meta-codex on 4 December, after we had told him, so his confirmation is not blind. He says the structure exists
+only in `grh-compact/`. Dot, Noesis scout, reported on 5 December that the exact name appears in neither edition.
+
+**Our rerun of that, 5 December.** `lsernau/grh-lean` at `72fead102f663d5c7a407964a13dc0cf9d977207`, fetched at
+depth 1 into a new folder and not checked out; `git grep -nF OpenLiteratureStatements` on that commit.
+
+| folder | tracked files | of them `.lean` | exit code | matching lines |
+|---|---:|---:|---:|---:|
+| `grh/` | 818 | 805 | 1 | 0 |
+| `grh-compact/` | 807 | 796 | 1 | 0 |
+
+So the text `OpenLiteratureStatements` is in no tracked file of either folder at this commit. This agrees with
+Dot's report. It does not agree with the statement that the structure exists in `grh-compact/`, as far as that
+statement is about this name at this commit. A search for a name does not look for the same statements under
+another name, and we did not look at other commits. As a control we added, the same command finds
+`exists_galois_rep` (5 matching lines in `grh/`, 2 in `grh-compact/`).
+
+**The structure in Alpöge's original** (positive control, from our copy of the source archive; both files have the
+blob ids of commit `40e56bab`).
+
+`src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean`,
+lines 215-218:
+
+```lean
+structure UpperTheory.LiteratureTheorems.OpenLiteratureStatements : Prop where
+  caraianiLocalGlobalDual : _root_.UpperTheory.One.M.Row
+  localLanglandsExists : _root_.UpperTheory.Zero.LLC.RecTExists
+  galoisRepOfPolarizedPairLit : _root_.UpperTheory.One.M.Row
+```
+
+`src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean`, lines 7-11:
+
+```lean
+theorem UpperTheory.FinalTheorems.everyCharacter_of_row (h : UpperTheory.GalStar.Row0b fun h rc => UpperTheory.Zero.LLC.IsRecT h rc) : UpperTheory.EveryCharacter :=
+  UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin ⟨h, UpperTheory.Zero.LLC.recTExists, h⟩ (UpperTheory.One.vwin_of_row h)
+
+theorem UpperTheory.FinalTheorems.everyCharacter : UpperTheory.EveryCharacter :=
+  UpperTheory.FinalTheorems.everyCharacter_of_row UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter
+```
+
+| field | what fills it there |
+|---|---|
+| `caraianiLocalGlobalDual` | `h`, the hypothesis of `everyCharacter_of_row`; `everyCharacter` gives it `UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter` |
+| `localLanglandsExists` | `UpperTheory.Zero.LLC.recTExists` |
+| `galoisRepOfPolarizedPairLit` | the same `h` |
+
+**No comparison was possible:** the two tools ran on different trees. Our count stands alone, and no match or
+mismatch is claimed.
+
+**His named-only filter.** It arrived on 4 December at 22:38 (New York), after our count was committed (3 December,
+23:38). Recorded as received in an X message, whose formatting may have dropped underscores:
+
+- `!n.isInternalDetail`
+- `!s.startsWith "_private."`
+- no dot-component starting with `proof`, `match`, `_cstage`, `_sunfold`, `_unary` or `_mutual`
+
+**Post hoc, by name only:** would that filter drop any of our four reading declarations? No. The four are
+`carU_local_global_of_literature`, `literature_automorphy`, `local_langlands_recT_exists_of_literature` and
+`pair_u_of_literature`, each under `UpperTheory.LiteratureTheorems`. No dot-component begins with an underscore or
+with any of the listed words, with or without a leading underscore; none begins with `private`; and none matches
+`isInternalDetail` as Lean 4.33.1 defines it (`Lean/Data/Name.lean`; James's Lean version is not recorded). This is
+a reading of four names. His tool was not run, and this says nothing about what it would find.
+
+Receipt for the fetch, the search and the reading of the two files:
+[field-count-close.receipt.json](field-count-close.receipt.json). The script that ran them is not part of the
+repository; the commands it ran are the ones named above.

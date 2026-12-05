@@ -1,0 +1,47 @@
+{
+ "schema": "pcs-receipt/2",
+ "command": [
+  "python",
+  "-I",
+  "-X",
+  "utf8",
+  "C:/Users/timmy/AppData/Local/Temp/claude/addb30bb445fd78a/13237ce7-1a0e-4ae2-bb82-0d1f646d00b6/scratchpad/s14/grhcheck.py"
+ ],
+ "cwd": "C:\\Users\\timmy\\OneDrive\\Desktop\\XPostCode\\proof-cairn-shelf",
+ "started": {
+  "local": "2026-12-05T15:52:01-05:00",
+  "utc": "2026-12-05T20:52:01+00:00"
+ },
+ "finished": {
+  "local": "2026-12-05T15:52:40-05:00",
+  "utc": "2026-12-05T20:52:40+00:00"
+ },
+ "wall_seconds": 38.938,
+ "exit_code": 0,
+ "observed_cpu_seconds": 14.328,
+ "cpu_accounting": "observed by sampling, not a lifetime total: work between samples, after a process's last sample, or by processes no sample saw is not in it",
+ "sample_interval_seconds": 0.25,
+ "sampled_peak_memory_bytes": 145842176,
+ "sampled_threads_max": 24,
+ "descendants_seen_still_running": 0,
+ "processes_seen": 8,
+ "samples": 143,
+ "machine": {
+  "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "cores": 4,
+  "threads": 8,
+  "ram_bytes": 16993112064,
+  "os": "Windows-10-10.0.26300-SP0",
+  "python": "3.10.6",
+  "psutil": "7.0.0"
+ },
+ "energy_kwh_measured": null,
+ "energy_kwh_estimated": 4e-05,
+ "energy_kwh_estimated_bounds": {
+  "5W": 2e-05,
+  "15W": 6e-05
+ },
+ "assumption": "ESTIMATE, not a measurement: observed_cpu_seconds x 10 W per busy thread (5 W and 15 W bounds given), meant to cover the CPU share, memory, power supply and cooling. One wall-meter reading would replace it. One fully busy thread that is sampled counts as one second per second; CPU the samples missed is missing from the estimate too.",
+ "result_sha256": null,
+ "limits": "Sampled every 0.25 s (nominal): observed_cpu_seconds is only what the samples saw, with no bound on what they missed; sampled_peak_memory_bytes and sampled_threads_max can miss short spikes; summed resident sizes count shared pages once per process."
+}
