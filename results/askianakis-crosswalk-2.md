@@ -218,3 +218,15 @@ the largest child while it holds at least half of its parent's region:
 - `dot-sample-arxiv-operations-3rows.csv`, G23: has further columns, so compared column by column; shared columns differing: none; `prerequisite_id` 700172, `consumer_id` 702927, as given (the file does not say what they number)
 
 The full arXiv `operations.csv` was not in the inbox and was not used.
+
+## Notes added after the run (written by hand, not by the tool)
+
+The receipt's sha256 for this file is that of the tool's own output, as committed just before these notes.
+
+- 5 December 2026: the same inputs, rerun after Codex's review C27 changed the tool. The first run and its
+  report stay as committed: [askianakis-crosswalk.md](askianakis-crosswalk.md), whose hand notes still apply.
+- **Nothing changed:** every field of [askianakis-crosswalk-2.json](askianakis-crosswalk-2.json) equals the first
+  run's: links, names, line ranges and placements. So neither case the review described occurs in these inputs:
+  no anchored declaration lost a `private`, and no anchor was placed through a printed name that two
+  declarations share.
+- The files read were extracted again, to `D:/rh-archive-peek/askianakis-c27/`.
