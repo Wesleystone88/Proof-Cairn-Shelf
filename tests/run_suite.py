@@ -85,6 +85,7 @@ def steps(stamp, export, folder):
         ("fieldcount", "tests/check_field_count.py", [], None),
         ("askianakis", "tests/check_askianakis_crosswalk.py", [], None),
         ("pins", "tests/check_pins.py", [], None),
+        ("heavylabels", "tests/check_heavy_labels.py", [], None),
         ("releaseclaims", "tests/check_release_claims.py", [], None),
         ("docs", "tools/check_docs.py", [], None),
     ]

@@ -46,6 +46,15 @@ end N
 '''
 
 
+def numbered(x, pre, n):
+    """a numeric name part, as in `_private.Some.File.0.N.second`"""
+    key = pre + (n,)
+    if key not in x.names:
+        p = x.name(pre)
+        x.names[key] = len(x.names)
+        x.put({"in": x.names[key], "num": {"i": n, "pre": p}})
+
+
 def main():
     try:
         import lean_statement as LS
@@ -73,8 +82,10 @@ def main():
         x.axiom("True", x.prop())
         x.axiom("True.intro", x.const("True"))
         true, intro = x.const("True"), x.const("True.intro")
-        x.thm(("N", "second"), true, intro)
-        x.thm(("N", "first"), true, x.const(("N", "second")))
+        second_name = ("_private", "Some", "File", 0, "N", "second")
+        numbered(x, ("_private", "Some", "File"), 0)
+        x.thm(second_name, true, intro)
+        x.thm(("N", "first"), true, x.const(second_name))
         x.thm(("top",), true, x.const(("N", "first")))
         index = x.build(tmp)
         tree = os.path.join(tmp, "tree.md")
@@ -119,7 +130,7 @@ def main():
             md = f.read()
         d = {x["declaration"]: x for x in res["declarations"]}
         first, second = d["N.first"], d["_private.Some.File.0.N.second"]
-        check((first["region"], first["depth"], first["immediate_dominator"], first["on_trunk"]) == (4, 1, "top", True),
+        check((first["region"], first["depth"], first["immediate_dominator"], first["on_trunk"]) == (3, 1, "top", True),
               "placed from the tree: %s" % {k: first.get(k) for k in ("region", "depth", "immediate_dominator")})
         check([e["label"] for e in first["labels"]] == ["The first", "first things"]
               and [e["label"] for e in first["literature"]] == ["Someone"] and first["external_label"] is True,
