@@ -6,11 +6,16 @@ hand-made PDF.
     python -I tests/check_askianakis_crosswalk.py
 """
 import os
+import subprocess
 import sys
+import tempfile
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools"))
+TOOLS = os.path.join(os.path.dirname(HERE), "tools")
+sys.path.insert(0, TOOLS)
+sys.path.insert(0, HERE)
+import tiny_export  # noqa: E402
 failures = []
 
 
@@ -59,6 +64,66 @@ example : True := trivial                                       -- 36
 end Outer                                                       -- 37
 theorem after : True := trivial                                 -- 38
 '''
+
+
+SPLIT = [                                                      # review C27, line 10
+    "private",                                                  # 1
+    "lemma hidden : True := by",                                # 2
+    "  trivial",                                                # 3
+    "",                                                         # 4
+    "@[simp]",                                                  # 5
+    "private",                                                  # 6
+    "",                                                         # 7
+    "@[inline] lemma two : True := trivial",                    # 8
+    "",                                                         # 9
+    "private",                                                  # 10
+    "@[simp]",                                                  # 11
+    "theorem three : True :=",                                  # 12
+    "  trivial",                                                # 13
+    "",                                                         # 14
+    "@[simp]",                                                  # 15
+    "theorem open_one : True := trivial",                       # 16
+]
+
+
+def split_lines(X):
+    text = "".join(line + chr(10) for line in SPLIT)
+    for name, lines in (("hidden", (1, 2, 3)), ("two", (5, 6, 8)), ("three", (10, 11, 12, 13))):
+        want = ["_private", "A", 0, name]
+        got = [X.declaration_at(text, n, "A.lean") for n in lines]
+        check(all(g.get("parts") == want and g.get("private") is True for g in got),
+              "C27 line 10: `private` alone on its line holds for %s on lines %s: %s"
+              % (name, lines, [g.get("parts") or g.get("reason") for g in got]))
+    got = [X.declaration_at(text, n, "A.lean") for n in (15, 16)]
+    check(all(g.get("parts") == ["open_one"] and g.get("private") is False for g in got),
+          "C27 line 10: and the next declaration is not private: %s" % got)
+
+
+def alike(X):
+    """review C27, line 28: ("A", "b") and ("A.b",) print alike; only the first is in the cone"""
+    with tempfile.TemporaryDirectory() as tmp:
+        x = tiny_export.Export()
+        x.axiom("True", x.prop())
+        x.axiom("True.intro", x.const("True"))
+        true, intro = x.const("True"), x.const("True.intro")
+        x.thm(("A", "b"), true, intro)
+        x.thm(("A.b",), true, intro)
+        x.thm(("alone",), true, intro)
+        x.thm(("top",), true, x.app(x.const(("A", "b")), x.const(("alone",))))
+        index = x.build(tmp)
+        md = os.path.join(tmp, "tree.md")
+        p = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(TOOLS, "spine.py"), index, "top",
+                            "--md", md, "--tree"], capture_output=True, text=True, encoding="utf-8")
+        check(p.returncode == 0, "the tiny spine tree is made %s" % p.stderr[-300:])
+        wanted = [("A", "b"), ("A.b",), ("alone",)]
+        places, _ = X.place(index, md, wanted)
+        outside = places[("A.b",)]
+        check(outside["in_index"] and not any(k in outside for k in ("region", "depth", "immediate_dominator")),
+              "C27 line 28: the anchor outside the cone is given no tree metrics: %s" % outside)
+        check("print" in outside.get("map", "") and "print" in places[("A", "b")].get("map", ""),
+              "C27 line 28: both spellings alike are not placed, with the reason: %s" % places[("A", "b")])
+        check(places[("alone",)].get("in_cone") is True and places[("alone",)].get("region") == 1,
+              "a name that identifies one declaration is still placed: %s" % places[("alone",)])
 
 
 def pdf():
@@ -114,6 +179,9 @@ def main():
         got = at(line)
         check("parts" not in got and word in got.get("reason", ""),
               "line %d is not resolved and says why: %s" % (line, got))
+
+    split_lines(X)
+    alike(X)
 
     pages = X.pdf_links(pdf())
     check(len(pages) == 2 and pages[0] == [], "two pages, the first without links: %s" % pages[:1])
