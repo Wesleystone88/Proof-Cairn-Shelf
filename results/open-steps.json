@@ -1,0 +1,613 @@
+{
+ "descriptive": true,
+ "report_sha256": "f233b715f46f3a8a05f0187c562007ea289e32ab26b80248d18846e2c3451a67",
+ "ledger_sha256": "61ef00a6506aeeec0ef1de74fde17ec967e956b4c242872e602c70d6abc835da",
+ "index_fingerprint": "5a4ed377f562862271d3628ad5d7ac5f7b1e7c9e2d22821e25efca322f59fc54",
+ "tree_sha256": "d5c16f124e111cee862abe04b7c63e55e1c20b7e93c66821319b6a0c37bf80ac",
+ "askianakis": {
+  "statuses": [
+   "open",
+   "scope",
+   "open at stated scope"
+  ],
+  "rows": [
+   {
+    "id": "G07",
+    "title": "Extract usable local information from a large Galois image",
+    "status": "scope",
+    "ledger_line": 29,
+    "appendix_b": "[p. 20](https://arxiv.org/pdf/2612.00887v1#page=20)",
+    "producer": {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean#L4",
+     "indexed_tree": true,
+     "declaration": "UpperTheory.One.vwin_of_row",
+     "resolved": true,
+     "in_index": true,
+     "in_cone": true,
+     "region": 92705,
+     "depth": 5,
+     "immediate_dominator": "UpperTheory.FinalTheorems.everyCharacter_of_row",
+     "on_trunk": false
+    },
+    "consumer": {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean#L7",
+     "indexed_tree": true,
+     "declaration": "UpperTheory.FinalTheorems.everyCharacter_of_row",
+     "resolved": true,
+     "in_index": true,
+     "in_cone": true,
+     "region": 983217,
+     "depth": 4,
+     "immediate_dominator": "UpperTheory.FinalTheorems.everyCharacter",
+     "on_trunk": true
+    },
+    "placed": true
+   },
+   {
+    "id": "G08",
+    "title": "Bound a locally trivial global cohomology group by duality",
+    "status": "open",
+    "ledger_line": 30,
+    "appendix_b": "[p. 20](https://arxiv.org/pdf/2612.00887v1#page=20)",
+    "producer": {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/WeilBound/CoreStatements/PublishedTheorems/PoitouTateDuality/PoitouTateNineTerm/PoitouTateNormalisedHolds.lean#L13",
+     "indexed_tree": true,
+     "declaration": "PositivityTheory.Lit1.PTN.nineAddFS_V",
+     "resolved": true,
+     "in_index": true,
+     "in_cone": true,
+     "region": 133,
+     "depth": 6,
+     "immediate_dominator": "PositivityTheory.Lit1.PTN.poitouTateNormalised_holds",
+     "on_trunk": false
+    },
+    "consumer": {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/WeilBound/CoreStatements/PublishedTheorems/PoitouTateDuality/PoitouTateNineTerm/PoitouTateNormalisedHolds.lean#L18",
+     "indexed_tree": true,
+     "declaration": "PositivityTheory.Lit1.PTN.poitouTateNormalised_holds",
+     "resolved": true,
+     "in_index": true,
+     "in_cone": true,
+     "region": 502,
+     "depth": 5,
+     "immediate_dominator": "UpperTheory.FinalTheorems.everyCharacter_of_row",
+     "on_trunk": false
+    },
+    "placed": true
+   },
+   {
+    "id": "G13",
+    "title": "Pay for all coefficient primes with one nonzero integer",
+    "status": "open",
+    "ledger_line": 35,
+    "appendix_b": "[p. 20](https://arxiv.org/pdf/2612.00887v1#page=20)",
+    "producer": {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/FPropGKU.lean#L110",
+     "indexed_tree": true,
+     "declaration": "UpperTheory.V.Z.J.propGK_of_numberU3U_of_oneCharU",
+     "resolved": true,
+     "in_index": true,
+     "in_cone": true,
+     "region": 15,
+     "depth": 12,
+     "immediate_dominator": "UpperTheory.V.Z.J.count_i_of_printed_bound_k_kato_automorphy",
+     "on_trunk": false
+    },
+    "consumer": {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/LinkedUnlE.lean#L49",
+     "indexed_tree": true,
+     "declaration": "UpperTheory.V.Z.J.count_i_of_printed_bound_k_kato_automorphy",
+     "resolved": true,
+     "in_index": true,
+     "in_cone": true,
+     "region": 1023,
+     "depth": 11,
+     "immediate_dominator": "UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+     "on_trunk": false
+    },
+    "placed": true
+   },
+   {
+    "id": "G14",
+    "title": "Separate the exceptional coefficient primes and sum the complementary cases",
+    "status": "open",
+    "ledger_line": 36,
+    "appendix_b": "[p. 20](https://arxiv.org/pdf/2612.00887v1#page=20)",
+    "producer": {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/SumOut.lean#L50",
+     "indexed_tree": true,
+     "declaration": "UpperTheory.V.HV.sumOut",
+     "resolved": true,
+     "in_index": true,
+     "in_cone": true,
+     "region": 15,
+     "depth": 16,
+     "immediate_dominator": "UpperTheory.V.HV.pointHV_of_counts",
+     "on_trunk": false
+    },
+    "consumer": {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/JointWinOfCounts.lean#L16",
+     "indexed_tree": true,
+     "declaration": "UpperTheory.V.HV.pointHV_of_counts",
+     "resolved": true,
+     "in_index": true,
+     "in_cone": true,
+     "region": 205,
+     "depth": 15,
+     "immediate_dominator": "UpperTheory.V.HV.thmHV_of_counts",
+     "on_trunk": false
+    },
+    "placed": true
+   },
+   {
+    "id": "G17",
+    "title": "Use one arithmetic host to satisfy both estimates",
+    "status": "open",
+    "ledger_line": 39,
+    "appendix_b": "[p. 20](https://arxiv.org/pdf/2612.00887v1#page=20)",
+    "producer": {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean#L13",
+     "indexed_tree": true,
+     "declaration": "UpperTheory.T3.supplyOfAdmOf",
+     "resolved": true,
+     "in_index": true,
+     "in_cone": true,
+     "region": 1706,
+     "depth": 11,
+     "immediate_dominator": "UpperTheory.Top.supplyOfAdm",
+     "on_trunk": false
+    },
+    "consumer": {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/HostOfField.lean#L17",
+     "indexed_tree": true,
+     "declaration": "UpperTheory.Top.supplyOfAdm",
+     "resolved": true,
+     "in_index": true,
+     "in_cone": true,
+     "region": 2584,
+     "depth": 10,
+     "immediate_dominator": "UpperTheory.Top.supplyChi",
+     "on_trunk": false
+    },
+    "placed": true
+   },
+   {
+    "id": "G31",
+    "title": "Repeat lifts to buy multiplicity, balancing two opposing costs",
+    "status": "open",
+    "ledger_line": 52,
+    "appendix_b": "[p. 21](https://arxiv.org/pdf/2612.00887v1#page=21)",
+    "producer": {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SizeWindowBrackets/SChain.lean#L17",
+     "indexed_tree": true,
+     "declaration": "Formalism.LFunctionChainParameters.LChain.SizeData₂",
+     "resolved": true,
+     "in_index": true,
+     "in_cone": true,
+     "region": 1,
+     "depth": 9,
+     "immediate_dominator": "UpperTheory.Top.zero_free_all_of_green_v_win",
+     "on_trunk": false
+    },
+    "consumer": {
+     "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GlobalSchurBounds/TieGlobal.lean#L97",
+     "indexed_tree": true,
+     "declaration": "Formalism.MainNotions.ChainTied",
+     "resolved": true,
+     "in_index": true,
+     "in_cone": true,
+     "region": 1,
+     "depth": 9,
+     "immediate_dominator": "UpperTheory.Top.zero_free_all_of_green_v_win",
+     "on_trunk": false
+    },
+    "placed": true
+   },
+   {
+    "id": "C04",
+    "title": "Rational normalization giving short Poincaré forms and local index",
+    "status": "open at stated scope",
+    "ledger_line": 74,
+    "appendix_b": "Ledger only",
+    "producer": {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L118-L169",
+     "indexed_tree": false
+    },
+    "consumer": {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L78-L92",
+     "indexed_tree": false
+    },
+    "placed": false
+   },
+   {
+    "id": "C06",
+    "title": "Product formula with fit twist, row completion and indexed lower covolume",
+    "status": "open at stated scope",
+    "ledger_line": 76,
+    "appendix_b": "Ledger only",
+    "producer": {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L16-L71",
+     "indexed_tree": false
+    },
+    "consumer": {
+     "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L118-L146",
+     "indexed_tree": false
+    },
+    "placed": false
+   }
+  ],
+  "ids": [
+   "G07",
+   "G08",
+   "G13",
+   "G14",
+   "G17",
+   "G31",
+   "C04",
+   "C06"
+  ],
+  "report_ids": [
+   "G07",
+   "G08",
+   "G13",
+   "G14",
+   "G17",
+   "G31",
+   "C04",
+   "C06"
+  ],
+  "ids_equal_the_reports": true,
+  "disagreements": []
+ },
+ "justrh": {
+  "rows": [
+   {
+    "hypothesis": "6.1",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=25",
+    "tex_label": "hyp:one-shift-arithmetic",
+    "marker": "openinputB",
+    "pin_text": "JustRH/sec6_arithmetic_bound.tex:22–41",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec6_arithmetic_bound.tex#L22-L41",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "assembly",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L68"
+   },
+   {
+    "hypothesis": "8.3",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=30",
+    "tex_label": "hyp:inert-kernel-integrality",
+    "marker": "openinputT",
+    "pin_text": "JustRH/sec8_inert_kernel.tex:168–179",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec8_inert_kernel.tex#L168-L179",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "inert kernel",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L70"
+   },
+   {
+    "hypothesis": "10.1",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=35",
+    "tex_label": "hyp:chain-lattice-transfer",
+    "marker": "openinputB",
+    "pin_text": "JustRH/sec10_chain_divisibility.tex:49–60",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec10_chain_divisibility.tex#L49-L60",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "lattice transfer",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L70"
+   },
+   {
+    "hypothesis": "10.3",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=35",
+    "tex_label": "hyp:chain-hecke",
+    "marker": "openinputK",
+    "pin_text": "JustRH/sec10_chain_divisibility.tex:114–124",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec10_chain_divisibility.tex#L114-L124",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "Hecke action",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L70"
+   },
+   {
+    "hypothesis": "10.6",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=37",
+    "tex_label": "hyp:chain-endpoints",
+    "marker": "openinputB",
+    "pin_text": "JustRH/sec10_chain_divisibility.tex:217–223",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec10_chain_divisibility.tex#L217-L223",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "endpoints",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L71"
+   },
+   {
+    "hypothesis": "11.3",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=39",
+    "tex_label": "hyp:true-jet-model",
+    "marker": "openinputB",
+    "pin_text": "JustRH/sec11_integral_lifts.tex:156–164",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec11_integral_lifts.tex#L156-L164",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "jet model",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L70"
+   },
+   {
+    "hypothesis": "12.3",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=43",
+    "tex_label": "hyp:loss-hecke-layers",
+    "marker": "openinputT",
+    "pin_text": "JustRH/sec12_inert_gain.tex:153–162",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec12_inert_gain.tex#L153-L162",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "Hecke layers",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L71"
+   },
+   {
+    "hypothesis": "12.6",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=45",
+    "tex_label": "hyp:loss-realization",
+    "marker": "openinputB",
+    "pin_text": "JustRH/sec12_inert_gain.tex:259–272",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec12_inert_gain.tex#L259-L272",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "loss",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L71"
+   },
+   {
+    "hypothesis": "13.1",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=45",
+    "tex_label": "hyp:period-maps",
+    "marker": "openinputB",
+    "pin_text": "JustRH/sec13_period_slopes.tex:33–38",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec13_period_slopes.tex#L33-L38",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "period maps",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L73"
+   },
+   {
+    "hypothesis": "13.6",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=48",
+    "tex_label": "hyp:period-frame",
+    "marker": "openinputB",
+    "pin_text": "JustRH/sec13_period_slopes.tex:257–265",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec13_period_slopes.tex#L257-L265",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "period-frame row (older numbering)",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L75"
+   },
+   {
+    "hypothesis": "14.2",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=50",
+    "tex_label": "hyp:bessel-transfer",
+    "marker": "openinputK",
+    "pin_text": "JustRH/sec14_bessel_periods.tex:75–86",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec14_bessel_periods.tex#L75-L86",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "seesaw transfer",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L74"
+   },
+   {
+    "hypothesis": "14.5",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=51",
+    "tex_label": "hyp:bessel-estimates",
+    "marker": "openinputB",
+    "pin_text": "JustRH/sec14_bessel_periods.tex:178–189",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec14_bessel_periods.tex#L178-L189",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "Bessel estimates",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L75"
+   },
+   {
+    "hypothesis": "15.1",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=53",
+    "tex_label": "hyp:height-norms",
+    "marker": "openinputB",
+    "pin_text": "JustRH/sec15_heights.tex:73–98",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec15_heights.tex#L73-L98",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "heights",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L76"
+   },
+   {
+    "hypothesis": "15.5",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=57",
+    "tex_label": "hyp:height-base",
+    "marker": "openinputT",
+    "pin_text": "JustRH/sec15_heights.tex:468–479",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec15_heights.tex#L468-L479",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "base lattices",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L76"
+   },
+   {
+    "hypothesis": "17.2",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=64",
+    "tex_label": "hyp:twisted-lattices",
+    "marker": "openinputB",
+    "pin_text": "JustRH/sec17_twisted_defect.tex:67–75",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec17_twisted_defect.tex#L67-L75",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "§17 group",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L78"
+   },
+   {
+    "hypothesis": "17.3",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=65",
+    "tex_label": "hyp:twisted-generators",
+    "marker": "openinputB",
+    "pin_text": "JustRH/sec17_twisted_defect.tex:100–112",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec17_twisted_defect.tex#L100-L112",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "§17 group",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L78"
+   },
+   {
+    "hypothesis": "17.5",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=65",
+    "tex_label": "hyp:twisted-attachments",
+    "marker": "openinputK",
+    "pin_text": "JustRH/sec17_twisted_defect.tex:145–171",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec17_twisted_defect.tex#L145-L171",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "§17 group",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L78"
+   },
+   {
+    "hypothesis": "17.9",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=69",
+    "tex_label": "hyp:twisted-residual",
+    "marker": "openinputB",
+    "pin_text": "JustRH/sec17_twisted_defect.tex:458–465",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec17_twisted_defect.tex#L458-L465",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "§17 group",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L78"
+   },
+   {
+    "hypothesis": "17.16",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=72",
+    "tex_label": "hyp:twisted-frame",
+    "marker": "openinputK",
+    "pin_text": "JustRH/sec17_twisted_defect.tex:661–672",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec17_twisted_defect.tex#L661-L672",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "§17 group",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L78"
+   },
+   {
+    "hypothesis": "17.18",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=73",
+    "tex_label": "hyp:twisted-base-side",
+    "marker": "openinputB",
+    "pin_text": "JustRH/sec17_twisted_defect.tex:763–773",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec17_twisted_defect.tex#L763-L773",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "§17 group",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L78"
+   },
+   {
+    "hypothesis": "18.3",
+    "page_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/main.pdf#page=75",
+    "tex_label": "hyp:assembly-windows",
+    "marker": "openinputB",
+    "pin_text": "JustRH/sec18_assembly.tex:130–152",
+    "pin_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec18_assembly.tex#L130-L152",
+    "direct_lean_declaration": "None identified",
+    "ledger_role": "assembly",
+    "ledger_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/docs/Lean_Pinning_Ledger_Sernau.md#L68"
+   }
+  ],
+  "lean_placeholders": [
+   {
+    "manuscript": "Section 2, window criterion",
+    "manuscript_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec2_criterion.tex#L289",
+    "lean": "`JustRH.window_criterion`, Criterion.lean:20–24",
+    "lean_url": "https://github.com/jimjamzola/JustRH-Lean/blob/9fee2bca2a433e471b6382815f610746229fec34/JustRHLean/Criterion.lean#L20-L24"
+   },
+   {
+    "manuscript": "Section 2, sparse sampling",
+    "manuscript_url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/7bea127b6b8b9d5f87b9e92874d8de375eae4092/JustRH/sec2_criterion.tex#L574",
+    "lean": "`JustRH.sparse_sampling`, Criterion.lean:89–96",
+    "lean_url": "https://github.com/jimjamzola/JustRH-Lean/blob/9fee2bca2a433e471b6382815f610746229fec34/JustRHLean/Criterion.lean#L89-L96"
+   }
+  ],
+  "spot_checks": [
+   {
+    "hypothesis": "6.1",
+    "file": "sec6_arithmetic_bound.tex",
+    "lines": [
+     22,
+     41
+    ],
+    "page": 25,
+    "begins": true,
+    "ends": true,
+    "label": true,
+    "number_on_page": true,
+    "text": "\\begin{hypothesis}[\\openinputB]\\label{hyp:one-shift-arithmetic}\nFor arbitrarily small $0<\\varepsilon<1/52$ there are constants\n$J\\ge3/2$, $K>0$ and $0<\\kappa_\\varepsilon<1$ with the following property for arbitrarily\nlarge $Y$. There are primes $q,d$ as in\nProposition~\\ref{prop:field-window} on a window $[U,U^J]$ containing\n$[Y,Y^{3/2}]$, and there is a finite mesh\n\\[\n  Y=x_0<\\cdots<x_\\nu=Y^{3/2},\\qquad\n  x_{i+1}-x_i\\le Kx_i^{1-\\kappa_\\varepsilon}\\quad(0\\le i<\\nu).\n\\]\nAt each mesh point $x$ there are ranks satisfying\n\\eqref{eq:arithmetic-ranks}, a set $T_2$ with $N_2\\ge nx^{-\\varepsilon}$,\nand a weight set $T$ satisfying the size and translate bounds of\nLemma~\\ref{lem:weight-count}. For this $T$ there are a shift $u_0\\in H$,\nweights $(a_t)_{t\\in T}$ and nodes satisfying \\eqref{eq:weight-ranges}\nsuch that\n\\begin{equation}\\label{eq:arithmetic-bound}\n  D_{u_0}\\le x^{5\\varepsilon}\\mathcal B .\n\\end{equation}\n\\end{hypothesis}",
+    "holds": true
+   },
+   {
+    "hypothesis": "8.3",
+    "file": "sec8_inert_kernel.tex",
+    "lines": [
+     168,
+     179
+    ],
+    "page": 30,
+    "begins": true,
+    "ends": true,
+    "label": true,
+    "number_on_page": true,
+    "text": "\\begin{hypothesis}[\\openinputT]\\label{hyp:inert-kernel-integrality}\nFor the fixed $T,u_0$, let $\\Theta_{j,u,p}$ be the kernel of the\n$j$th lift for the auxiliary word $u$, with its prescribed level data,\nframe and determinant factors, and local length factor\n\\citep[Definition~11.9]{adriazola-grh}. For every contributing inert\n$p$, every $j,u$ and every lattice pair in the class sum, its expansion\nin the coordinates \\eqref{eq:inert-coordinate} satisfies\n\\[\n   \\exp\\!\\left(\\sum_i\\beta(x_i,y_i)\\right)\\Theta_{j,u,p}(x,y)\n       \\in\\mathcal O_{\\mathbb C_p}[[x,y]] .\n\\]\n\\end{hypothesis}",
+    "holds": true
+   },
+   {
+    "hypothesis": "14.2",
+    "file": "sec14_bessel_periods.tex",
+    "lines": [
+     75,
+     86
+    ],
+    "page": 50,
+    "begins": true,
+    "ends": true,
+    "label": true,
+    "number_on_page": true,
+    "text": "\\begin{hypothesis}[\\openinputK]\\label{hyp:bessel-transfer}\nAt the chosen embedding the words have seeds as above, with\n$\\mathcal P_u(\\mathcal C_u)\\subseteq\\mathcal H$. There is one\nconjugate-linear embedding $j:Y\\to\\mathcal H$ with bounded\nrows, and for each word a linear identification $i_u:X_u\\to\n\\mathcal C_u$ onto its prescribed type at $T_u$. These identifications\ninclude the translations and normalizations of the theta chain.\nFor each $u$, every linear relation among the values\n$(B_{u,v}\\phi)(y)$ transfers by the theta seesaw identity to the same\nrelation among the inner Bessel periods in \\eqref{eq:bessel-unfold},\nwith $T'=i_u\\phi$ and $\\theta=j(y)$, for almost every $g_\\infty$.\n\\end{hypothesis}",
+    "holds": true
+   }
+  ]
+ },
+ "holtz": {
+  "pointer": "Eq. (A)",
+  "pins": [
+   {
+    "text": "arXiv:2612.03144v1, §5, p. 5",
+    "url": "https://arxiv.org/pdf/2612.03144v1#page=5"
+   },
+   {
+    "text": "Corollary 5.2, p. 6",
+    "url": "https://arxiv.org/pdf/2612.03144v1#page=6"
+   }
+  ],
+  "description": "Upper bound on a weighted sum of signed finite-place contributions, including the terminal pairing, sampled at fourth powers.",
+  "tag_on_page": true,
+  "corollary_on_page": true,
+  "holds": true
+ },
+ "hashes": [
+  {
+   "name": "operations.csv",
+   "listed": "61ef00a6506aeeec0ef1de74fde17ec967e956b4c242872e602c70d6abc835da",
+   "ours": "61ef00a6506aeeec0ef1de74fde17ec967e956b4c242872e602c70d6abc835da",
+   "verdict": "equal"
+  },
+  {
+   "name": "JustRH/sec6_arithmetic_bound.tex",
+   "listed": "f5fa01cf9b83f9d5962f824c617bc9623a0aa627e7ed1ca6d326c80dd4e9c7be",
+   "ours": "f5fa01cf9b83f9d5962f824c617bc9623a0aa627e7ed1ca6d326c80dd4e9c7be",
+   "verdict": "equal"
+  },
+  {
+   "name": "JustRH/sec8_inert_kernel.tex",
+   "listed": "f27d06b2d58e35d9c6ff6d2b8686b297b653776f91e7569405f9c3544fb93c6b",
+   "ours": "f27d06b2d58e35d9c6ff6d2b8686b297b653776f91e7569405f9c3544fb93c6b",
+   "verdict": "equal"
+  },
+  {
+   "name": "JustRH/sec14_bessel_periods.tex",
+   "listed": "64a30dc64f347e3506e30d9f75b0008e241824683257d6d3185b8145312bea34",
+   "ours": "64a30dc64f347e3506e30d9f75b0008e241824683257d6d3185b8145312bea34",
+   "verdict": "equal"
+  },
+  {
+   "name": "JustRH/main.pdf",
+   "listed": "fb94d963f03c82694a6c261c1abe6888fed3b4868542938823bcdbf3dd773e2a",
+   "ours": "fb94d963f03c82694a6c261c1abe6888fed3b4868542938823bcdbf3dd773e2a",
+   "verdict": "equal"
+  },
+  {
+   "name": "https://arxiv.org/pdf/2612.03144v1",
+   "listed": "cc52385651353778acc526edd33bfad1943b1b43c2a19d4a2696fbf4c81eccc0",
+   "ours": "cc52385651353778acc526edd33bfad1943b1b43c2a19d4a2696fbf4c81eccc0",
+   "verdict": "equal"
+  }
+ ]
+}
