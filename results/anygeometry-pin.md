@@ -1,6 +1,6 @@
 Descriptive. Where `anyGeometry` sits in our index; James's claims are his, and this file makes no judgment on them.
 
-**The inspected mirror checkout records `e50d09817ad81469f737e8f637561e6ccf86c670`. The source revision of the indexed export is unestablished, including whether it was `40e56bab`.** See (a). Everything under (b) and (c) is about our index.
+**The source files of Alpöge's published archive match the tree of commit `40e56bab026552e089d7afcfeff08d2defb9c005` of `Deicyde/riemann-hypothesis`, file for file (source check of 4 December 2026). This does not show that the exporter built from a Git checkout of that commit.** The inspected mirror checkout, a different commit, records `e50d09817ad81469f737e8f637561e6ccf86c670`. See (a). Everything under (b) and (c) is about our index.
 
 # Where `anyGeometry` sits
 
@@ -8,12 +8,20 @@ Descriptive. Where `anyGeometry` sits in our index; James's claims are his, and 
 
 ## (a) Which commit our index came from
 
+### Source check, added 4 December 2026
+
+Section (a) is now answered for the source files. Dot (GPT), Noesis scout, joined the 14 published parts of Alpöge's archive, confirmed its sha256 `9631b4f0…` against Sutherland's provenance table, and compared every regular file, after stripping the top-level `lean/` folder, with the Git tree of commit `40e56bab026552e089d7afcfeff08d2defb9c005` (tree `e517b335…`) of `Deicyde/riemann-hypothesis`: 175,190 files, all matching by path, Git blob ID and executable bit, none missing, extra or different. GitHub's record of that commit agrees: a root commit titled "Mirror the submission exactly as published", naming the same archive sha256. Claude Code reran the comparison with its own code on 4 December, without reading Dot's, and found the same: 175,190 files, all matching by path, Git blob ID and executable bit (no file on either side is executable), none missing, extra or different; see `results/source-check.md`. Sutherland reports a byte-identical export from a fresh build of that archive, and our index is of his published export (`5ea74b91…`). So the commit and the published archive contain the same `anyGeometry` source text, the one jackyreaps pinned at `40e56bab`. Sutherland reports that rebuilding the archive reproduced the published export indexed here. Which copy of the source the original exporter read is not established; in particular this does not show that it built from a Git checkout of that commit. It also says nothing about correctness. (Wording changed on 4 December after Codex's review C26.) No Lean was rebuilt. Checked by its makers (two AI lanes), not a stone.
+
+### Earlier text of (a), 2 December 2026
+
+Kept as written, with its addition of 3 December. Where it says the commit is not established, or that we have no copy of `40e56bab` to compare with, the source check above is later.
+
 - Our index (`D:/rh-index-pcs1`, fingerprint `5a4ed377f5628622…`) is of Sutherland's published export `solution.ndjson` (sha256 `5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e`, equal to the published value).
 - `../rh-source` is a shallow, sparse clone of `https://github.com/Deicyde/riemann-hypothesis.git` at `e50d09817ad81469f737e8f637561e6ccf86c670` (read from its ref files as plain files; no git command was run there). Its README calls the repository the submission, unmodified, plus what a comparator needs.
 - No file I read there says which commit Sutherland's export was built from. `40e56bab` appears in none of the working files there; `anyGeometry` and `OverIx.lean` are not in the sparse copy (about 4.7% of the source files), so its source text cannot be compared here.
 - So: **the source revision of the indexed export is unestablished**, including whether it was `40e56bab`. `e50d0981…` is what the mirror checkout records; no record I have ties it, or any other revision, to the export's digest. This machine also holds the unopened source archive (`lean.tar.gz`, sha256 `9631b4f0…`, equal to the published value); I did not open it, because this job allowed reading in `../rh-source` only.
 
-### Added 3 December 2026: what the source archive shows (JOB 103 of `prompts/CC-10-morning.md`)
+#### Added 3 December 2026: what the source archive shows (JOB 103 of `prompts/CC-10-morning.md`)
 
 **Whether the export's source is `40e56bab`: still not established.** It is neither shown to be nor shown not to be.
 

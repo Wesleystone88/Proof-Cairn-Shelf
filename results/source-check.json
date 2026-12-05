@@ -1,0 +1,29 @@
+{
+ "archive_sha256": "9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc",
+ "archive_bytes": 239275554,
+ "listing_sha256": "0c8d5c4e9756e0586a349512ecf0eea67fda1f7af24686e1943d51c4e90f38e4",
+ "listing_bytes": 26763658,
+ "stripped_prefix": "lean/",
+ "counts": {
+  "listing_files": 175190,
+  "listing_other_entries": 0,
+  "archive_files": 175190,
+  "matched": 175190,
+  "missing": 0,
+  "extra": 0,
+  "different": 0,
+  "listing_executables": 0,
+  "archive_executables": 0
+ },
+ "every_file_matches": true,
+ "missing": [],
+ "extra": [],
+ "different": [],
+ "listing_not_regular": [],
+ "archive_not_regular": [],
+ "outside_prefix": [],
+ "repeated_in_archive": [],
+ "directory_entries": 0,
+ "executable_only_for_others": 0,
+ "file_bytes": 1030536719
+}
