@@ -1,0 +1,55 @@
+{
+ "schema": "pcs-receipt/2",
+ "command": [
+  "python",
+  "-I",
+  "-X",
+  "utf8",
+  "tools/field_count.py",
+  "D:/rh-index-pcs1",
+  "results/field-count.json",
+  "results/field-count.md",
+  "--top",
+  "riemannHypothesis"
+ ],
+ "cwd": "C:\\Users\\timmy\\AppData\\Local\\Temp\\claude\\addb30bb445fd78a\\13237ce7-1a0e-4ae2-bb82-0d1f646d00b6\\scratchpad\\s11\\wt-fc",
+ "started": {
+  "local": "2026-12-03T23:24:08-05:00",
+  "utc": "2026-12-04T04:24:08+00:00"
+ },
+ "finished": {
+  "local": "2026-12-03T23:38:07-05:00",
+  "utc": "2026-12-04T04:38:07+00:00"
+ },
+ "wall_seconds": 839.515,
+ "exit_code": 0,
+ "observed_cpu_seconds": 149.125,
+ "cpu_accounting": "observed by sampling, not a lifetime total: work between samples, after a process's last sample, or by processes no sample saw is not in it",
+ "sample_interval_seconds": 0.25,
+ "sampled_peak_memory_bytes": 10089861120,
+ "sampled_threads_max": 14,
+ "descendants_seen_still_running": 0,
+ "processes_seen": 4,
+ "samples": 3148,
+ "machine": {
+  "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "cores": 4,
+  "threads": 8,
+  "ram_bytes": 16993112064,
+  "os": "Windows-10-10.0.26200-SP0",
+  "python": "3.10.6",
+  "psutil": "7.0.0"
+ },
+ "energy_kwh_measured": null,
+ "energy_kwh_estimated": 0.000414,
+ "energy_kwh_estimated_bounds": {
+  "5W": 0.000207,
+  "15W": 0.000621
+ },
+ "assumption": "ESTIMATE, not a measurement: observed_cpu_seconds x 10 W per busy thread (5 W and 15 W bounds given), meant to cover the CPU share, memory, power supply and cooling. One wall-meter reading would replace it. One fully busy thread that is sampled counts as one second per second; CPU the samples missed is missing from the estimate too.",
+ "result_sha256": {
+  "results/field-count.json": "543608eff0fefff1a159949665b1773fa789834e8d8cd74f85b118c5090799ef",
+  "results/field-count.md": "ddb5f34f9d2f65c2bb388eaee174e1b88fe1737c01beb02b832d8964e84ff392"
+ },
+ "limits": "Sampled every 0.25 s (nominal): observed_cpu_seconds is only what the samples saw, with no bound on what they missed; sampled_peak_memory_bytes and sampled_threads_max can miss short spikes; summed resident sizes count shared pages once per process."
+}
