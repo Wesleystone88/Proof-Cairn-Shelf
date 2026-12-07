@@ -5,7 +5,8 @@
 
 Codex's batch 4 document check (docs.md) adds: the README says the same about the 2,448
 entries; neither document credits a stone that the stone rule has not earned (zero so far: a
-stone needs a check by someone other than the maker); the README says the six cuts read
+human stone needs a check by another person; AI stones are counted apart, 7 December
+2026); the README says the six cuts read
 LEAN-CONFIRMED as checked by their maker; the release notes say v0.1.0 was folded in.
 
 Codex's fourth review: the sentence about the 2,448 entries must compare with the by-kind
@@ -62,8 +63,9 @@ def main():
     contributors = read("CONTRIBUTORS.md")
     if "Every stage so far" in contributors or "Stones |" in contributors:
         problems.append("CONTRIBUTORS.md credits a stone column or 'every stage so far'")
-    if "None laid yet" not in contributors or "Founder" not in contributors.replace("founder", "Founder"):
-        problems.append("CONTRIBUTORS.md must say no stone is laid yet, and keep the founder's credit")
+    if ("**Human stones: 0 · " not in contributors or "open for its first independently checked contribution" not in
+            contributors or "Founder" not in contributors.replace("founder", "Founder")):
+        problems.append("CONTRIBUTORS.md must say no human stone is laid yet, and keep the founder's credit")
     if "v0.1.0 was never published" not in notes:
         problems.append("the release notes do not say v0.1.0 was folded in")
     for problem in problems:

@@ -265,15 +265,15 @@ def t6(box):
     pages = C.cairns(items, shelves)
     alice, bob, dave, erin = (sections(pages[n]) for n in ("alice", "bob", "dave", "erin"))
     status = {it["title"]: C.standing(it)[0] for it in items}
-    return ("the export" in alice["Stones"]                      # another person agreed
+    return ("the export" in alice["Human"]                      # another person agreed
             and "a tested answer" in alice["Checked"] and "a cut" in alice["Checked"]
-            and "a tested answer" not in alice["Stones"] and "a cut" not in alice["Stones"]
+            and "a tested answer" not in alice["Human"] and "a cut" not in alice["Human"]
             and "an answer" in alice["Laid"] and "an unchecked answer" in alice["Laid"]
             and "a cited check" in alice["Laid"] and "Sutherland" not in pages
-            and "checked alice's the export" in bob["Stones"] and TOY in bob["Stones"]
-            and "a disputed answer" in dave["Stones"] and "mismatch" in dave["Stones"]
+            and "checked alice's the export" in bob["Human"] and TOY in bob["Human"]
+            and "a disputed answer" in dave["Human"] and "mismatch" in dave["Human"]
             and "a disputed answer" in alice["Laid"]
-            and "a brought file" in erin["Brought"] and "a brought file" not in erin["Stones"]
+            and "a brought file" in erin["Brought"] and "a brought file" not in erin["Human"]
             and status["the export"] == "stone" and status["a tested answer"] == "checked by its maker"
             and status["a disputed answer"] == "disputed" and status["a brought file"] == "brought in")
 
@@ -338,7 +338,7 @@ def t11(box):
         root, _ = box.new()
         put(root, where, item(TOY, "answer", "a" * 64, "an answer", "alice", checks=checks))
         shelves, items = C.load(root)
-        page = sections(C.cairns(items, shelves)["bob"])["Stones"]
+        page = sections(C.cairns(items, shelves)["bob"])["Human"]
         return page.count("checked alice's an answer")
 
     try:
