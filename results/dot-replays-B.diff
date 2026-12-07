@@ -1,0 +1,1725 @@
+--- L5-source-matrix.md	2026-12-07 02:09:44.000000000 -0500
++++ L5-source-matrix.rerun.md	2026-12-07 02:11:02.000000000 -0500
+@@ -1,861 +1,861 @@
+-# L5: pinned source comparison matrix
+-
+-Readable and compact: lsernau/grh-lean `72fead102f663d5c7a407964a13dc0cf9d977207`. Community: leanprover-community/riemann-hypothesis `60ec51a6d9b038e15970cc32f0a131a8a98a03f8`. Mathlib: `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+-
+-Comparison is source-level only. Header = text from declaration start to the first proof delimiter, with line comments removed and whitespace collapsed. This is not elaborated type equality; surrounding binders, imports and notation can differ. No same-name hit is not absence of the mathematics. Community comparison tests the same source path, not all renames.
+-
+-| Identifier suffix | Readable source | Compact source (same suffix; search of 794 tracked Lean files) | Community source (same path) |
+-|---|---|---|---|
+-| `riemannHypothesis` | [grh/src/Main.lean L5–5](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L5-L5) | [grh-compact/src/Main.lean L4–4](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L4-L4) (header text match) | [src/Main.lean L9–9](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Main.lean#L9-L9) (header text match; file differs) |
+-| `grh` | [grh/src/New/Reduction/OneSidedBound.lean L239–239](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L239-L239) | [grh-compact/src/New/Main.lean L174–174](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L174-L174) (different header text) | [src/New/Reduction/OneSidedBound.lean L230–230](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Reduction/OneSidedBound.lean#L230-L230) (header text match; file differs) |
+-| `eventually_primeRemainder_le_rpow` | [grh/src/New/Reduction/OneSidedBound.lean L200–202](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L200-L202) | No same-suffix declaration found | No same-suffix declaration at this path |
+-| `eventually_primeRemainder_natCast_le` | [grh/src/New/Reduction/OneSidedBound.lean L125–128](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L125-L128) | No same-suffix declaration found | [src/New/Reduction/OneSidedBound.lean L126–129](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Reduction/OneSidedBound.lean#L126-L129) (header text match; file differs) |
+-| `primeRemainder_le` | [grh/src/New/Reduction/OneSidedBound.lean L33–35](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L33-L35) | No same-suffix declaration found | [src/New/Reduction/OneSidedBound.lean L51–53](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Reduction/OneSidedBound.lean#L51-L53) (header text match; file differs) |
+-| `star_inequality` | [grh/src/New/Reduction/MainInequality.lean L87–88](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L88) | [grh-compact/src/New/Main.lean L121–121](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121-L121) (different header text) | [src/New/Reduction/MainInequality.lean L93–94](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Reduction/MainInequality.lean#L93-L94) (header text match; file differs) |
+-| `integral_forms_long` | [grh/src/New/Determinant/Twist/LongForms.lean L214–217](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L214-L217) | [grh-compact/src/New/Endgame/LongForms.lean L63–64](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L64) (different header text) | [src/New/Determinant/Twist/LongForms.lean L306–308](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Determinant/Twist/LongForms.lean#L306-L308) (different header text) |
+-| `exists_hasSmallRatios_heightLe_liftDeterminant_div` | [grh/src/New/Determinant/Twist/LongForms.lean L139–142](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L139-L142) | No same-suffix declaration found | [src/New/Determinant/Twist/LongForms.lean L159–162](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Determinant/Twist/LongForms.lean#L159-L162) (different header text) |
+-| `exists_isRegularFamily` | [grh/src/New/Congruences/FitTwistsExist.lean L517–518](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L517-L518) | No same-suffix declaration found | [src/New/Congruences/FitTwistsExist.lean L542–543](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Congruences/FitTwistsExist.lean#L542-L543) (header text match; file differs) |
+-| `exists_mFoldTwist_hasDenominatorsLe` | [grh/src/New/Congruences/FitTwistsExist.lean L475–481](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L475-L481) | No same-suffix declaration found | [src/New/Congruences/FitTwistsExist.lean L498–503](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Congruences/FitTwistsExist.lean#L498-L503) (different header text) |
+-| `sphericalCompat_of_odd` | [grh/src/Lib/GaloisRep/Main/OddRank.lean L418–421](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L418-L421) | [grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean L109–111](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean#L109-L111) (different header text) | [src/Lib/GaloisRep/Main/OddRank.lean L563–566](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/OddRank.lean#L563-L566) (header text match; file differs) |
+-| `sphericalCompat_of_split` | [grh/src/Lib/GaloisRep/Main/SplitCase.lean L567–572](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L567-L572) | [grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean L32–35](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean#L32-L35) (different header text) | [src/Lib/GaloisRep/Main/SplitCase.lean L750–755](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SplitCase.lean#L750-L755) (header text match; file differs) |
+-| `exists_rep_of_free_weight` | [grh/src/Lib/GaloisRep/Main/SplitCase.lean L463–482](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L463-L482) | No same-suffix declaration found | [src/Lib/GaloisRep/Main/SplitCase.lean L487–506](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SplitCase.lean#L487-L506) (header text match; file differs) |
+-| `exists_rep_of_cuspidal_type` | [grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean L822–845](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L822-L845) | [grh-compact/src/Lib/GaloisRep/Main/SeedRepresentation.lean L23–33](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L23-L33) (different header text) | [src/Lib/GaloisRep/Main/SeedRepresentation.lean L891–914](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L891-L914) (header text match; file differs) |
+-| `exists_padicRep_of_cuspidal_type_at_embedding` | [grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean L682–702](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L682-L702) | No same-suffix declaration found | [src/Lib/GaloisRep/Main/SeedRepresentation.lean L764–784](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L764-L784) (header text match; file differs) |
+-| `exists_padicRep_of_pel` | [grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean L514–527](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L514-L527) | No same-suffix declaration found | [src/Lib/GaloisRep/Main/SeedRepresentation.lean L536–549](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L536-L549) (different header text) |
+-| `exists_galois_rep` | [grh/src/Lib/Shimura/Eigenspace.lean L689–701](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L689-L701) | [grh-compact/src/Lib/Cohomology/PointClass/GaloisRep.lean L225–230](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Cohomology/PointClass/GaloisRep.lean#L225-L230) (different header text) | [src/Lib/Shimura/Eigenspace.lean L763–775](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/Shimura/Eigenspace.lean#L763-L775) (header text match; file differs) |
+-| `denominatorLe_clearingBound` | [grh/src/New/Congruences/FirstOrder/DenominatorBound.lean L1321–1327](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/DenominatorBound.lean#L1321-L1327) | No same-suffix declaration found | [src/New/Congruences/FirstOrder/DenominatorBound.lean L1289–1295](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Congruences/FirstOrder/DenominatorBound.lean#L1289-L1295) (header text match; file differs) |
+-| `heightLe_liftDeterminant_ratio` | [grh/src/New/OneLift/LiftVolumeHeight.lean L729–732](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean#L729-L732) | No same-suffix declaration found | [src/New/OneLift/LiftVolumeHeight.lean L767–770](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/OneLift/LiftVolumeHeight.lean#L767-L770) (different header text) |
+-| `exchange_identity` | [grh/src/New/Determinant/Exchange/TheoremForPartners.lean L1051–1069](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/TheoremForPartners.lean#L1051-L1069) | No same-suffix declaration found | [src/New/Determinant/Exchange/TheoremForPartners.lean L1094–1112](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Determinant/Exchange/TheoremForPartners.lean#L1094-L1112) (header text match; file differs) |
+-| `enoughInjectives` | [Mathlib/CategoryTheory/Abelian/GrothendieckCategory/EnoughInjectives.lean L380–381](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/EnoughInjectives.lean#L380-L381) (dependency) | Outside the project-source search | Outside the same-path project-source check |
+-| `nonempty_universalFamily` | [grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean L503–505](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean#L503-L505) | [grh-compact/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean L158–160](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean#L158-L160) (different header text) | [src/Lib/Shimura/ThetaModuli/UniversalFamily.lean L528–530](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean#L528-L530) (header text match; file differs) |
+-| `exists_length_shaOdd_le` | [grh/src/Lib/Cyclotomic/OddSha.lean L645–651](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/OddSha.lean#L645-L651) | [grh-compact/src/Lib/Cyclotomic/OddSha/OddShaBound.lean L69–72](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Cyclotomic/OddSha/OddShaBound.lean#L69-L72) (different header text) | [src/Lib/Cyclotomic/OddSha.lean L638–644](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/Cyclotomic/OddSha.lean#L638-L644) (header text match; file differs) |
+-| `exists_place_above_ne` | [grh/src/Lib/GaloisRep/Main/QuadraticStep.lean L73–75](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/QuadraticStep.lean#L73-L75) | [grh-compact/src/Lib/GaloisRep/Main/SplitPlaceCount.lean L22–24](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/Main/SplitPlaceCount.lean#L22-L24) (different header text) | [src/Lib/GaloisRep/Main/QuadraticStep.lean L103–105](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/QuadraticStep.lean#L103-L105) (header text match; file differs) |
+-| `exists_isCoefficientSystem` | [grh/src/Lib/Shimura/Transfer/WeightOccurs.lean L638–642](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Transfer/WeightOccurs.lean#L638-L642) | No same-suffix declaration found | [src/Lib/Shimura/Transfer/WeightOccurs.lean L649–652](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/Shimura/Transfer/WeightOccurs.lean#L649-L652) (different header text) |
+-| `exists_weak_baseChange` | [grh/src/Lib/GaloisRep/Main/OddRank.lean L272–277](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L272-L277) | No same-suffix declaration found | [src/Lib/GaloisRep/Main/OddRank.lean L288–293](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/OddRank.lean#L288-L293) (header text match; file differs) |
+-| `exists_galRep_charpoly_eq_of_forall_embedding` | [grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean L317–332](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L317-L332) | No same-suffix declaration found | [src/Lib/GaloisRep/Main/SeedRepresentation.lean L344–359](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L344-L359) (header text match; file differs) |
+-| `exists_mem_jumps` | [grh/src/Lib/GaloisRep/Main/SplitCase.lean L239–243](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L239-L243) | No same-suffix declaration found | [src/Lib/GaloisRep/Main/SplitCase.lean L260–264](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SplitCase.lean#L260-L264) (header text match; file differs) |
+-
+-## Raw statement extracts
+-
+-### riemannHypothesis · Readable
+-
+-```lean
+-theorem riemannHypothesis : RiemannHypothesis
+-```
+-
+-### riemannHypothesis · Compact grh-compact/src/Main.lean
+-
+-```lean
+-theorem riemannHypothesis : RiemannHypothesis
+-```
+-
+-### riemannHypothesis · Community
+-
+-```lean
+-theorem riemannHypothesis : RiemannHypothesis
+-```
+-
+-### grh · Readable
+-
+-```lean
+-theorem grh : DirichletLNonvanishingRightOfHalf
+-```
+-
+-### grh · Compact grh-compact/src/New/Main.lean
+-
+-```lean
+-lemma New.grh : DirichletLNonvanishingRightOfHalf
+-```
+-
+-### grh · Community
+-
+-```lean
+-theorem grh : DirichletLNonvanishingRightOfHalf
+-```
+-
+-### eventually_primeRemainder_le_rpow · Readable
+-
+-```lean
+-theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 18480 ∣ q₀) {d : ℕ}
+-    [hd_prime : Fact d.Prime] (hd : d ≡ q₀ / 2 - 1 [MOD q₀]) {ε : ℝ} (hε : 0 < ε) :
+-    ∀ᶠ y : ℝ in atTop, primeRemainder d q₀ y ≤ y ^ (-1 / 2 + ε)
+-```
+-
+-### eventually_primeRemainder_natCast_le · Readable
+-
+-```lean
+-lemma eventually_primeRemainder_natCast_le (P : Parameters) {ε : ℝ} (hε : 0 < ε)
+-    (hε_lt : ε < 1 / 100) :
+-    ∀ᶠ x : ℕ in atTop,
+-      primeRemainder P.d P.q₀ x ≤ (64 * P.q₀.totient + 3) * (x : ℝ) ^ (-1 / 2 + 6 * ε)
+-```
+-
+-### eventually_primeRemainder_natCast_le · Community
+-
+-```lean
+-lemma eventually_primeRemainder_natCast_le (P : Parameters) {ε : ℝ} (hε : 0 < ε)
+-    (hε_lt : ε < 1 / 100) :
+-    ∀ᶠ x : ℕ in atTop,
+-      primeRemainder P.d P.q₀ x ≤ (64 * P.q₀.totient + 3) * (x : ℝ) ^ (-1 / 2 + 6 * ε)
+-```
+-
+-### primeRemainder_le · Readable
+-
+-```lean
+-lemma Data.primeRemainder_le {P : Parameters} (D : Data P) :
+-    primeRemainder P.d P.q₀ D.x ≤ P.q₀.totient * D.logB ^ 6 / D.m +
+-      |primeRemainder P.d P.q₀ D.x₁| + D.logB * |primeRemainder P.d 1 D.x₁|
+-```
+-
+-### primeRemainder_le · Community
+-
+-```lean
+-lemma Data.primeRemainder_le {P : Parameters} (D : Data P) :
+-    primeRemainder P.d P.q₀ D.x ≤ P.q₀.totient * D.logB ^ 6 / D.m +
+-      |primeRemainder P.d P.q₀ D.x₁| + D.logB * |primeRemainder P.d 1 D.x₁|
+-```
+-
+-### star_inequality · Readable
+-
+-```lean
+-theorem star_inequality {P : Parameters} (D : Data P) :
+-    D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5
+-```
+-
+-### star_inequality · Compact grh-compact/src/New/Main.lean
+-
+-```lean
+-lemma star_inequality {P} {D : Data P} : D.m * D.remainder ≤ D.logB ^ 2 * D.budget
+-```
+-
+-### star_inequality · Community
+-
+-```lean
+-theorem star_inequality {P : Parameters} (D : Data P) :
+-    D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5
+-```
+-
+-### integral_forms_long · Readable
+-
+-```lean
+-theorem integral_forms_long {n : ℕ} {y : Fin n → D.targetForms} {δ c : ℝ}
+-    (hy : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)
+-    (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :
+-    D.targetDim * (D.mainAmount - 3 * (D.f * D.a * D.logB ^ 4)) ≤ c + 2 * δ
+-```
+-
+-### integral_forms_long · Compact grh-compact/src/New/Endgame/LongForms.lean
+-
+-```lean
+-lemma Data.integral_forms_long : D.rowDim * (D.mainHeight - 3 * (D.logB * D.budget)) ≤
+-  V + 2 * δ
+-```
+-
+-### integral_forms_long · Community
+-
+-```lean
+-theorem integral_forms_long (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)
+-    (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :
+-    D.targetDim * (D.mainAmount - 3 * (D.f * D.a * D.logB ^ 4)) ≤ c + 2 * δ
+-```
+-
+-### exists_hasSmallRatios_heightLe_liftDeterminant_div · Readable
+-
+-```lean
+-theorem exists_hasSmallRatios_heightLe_liftDeterminant_div :
+-    ∃ θ : PrimePadicIso → D.MFoldTwist, D.HasSmallRatios θ ∧ ∀ j ∈ Icc 1 D.m,
+-      HeightLe (D.targetDim * (D.f * D.a * D.logB ^ 4 / D.m - D.k * D.directionAmount))
+-        fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j
+-```
+-
+-### exists_hasSmallRatios_heightLe_liftDeterminant_div · Community
+-
+-```lean
+-theorem exists_hasSmallRatios_heightLe_liftDeterminant_div :
+-    ∃ θ : PrimePadicIso → D.MFoldTwist, D.HasSmallRatios θ ∧ ∀ j ∈ Icc 1 D.m,
+-      HeightLe (fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j)
+-        (D.targetDim * (D.f * D.a * D.logB ^ 4 / D.m - D.k * D.directionAmount))
+-```
+-
+-### exists_isRegularFamily · Readable
+-
+-```lean
+-lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :
+-    ∃ θ : PrimePadicIso → D.MFoldTwist, D.IsRegularFamily θ
+-```
+-
+-### exists_isRegularFamily · Community
+-
+-```lean
+-lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :
+-    ∃ θ : PrimePadicIso → D.MFoldTwist, D.IsRegularFamily θ
+-```
+-
+-### exists_mFoldTwist_hasDenominatorsLe · Readable
+-
+-```lean
+-lemma New.Selmer.exists_mFoldTwist_hasDenominatorsLe {P : Parameters} (D : Data P) {ℓ : ℕ}
+-    [ThePrime ℓ] (ι : PadicIso ℓ) :
+-    ∃ τ : D.MFoldTwist, ℓ.Coprime τ.normQ ∧
+-      (∀ (j : D.LiftIndex) (p : D.CriticalPair) (s : ℤˣ), p.IsRamified →
+-        ‖ι.ιℓ (p.ratio (τ.powTwist j) s)⁻¹‖ ≤ exp (twistError ℓ D * log ℓ)) ∧
+-      ∀ j : D.LiftIndex, D.HasDenominatorsLe ι.ιℓ (τ.powTwist j) j (clearingBound D ℓ * log ℓ +
+-        padicValNat ℓ (Nat.card (StdClasses (n := Unit) D.chosenLevel)) * log ℓ)
+-```
+-
+-### exists_mFoldTwist_hasDenominatorsLe · Community
+-
+-```lean
+-lemma exists_mFoldTwist_hasDenominatorsLe (D : Data P) {ℓ : ℕ} [ThePrime ℓ] (ι : PadicIso ℓ) :
+-    ∃ τ : D.MFoldTwist, ℓ.Coprime τ.normQ ∧
+-      (∀ (j : D.LiftIndex) (p : D.CriticalPair) (s : ℤˣ), p.IsRamified →
+-        ‖ι.ιℓ (p.ratio (τ.powTwist j) s)⁻¹‖ ≤ exp (twistError ℓ D * log ℓ)) ∧
+-      ∀ j : D.LiftIndex, D.HasDenominatorsLe ι.ιℓ (τ.powTwist j) j (clearingBound D ℓ * log ℓ +
+-        padicValNat ℓ (Nat.card (StdClasses (n := Unit) D.chosenLevel)) * log ℓ)
+-```
+-
+-### sphericalCompat_of_odd · Readable
+-
+-```lean
+-lemma New.GaloisRep.sphericalCompat_of_odd {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E]
+-    [EmbeddedNumberField E] [CMType E] [HasPrimitiveRoot5040 E] {a : ℕ} (ha : Odd a)
+-    (w : FinPlace E) :
+-    SphericalCompat (ℓ := ℓ) E (Fin a) a w
+-```
+-
+-### sphericalCompat_of_odd · Compact grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean
+-
+-```lean
+-lemma sphericalCompat_of_odd {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [EmbeddedNumberField E]
+-  [CMType E]
+-  [StablyUnram E] {a} (ha : Odd a) w : SphericalCompat E (Fin a) a w
+-```
+-
+-### sphericalCompat_of_odd · Community
+-
+-```lean
+-lemma New.GaloisRep.sphericalCompat_of_odd {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E]
+-    [EmbeddedNumberField E] [CMType E] [HasPrimitiveRoot5040 E] {a : ℕ} (ha : Odd a)
+-    (w : FinPlace E) :
+-    SphericalCompat (ℓ := ℓ) E (Fin a) a w
+-```
+-
+-### sphericalCompat_of_split · Readable
+-
+-```lean
+-lemma New.GaloisRep.sphericalCompat_of_split {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+-    [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E] (ha : Odd a)
+-    [HasQuadSubfield D E] {u : FinPlace E}
+-    (hsp : ∀ v : FinPlace E,
+-      ↑ℓ ∈ v.asIdeal ∨ v = u → IsSplitPrimeToDisc (v.below (QuadField D))) :
+-    SphericalCompat (ℓ := ℓ) E (Fin a) a u
+-```
+-
+-### sphericalCompat_of_split · Compact grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean
+-
+-```lean
+-lemma sphericalCompat_of_split {ℓ E a D} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E]
+-  [EmbeddedNumberField E] [StablyUnram E] (ha : Odd a) [HasQuadSubfield D E] {u} (sp : ∀ v,
+-  ↑ℓ ∈ v.1 ∨ v = u → IsSplitPrimeToDisc (v.below (QuadField D))) :
+-  SphericalCompat E (Fin a) a u
+-```
+-
+-### sphericalCompat_of_split · Community
+-
+-```lean
+-lemma New.GaloisRep.sphericalCompat_of_split {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+-    [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E] (ha : Odd a)
+-    [HasQuadSubfield D E] {u : FinPlace E}
+-    (hsp : ∀ v : FinPlace E,
+-      ↑ℓ ∈ v.asIdeal ∨ v = u → IsSplitPrimeToDisc (v.below (QuadField D))) :
+-    SphericalCompat (ℓ := ℓ) E (Fin a) a u
+-```
+-
+-### exists_rep_of_free_weight · Readable
+-
+-```lean
+-private lemma New.GaloisRep.exists_rep_of_free_weight {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ]
+-    [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E]
+-    [HasQuadSubfield D E] (ha : Odd a) {z u v x : FinPlace E} {θ θ' : Ω →+* PadicAlgCl ℓ}
+-    (hv : IsPlaceApart D z u u v θ') (hx : IsPlaceApart D z v u x θ)
+-    (u_split : IsSplitPrimeToDisc (u.below (QuadField D))) (huz : ↑ℓ ∈ u.asIdeal → u = z)
+-    {κ μ : Weight E}
+-    (μ_eq : ∀ τ : NumberField.InfinitePlace E,
+-      InducesPlacePair (l := ℓ) u τ → μ.1 τ = κ.1 τ ∧ μ.2 τ = κ.2 τ)
+-    (μ_free : ∀ τ : NumberField.InfinitePlace E, ¬InducesPlacePair (l := ℓ) u τ →
+-      HasNoSmallRelations fun j : Fin a ↦ -∑ h ∈ Finset.Ioo ↑j a, (μ.1 τ h + 1))
+-    {v_split : v.IsSplit} {ϑ : localCongruence (Fin a) v 0 →* ℂ}
+-    (ϑ_type : Variety.IsCuspidalType (localCongruence (Fin a) v 0) ϑ)
+-    {H K : Subgroup (Gf E (Fin a))} {χ : K →* ℂ} {U : Finset (FinPlace E)}
+-    (hK : IsTypeLevel v_split ϑ x H K χ U) {g : (stdSpace E (Fin a)).forms μ}
+-    (hg : g ∈ levelSpace ((stdSpace E (Fin a)).formTranslation μ) K χ) {Q : FinPlace E → ℂ[X]}
+-    (hQ : IsSphericalOff U g.val Q) :
+-    ∃ r : GalRep ℓ E (Fin a),
+-      Continuous r ∧
+-      (∀ᶠ p : FrobeniusDatum E in mostFrobenii E, (r p.frob).val.charpoly = (Q p.place).map ιℓ) ∧
+-      (u ∉ U ∧ star u ∉ U → IsSphericalAbove r Eq (jumps κ a) u ((Q u).map ιℓ))
+-```
+-
+-### exists_rep_of_free_weight · Community
+-
+-```lean
+-private lemma New.GaloisRep.exists_rep_of_free_weight {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ]
+-    [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E]
+-    [HasQuadSubfield D E] (ha : Odd a) {z u v x : FinPlace E} {θ θ' : Ω →+* PadicAlgCl ℓ}
+-    (hv : IsPlaceApart D z u u v θ') (hx : IsPlaceApart D z v u x θ)
+-    (u_split : IsSplitPrimeToDisc (u.below (QuadField D))) (huz : ↑ℓ ∈ u.asIdeal → u = z)
+-    {κ μ : Weight E}
+-    (μ_eq : ∀ τ : NumberField.InfinitePlace E,
+-      InducesPlacePair (l := ℓ) u τ → μ.1 τ = κ.1 τ ∧ μ.2 τ = κ.2 τ)
+-    (μ_free : ∀ τ : NumberField.InfinitePlace E, ¬InducesPlacePair (l := ℓ) u τ →
+-      HasNoSmallRelations fun j : Fin a ↦ -∑ h ∈ Finset.Ioo ↑j a, (μ.1 τ h + 1))
+-    {v_split : v.IsSplit} {ϑ : localCongruence (Fin a) v 0 →* ℂ}
+-    (ϑ_type : Variety.IsCuspidalType (localCongruence (Fin a) v 0) ϑ)
+-    {H K : Subgroup (Gf E (Fin a))} {χ : K →* ℂ} {U : Finset (FinPlace E)}
+-    (hK : IsTypeLevel v_split ϑ x H K χ U) {g : (stdSpace E (Fin a)).forms μ}
+-    (hg : g ∈ levelSpace ((stdSpace E (Fin a)).formTranslation μ) K χ) {Q : FinPlace E → ℂ[X]}
+-    (hQ : IsSphericalOff U g.val Q) :
+-    ∃ r : GalRep ℓ E (Fin a),
+-      Continuous r ∧
+-      (∀ᶠ p : FrobeniusDatum E in mostFrobenii E, (r p.frob).val.charpoly = (Q p.place).map ιℓ) ∧
+-      (u ∉ U ∧ star u ∉ U → IsSphericalAbove r Eq (jumps κ a) u ((Q u).map ιℓ))
+-```
+-
+-### exists_rep_of_cuspidal_type · Readable
+-
+-```lean
+-lemma New.GaloisRep.exists_rep_of_cuspidal_type {ℓ : ℕ} {E : Type} {a d : ℕ} [ThePrime ℓ]
+-    [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
+-    [HasPrimitiveRoot5040 E]
+-    (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}
+-    (hf : f ∈ (stdSpace E (Fin a)).forms κ) {S : Finset (FinPlace E)}
+-    {P : FinPlace E → Polynomial ℂ} (hP : IsSphericalOff S f P) {w₀ v : FinPlace E} (hS : w₀ ∈ S)
+-    (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))
+-    {χ : localCongruence (Fin a) w₀ 0 →* ℂ}
+-    (hχ_type : IsCuspidalType (localCongruence (Fin a) w₀ 0) χ)
+-    (hχ : ∀ j : localCongruence (Fin a) w₀ 0,
+-      rightRegular ℂ (Gf E (Fin a)) (WeylIndex (Fin a) κ.1 → ℂ)
+-        (ofSplitPlace hw₀_split.isSplit_of_below j.val) f = χ j • f)
+-    (hv : v ∉ S ∧ star v ∉ S ∧ v.below (QuadField d) = w₀.below (QuadField d))
+-    {ε : Ω →+* PadicAlgCl ℓ} (hε : placeOfEmb (ε.comp (algebraMap E Ω)) = v) {e : Fin a → ℤ}
+-    (he_free : HasNoSmallRelations e)
+-    (he_jumps : ∀ i : Fin a, e i ∈ jumps κ a (RingHom.comp ιℓ.symm (ε.comp (algebraMap E Ω))))
+-    (w' : FinPlace E) (hw' : IsSplitPrimeToDisc (w'.below (QuadField d)) ∧
+-      (↑ℓ ∈ w'.asIdeal → w'.below (QuadField d) = w₀.below (QuadField d))) :
+-    ∃ r : GalRep ℓ E (Fin a),
+-      Continuous r ∧
+-      -- (a) characteristic polynomials along the filter `mostFrobenii E`
+-      (∀ᶠ y : FrobeniusDatum E in mostFrobenii E, (r y.frob).val.charpoly = (P y.place).map ιℓ) ∧
+-      -- (b) local behaviour at `w'`
+-      (w' ∉ S ∧ star w' ∉ S → IsSphericalAbove r Eq (jumps κ a) w' ((P w').map ιℓ))
+-```
+-
+-### exists_rep_of_cuspidal_type · Compact grh-compact/src/Lib/GaloisRep/Main/SeedRepresentation.lean
+-
+-```lean
+-lemma exists_rep_of_cuspidal_type {ℓ E a d} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E]
+-  [EmbeddedNumberField E] [HasQuadSubfield d E] [StablyUnram E] (ha : Odd a) {κ f} (hf :
+-  f ∈ (stdSpace E (Fin a)).forms κ) {S P} (hP : IsSphericalOff S f P) {w₀ v}
+-  (hS : w₀ ∈ S) (hu : IsSplitPrimeToDisc (w₀.below _)) {χ} (hty : IsCuspidalType
+-  (localCongruence _ _ 0) χ) (hχ : ∀ j, rightRegular ℂ _ _ (atSplit hu.star_ne j.1) f =
+-  χ j • f) (hv : v ∉ S ∧ star v ∉ S ∧ v.below (QuadField d) = w₀.below _)
+-  {ε : Ω →+* PadicAlgCl ℓ} (hσ : placeOfEmb (ε.comp (algebraMap ..)) = v) {e : Fin a → ℤ}
+-  (he : FreeInts e) (he' : ∀ i, e i ∈ jumps κ a (.comp ιℓ.symm (ε.comp (algebraMap ..)))) w' (hw' :
+-  IsSplitPrimeToDisc (w'.below (QuadField d)) ∧ (↑ℓ ∈ w'.1 → w'.below (QuadField d) = w₀.below _)) :
+-  ∃ r : GalRep ℓ E (Fin a), Continuous r ∧ (∀ᶠ y in mostFrobenii E, (r y.frob).1.charpoly = (P
+-  y.w).map ιℓ) ∧ (w' ∉ S ∧ star w' ∉ S → SphericalClause r Eq (jumps κ a) w' ((P w').map ιℓ))
+-```
+-
+-### exists_rep_of_cuspidal_type · Community
+-
+-```lean
+-lemma New.GaloisRep.exists_rep_of_cuspidal_type {ℓ : ℕ} {E : Type} {a d : ℕ} [ThePrime ℓ]
+-    [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
+-    [HasPrimitiveRoot5040 E]
+-    (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}
+-    (hf : f ∈ (stdSpace E (Fin a)).forms κ) {S : Finset (FinPlace E)}
+-    {P : FinPlace E → Polynomial ℂ} (hP : IsSphericalOff S f P) {w₀ v : FinPlace E} (hS : w₀ ∈ S)
+-    (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))
+-    {χ : localCongruence (Fin a) w₀ 0 →* ℂ}
+-    (hχ_type : IsCuspidalType (localCongruence (Fin a) w₀ 0) χ)
+-    (hχ : ∀ j : localCongruence (Fin a) w₀ 0,
+-      rightRegular ℂ (Gf E (Fin a)) (WeylIndex (Fin a) κ.1 → ℂ)
+-        (ofSplitPlace hw₀_split.isSplit_of_below j.val) f = χ j • f)
+-    (hv : v ∉ S ∧ star v ∉ S ∧ v.below (QuadField d) = w₀.below (QuadField d))
+-    {ε : Ω →+* PadicAlgCl ℓ} (hε : placeOfEmb (ε.comp (algebraMap E Ω)) = v) {e : Fin a → ℤ}
+-    (he_free : HasNoSmallRelations e)
+-    (he_jumps : ∀ i : Fin a, e i ∈ jumps κ a (RingHom.comp ιℓ.symm (ε.comp (algebraMap E Ω))))
+-    (w' : FinPlace E) (hw' : IsSplitPrimeToDisc (w'.below (QuadField d)) ∧
+-      (↑ℓ ∈ w'.asIdeal → w'.below (QuadField d) = w₀.below (QuadField d))) :
+-    ∃ r : GalRep ℓ E (Fin a),
+-      Continuous r ∧
+-      -- (a) characteristic polynomials along the filter `mostFrobenii E`
+-      (∀ᶠ y : FrobeniusDatum E in mostFrobenii E, (r y.frob).val.charpoly = (P y.place).map ιℓ) ∧
+-      -- (b) local behaviour at `w'`
+-      (w' ∉ S ∧ star w' ∉ S → IsSphericalAbove r Eq (jumps κ a) w' ((P w').map ιℓ))
+-```
+-
+-### exists_padicRep_of_cuspidal_type_at_embedding · Readable
+-
+-```lean
+-private lemma New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding {ℓ : ℕ} {E : Type}
+-    {a d : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E]
+-    [HasQuadSubfield d E] [HasPrimitiveRoot5040 E]
+-    (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}
+-    (hf : f ∈ (stdSpace E (Fin a)).forms κ) {S : Finset (FinPlace E)}
+-    {P : FinPlace E → Polynomial ℂ} (hP : IsSphericalOff S f P) {w₀ v : FinPlace E} (hS : w₀ ∈ S)
+-    (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))
+-    {χ : localCongruence (Fin a) w₀ 0 →* ℂ}
+-    (hχ_type : IsCuspidalType (localCongruence (Fin a) w₀ 0) χ)
+-    (hχ : ∀ j : localCongruence (Fin a) w₀ 0,
+-      rightRegular ℂ (Gf E (Fin a)) (WeylIndex (Fin a) κ.1 → ℂ)
+-        (ofSplitPlace hw₀_split.isSplit_of_below j.val) f = χ j • f)
+-    (hv : v ∉ S ∧ star v ∉ S ∧ v.below (QuadField d) = w₀.below (QuadField d))
+-    {ε : Ω →+* PadicAlgCl ℓ} (hε : placeOfEmb (ε.comp (algebraMap E Ω)) = v) (w' : FinPlace E)
+-    (hw' : IsSplitPrimeToDisc (w'.below (QuadField d)) ∧
+-      (↑ℓ ∈ w'.asIdeal → w'.below (QuadField d) = w₀.below (QuadField d))) (τ₀ : E →+* ℂ) :
+-    ∃ ρ : PadicRep Gal(Ω/E) ℓ,
+-      Continuous ρ.rep ∧
+-      ∀ᶠ w : FinPlace E in (mostFrobenii E).map (fun y : FrobeniusDatum E ↦ y.place) ⊔
+-          (pure v ⊔ Filter.principal {w : FinPlace E | w' = w ∧ w' ∉ S ∧ star w' ∉ S}),
+-        IsSphericalAbove ρ.rep OccursIn (Set.indicator {τ₀} (jumps κ a)) w ((P w).map ιℓ)
+-```
+-
+-### exists_padicRep_of_cuspidal_type_at_embedding · Community
+-
+-```lean
+-private lemma New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding {ℓ : ℕ} {E : Type}
+-    {a d : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E]
+-    [HasQuadSubfield d E] [HasPrimitiveRoot5040 E]
+-    (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}
+-    (hf : f ∈ (stdSpace E (Fin a)).forms κ) {S : Finset (FinPlace E)}
+-    {P : FinPlace E → Polynomial ℂ} (hP : IsSphericalOff S f P) {w₀ v : FinPlace E} (hS : w₀ ∈ S)
+-    (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))
+-    {χ : localCongruence (Fin a) w₀ 0 →* ℂ}
+-    (hχ_type : IsCuspidalType (localCongruence (Fin a) w₀ 0) χ)
+-    (hχ : ∀ j : localCongruence (Fin a) w₀ 0,
+-      rightRegular ℂ (Gf E (Fin a)) (WeylIndex (Fin a) κ.1 → ℂ)
+-        (ofSplitPlace hw₀_split.isSplit_of_below j.val) f = χ j • f)
+-    (hv : v ∉ S ∧ star v ∉ S ∧ v.below (QuadField d) = w₀.below (QuadField d))
+-    {ε : Ω →+* PadicAlgCl ℓ} (hε : placeOfEmb (ε.comp (algebraMap E Ω)) = v) (w' : FinPlace E)
+-    (hw' : IsSplitPrimeToDisc (w'.below (QuadField d)) ∧
+-      (↑ℓ ∈ w'.asIdeal → w'.below (QuadField d) = w₀.below (QuadField d))) (τ₀ : E →+* ℂ) :
+-    ∃ ρ : PadicRep Gal(Ω/E) ℓ,
+-      Continuous ρ.rep ∧
+-      ∀ᶠ w : FinPlace E in (mostFrobenii E).map (fun y : FrobeniusDatum E ↦ y.place) ⊔
+-          (pure v ⊔ Filter.principal {w : FinPlace E | w' = w ∧ w' ∉ S ∧ star w' ∉ S}),
+-        IsSphericalAbove ρ.rep OccursIn (Set.indicator {τ₀} (jumps κ a)) w ((P w).map ιℓ)
+-```
+-
+-### exists_padicRep_of_pel · Readable
+-
+-```lean
+-private lemma New.GaloisRep.exists_padicRep_of_pel {ℓ : ℕ} {E : Type} {d : ℕ}
+-    [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMBase E] [EmbeddedNumberField E] [HasQuadSubfield d E]
+-    [HasPrimitiveRoot5040 E] {D : PEL E} [NeZero D.rank] (h_neat : IsNeat (Fin D.rank) D.level)
+-    (hD_β : D.β = algebraMap (𝓞 (QuadField d)) (𝓞 E) (QuadField.betaK d))
+-    (hD_good : ∀ w : FinPlace E, IsSafe D.level w → D.IsGoodAt w.asIdeal) {v : FinPlace E}
+-    (hv_safe : IsSafe D.level v) (ν : ℕ) (θ : SafePlace D.level → ℕ → ℂ) (J : Multiset ℤ)
+-    (hJ_nonneg : ∀ u ∈ J, 0 ≤ u)
+-    (hJ_occurs : ∀ h : ℕ, (h : ℤ) ∈ J → OccursInWeight D.rank ν.succ θ h) :
+-    ∃ ρ : PadicRep Gal(Ω/E) ℓ,
+-      Continuous ρ.rep ∧
+-      ∀ w : SafePlace D.level,
+-        IsSphericalAbove ρ.rep OccursIn
+-          (fun τ : E →+* ℂ ↦ if algebraMap E ℂ = τ then J else 0) w.val.val
+-          (heckePoly w.val.val.q D.rank fun j : ℕ ↦ ιℓ (θ w j))
+-```
+-
+-### exists_padicRep_of_pel · Community
+-
+-```lean
+-private lemma New.GaloisRep.exists_padicRep_of_pel {ℓ : ℕ} {E : Type} {d : ℕ}
+-    [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMBase E] [EmbeddedNumberField E] [HasQuadSubfield d E]
+-    {D : PEL E} [NeZero D.rank] (h_neat : IsNeat (Fin D.rank) D.level)
+-    (hD_β : D.β = algebraMap (𝓞 (QuadField d)) (𝓞 E) (QuadField.betaK d))
+-    (hD_good : ∀ w : FinPlace E, IsSafe D.level w → D.IsGoodAt w.asIdeal) {v : FinPlace E}
+-    (hv_safe : IsSafe D.level v) (ν : ℕ) (θ : SafePlace D.level → ℕ → ℂ) (J : Multiset ℤ)
+-    (hJ_nonneg : ∀ u ∈ J, 0 ≤ u)
+-    (hJ_occurs : ∀ h : ℕ, (h : ℤ) ∈ J → OccursInWeight D.rank ν.succ θ h) :
+-    ∃ ρ : PadicRep Gal(Ω/E) ℓ,
+-      Continuous ρ.rep ∧
+-      ∀ w : SafePlace D.level,
+-        IsSphericalAbove ρ.rep OccursIn
+-          (fun τ : E →+* ℂ ↦ if algebraMap E ℂ = τ then J else 0) w.val.val
+-          (heckePoly w.val.val.q D.rank fun j : ℕ ↦ ιℓ (θ w j))
+-```
+-
+-### exists_galois_rep · Readable
+-
+-```lean
+-lemma New.Variety.Model.exists_galois_rep {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}
+-    [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν : ℕ} {R : Subalgebra (𝓞 E) E}
+-    (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [NeZero a] (hN : IsNeat (Fin a) 𝔑) [ThePrime ℓ]
+-    [Algebra E Ω] (M : Submonoid (𝓞 E))
+-    (hM : ∀ w : FinPlace E, IsSafe 𝔑 w → M ≤ w.asIdeal.primeCompl) [IsLocalization M R]
+-    [PadicIso ℓ] (θ : SafePlace 𝔑 → ℕ → ℂ) (J : Multiset ℤ) (hJ_nonneg : ∀ u ∈ J, 0 ≤ u)
+-    (hJ_occurs : ∀ h : ℕ, (h : ℤ) ∈ J → OccursInWeight a ν θ h) :
+-    ∃ ρ : PadicRep Gal(Ω/E) ℓ,
+-      Continuous ρ.rep ∧
+-      ∀ w : SafePlace 𝔑,
+-        IsSphericalAbove ρ.rep OccursIn
+-          (fun τ : E →+* ℂ ↦ if algebraMap E ℂ = τ then J else 0) w.val.val
+-          (heckePoly w.val.val.q a fun j : ℕ ↦ ιℓ (θ w j))
+-```
+-
+-### exists_galois_rep · Compact grh-compact/src/Lib/Cohomology/PointClass/GaloisRep.lean
+-
+-```lean
+-lemma Model.exists_galois_rep {E} [Field E] [CMBase E] {a d₀} [HasQuadSubfield _ E] {𝔑 ν R}
+-    (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ} [NeZero a] (hN : IsNeat (Fin a) 𝔑) [ThePrime ℓ] [Algebra E Ω] M
+-    (hM : ∀ w, IsSafe 𝔑 w → M ≤ w.1.primeCompl) [_root_.IsLocalization M R] [PadicIso ℓ] (θ :
+-  SafePlace 𝔑 → _) J (hJ : ∀ u ∈ J, 0 ≤ u ∧ OccursInWeight a ν θ u.toNat) : ∃ ρ : PadicRep _ ℓ,
+-  Continuous ρ.rep ∧ ∀ w, SphericalClause ρ.rep
+-  OccursIn (if algebraMap E ℂ = · then J else 0) w.1.1 (heckePoly w.1.1.q a (ιℓ <| θ w ·))
+-```
+-
+-### exists_galois_rep · Community
+-
+-```lean
+-lemma New.Variety.Model.exists_galois_rep {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}
+-    [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν : ℕ} {R : Subalgebra (𝓞 E) E}
+-    (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [NeZero a] (hN : IsNeat (Fin a) 𝔑) [ThePrime ℓ]
+-    [Algebra E Ω] (M : Submonoid (𝓞 E))
+-    (hM : ∀ w : FinPlace E, IsSafe 𝔑 w → M ≤ w.asIdeal.primeCompl) [IsLocalization M R]
+-    [PadicIso ℓ] (θ : SafePlace 𝔑 → ℕ → ℂ) (J : Multiset ℤ) (hJ_nonneg : ∀ u ∈ J, 0 ≤ u)
+-    (hJ_occurs : ∀ h : ℕ, (h : ℤ) ∈ J → OccursInWeight a ν θ h) :
+-    ∃ ρ : PadicRep Gal(Ω/E) ℓ,
+-      Continuous ρ.rep ∧
+-      ∀ w : SafePlace 𝔑,
+-        IsSphericalAbove ρ.rep OccursIn
+-          (fun τ : E →+* ℂ ↦ if algebraMap E ℂ = τ then J else 0) w.val.val
+-          (heckePoly w.val.val.q a fun j : ℕ ↦ ιℓ (θ w j))
+-```
+-
+-### denominatorLe_clearingBound · Readable
+-
+-```lean
+-theorem denominatorLe_clearingBound {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
+-    (ι : PadicIso ℓ) (ϑ : D.Twist)
+-    (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D))
+-    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}
+-    {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
+-    (h_span : Z ≤ span ℂ {y : O.FormV | IsLiftGenerator ϑ O E Z (twistError ℓ D) y}) :
+-    DenominatorLe ι.ιℓ O E Z (clearingBound D ℓ * log ℓ)
+-```
+-
+-### denominatorLe_clearingBound · Community
+-
+-```lean
+-theorem denominatorLe_clearingBound {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
+-    (ι : PadicIso ℓ) (ϑ : D.Twist)
+-    (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D))
+-    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}
+-    {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
+-    (h_span : Z ≤ span ℂ {y : O.FormV | IsLiftGenerator ϑ O E Z (twistError ℓ D) y}) :
+-    DenominatorLe ι.ιℓ O E Z (clearingBound D ℓ * log ℓ)
+-```
+-
+-### heightLe_liftDeterminant_ratio · Readable
+-
+-```lean
+-lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegularFamily θ)
+-    (j : D.LiftIndex) :
+-    HeightLe (D.targetDim * (D.k * (D.logB * D.denominatorBudget - D.directionAmount)))
+-      fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j
+-```
+-
+-### heightLe_liftDeterminant_ratio · Community
+-
+-```lean
+-lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegularFamily θ)
+-    (j : D.LiftIndex) :
+-    HeightLe (fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j)
+-      (D.targetDim * (D.k * (D.logB * D.denominatorBudget - D.directionAmount)))
+-```
+-
+-### exchange_identity · Readable
+-
+-```lean
+-theorem exchange_identity (σ : b ⊕ a ≃ n) (h_signs : negCount s = negCount t + negCount t')
+-    {e : ℕ} (h_rank : card a = card b + 2 * e) (h_few_neg : 2 * negCount s + 2 ≤ card n)
+-    {μ : NumberField.InfinitePlace E → ℤ}
+-    (hμ : ∀ τ : NumberField.InfinitePlace E, card n ≤ 2 * μ τ + 2 * negCount s)
+-    {v : PairFock E t' s} (hv : IsSchwartzVector v) :
+-    ∃ C : ℝ, 0 < C ∧ ∃ x : PairFock E s t, IsSchwartzVector x ∧
+-      ∀ (𝔪 : Modulus E) (ν : AutChar E) (χ : MulChar 𝔪.ResidueRing ℂ), IsTameFor 𝔪 ν μ χ →
+-      ∃ c : ℂ,
+-        ‖c‖ ^ 2 = C * lValueProd 𝔪.places ν e ∧
+-        C * lValueProd 𝔪.places ν e ≠ 0 ∧
+-        ∀ α α' : AutChar E,
+-          α.spaceChar (card a) * α'.spaceChar (card b) = ν.baseChange⁻¹ →
+-          ∀ (Φ : Matrix a n 𝔪.ResidueRing → ℂ) (Ψ : Matrix n b 𝔪.ResidueRing → ℂ),
+-            AreMatched ⊤ σ χ Φ Ψ →
+-            ∀ g : G E s,
+-              thetaIntegral W V (rankTwist ν⁻¹ n) α (modDatum W V 𝔪 Φ x) g =
+-                c * ∫ h : G E t',
+-                  pairTheta V' W α' (rankTwist ν⁻¹ n) (modDatum V' W 𝔪 Ψ v) (h, g)
+-                  ∂V'.quotMeasure
+-```
+-
+-### exchange_identity · Community
+-
+-```lean
+-theorem exchange_identity (σ : b ⊕ a ≃ n) (h_signs : negCount s = negCount t + negCount t')
+-    {e : ℕ} (h_rank : card a = card b + 2 * e) (h_few_neg : 2 * negCount s + 2 ≤ card n)
+-    {μ : NumberField.InfinitePlace E → ℤ}
+-    (hμ : ∀ τ : NumberField.InfinitePlace E, card n ≤ 2 * μ τ + 2 * negCount s)
+-    {v : PairFock E t' s} (hv : IsSchwartzVector v) :
+-    ∃ C : ℝ, 0 < C ∧ ∃ x : PairFock E s t, IsSchwartzVector x ∧
+-      ∀ (𝔪 : Modulus E) (ν : AutChar E) (χ : MulChar 𝔪.ResidueRing ℂ), IsTameFor 𝔪 ν μ χ →
+-      ∃ c : ℂ,
+-        ‖c‖ ^ 2 = C * lValueProd 𝔪.places ν e ∧
+-        C * lValueProd 𝔪.places ν e ≠ 0 ∧
+-        ∀ α α' : AutChar E,
+-          α.spaceChar (card a) * α'.spaceChar (card b) = ν.baseChange⁻¹ →
+-          ∀ (Φ : Matrix a n 𝔪.ResidueRing → ℂ) (Ψ : Matrix n b 𝔪.ResidueRing → ℂ),
+-            AreMatched ⊤ σ χ Φ Ψ →
+-            ∀ g : G E s,
+-              thetaIntegral W V (rankTwist ν⁻¹ n) α (modDatum W V 𝔪 Φ x) g =
+-                c * ∫ h : G E t',
+-                  pairTheta V' W α' (rankTwist ν⁻¹ n) (modDatum V' W 𝔪 Ψ v) (h, g)
+-                  ∂V'.quotMeasure
+-```
+-
+-### enoughInjectives · Mathlib
+-
+-```lean
+-instance enoughInjectives : EnoughInjectives C where
+-  presentation X
+-```
+-
+-### nonempty_universalFamily · Readable
+-
+-```lean
+-theorem nonempty_universalFamily {M : Submonoid (𝓞 E)} [IsLocalization M R]
+-    (hM_le : M ≤ nonZeroDivisors (𝓞 E)) (hR_good : IsGoodOver D R) :
+-    Nonempty (UniversalFamily D R)
+-```
+-
+-### nonempty_universalFamily · Compact grh-compact/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean
+-
+-```lean
+-lemma nonempty_universalFamily {E} [Field E] [CMBase E] {D M} {R :
+-  Subalgebra _ E} [IsLocalization M R] (hM : M ≤ nonZeroDivisors (𝓞 E)) (hR : ∀ m, m.IsMaximal →
+-  D.IsGoodAt (.comap (algebraMap _ R) m)) : Nonempty (UniversalFamily D R)
+-```
+-
+-### nonempty_universalFamily · Community
+-
+-```lean
+-theorem nonempty_universalFamily {M : Submonoid (𝓞 E)} [IsLocalization M R]
+-    (hM_le : M ≤ nonZeroDivisors (𝓞 E)) (hR_good : IsGoodOver D R) :
+-    Nonempty (UniversalFamily D R)
+-```
+-
+-### exists_length_shaOdd_le · Readable
+-
+-```lean
+-lemma New.exists_length_shaOdd_le (N t : ℕ) [NeZero N] (E : Type) [Field E] [NumberField E]
+-    [IsCMField E] [Algebra E Ω] (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N) :
+-    ∃ X : ℕ, X ≠ 0 ∧
+-      X ≤ 2 ^ (4 * (N + t + 3) ^ 27) * classNumber E ∧
+-      ∀ (l : ℕ) [ThePrime l] (O : Type) [CommRing O] [PadicIntegerRing O l],
+-        HasEnoughRootsOfUnity O (Monoid.exponent (ZMod N)ˣ) →
+-        ∀ e : ℕ, e < t → ∀ n : ℕ, length O (shaOdd l E O e n) ≤ addVal O X
+-```
+-
+-### exists_length_shaOdd_le · Compact grh-compact/src/Lib/Cyclotomic/OddSha/OddShaBound.lean
+-
+-```lean
+-lemma exists_length_shaOdd_le N t [NeZero N] E [Field E] [NumberField E] [IsCMField E] [Algebra E Ω]
+-  (h : ∀ x, algebraMap E Ω x ∈ cycloField N) : ∃ X ≠ 0, X ≤ 2 ^ (4 * (N + t + 3) ^ 27) * classNumber
+-  E ∧ ∀ l [_L : ThePrime l] O [CommRing O] [PadicIntegerRing O l], HasEnoughRootsOfUnity O
+-  (Monoid.exponent (ZMod N)ˣ) → ∀ e < t, ∀ n, Module.length O (shaOdd l E O e n) ≤ addVal O X
+-```
+-
+-### exists_length_shaOdd_le · Community
+-
+-```lean
+-lemma New.exists_length_shaOdd_le (N t : ℕ) [NeZero N] (E : Type) [Field E] [NumberField E]
+-    [IsCMField E] [Algebra E Ω] (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N) :
+-    ∃ X : ℕ, X ≠ 0 ∧
+-      X ≤ 2 ^ (4 * (N + t + 3) ^ 27) * classNumber E ∧
+-      ∀ (l : ℕ) [ThePrime l] (O : Type) [CommRing O] [PadicIntegerRing O l],
+-        HasEnoughRootsOfUnity O (Monoid.exponent (ZMod N)ˣ) →
+-        ∀ e : ℕ, e < t → ∀ n : ℕ, length O (shaOdd l E O e n) ≤ addVal O X
+-```
+-
+-### exists_place_above_ne · Readable
+-
+-```lean
+-lemma IsSplitPrimeToDisc.exists_place_above_ne [U : HasPrimitiveRoot5040 E]
+-    {u : FinPlace (QuadField d)} (hu : IsSplitPrimeToDisc u) (a b : FinPlace E) :
+-    ∃ v : FinPlace E, v.below (QuadField d) = u ∧ v ≠ a ∧ star v ≠ a ∧ v ≠ b ∧ star v ≠ b
+-```
+-
+-### exists_place_above_ne · Compact grh-compact/src/Lib/GaloisRep/Main/SplitPlaceCount.lean
+-
+-```lean
+-lemma IsSplitPrimeToDisc.exists_place_above_ne [U : StablyUnram E] {u} (h :
+-  IsSplitPrimeToDisc u) (a b : FinPlace E) : ∃ v, .below (QuadField d) v = u ∧
+-  v ≠ a ∧ star v ≠ a ∧ v ≠ b ∧ star v ≠ b
+-```
+-
+-### exists_place_above_ne · Community
+-
+-```lean
+-lemma IsSplitPrimeToDisc.exists_place_above_ne [U : HasPrimitiveRoot5040 E]
+-    {u : FinPlace (QuadField d)} (hu : IsSplitPrimeToDisc u) (a b : FinPlace E) :
+-    ∃ v : FinPlace E, v.below (QuadField d) = u ∧ v ≠ a ∧ star v ≠ a ∧ v ≠ b ∧ star v ≠ b
+-```
+-
+-### exists_isCoefficientSystem · Readable
+-
+-```lean
+-lemma New.Variety.exists_isCoefficientSystem {E : Type} [Field E] [CMType E] {a d₀ : ℕ}
+-    [HasQuadSubfield d₀ E] (ha : Odd a) (i : QuadField d₀ →+* E) (s₀ : QuadField d₀ →+* ℂ)
+-    (κ : Weight E) :
+-    ∃ (ξ : Representation ℂ (GL (Fin a) E) (WeylIndex (Fin a) κ.1 → ℂ)) (μ N : ℕ)
+-      (A : (QuadField d₀ →+* ℂ) → ℤ), IsCoefficientSystem i s₀ κ ξ μ N A
+-```
+-
+-### exists_isCoefficientSystem · Community
+-
+-```lean
+-lemma exists_isCoefficientSystem {d₀ : ℕ} [HasQuadSubfield d₀ E] (ha : Odd a)
+-    (i : QuadField d₀ →+* E) (s₀ : QuadField d₀ →+* ℂ) (κ : Weight E) :
+-    ∃ (ξ : Representation ℂ (GL (Fin a) E) (WeylIndex (Fin a) κ.1 → ℂ)) (μ N : ℕ)
+-      (A : (QuadField d₀ →+* ℂ) → ℤ), IsCoefficientSystem i s₀ κ ξ μ N A
+-```
+-
+-### exists_weak_baseChange · Readable
+-
+-```lean
+-lemma New.GaloisRep.exists_weak_baseChange {E E' n : Type} [Field E] [CMType E] [Field E']
+-    [Algebra E E'] [CMTypeOver E E'] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E']
+-    {μ : (𝔸f E)ˣ →* ℂˣ} (hμ : IsStep (E := E) E' μ) {κ : Weight E}
+-    {f : Gf E n → WeylIndex n κ.1 → ℂ} (hf : f ∈ (stdSpace E n).forms κ) (hf_ne : f ≠ 0) :
+-    ∃ (F : (stdSpace E' n).forms κ.baseChange) (P' : FinPlace E' → Polynomial ℂ),
+-      IsEigenform F.val P' ∧ IsWeakBaseChange μ ∅ f F.val
+-```
+-
+-### exists_weak_baseChange · Community
+-
+-```lean
+-lemma New.GaloisRep.exists_weak_baseChange {E E' n : Type} [Field E] [CMType E] [Field E']
+-    [Algebra E E'] [CMTypeOver E E'] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E']
+-    {μ : (𝔸f E)ˣ →* ℂˣ} (hμ : IsStep (E := E) E' μ) {κ : Weight E}
+-    {f : Gf E n → WeylIndex n κ.1 → ℂ} (hf : f ∈ (stdSpace E n).forms κ) (hf_ne : f ≠ 0) :
+-    ∃ (F : (stdSpace E' n).forms κ.baseChange) (P' : FinPlace E' → Polynomial ℂ),
+-      IsEigenform F.val P' ∧ IsWeakBaseChange μ ∅ f F.val
+-```
+-
+-### exists_galRep_charpoly_eq_of_forall_embedding · Readable
+-
+-```lean
+-lemma New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding {ℓ : ℕ} {E : Type} {a : ℕ}
+-    [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [NeZero a] (κ : Weight E)
+-    {P : FinPlace E → Polynomial (PadicAlgCl ℓ)}
+-    (h_monic : ∀ᶠ y : FrobeniusDatum E in mostFrobenii E,
+-      ↑ℓ ∉ y.place.asIdeal ∧ (P y.place).IsMonicOfDegree a)
+-    {ε : Ω →+* PadicAlgCl ℓ} {e : Fin a → ℤ} (he_free : HasNoSmallRelations e)
+-    (he_jumps : ∀ i : Fin a, e i ∈ jumps κ a (RingHom.comp ιℓ.symm (ε.comp (algebraMap E Ω))))
+-    {F : Filter (FinPlace E)} (hF : pure (placeOfEmb (ε.comp (algebraMap E Ω))) ≤ F)
+-    (h_one : ∀ τ₀ : E →+* ℂ, ∃ ρ : PadicRep Gal(Ω/E) ℓ,
+-      Continuous ρ.rep ∧
+-      ∀ᶠ w : FinPlace E in (mostFrobenii E).map (fun y : FrobeniusDatum E ↦ y.place) ⊔ F,
+-        IsSphericalAbove ρ.rep OccursIn (Set.indicator {τ₀} (jumps κ a)) w (P w)) :
+-    ∃ r : GalRep ℓ E (Fin a),
+-      Continuous r ∧
+-      (∀ᶠ y : FrobeniusDatum E in mostFrobenii E, (r y.frob).val.charpoly = P y.place) ∧
+-      ∀ᶠ w : FinPlace E in F, IsSphericalAbove r Eq (jumps κ a) w (P w)
+-```
+-
+-### exists_galRep_charpoly_eq_of_forall_embedding · Community
+-
+-```lean
+-lemma New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding {ℓ : ℕ} {E : Type} {a : ℕ}
+-    [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [NeZero a] (κ : Weight E)
+-    {P : FinPlace E → Polynomial (PadicAlgCl ℓ)}
+-    (h_monic : ∀ᶠ y : FrobeniusDatum E in mostFrobenii E,
+-      ↑ℓ ∉ y.place.asIdeal ∧ (P y.place).IsMonicOfDegree a)
+-    {ε : Ω →+* PadicAlgCl ℓ} {e : Fin a → ℤ} (he_free : HasNoSmallRelations e)
+-    (he_jumps : ∀ i : Fin a, e i ∈ jumps κ a (RingHom.comp ιℓ.symm (ε.comp (algebraMap E Ω))))
+-    {F : Filter (FinPlace E)} (hF : pure (placeOfEmb (ε.comp (algebraMap E Ω))) ≤ F)
+-    (h_one : ∀ τ₀ : E →+* ℂ, ∃ ρ : PadicRep Gal(Ω/E) ℓ,
+-      Continuous ρ.rep ∧
+-      ∀ᶠ w : FinPlace E in (mostFrobenii E).map (fun y : FrobeniusDatum E ↦ y.place) ⊔ F,
+-        IsSphericalAbove ρ.rep OccursIn (Set.indicator {τ₀} (jumps κ a)) w (P w)) :
+-    ∃ r : GalRep ℓ E (Fin a),
+-      Continuous r ∧
+-      (∀ᶠ y : FrobeniusDatum E in mostFrobenii E, (r y.frob).val.charpoly = P y.place) ∧
+-      ∀ᶠ w : FinPlace E in F, IsSphericalAbove r Eq (jumps κ a) w (P w)
+-```
+-
+-### exists_mem_jumps · Readable
+-
+-```lean
+-lemma New.HasNoSmallRelations.exists_mem_jumps {E : Type} {a : ℕ} [Field E] [CMType E]
+-    {κ : Weight E} {σ : E →+* ℂ}
+-    (h_free : HasNoSmallRelations fun j : Fin a ↦
+-      -∑ h ∈ Finset.Ioo ↑j a, (κ.1 (NumberField.InfinitePlace.mk σ) h + 1)) :
+-    ∃ e : Fin a → ℤ, HasNoSmallRelations e ∧ ∀ i : Fin a, e i ∈ jumps κ a σ
+-```
+-
+-### exists_mem_jumps · Community
+-
+-```lean
+-lemma New.HasNoSmallRelations.exists_mem_jumps {E : Type} {a : ℕ} [Field E] [CMType E]
+-    {κ : Weight E} {σ : E →+* ℂ}
+-    (h_free : HasNoSmallRelations fun j : Fin a ↦
+-      -∑ h ∈ Finset.Ioo ↑j a, (κ.1 (NumberField.InfinitePlace.mk σ) h + 1)) :
+-    ∃ e : Fin a → ℤ, HasNoSmallRelations e ∧ ∀ i : Fin a, e i ∈ jumps κ a σ
+-```
+-
+-## Source file SHA-256
+-
+-```text
+-e67cdb0bc955c13656422fee3ef4ddfcc525024e02e0d570ca5453b2b5e05177 community src/Lib/Cyclotomic/OddSha.lean
+-b142bb9837e04d9ff3bb0a59cc771fd2c647c45d98deff3e91ac6042c3023ecc community src/Lib/GaloisRep/Main/OddRank.lean
+-106c2dfc47d3720053cb179ab70440a43f95577d567b09fcb2113fb3f144a018 community src/Lib/GaloisRep/Main/QuadraticStep.lean
+-7d6b76c4dfcf18360e84c5f069fd209f29ccf8736f831b598814891981160c26 community src/Lib/GaloisRep/Main/SeedRepresentation.lean
+-144b372643f0b86ef212bdc584c669efa49b005afc3538972d53cd30724ca806 community src/Lib/GaloisRep/Main/SplitCase.lean
+-d34d1a81eb1e85dbee661f9168a207bbd6bd304f8a18df0be73b0f1c03b51f78 community src/Lib/Shimura/Eigenspace.lean
+-b1b5d912102c21e4ab6f3d089dae190ea414b2e907f874b747b72d3214d84b4c community src/Lib/Shimura/ThetaModuli/UniversalFamily.lean
+-6c8575869096ccc13c47e7e9071769691fd5b698ecc0bfbf86d191fd8b4a5d2d community src/Lib/Shimura/Transfer/WeightOccurs.lean
+-e4d325c79161a56f015d4f327000644e1af4ff7a293d138fb069cc34ce0a990e community src/Main.lean
+-77c5a8f9b92fdbd755cb49ce00a2306835ce469d1c6221993730bdc32e8871d4 community src/New/Congruences/FirstOrder/DenominatorBound.lean
+-ddfd56965a44b509b6b5cd1bfd651c495a5a3d7b6df64cdbe3377294bfd48d08 community src/New/Congruences/FitTwistsExist.lean
+-f70b9d89325fee198dbd51ce9944bbae3957dfb5bcfbb233459d2b0e60674440 community src/New/Determinant/Exchange/TheoremForPartners.lean
+-b3228fcca4f65a80bfe0c3da6b118210d91936d2718973033feac72edd98d346 community src/New/Determinant/Twist/LongForms.lean
+-e4360b779bb9ba80727d96688c9ef971ff220aa45edef06a4824bb498e4d380c community src/New/OneLift/LiftVolumeHeight.lean
+-32389455824bd26d97a4790f901479f8fd42e5a313c2465e8f208ee4f446eb43 community src/New/Reduction/MainInequality.lean
+-e2b9419e9ab7bece5b4a2ac1b4fdc5ec96bcf76d4b957503879c465b50e7ebc7 community src/New/Reduction/OneSidedBound.lean
+-3bd54b6d4a6c40fb49cda365ab15d426928ad904519c28d4d82eea2fcde29d1f compact grh-compact/src/Lib/Cohomology/PointClass/GaloisRep.lean
+-ae4040bbc1a816ccf4834bf4d27392fc930673bf139ecab748f6ec81dd2fdbf5 compact grh-compact/src/Lib/Cyclotomic/OddSha/OddShaBound.lean
+-82b3ee365c3bff351a5cc17186b40aa45392c7fefb59adfd4e65d83b431a986c compact grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean
+-7ce3353a1105c8e4aa88b862bc9e18587c3037cc9f59c65f77b336c0f4747957 compact grh-compact/src/Lib/GaloisRep/Main/SeedRepresentation.lean
+-f88a7b07b9c3dcbfd5fbb25a2c17ac0056feb6be066fff9a4456ca1f7020dc79 compact grh-compact/src/Lib/GaloisRep/Main/SplitPlaceCount.lean
+-420932cb458e4394126448cb335493e2e496bde017dca9000e4e6f3d12a64784 compact grh-compact/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean
+-e831c518e29e2f1bc06965cda6fed7a8ea77740915c64fdbb96639126ff1c013 compact grh-compact/src/Main.lean
+-4e40251f0b3ffa1dc4d2f90cbb212d9dc0ed5f6fdf8a0d21d49f157cce04005c compact grh-compact/src/New/Endgame/LongForms.lean
+-b6b285737cc0c306f380442eae279fd3127693c1074e7978d80f8ffd14f4078e compact grh-compact/src/New/Main.lean
+-e2c8acd7499ef6ccc4710d8a7a9ca88633669d186214e19e767b6e90afb8b4e3 mathlib Mathlib/CategoryTheory/Abelian/GrothendieckCategory/EnoughInjectives.lean
+-26ba33da866ad6d208b6450f13c750706222ae0f33a04d6c035ff3205ca1a709 readable grh/src/Lib/Cyclotomic/OddSha.lean
+-2133bad98bf9b5088339a20f85a5ac959194e289cbed8db17cd91037524ce9de readable grh/src/Lib/GaloisRep/Main/OddRank.lean
+-a7c65f43e9ac7891f5993fb097b34896bc5ef9f3d9193080567348456beac4e0 readable grh/src/Lib/GaloisRep/Main/QuadraticStep.lean
+-21879ce0e2935e1a1c1a57116f7b66c8c0a5ee0d22195c3bb78ee7ccc71731c0 readable grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean
+-0f8efbc46b46097867412483847e6462ce9cbcd7b6fc734140f4549fc2b98c73 readable grh/src/Lib/GaloisRep/Main/SplitCase.lean
+-da34f10eeef2d7f21f394022c6e2d789a1231406ff285362775c1828665dfbe4 readable grh/src/Lib/Shimura/Eigenspace.lean
+-495bf700ef14ee6ff1f071e4677279e07daabfdd39af769c5812b87ffba94bfe readable grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean
+-c27e912566f8273c22e174d4641336c54fd3861e96668e868266a3f71571bdb2 readable grh/src/Lib/Shimura/Transfer/WeightOccurs.lean
+-40da180aea415129d3f2c2f374c6ba4606be91a199871efc84a1d19a67a17c6d readable grh/src/Main.lean
+-7fc890a7d72698cd8601e5fcc9d2c24b95477a6c30997a12a9f2fd8d4e74025a readable grh/src/New/Congruences/FirstOrder/DenominatorBound.lean
+-64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c readable grh/src/New/Congruences/FitTwistsExist.lean
+-f91196d8ace91c861738992c2937641ec5b23502a6453555e7fcbd332251c948 readable grh/src/New/Determinant/Exchange/TheoremForPartners.lean
+-5362af78145743ae817599d98ecd64fe8de952c6493b255ddb17385bbed9d55a readable grh/src/New/Determinant/Twist/LongForms.lean
+-1e21d272619650067be57b0967309a2ac76a3eb98fb607358137e48c6efe627d readable grh/src/New/OneLift/LiftVolumeHeight.lean
+-521a8a669cc7f6d35b74ffe1e1bbec432c9012285a927b01e7047c4c161ea452 readable grh/src/New/Reduction/MainInequality.lean
+-125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004 readable grh/src/New/Reduction/OneSidedBound.lean
+-```
++# L5: pinned source comparison matrix
++
++Readable and compact: lsernau/grh-lean `72fead102f663d5c7a407964a13dc0cf9d977207`. Community: leanprover-community/riemann-hypothesis `60ec51a6d9b038e15970cc32f0a131a8a98a03f8`. Mathlib: `56a005855ea17e0b0958f73ec801ae140b0a1679`.
++
++Comparison is source-level only. Header = text from declaration start to the first proof delimiter, with line comments removed and whitespace collapsed. This is not elaborated type equality; surrounding binders, imports and notation can differ. No same-name hit is not absence of the mathematics. Community comparison tests the same source path, not all renames.
++
++| Identifier suffix | Readable source | Compact source (same suffix; search of 794 tracked Lean files) | Community source (same path) |
++|---|---|---|---|
++| `riemannHypothesis` | [grh/src/Main.lean L5–5](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L5-L5) | [grh-compact/src/Main.lean L4–4](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L4-L4) (header text match) | [src/Main.lean L9–9](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Main.lean#L9-L9) (header text match; file differs) |
++| `grh` | [grh/src/New/Reduction/OneSidedBound.lean L239–239](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L239-L239) | [grh-compact/src/New/Main.lean L174–174](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L174-L174) (different header text) | [src/New/Reduction/OneSidedBound.lean L230–230](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Reduction/OneSidedBound.lean#L230-L230) (header text match; file differs) |
++| `eventually_primeRemainder_le_rpow` | [grh/src/New/Reduction/OneSidedBound.lean L200–202](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L200-L202) | No same-suffix declaration found | No same-suffix declaration at this path |
++| `eventually_primeRemainder_natCast_le` | [grh/src/New/Reduction/OneSidedBound.lean L125–128](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L125-L128) | No same-suffix declaration found | [src/New/Reduction/OneSidedBound.lean L126–129](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Reduction/OneSidedBound.lean#L126-L129) (header text match; file differs) |
++| `primeRemainder_le` | [grh/src/New/Reduction/OneSidedBound.lean L33–35](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L33-L35) | No same-suffix declaration found | [src/New/Reduction/OneSidedBound.lean L51–53](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Reduction/OneSidedBound.lean#L51-L53) (header text match; file differs) |
++| `star_inequality` | [grh/src/New/Reduction/MainInequality.lean L87–88](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L87-L88) | [grh-compact/src/New/Main.lean L121–121](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121-L121) (different header text) | [src/New/Reduction/MainInequality.lean L93–94](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Reduction/MainInequality.lean#L93-L94) (header text match; file differs) |
++| `integral_forms_long` | [grh/src/New/Determinant/Twist/LongForms.lean L214–217](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L214-L217) | [grh-compact/src/New/Endgame/LongForms.lean L63–64](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L64) (different header text) | [src/New/Determinant/Twist/LongForms.lean L306–308](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Determinant/Twist/LongForms.lean#L306-L308) (different header text) |
++| `exists_hasSmallRatios_heightLe_liftDeterminant_div` | [grh/src/New/Determinant/Twist/LongForms.lean L139–142](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L139-L142) | No same-suffix declaration found | [src/New/Determinant/Twist/LongForms.lean L159–162](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Determinant/Twist/LongForms.lean#L159-L162) (different header text) |
++| `exists_isRegularFamily` | [grh/src/New/Congruences/FitTwistsExist.lean L517–518](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L517-L518) | No same-suffix declaration found | [src/New/Congruences/FitTwistsExist.lean L542–543](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Congruences/FitTwistsExist.lean#L542-L543) (header text match; file differs) |
++| `exists_mFoldTwist_hasDenominatorsLe` | [grh/src/New/Congruences/FitTwistsExist.lean L475–481](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L475-L481) | No same-suffix declaration found | [src/New/Congruences/FitTwistsExist.lean L498–503](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Congruences/FitTwistsExist.lean#L498-L503) (different header text) |
++| `sphericalCompat_of_odd` | [grh/src/Lib/GaloisRep/Main/OddRank.lean L418–421](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L418-L421) | [grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean L109–111](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean#L109-L111) (different header text) | [src/Lib/GaloisRep/Main/OddRank.lean L563–566](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/OddRank.lean#L563-L566) (header text match; file differs) |
++| `sphericalCompat_of_split` | [grh/src/Lib/GaloisRep/Main/SplitCase.lean L567–572](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L567-L572) | [grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean L32–35](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean#L32-L35) (different header text) | [src/Lib/GaloisRep/Main/SplitCase.lean L750–755](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SplitCase.lean#L750-L755) (header text match; file differs) |
++| `exists_rep_of_free_weight` | [grh/src/Lib/GaloisRep/Main/SplitCase.lean L463–482](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L463-L482) | No same-suffix declaration found | [src/Lib/GaloisRep/Main/SplitCase.lean L487–506](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SplitCase.lean#L487-L506) (header text match; file differs) |
++| `exists_rep_of_cuspidal_type` | [grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean L822–845](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L822-L845) | [grh-compact/src/Lib/GaloisRep/Main/SeedRepresentation.lean L23–33](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L23-L33) (different header text) | [src/Lib/GaloisRep/Main/SeedRepresentation.lean L891–914](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L891-L914) (header text match; file differs) |
++| `exists_padicRep_of_cuspidal_type_at_embedding` | [grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean L682–702](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L682-L702) | No same-suffix declaration found | [src/Lib/GaloisRep/Main/SeedRepresentation.lean L764–784](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L764-L784) (header text match; file differs) |
++| `exists_padicRep_of_pel` | [grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean L514–527](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L514-L527) | No same-suffix declaration found | [src/Lib/GaloisRep/Main/SeedRepresentation.lean L536–549](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L536-L549) (different header text) |
++| `exists_galois_rep` | [grh/src/Lib/Shimura/Eigenspace.lean L689–701](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean#L689-L701) | [grh-compact/src/Lib/Cohomology/PointClass/GaloisRep.lean L225–230](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Cohomology/PointClass/GaloisRep.lean#L225-L230) (different header text) | [src/Lib/Shimura/Eigenspace.lean L763–775](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/Shimura/Eigenspace.lean#L763-L775) (header text match; file differs) |
++| `denominatorLe_clearingBound` | [grh/src/New/Congruences/FirstOrder/DenominatorBound.lean L1321–1327](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/DenominatorBound.lean#L1321-L1327) | No same-suffix declaration found | [src/New/Congruences/FirstOrder/DenominatorBound.lean L1289–1295](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Congruences/FirstOrder/DenominatorBound.lean#L1289-L1295) (header text match; file differs) |
++| `heightLe_liftDeterminant_ratio` | [grh/src/New/OneLift/LiftVolumeHeight.lean L729–732](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean#L729-L732) | No same-suffix declaration found | [src/New/OneLift/LiftVolumeHeight.lean L767–770](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/OneLift/LiftVolumeHeight.lean#L767-L770) (different header text) |
++| `exchange_identity` | [grh/src/New/Determinant/Exchange/TheoremForPartners.lean L1051–1069](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/TheoremForPartners.lean#L1051-L1069) | No same-suffix declaration found | [src/New/Determinant/Exchange/TheoremForPartners.lean L1094–1112](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Determinant/Exchange/TheoremForPartners.lean#L1094-L1112) (header text match; file differs) |
++| `enoughInjectives` | [Mathlib/CategoryTheory/Abelian/GrothendieckCategory/EnoughInjectives.lean L380–381](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/EnoughInjectives.lean#L380-L381) (dependency) | Outside the project-source search | Outside the same-path project-source check |
++| `nonempty_universalFamily` | [grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean L503–505](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean#L503-L505) | [grh-compact/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean L158–160](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean#L158-L160) (different header text) | [src/Lib/Shimura/ThetaModuli/UniversalFamily.lean L528–530](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean#L528-L530) (header text match; file differs) |
++| `exists_length_shaOdd_le` | [grh/src/Lib/Cyclotomic/OddSha.lean L645–651](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/OddSha.lean#L645-L651) | [grh-compact/src/Lib/Cyclotomic/OddSha/OddShaBound.lean L69–72](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Cyclotomic/OddSha/OddShaBound.lean#L69-L72) (different header text) | [src/Lib/Cyclotomic/OddSha.lean L638–644](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/Cyclotomic/OddSha.lean#L638-L644) (header text match; file differs) |
++| `exists_place_above_ne` | [grh/src/Lib/GaloisRep/Main/QuadraticStep.lean L73–75](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/QuadraticStep.lean#L73-L75) | [grh-compact/src/Lib/GaloisRep/Main/SplitPlaceCount.lean L22–24](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/Main/SplitPlaceCount.lean#L22-L24) (different header text) | [src/Lib/GaloisRep/Main/QuadraticStep.lean L103–105](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/QuadraticStep.lean#L103-L105) (header text match; file differs) |
++| `exists_isCoefficientSystem` | [grh/src/Lib/Shimura/Transfer/WeightOccurs.lean L638–642](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Transfer/WeightOccurs.lean#L638-L642) | No same-suffix declaration found | [src/Lib/Shimura/Transfer/WeightOccurs.lean L649–652](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/Shimura/Transfer/WeightOccurs.lean#L649-L652) (different header text) |
++| `exists_weak_baseChange` | [grh/src/Lib/GaloisRep/Main/OddRank.lean L272–277](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L272-L277) | No same-suffix declaration found | [src/Lib/GaloisRep/Main/OddRank.lean L288–293](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/OddRank.lean#L288-L293) (header text match; file differs) |
++| `exists_galRep_charpoly_eq_of_forall_embedding` | [grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean L317–332](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L317-L332) | No same-suffix declaration found | [src/Lib/GaloisRep/Main/SeedRepresentation.lean L344–359](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L344-L359) (header text match; file differs) |
++| `exists_mem_jumps` | [grh/src/Lib/GaloisRep/Main/SplitCase.lean L239–243](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L239-L243) | No same-suffix declaration found | [src/Lib/GaloisRep/Main/SplitCase.lean L260–264](https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SplitCase.lean#L260-L264) (header text match; file differs) |
++
++## Raw statement extracts
++
++### riemannHypothesis · Readable
++
++```lean
++theorem riemannHypothesis : RiemannHypothesis
++```
++
++### riemannHypothesis · Compact grh-compact/src/Main.lean
++
++```lean
++theorem riemannHypothesis : RiemannHypothesis
++```
++
++### riemannHypothesis · Community
++
++```lean
++theorem riemannHypothesis : RiemannHypothesis
++```
++
++### grh · Readable
++
++```lean
++theorem grh : DirichletLNonvanishingRightOfHalf
++```
++
++### grh · Compact grh-compact/src/New/Main.lean
++
++```lean
++lemma New.grh : DirichletLNonvanishingRightOfHalf
++```
++
++### grh · Community
++
++```lean
++theorem grh : DirichletLNonvanishingRightOfHalf
++```
++
++### eventually_primeRemainder_le_rpow · Readable
++
++```lean
++theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 18480 ∣ q₀) {d : ℕ}
++    [hd_prime : Fact d.Prime] (hd : d ≡ q₀ / 2 - 1 [MOD q₀]) {ε : ℝ} (hε : 0 < ε) :
++    ∀ᶠ y : ℝ in atTop, primeRemainder d q₀ y ≤ y ^ (-1 / 2 + ε)
++```
++
++### eventually_primeRemainder_natCast_le · Readable
++
++```lean
++lemma eventually_primeRemainder_natCast_le (P : Parameters) {ε : ℝ} (hε : 0 < ε)
++    (hε_lt : ε < 1 / 100) :
++    ∀ᶠ x : ℕ in atTop,
++      primeRemainder P.d P.q₀ x ≤ (64 * P.q₀.totient + 3) * (x : ℝ) ^ (-1 / 2 + 6 * ε)
++```
++
++### eventually_primeRemainder_natCast_le · Community
++
++```lean
++lemma eventually_primeRemainder_natCast_le (P : Parameters) {ε : ℝ} (hε : 0 < ε)
++    (hε_lt : ε < 1 / 100) :
++    ∀ᶠ x : ℕ in atTop,
++      primeRemainder P.d P.q₀ x ≤ (64 * P.q₀.totient + 3) * (x : ℝ) ^ (-1 / 2 + 6 * ε)
++```
++
++### primeRemainder_le · Readable
++
++```lean
++lemma Data.primeRemainder_le {P : Parameters} (D : Data P) :
++    primeRemainder P.d P.q₀ D.x ≤ P.q₀.totient * D.logB ^ 6 / D.m +
++      |primeRemainder P.d P.q₀ D.x₁| + D.logB * |primeRemainder P.d 1 D.x₁|
++```
++
++### primeRemainder_le · Community
++
++```lean
++lemma Data.primeRemainder_le {P : Parameters} (D : Data P) :
++    primeRemainder P.d P.q₀ D.x ≤ P.q₀.totient * D.logB ^ 6 / D.m +
++      |primeRemainder P.d P.q₀ D.x₁| + D.logB * |primeRemainder P.d 1 D.x₁|
++```
++
++### star_inequality · Readable
++
++```lean
++theorem star_inequality {P : Parameters} (D : Data P) :
++    D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5
++```
++
++### star_inequality · Compact grh-compact/src/New/Main.lean
++
++```lean
++lemma star_inequality {P} {D : Data P} : D.m * D.remainder ≤ D.logB ^ 2 * D.budget
++```
++
++### star_inequality · Community
++
++```lean
++theorem star_inequality {P : Parameters} (D : Data P) :
++    D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5
++```
++
++### integral_forms_long · Readable
++
++```lean
++theorem integral_forms_long {n : ℕ} {y : Fin n → D.targetForms} {δ c : ℝ}
++    (hy : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)
++    (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :
++    D.targetDim * (D.mainAmount - 3 * (D.f * D.a * D.logB ^ 4)) ≤ c + 2 * δ
++```
++
++### integral_forms_long · Compact grh-compact/src/New/Endgame/LongForms.lean
++
++```lean
++lemma Data.integral_forms_long : D.rowDim * (D.mainHeight - 3 * (D.logB * D.budget)) ≤
++  V + 2 * δ
++```
++
++### integral_forms_long · Community
++
++```lean
++theorem integral_forms_long (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)
++    (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :
++    D.targetDim * (D.mainAmount - 3 * (D.f * D.a * D.logB ^ 4)) ≤ c + 2 * δ
++```
++
++### exists_hasSmallRatios_heightLe_liftDeterminant_div · Readable
++
++```lean
++theorem exists_hasSmallRatios_heightLe_liftDeterminant_div :
++    ∃ θ : PrimePadicIso → D.MFoldTwist, D.HasSmallRatios θ ∧ ∀ j ∈ Icc 1 D.m,
++      HeightLe (D.targetDim * (D.f * D.a * D.logB ^ 4 / D.m - D.k * D.directionAmount))
++        fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j
++```
++
++### exists_hasSmallRatios_heightLe_liftDeterminant_div · Community
++
++```lean
++theorem exists_hasSmallRatios_heightLe_liftDeterminant_div :
++    ∃ θ : PrimePadicIso → D.MFoldTwist, D.HasSmallRatios θ ∧ ∀ j ∈ Icc 1 D.m,
++      HeightLe (fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j)
++        (D.targetDim * (D.f * D.a * D.logB ^ 4 / D.m - D.k * D.directionAmount))
++```
++
++### exists_isRegularFamily · Readable
++
++```lean
++lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :
++    ∃ θ : PrimePadicIso → D.MFoldTwist, D.IsRegularFamily θ
++```
++
++### exists_isRegularFamily · Community
++
++```lean
++lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :
++    ∃ θ : PrimePadicIso → D.MFoldTwist, D.IsRegularFamily θ
++```
++
++### exists_mFoldTwist_hasDenominatorsLe · Readable
++
++```lean
++lemma New.Selmer.exists_mFoldTwist_hasDenominatorsLe {P : Parameters} (D : Data P) {ℓ : ℕ}
++    [ThePrime ℓ] (ι : PadicIso ℓ) :
++    ∃ τ : D.MFoldTwist, ℓ.Coprime τ.normQ ∧
++      (∀ (j : D.LiftIndex) (p : D.CriticalPair) (s : ℤˣ), p.IsRamified →
++        ‖ι.ιℓ (p.ratio (τ.powTwist j) s)⁻¹‖ ≤ exp (twistError ℓ D * log ℓ)) ∧
++      ∀ j : D.LiftIndex, D.HasDenominatorsLe ι.ιℓ (τ.powTwist j) j (clearingBound D ℓ * log ℓ +
++        padicValNat ℓ (Nat.card (StdClasses (n := Unit) D.chosenLevel)) * log ℓ)
++```
++
++### exists_mFoldTwist_hasDenominatorsLe · Community
++
++```lean
++lemma exists_mFoldTwist_hasDenominatorsLe (D : Data P) {ℓ : ℕ} [ThePrime ℓ] (ι : PadicIso ℓ) :
++    ∃ τ : D.MFoldTwist, ℓ.Coprime τ.normQ ∧
++      (∀ (j : D.LiftIndex) (p : D.CriticalPair) (s : ℤˣ), p.IsRamified →
++        ‖ι.ιℓ (p.ratio (τ.powTwist j) s)⁻¹‖ ≤ exp (twistError ℓ D * log ℓ)) ∧
++      ∀ j : D.LiftIndex, D.HasDenominatorsLe ι.ιℓ (τ.powTwist j) j (clearingBound D ℓ * log ℓ +
++        padicValNat ℓ (Nat.card (StdClasses (n := Unit) D.chosenLevel)) * log ℓ)
++```
++
++### sphericalCompat_of_odd · Readable
++
++```lean
++lemma New.GaloisRep.sphericalCompat_of_odd {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E]
++    [EmbeddedNumberField E] [CMType E] [HasPrimitiveRoot5040 E] {a : ℕ} (ha : Odd a)
++    (w : FinPlace E) :
++    SphericalCompat (ℓ := ℓ) E (Fin a) a w
++```
++
++### sphericalCompat_of_odd · Compact grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean
++
++```lean
++lemma sphericalCompat_of_odd {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [EmbeddedNumberField E]
++  [CMType E]
++  [StablyUnram E] {a} (ha : Odd a) w : SphericalCompat E (Fin a) a w
++```
++
++### sphericalCompat_of_odd · Community
++
++```lean
++lemma New.GaloisRep.sphericalCompat_of_odd {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E]
++    [EmbeddedNumberField E] [CMType E] [HasPrimitiveRoot5040 E] {a : ℕ} (ha : Odd a)
++    (w : FinPlace E) :
++    SphericalCompat (ℓ := ℓ) E (Fin a) a w
++```
++
++### sphericalCompat_of_split · Readable
++
++```lean
++lemma New.GaloisRep.sphericalCompat_of_split {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ] [PadicIso ℓ]
++    [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E] (ha : Odd a)
++    [HasQuadSubfield D E] {u : FinPlace E}
++    (hsp : ∀ v : FinPlace E,
++      ↑ℓ ∈ v.asIdeal ∨ v = u → IsSplitPrimeToDisc (v.below (QuadField D))) :
++    SphericalCompat (ℓ := ℓ) E (Fin a) a u
++```
++
++### sphericalCompat_of_split · Compact grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean
++
++```lean
++lemma sphericalCompat_of_split {ℓ E a D} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E]
++  [EmbeddedNumberField E] [StablyUnram E] (ha : Odd a) [HasQuadSubfield D E] {u} (sp : ∀ v,
++  ↑ℓ ∈ v.1 ∨ v = u → IsSplitPrimeToDisc (v.below (QuadField D))) :
++  SphericalCompat E (Fin a) a u
++```
++
++### sphericalCompat_of_split · Community
++
++```lean
++lemma New.GaloisRep.sphericalCompat_of_split {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ] [PadicIso ℓ]
++    [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E] (ha : Odd a)
++    [HasQuadSubfield D E] {u : FinPlace E}
++    (hsp : ∀ v : FinPlace E,
++      ↑ℓ ∈ v.asIdeal ∨ v = u → IsSplitPrimeToDisc (v.below (QuadField D))) :
++    SphericalCompat (ℓ := ℓ) E (Fin a) a u
++```
++
++### exists_rep_of_free_weight · Readable
++
++```lean
++private lemma New.GaloisRep.exists_rep_of_free_weight {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ]
++    [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E]
++    [HasQuadSubfield D E] (ha : Odd a) {z u v x : FinPlace E} {θ θ' : Ω →+* PadicAlgCl ℓ}
++    (hv : IsPlaceApart D z u u v θ') (hx : IsPlaceApart D z v u x θ)
++    (u_split : IsSplitPrimeToDisc (u.below (QuadField D))) (huz : ↑ℓ ∈ u.asIdeal → u = z)
++    {κ μ : Weight E}
++    (μ_eq : ∀ τ : NumberField.InfinitePlace E,
++      InducesPlacePair (l := ℓ) u τ → μ.1 τ = κ.1 τ ∧ μ.2 τ = κ.2 τ)
++    (μ_free : ∀ τ : NumberField.InfinitePlace E, ¬InducesPlacePair (l := ℓ) u τ →
++      HasNoSmallRelations fun j : Fin a ↦ -∑ h ∈ Finset.Ioo ↑j a, (μ.1 τ h + 1))
++    {v_split : v.IsSplit} {ϑ : localCongruence (Fin a) v 0 →* ℂ}
++    (ϑ_type : Variety.IsCuspidalType (localCongruence (Fin a) v 0) ϑ)
++    {H K : Subgroup (Gf E (Fin a))} {χ : K →* ℂ} {U : Finset (FinPlace E)}
++    (hK : IsTypeLevel v_split ϑ x H K χ U) {g : (stdSpace E (Fin a)).forms μ}
++    (hg : g ∈ levelSpace ((stdSpace E (Fin a)).formTranslation μ) K χ) {Q : FinPlace E → ℂ[X]}
++    (hQ : IsSphericalOff U g.val Q) :
++    ∃ r : GalRep ℓ E (Fin a),
++      Continuous r ∧
++      (∀ᶠ p : FrobeniusDatum E in mostFrobenii E, (r p.frob).val.charpoly = (Q p.place).map ιℓ) ∧
++      (u ∉ U ∧ star u ∉ U → IsSphericalAbove r Eq (jumps κ a) u ((Q u).map ιℓ))
++```
++
++### exists_rep_of_free_weight · Community
++
++```lean
++private lemma New.GaloisRep.exists_rep_of_free_weight {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ]
++    [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E]
++    [HasQuadSubfield D E] (ha : Odd a) {z u v x : FinPlace E} {θ θ' : Ω →+* PadicAlgCl ℓ}
++    (hv : IsPlaceApart D z u u v θ') (hx : IsPlaceApart D z v u x θ)
++    (u_split : IsSplitPrimeToDisc (u.below (QuadField D))) (huz : ↑ℓ ∈ u.asIdeal → u = z)
++    {κ μ : Weight E}
++    (μ_eq : ∀ τ : NumberField.InfinitePlace E,
++      InducesPlacePair (l := ℓ) u τ → μ.1 τ = κ.1 τ ∧ μ.2 τ = κ.2 τ)
++    (μ_free : ∀ τ : NumberField.InfinitePlace E, ¬InducesPlacePair (l := ℓ) u τ →
++      HasNoSmallRelations fun j : Fin a ↦ -∑ h ∈ Finset.Ioo ↑j a, (μ.1 τ h + 1))
++    {v_split : v.IsSplit} {ϑ : localCongruence (Fin a) v 0 →* ℂ}
++    (ϑ_type : Variety.IsCuspidalType (localCongruence (Fin a) v 0) ϑ)
++    {H K : Subgroup (Gf E (Fin a))} {χ : K →* ℂ} {U : Finset (FinPlace E)}
++    (hK : IsTypeLevel v_split ϑ x H K χ U) {g : (stdSpace E (Fin a)).forms μ}
++    (hg : g ∈ levelSpace ((stdSpace E (Fin a)).formTranslation μ) K χ) {Q : FinPlace E → ℂ[X]}
++    (hQ : IsSphericalOff U g.val Q) :
++    ∃ r : GalRep ℓ E (Fin a),
++      Continuous r ∧
++      (∀ᶠ p : FrobeniusDatum E in mostFrobenii E, (r p.frob).val.charpoly = (Q p.place).map ιℓ) ∧
++      (u ∉ U ∧ star u ∉ U → IsSphericalAbove r Eq (jumps κ a) u ((Q u).map ιℓ))
++```
++
++### exists_rep_of_cuspidal_type · Readable
++
++```lean
++lemma New.GaloisRep.exists_rep_of_cuspidal_type {ℓ : ℕ} {E : Type} {a d : ℕ} [ThePrime ℓ]
++    [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
++    [HasPrimitiveRoot5040 E]
++    (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}
++    (hf : f ∈ (stdSpace E (Fin a)).forms κ) {S : Finset (FinPlace E)}
++    {P : FinPlace E → Polynomial ℂ} (hP : IsSphericalOff S f P) {w₀ v : FinPlace E} (hS : w₀ ∈ S)
++    (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))
++    {χ : localCongruence (Fin a) w₀ 0 →* ℂ}
++    (hχ_type : IsCuspidalType (localCongruence (Fin a) w₀ 0) χ)
++    (hχ : ∀ j : localCongruence (Fin a) w₀ 0,
++      rightRegular ℂ (Gf E (Fin a)) (WeylIndex (Fin a) κ.1 → ℂ)
++        (ofSplitPlace hw₀_split.isSplit_of_below j.val) f = χ j • f)
++    (hv : v ∉ S ∧ star v ∉ S ∧ v.below (QuadField d) = w₀.below (QuadField d))
++    {ε : Ω →+* PadicAlgCl ℓ} (hε : placeOfEmb (ε.comp (algebraMap E Ω)) = v) {e : Fin a → ℤ}
++    (he_free : HasNoSmallRelations e)
++    (he_jumps : ∀ i : Fin a, e i ∈ jumps κ a (RingHom.comp ιℓ.symm (ε.comp (algebraMap E Ω))))
++    (w' : FinPlace E) (hw' : IsSplitPrimeToDisc (w'.below (QuadField d)) ∧
++      (↑ℓ ∈ w'.asIdeal → w'.below (QuadField d) = w₀.below (QuadField d))) :
++    ∃ r : GalRep ℓ E (Fin a),
++      Continuous r ∧
++      -- (a) characteristic polynomials along the filter `mostFrobenii E`
++      (∀ᶠ y : FrobeniusDatum E in mostFrobenii E, (r y.frob).val.charpoly = (P y.place).map ιℓ) ∧
++      -- (b) local behaviour at `w'`
++      (w' ∉ S ∧ star w' ∉ S → IsSphericalAbove r Eq (jumps κ a) w' ((P w').map ιℓ))
++```
++
++### exists_rep_of_cuspidal_type · Compact grh-compact/src/Lib/GaloisRep/Main/SeedRepresentation.lean
++
++```lean
++lemma exists_rep_of_cuspidal_type {ℓ E a d} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E]
++  [EmbeddedNumberField E] [HasQuadSubfield d E] [StablyUnram E] (ha : Odd a) {κ f} (hf :
++  f ∈ (stdSpace E (Fin a)).forms κ) {S P} (hP : IsSphericalOff S f P) {w₀ v}
++  (hS : w₀ ∈ S) (hu : IsSplitPrimeToDisc (w₀.below _)) {χ} (hty : IsCuspidalType
++  (localCongruence _ _ 0) χ) (hχ : ∀ j, rightRegular ℂ _ _ (atSplit hu.star_ne j.1) f =
++  χ j • f) (hv : v ∉ S ∧ star v ∉ S ∧ v.below (QuadField d) = w₀.below _)
++  {ε : Ω →+* PadicAlgCl ℓ} (hσ : placeOfEmb (ε.comp (algebraMap ..)) = v) {e : Fin a → ℤ}
++  (he : FreeInts e) (he' : ∀ i, e i ∈ jumps κ a (.comp ιℓ.symm (ε.comp (algebraMap ..)))) w' (hw' :
++  IsSplitPrimeToDisc (w'.below (QuadField d)) ∧ (↑ℓ ∈ w'.1 → w'.below (QuadField d) = w₀.below _)) :
++  ∃ r : GalRep ℓ E (Fin a), Continuous r ∧ (∀ᶠ y in mostFrobenii E, (r y.frob).1.charpoly = (P
++  y.w).map ιℓ) ∧ (w' ∉ S ∧ star w' ∉ S → SphericalClause r Eq (jumps κ a) w' ((P w').map ιℓ))
++```
++
++### exists_rep_of_cuspidal_type · Community
++
++```lean
++lemma New.GaloisRep.exists_rep_of_cuspidal_type {ℓ : ℕ} {E : Type} {a d : ℕ} [ThePrime ℓ]
++    [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
++    [HasPrimitiveRoot5040 E]
++    (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}
++    (hf : f ∈ (stdSpace E (Fin a)).forms κ) {S : Finset (FinPlace E)}
++    {P : FinPlace E → Polynomial ℂ} (hP : IsSphericalOff S f P) {w₀ v : FinPlace E} (hS : w₀ ∈ S)
++    (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))
++    {χ : localCongruence (Fin a) w₀ 0 →* ℂ}
++    (hχ_type : IsCuspidalType (localCongruence (Fin a) w₀ 0) χ)
++    (hχ : ∀ j : localCongruence (Fin a) w₀ 0,
++      rightRegular ℂ (Gf E (Fin a)) (WeylIndex (Fin a) κ.1 → ℂ)
++        (ofSplitPlace hw₀_split.isSplit_of_below j.val) f = χ j • f)
++    (hv : v ∉ S ∧ star v ∉ S ∧ v.below (QuadField d) = w₀.below (QuadField d))
++    {ε : Ω →+* PadicAlgCl ℓ} (hε : placeOfEmb (ε.comp (algebraMap E Ω)) = v) {e : Fin a → ℤ}
++    (he_free : HasNoSmallRelations e)
++    (he_jumps : ∀ i : Fin a, e i ∈ jumps κ a (RingHom.comp ιℓ.symm (ε.comp (algebraMap E Ω))))
++    (w' : FinPlace E) (hw' : IsSplitPrimeToDisc (w'.below (QuadField d)) ∧
++      (↑ℓ ∈ w'.asIdeal → w'.below (QuadField d) = w₀.below (QuadField d))) :
++    ∃ r : GalRep ℓ E (Fin a),
++      Continuous r ∧
++      -- (a) characteristic polynomials along the filter `mostFrobenii E`
++      (∀ᶠ y : FrobeniusDatum E in mostFrobenii E, (r y.frob).val.charpoly = (P y.place).map ιℓ) ∧
++      -- (b) local behaviour at `w'`
++      (w' ∉ S ∧ star w' ∉ S → IsSphericalAbove r Eq (jumps κ a) w' ((P w').map ιℓ))
++```
++
++### exists_padicRep_of_cuspidal_type_at_embedding · Readable
++
++```lean
++private lemma New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding {ℓ : ℕ} {E : Type}
++    {a d : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E]
++    [HasQuadSubfield d E] [HasPrimitiveRoot5040 E]
++    (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}
++    (hf : f ∈ (stdSpace E (Fin a)).forms κ) {S : Finset (FinPlace E)}
++    {P : FinPlace E → Polynomial ℂ} (hP : IsSphericalOff S f P) {w₀ v : FinPlace E} (hS : w₀ ∈ S)
++    (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))
++    {χ : localCongruence (Fin a) w₀ 0 →* ℂ}
++    (hχ_type : IsCuspidalType (localCongruence (Fin a) w₀ 0) χ)
++    (hχ : ∀ j : localCongruence (Fin a) w₀ 0,
++      rightRegular ℂ (Gf E (Fin a)) (WeylIndex (Fin a) κ.1 → ℂ)
++        (ofSplitPlace hw₀_split.isSplit_of_below j.val) f = χ j • f)
++    (hv : v ∉ S ∧ star v ∉ S ∧ v.below (QuadField d) = w₀.below (QuadField d))
++    {ε : Ω →+* PadicAlgCl ℓ} (hε : placeOfEmb (ε.comp (algebraMap E Ω)) = v) (w' : FinPlace E)
++    (hw' : IsSplitPrimeToDisc (w'.below (QuadField d)) ∧
++      (↑ℓ ∈ w'.asIdeal → w'.below (QuadField d) = w₀.below (QuadField d))) (τ₀ : E →+* ℂ) :
++    ∃ ρ : PadicRep Gal(Ω/E) ℓ,
++      Continuous ρ.rep ∧
++      ∀ᶠ w : FinPlace E in (mostFrobenii E).map (fun y : FrobeniusDatum E ↦ y.place) ⊔
++          (pure v ⊔ Filter.principal {w : FinPlace E | w' = w ∧ w' ∉ S ∧ star w' ∉ S}),
++        IsSphericalAbove ρ.rep OccursIn (Set.indicator {τ₀} (jumps κ a)) w ((P w).map ιℓ)
++```
++
++### exists_padicRep_of_cuspidal_type_at_embedding · Community
++
++```lean
++private lemma New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding {ℓ : ℕ} {E : Type}
++    {a d : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E]
++    [HasQuadSubfield d E] [HasPrimitiveRoot5040 E]
++    (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}
++    (hf : f ∈ (stdSpace E (Fin a)).forms κ) {S : Finset (FinPlace E)}
++    {P : FinPlace E → Polynomial ℂ} (hP : IsSphericalOff S f P) {w₀ v : FinPlace E} (hS : w₀ ∈ S)
++    (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))
++    {χ : localCongruence (Fin a) w₀ 0 →* ℂ}
++    (hχ_type : IsCuspidalType (localCongruence (Fin a) w₀ 0) χ)
++    (hχ : ∀ j : localCongruence (Fin a) w₀ 0,
++      rightRegular ℂ (Gf E (Fin a)) (WeylIndex (Fin a) κ.1 → ℂ)
++        (ofSplitPlace hw₀_split.isSplit_of_below j.val) f = χ j • f)
++    (hv : v ∉ S ∧ star v ∉ S ∧ v.below (QuadField d) = w₀.below (QuadField d))
++    {ε : Ω →+* PadicAlgCl ℓ} (hε : placeOfEmb (ε.comp (algebraMap E Ω)) = v) (w' : FinPlace E)
++    (hw' : IsSplitPrimeToDisc (w'.below (QuadField d)) ∧
++      (↑ℓ ∈ w'.asIdeal → w'.below (QuadField d) = w₀.below (QuadField d))) (τ₀ : E →+* ℂ) :
++    ∃ ρ : PadicRep Gal(Ω/E) ℓ,
++      Continuous ρ.rep ∧
++      ∀ᶠ w : FinPlace E in (mostFrobenii E).map (fun y : FrobeniusDatum E ↦ y.place) ⊔
++          (pure v ⊔ Filter.principal {w : FinPlace E | w' = w ∧ w' ∉ S ∧ star w' ∉ S}),
++        IsSphericalAbove ρ.rep OccursIn (Set.indicator {τ₀} (jumps κ a)) w ((P w).map ιℓ)
++```
++
++### exists_padicRep_of_pel · Readable
++
++```lean
++private lemma New.GaloisRep.exists_padicRep_of_pel {ℓ : ℕ} {E : Type} {d : ℕ}
++    [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMBase E] [EmbeddedNumberField E] [HasQuadSubfield d E]
++    [HasPrimitiveRoot5040 E] {D : PEL E} [NeZero D.rank] (h_neat : IsNeat (Fin D.rank) D.level)
++    (hD_β : D.β = algebraMap (𝓞 (QuadField d)) (𝓞 E) (QuadField.betaK d))
++    (hD_good : ∀ w : FinPlace E, IsSafe D.level w → D.IsGoodAt w.asIdeal) {v : FinPlace E}
++    (hv_safe : IsSafe D.level v) (ν : ℕ) (θ : SafePlace D.level → ℕ → ℂ) (J : Multiset ℤ)
++    (hJ_nonneg : ∀ u ∈ J, 0 ≤ u)
++    (hJ_occurs : ∀ h : ℕ, (h : ℤ) ∈ J → OccursInWeight D.rank ν.succ θ h) :
++    ∃ ρ : PadicRep Gal(Ω/E) ℓ,
++      Continuous ρ.rep ∧
++      ∀ w : SafePlace D.level,
++        IsSphericalAbove ρ.rep OccursIn
++          (fun τ : E →+* ℂ ↦ if algebraMap E ℂ = τ then J else 0) w.val.val
++          (heckePoly w.val.val.q D.rank fun j : ℕ ↦ ιℓ (θ w j))
++```
++
++### exists_padicRep_of_pel · Community
++
++```lean
++private lemma New.GaloisRep.exists_padicRep_of_pel {ℓ : ℕ} {E : Type} {d : ℕ}
++    [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMBase E] [EmbeddedNumberField E] [HasQuadSubfield d E]
++    {D : PEL E} [NeZero D.rank] (h_neat : IsNeat (Fin D.rank) D.level)
++    (hD_β : D.β = algebraMap (𝓞 (QuadField d)) (𝓞 E) (QuadField.betaK d))
++    (hD_good : ∀ w : FinPlace E, IsSafe D.level w → D.IsGoodAt w.asIdeal) {v : FinPlace E}
++    (hv_safe : IsSafe D.level v) (ν : ℕ) (θ : SafePlace D.level → ℕ → ℂ) (J : Multiset ℤ)
++    (hJ_nonneg : ∀ u ∈ J, 0 ≤ u)
++    (hJ_occurs : ∀ h : ℕ, (h : ℤ) ∈ J → OccursInWeight D.rank ν.succ θ h) :
++    ∃ ρ : PadicRep Gal(Ω/E) ℓ,
++      Continuous ρ.rep ∧
++      ∀ w : SafePlace D.level,
++        IsSphericalAbove ρ.rep OccursIn
++          (fun τ : E →+* ℂ ↦ if algebraMap E ℂ = τ then J else 0) w.val.val
++          (heckePoly w.val.val.q D.rank fun j : ℕ ↦ ιℓ (θ w j))
++```
++
++### exists_galois_rep · Readable
++
++```lean
++lemma New.Variety.Model.exists_galois_rep {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}
++    [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν : ℕ} {R : Subalgebra (𝓞 E) E}
++    (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [NeZero a] (hN : IsNeat (Fin a) 𝔑) [ThePrime ℓ]
++    [Algebra E Ω] (M : Submonoid (𝓞 E))
++    (hM : ∀ w : FinPlace E, IsSafe 𝔑 w → M ≤ w.asIdeal.primeCompl) [IsLocalization M R]
++    [PadicIso ℓ] (θ : SafePlace 𝔑 → ℕ → ℂ) (J : Multiset ℤ) (hJ_nonneg : ∀ u ∈ J, 0 ≤ u)
++    (hJ_occurs : ∀ h : ℕ, (h : ℤ) ∈ J → OccursInWeight a ν θ h) :
++    ∃ ρ : PadicRep Gal(Ω/E) ℓ,
++      Continuous ρ.rep ∧
++      ∀ w : SafePlace 𝔑,
++        IsSphericalAbove ρ.rep OccursIn
++          (fun τ : E →+* ℂ ↦ if algebraMap E ℂ = τ then J else 0) w.val.val
++          (heckePoly w.val.val.q a fun j : ℕ ↦ ιℓ (θ w j))
++```
++
++### exists_galois_rep · Compact grh-compact/src/Lib/Cohomology/PointClass/GaloisRep.lean
++
++```lean
++lemma Model.exists_galois_rep {E} [Field E] [CMBase E] {a d₀} [HasQuadSubfield _ E] {𝔑 ν R}
++    (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ} [NeZero a] (hN : IsNeat (Fin a) 𝔑) [ThePrime ℓ] [Algebra E Ω] M
++    (hM : ∀ w, IsSafe 𝔑 w → M ≤ w.1.primeCompl) [_root_.IsLocalization M R] [PadicIso ℓ] (θ :
++  SafePlace 𝔑 → _) J (hJ : ∀ u ∈ J, 0 ≤ u ∧ OccursInWeight a ν θ u.toNat) : ∃ ρ : PadicRep _ ℓ,
++  Continuous ρ.rep ∧ ∀ w, SphericalClause ρ.rep
++  OccursIn (if algebraMap E ℂ = · then J else 0) w.1.1 (heckePoly w.1.1.q a (ιℓ <| θ w ·))
++```
++
++### exists_galois_rep · Community
++
++```lean
++lemma New.Variety.Model.exists_galois_rep {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}
++    [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν : ℕ} {R : Subalgebra (𝓞 E) E}
++    (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [NeZero a] (hN : IsNeat (Fin a) 𝔑) [ThePrime ℓ]
++    [Algebra E Ω] (M : Submonoid (𝓞 E))
++    (hM : ∀ w : FinPlace E, IsSafe 𝔑 w → M ≤ w.asIdeal.primeCompl) [IsLocalization M R]
++    [PadicIso ℓ] (θ : SafePlace 𝔑 → ℕ → ℂ) (J : Multiset ℤ) (hJ_nonneg : ∀ u ∈ J, 0 ≤ u)
++    (hJ_occurs : ∀ h : ℕ, (h : ℤ) ∈ J → OccursInWeight a ν θ h) :
++    ∃ ρ : PadicRep Gal(Ω/E) ℓ,
++      Continuous ρ.rep ∧
++      ∀ w : SafePlace 𝔑,
++        IsSphericalAbove ρ.rep OccursIn
++          (fun τ : E →+* ℂ ↦ if algebraMap E ℂ = τ then J else 0) w.val.val
++          (heckePoly w.val.val.q a fun j : ℕ ↦ ιℓ (θ w j))
++```
++
++### denominatorLe_clearingBound · Readable
++
++```lean
++theorem denominatorLe_clearingBound {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
++    (ι : PadicIso ℓ) (ϑ : D.Twist)
++    (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D))
++    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}
++    {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
++    (h_span : Z ≤ span ℂ {y : O.FormV | IsLiftGenerator ϑ O E Z (twistError ℓ D) y}) :
++    DenominatorLe ι.ιℓ O E Z (clearingBound D ℓ * log ℓ)
++```
++
++### denominatorLe_clearingBound · Community
++
++```lean
++theorem denominatorLe_clearingBound {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
++    (ι : PadicIso ℓ) (ϑ : D.Twist)
++    (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D))
++    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}
++    {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
++    (h_span : Z ≤ span ℂ {y : O.FormV | IsLiftGenerator ϑ O E Z (twistError ℓ D) y}) :
++    DenominatorLe ι.ιℓ O E Z (clearingBound D ℓ * log ℓ)
++```
++
++### heightLe_liftDeterminant_ratio · Readable
++
++```lean
++lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegularFamily θ)
++    (j : D.LiftIndex) :
++    HeightLe (D.targetDim * (D.k * (D.logB * D.denominatorBudget - D.directionAmount)))
++      fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j
++```
++
++### heightLe_liftDeterminant_ratio · Community
++
++```lean
++lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegularFamily θ)
++    (j : D.LiftIndex) :
++    HeightLe (fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j)
++      (D.targetDim * (D.k * (D.logB * D.denominatorBudget - D.directionAmount)))
++```
++
++### exchange_identity · Readable
++
++```lean
++theorem exchange_identity (σ : b ⊕ a ≃ n) (h_signs : negCount s = negCount t + negCount t')
++    {e : ℕ} (h_rank : card a = card b + 2 * e) (h_few_neg : 2 * negCount s + 2 ≤ card n)
++    {μ : NumberField.InfinitePlace E → ℤ}
++    (hμ : ∀ τ : NumberField.InfinitePlace E, card n ≤ 2 * μ τ + 2 * negCount s)
++    {v : PairFock E t' s} (hv : IsSchwartzVector v) :
++    ∃ C : ℝ, 0 < C ∧ ∃ x : PairFock E s t, IsSchwartzVector x ∧
++      ∀ (𝔪 : Modulus E) (ν : AutChar E) (χ : MulChar 𝔪.ResidueRing ℂ), IsTameFor 𝔪 ν μ χ →
++      ∃ c : ℂ,
++        ‖c‖ ^ 2 = C * lValueProd 𝔪.places ν e ∧
++        C * lValueProd 𝔪.places ν e ≠ 0 ∧
++        ∀ α α' : AutChar E,
++          α.spaceChar (card a) * α'.spaceChar (card b) = ν.baseChange⁻¹ →
++          ∀ (Φ : Matrix a n 𝔪.ResidueRing → ℂ) (Ψ : Matrix n b 𝔪.ResidueRing → ℂ),
++            AreMatched ⊤ σ χ Φ Ψ →
++            ∀ g : G E s,
++              thetaIntegral W V (rankTwist ν⁻¹ n) α (modDatum W V 𝔪 Φ x) g =
++                c * ∫ h : G E t',
++                  pairTheta V' W α' (rankTwist ν⁻¹ n) (modDatum V' W 𝔪 Ψ v) (h, g)
++                  ∂V'.quotMeasure
++```
++
++### exchange_identity · Community
++
++```lean
++theorem exchange_identity (σ : b ⊕ a ≃ n) (h_signs : negCount s = negCount t + negCount t')
++    {e : ℕ} (h_rank : card a = card b + 2 * e) (h_few_neg : 2 * negCount s + 2 ≤ card n)
++    {μ : NumberField.InfinitePlace E → ℤ}
++    (hμ : ∀ τ : NumberField.InfinitePlace E, card n ≤ 2 * μ τ + 2 * negCount s)
++    {v : PairFock E t' s} (hv : IsSchwartzVector v) :
++    ∃ C : ℝ, 0 < C ∧ ∃ x : PairFock E s t, IsSchwartzVector x ∧
++      ∀ (𝔪 : Modulus E) (ν : AutChar E) (χ : MulChar 𝔪.ResidueRing ℂ), IsTameFor 𝔪 ν μ χ →
++      ∃ c : ℂ,
++        ‖c‖ ^ 2 = C * lValueProd 𝔪.places ν e ∧
++        C * lValueProd 𝔪.places ν e ≠ 0 ∧
++        ∀ α α' : AutChar E,
++          α.spaceChar (card a) * α'.spaceChar (card b) = ν.baseChange⁻¹ →
++          ∀ (Φ : Matrix a n 𝔪.ResidueRing → ℂ) (Ψ : Matrix n b 𝔪.ResidueRing → ℂ),
++            AreMatched ⊤ σ χ Φ Ψ →
++            ∀ g : G E s,
++              thetaIntegral W V (rankTwist ν⁻¹ n) α (modDatum W V 𝔪 Φ x) g =
++                c * ∫ h : G E t',
++                  pairTheta V' W α' (rankTwist ν⁻¹ n) (modDatum V' W 𝔪 Ψ v) (h, g)
++                  ∂V'.quotMeasure
++```
++
++### enoughInjectives · Mathlib
++
++```lean
++instance enoughInjectives : EnoughInjectives C where
++  presentation X
++```
++
++### nonempty_universalFamily · Readable
++
++```lean
++theorem nonempty_universalFamily {M : Submonoid (𝓞 E)} [IsLocalization M R]
++    (hM_le : M ≤ nonZeroDivisors (𝓞 E)) (hR_good : IsGoodOver D R) :
++    Nonempty (UniversalFamily D R)
++```
++
++### nonempty_universalFamily · Compact grh-compact/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean
++
++```lean
++lemma nonempty_universalFamily {E} [Field E] [CMBase E] {D M} {R :
++  Subalgebra _ E} [IsLocalization M R] (hM : M ≤ nonZeroDivisors (𝓞 E)) (hR : ∀ m, m.IsMaximal →
++  D.IsGoodAt (.comap (algebraMap _ R) m)) : Nonempty (UniversalFamily D R)
++```
++
++### nonempty_universalFamily · Community
++
++```lean
++theorem nonempty_universalFamily {M : Submonoid (𝓞 E)} [IsLocalization M R]
++    (hM_le : M ≤ nonZeroDivisors (𝓞 E)) (hR_good : IsGoodOver D R) :
++    Nonempty (UniversalFamily D R)
++```
++
++### exists_length_shaOdd_le · Readable
++
++```lean
++lemma New.exists_length_shaOdd_le (N t : ℕ) [NeZero N] (E : Type) [Field E] [NumberField E]
++    [IsCMField E] [Algebra E Ω] (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N) :
++    ∃ X : ℕ, X ≠ 0 ∧
++      X ≤ 2 ^ (4 * (N + t + 3) ^ 27) * classNumber E ∧
++      ∀ (l : ℕ) [ThePrime l] (O : Type) [CommRing O] [PadicIntegerRing O l],
++        HasEnoughRootsOfUnity O (Monoid.exponent (ZMod N)ˣ) →
++        ∀ e : ℕ, e < t → ∀ n : ℕ, length O (shaOdd l E O e n) ≤ addVal O X
++```
++
++### exists_length_shaOdd_le · Compact grh-compact/src/Lib/Cyclotomic/OddSha/OddShaBound.lean
++
++```lean
++lemma exists_length_shaOdd_le N t [NeZero N] E [Field E] [NumberField E] [IsCMField E] [Algebra E Ω]
++  (h : ∀ x, algebraMap E Ω x ∈ cycloField N) : ∃ X ≠ 0, X ≤ 2 ^ (4 * (N + t + 3) ^ 27) * classNumber
++  E ∧ ∀ l [_L : ThePrime l] O [CommRing O] [PadicIntegerRing O l], HasEnoughRootsOfUnity O
++  (Monoid.exponent (ZMod N)ˣ) → ∀ e < t, ∀ n, Module.length O (shaOdd l E O e n) ≤ addVal O X
++```
++
++### exists_length_shaOdd_le · Community
++
++```lean
++lemma New.exists_length_shaOdd_le (N t : ℕ) [NeZero N] (E : Type) [Field E] [NumberField E]
++    [IsCMField E] [Algebra E Ω] (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N) :
++    ∃ X : ℕ, X ≠ 0 ∧
++      X ≤ 2 ^ (4 * (N + t + 3) ^ 27) * classNumber E ∧
++      ∀ (l : ℕ) [ThePrime l] (O : Type) [CommRing O] [PadicIntegerRing O l],
++        HasEnoughRootsOfUnity O (Monoid.exponent (ZMod N)ˣ) →
++        ∀ e : ℕ, e < t → ∀ n : ℕ, length O (shaOdd l E O e n) ≤ addVal O X
++```
++
++### exists_place_above_ne · Readable
++
++```lean
++lemma IsSplitPrimeToDisc.exists_place_above_ne [U : HasPrimitiveRoot5040 E]
++    {u : FinPlace (QuadField d)} (hu : IsSplitPrimeToDisc u) (a b : FinPlace E) :
++    ∃ v : FinPlace E, v.below (QuadField d) = u ∧ v ≠ a ∧ star v ≠ a ∧ v ≠ b ∧ star v ≠ b
++```
++
++### exists_place_above_ne · Compact grh-compact/src/Lib/GaloisRep/Main/SplitPlaceCount.lean
++
++```lean
++lemma IsSplitPrimeToDisc.exists_place_above_ne [U : StablyUnram E] {u} (h :
++  IsSplitPrimeToDisc u) (a b : FinPlace E) : ∃ v, .below (QuadField d) v = u ∧
++  v ≠ a ∧ star v ≠ a ∧ v ≠ b ∧ star v ≠ b
++```
++
++### exists_place_above_ne · Community
++
++```lean
++lemma IsSplitPrimeToDisc.exists_place_above_ne [U : HasPrimitiveRoot5040 E]
++    {u : FinPlace (QuadField d)} (hu : IsSplitPrimeToDisc u) (a b : FinPlace E) :
++    ∃ v : FinPlace E, v.below (QuadField d) = u ∧ v ≠ a ∧ star v ≠ a ∧ v ≠ b ∧ star v ≠ b
++```
++
++### exists_isCoefficientSystem · Readable
++
++```lean
++lemma New.Variety.exists_isCoefficientSystem {E : Type} [Field E] [CMType E] {a d₀ : ℕ}
++    [HasQuadSubfield d₀ E] (ha : Odd a) (i : QuadField d₀ →+* E) (s₀ : QuadField d₀ →+* ℂ)
++    (κ : Weight E) :
++    ∃ (ξ : Representation ℂ (GL (Fin a) E) (WeylIndex (Fin a) κ.1 → ℂ)) (μ N : ℕ)
++      (A : (QuadField d₀ →+* ℂ) → ℤ), IsCoefficientSystem i s₀ κ ξ μ N A
++```
++
++### exists_isCoefficientSystem · Community
++
++```lean
++lemma exists_isCoefficientSystem {d₀ : ℕ} [HasQuadSubfield d₀ E] (ha : Odd a)
++    (i : QuadField d₀ →+* E) (s₀ : QuadField d₀ →+* ℂ) (κ : Weight E) :
++    ∃ (ξ : Representation ℂ (GL (Fin a) E) (WeylIndex (Fin a) κ.1 → ℂ)) (μ N : ℕ)
++      (A : (QuadField d₀ →+* ℂ) → ℤ), IsCoefficientSystem i s₀ κ ξ μ N A
++```
++
++### exists_weak_baseChange · Readable
++
++```lean
++lemma New.GaloisRep.exists_weak_baseChange {E E' n : Type} [Field E] [CMType E] [Field E']
++    [Algebra E E'] [CMTypeOver E E'] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E']
++    {μ : (𝔸f E)ˣ →* ℂˣ} (hμ : IsStep (E := E) E' μ) {κ : Weight E}
++    {f : Gf E n → WeylIndex n κ.1 → ℂ} (hf : f ∈ (stdSpace E n).forms κ) (hf_ne : f ≠ 0) :
++    ∃ (F : (stdSpace E' n).forms κ.baseChange) (P' : FinPlace E' → Polynomial ℂ),
++      IsEigenform F.val P' ∧ IsWeakBaseChange μ ∅ f F.val
++```
++
++### exists_weak_baseChange · Community
++
++```lean
++lemma New.GaloisRep.exists_weak_baseChange {E E' n : Type} [Field E] [CMType E] [Field E']
++    [Algebra E E'] [CMTypeOver E E'] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E']
++    {μ : (𝔸f E)ˣ →* ℂˣ} (hμ : IsStep (E := E) E' μ) {κ : Weight E}
++    {f : Gf E n → WeylIndex n κ.1 → ℂ} (hf : f ∈ (stdSpace E n).forms κ) (hf_ne : f ≠ 0) :
++    ∃ (F : (stdSpace E' n).forms κ.baseChange) (P' : FinPlace E' → Polynomial ℂ),
++      IsEigenform F.val P' ∧ IsWeakBaseChange μ ∅ f F.val
++```
++
++### exists_galRep_charpoly_eq_of_forall_embedding · Readable
++
++```lean
++lemma New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding {ℓ : ℕ} {E : Type} {a : ℕ}
++    [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [NeZero a] (κ : Weight E)
++    {P : FinPlace E → Polynomial (PadicAlgCl ℓ)}
++    (h_monic : ∀ᶠ y : FrobeniusDatum E in mostFrobenii E,
++      ↑ℓ ∉ y.place.asIdeal ∧ (P y.place).IsMonicOfDegree a)
++    {ε : Ω →+* PadicAlgCl ℓ} {e : Fin a → ℤ} (he_free : HasNoSmallRelations e)
++    (he_jumps : ∀ i : Fin a, e i ∈ jumps κ a (RingHom.comp ιℓ.symm (ε.comp (algebraMap E Ω))))
++    {F : Filter (FinPlace E)} (hF : pure (placeOfEmb (ε.comp (algebraMap E Ω))) ≤ F)
++    (h_one : ∀ τ₀ : E →+* ℂ, ∃ ρ : PadicRep Gal(Ω/E) ℓ,
++      Continuous ρ.rep ∧
++      ∀ᶠ w : FinPlace E in (mostFrobenii E).map (fun y : FrobeniusDatum E ↦ y.place) ⊔ F,
++        IsSphericalAbove ρ.rep OccursIn (Set.indicator {τ₀} (jumps κ a)) w (P w)) :
++    ∃ r : GalRep ℓ E (Fin a),
++      Continuous r ∧
++      (∀ᶠ y : FrobeniusDatum E in mostFrobenii E, (r y.frob).val.charpoly = P y.place) ∧
++      ∀ᶠ w : FinPlace E in F, IsSphericalAbove r Eq (jumps κ a) w (P w)
++```
++
++### exists_galRep_charpoly_eq_of_forall_embedding · Community
++
++```lean
++lemma New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding {ℓ : ℕ} {E : Type} {a : ℕ}
++    [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [NeZero a] (κ : Weight E)
++    {P : FinPlace E → Polynomial (PadicAlgCl ℓ)}
++    (h_monic : ∀ᶠ y : FrobeniusDatum E in mostFrobenii E,
++      ↑ℓ ∉ y.place.asIdeal ∧ (P y.place).IsMonicOfDegree a)
++    {ε : Ω →+* PadicAlgCl ℓ} {e : Fin a → ℤ} (he_free : HasNoSmallRelations e)
++    (he_jumps : ∀ i : Fin a, e i ∈ jumps κ a (RingHom.comp ιℓ.symm (ε.comp (algebraMap E Ω))))
++    {F : Filter (FinPlace E)} (hF : pure (placeOfEmb (ε.comp (algebraMap E Ω))) ≤ F)
++    (h_one : ∀ τ₀ : E →+* ℂ, ∃ ρ : PadicRep Gal(Ω/E) ℓ,
++      Continuous ρ.rep ∧
++      ∀ᶠ w : FinPlace E in (mostFrobenii E).map (fun y : FrobeniusDatum E ↦ y.place) ⊔ F,
++        IsSphericalAbove ρ.rep OccursIn (Set.indicator {τ₀} (jumps κ a)) w (P w)) :
++    ∃ r : GalRep ℓ E (Fin a),
++      Continuous r ∧
++      (∀ᶠ y : FrobeniusDatum E in mostFrobenii E, (r y.frob).val.charpoly = P y.place) ∧
++      ∀ᶠ w : FinPlace E in F, IsSphericalAbove r Eq (jumps κ a) w (P w)
++```
++
++### exists_mem_jumps · Readable
++
++```lean
++lemma New.HasNoSmallRelations.exists_mem_jumps {E : Type} {a : ℕ} [Field E] [CMType E]
++    {κ : Weight E} {σ : E →+* ℂ}
++    (h_free : HasNoSmallRelations fun j : Fin a ↦
++      -∑ h ∈ Finset.Ioo ↑j a, (κ.1 (NumberField.InfinitePlace.mk σ) h + 1)) :
++    ∃ e : Fin a → ℤ, HasNoSmallRelations e ∧ ∀ i : Fin a, e i ∈ jumps κ a σ
++```
++
++### exists_mem_jumps · Community
++
++```lean
++lemma New.HasNoSmallRelations.exists_mem_jumps {E : Type} {a : ℕ} [Field E] [CMType E]
++    {κ : Weight E} {σ : E →+* ℂ}
++    (h_free : HasNoSmallRelations fun j : Fin a ↦
++      -∑ h ∈ Finset.Ioo ↑j a, (κ.1 (NumberField.InfinitePlace.mk σ) h + 1)) :
++    ∃ e : Fin a → ℤ, HasNoSmallRelations e ∧ ∀ i : Fin a, e i ∈ jumps κ a σ
++```
++
++## Source file SHA-256
++
++```text
++e67cdb0bc955c13656422fee3ef4ddfcc525024e02e0d570ca5453b2b5e05177 community src/Lib/Cyclotomic/OddSha.lean
++b142bb9837e04d9ff3bb0a59cc771fd2c647c45d98deff3e91ac6042c3023ecc community src/Lib/GaloisRep/Main/OddRank.lean
++106c2dfc47d3720053cb179ab70440a43f95577d567b09fcb2113fb3f144a018 community src/Lib/GaloisRep/Main/QuadraticStep.lean
++7d6b76c4dfcf18360e84c5f069fd209f29ccf8736f831b598814891981160c26 community src/Lib/GaloisRep/Main/SeedRepresentation.lean
++144b372643f0b86ef212bdc584c669efa49b005afc3538972d53cd30724ca806 community src/Lib/GaloisRep/Main/SplitCase.lean
++d34d1a81eb1e85dbee661f9168a207bbd6bd304f8a18df0be73b0f1c03b51f78 community src/Lib/Shimura/Eigenspace.lean
++b1b5d912102c21e4ab6f3d089dae190ea414b2e907f874b747b72d3214d84b4c community src/Lib/Shimura/ThetaModuli/UniversalFamily.lean
++6c8575869096ccc13c47e7e9071769691fd5b698ecc0bfbf86d191fd8b4a5d2d community src/Lib/Shimura/Transfer/WeightOccurs.lean
++e4d325c79161a56f015d4f327000644e1af4ff7a293d138fb069cc34ce0a990e community src/Main.lean
++77c5a8f9b92fdbd755cb49ce00a2306835ce469d1c6221993730bdc32e8871d4 community src/New/Congruences/FirstOrder/DenominatorBound.lean
++ddfd56965a44b509b6b5cd1bfd651c495a5a3d7b6df64cdbe3377294bfd48d08 community src/New/Congruences/FitTwistsExist.lean
++f70b9d89325fee198dbd51ce9944bbae3957dfb5bcfbb233459d2b0e60674440 community src/New/Determinant/Exchange/TheoremForPartners.lean
++b3228fcca4f65a80bfe0c3da6b118210d91936d2718973033feac72edd98d346 community src/New/Determinant/Twist/LongForms.lean
++e4360b779bb9ba80727d96688c9ef971ff220aa45edef06a4824bb498e4d380c community src/New/OneLift/LiftVolumeHeight.lean
++32389455824bd26d97a4790f901479f8fd42e5a313c2465e8f208ee4f446eb43 community src/New/Reduction/MainInequality.lean
++e2b9419e9ab7bece5b4a2ac1b4fdc5ec96bcf76d4b957503879c465b50e7ebc7 community src/New/Reduction/OneSidedBound.lean
++3bd54b6d4a6c40fb49cda365ab15d426928ad904519c28d4d82eea2fcde29d1f compact grh-compact/src/Lib/Cohomology/PointClass/GaloisRep.lean
++ae4040bbc1a816ccf4834bf4d27392fc930673bf139ecab748f6ec81dd2fdbf5 compact grh-compact/src/Lib/Cyclotomic/OddSha/OddShaBound.lean
++82b3ee365c3bff351a5cc17186b40aa45392c7fefb59adfd4e65d83b431a986c compact grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean
++7ce3353a1105c8e4aa88b862bc9e18587c3037cc9f59c65f77b336c0f4747957 compact grh-compact/src/Lib/GaloisRep/Main/SeedRepresentation.lean
++f88a7b07b9c3dcbfd5fbb25a2c17ac0056feb6be066fff9a4456ca1f7020dc79 compact grh-compact/src/Lib/GaloisRep/Main/SplitPlaceCount.lean
++420932cb458e4394126448cb335493e2e496bde017dca9000e4e6f3d12a64784 compact grh-compact/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean
++e831c518e29e2f1bc06965cda6fed7a8ea77740915c64fdbb96639126ff1c013 compact grh-compact/src/Main.lean
++4e40251f0b3ffa1dc4d2f90cbb212d9dc0ed5f6fdf8a0d21d49f157cce04005c compact grh-compact/src/New/Endgame/LongForms.lean
++b6b285737cc0c306f380442eae279fd3127693c1074e7978d80f8ffd14f4078e compact grh-compact/src/New/Main.lean
++e2c8acd7499ef6ccc4710d8a7a9ca88633669d186214e19e767b6e90afb8b4e3 mathlib Mathlib/CategoryTheory/Abelian/GrothendieckCategory/EnoughInjectives.lean
++26ba33da866ad6d208b6450f13c750706222ae0f33a04d6c035ff3205ca1a709 readable grh/src/Lib/Cyclotomic/OddSha.lean
++2133bad98bf9b5088339a20f85a5ac959194e289cbed8db17cd91037524ce9de readable grh/src/Lib/GaloisRep/Main/OddRank.lean
++a7c65f43e9ac7891f5993fb097b34896bc5ef9f3d9193080567348456beac4e0 readable grh/src/Lib/GaloisRep/Main/QuadraticStep.lean
++21879ce0e2935e1a1c1a57116f7b66c8c0a5ee0d22195c3bb78ee7ccc71731c0 readable grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean
++0f8efbc46b46097867412483847e6462ce9cbcd7b6fc734140f4549fc2b98c73 readable grh/src/Lib/GaloisRep/Main/SplitCase.lean
++da34f10eeef2d7f21f394022c6e2d789a1231406ff285362775c1828665dfbe4 readable grh/src/Lib/Shimura/Eigenspace.lean
++495bf700ef14ee6ff1f071e4677279e07daabfdd39af769c5812b87ffba94bfe readable grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean
++c27e912566f8273c22e174d4641336c54fd3861e96668e868266a3f71571bdb2 readable grh/src/Lib/Shimura/Transfer/WeightOccurs.lean
++40da180aea415129d3f2c2f374c6ba4606be91a199871efc84a1d19a67a17c6d readable grh/src/Main.lean
++7fc890a7d72698cd8601e5fcc9d2c24b95477a6c30997a12a9f2fd8d4e74025a readable grh/src/New/Congruences/FirstOrder/DenominatorBound.lean
++64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c readable grh/src/New/Congruences/FitTwistsExist.lean
++f91196d8ace91c861738992c2937641ec5b23502a6453555e7fcbd332251c948 readable grh/src/New/Determinant/Exchange/TheoremForPartners.lean
++5362af78145743ae817599d98ecd64fe8de952c6493b255ddb17385bbed9d55a readable grh/src/New/Determinant/Twist/LongForms.lean
++1e21d272619650067be57b0967309a2ac76a3eb98fb607358137e48c6efe627d readable grh/src/New/OneLift/LiftVolumeHeight.lean
++521a8a669cc7f6d35b74ffe1e1bbec432c9012285a927b01e7047c4c161ea452 readable grh/src/New/Reduction/MainInequality.lean
++125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004 readable grh/src/New/Reduction/OneSidedBound.lean
++```

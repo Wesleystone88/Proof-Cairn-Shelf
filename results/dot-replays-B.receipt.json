@@ -1,0 +1,48 @@
+{
+ "schema": "pcs-receipt/2",
+ "command": [
+  "C:/Program Files/Git/bin/bash.exe",
+  "-c",
+  "cd /d/dot-replays/B && bash reproduce.sh > diff.txt 2> stderr.txt"
+ ],
+ "cwd": "C:\\Users\\timmy\\OneDrive\\Desktop\\XPostCode\\proof-cairn-shelf",
+ "started": {
+  "local": "2026-12-07T02:10:36-05:00",
+  "utc": "2026-12-07T07:10:36+00:00"
+ },
+ "finished": {
+  "local": "2026-12-07T02:11:00-05:00",
+  "utc": "2026-12-07T07:11:00+00:00"
+ },
+ "wall_seconds": 24.329,
+ "exit_code": 1,
+ "observed_cpu_seconds": 0.031,
+ "cpu_accounting": "observed by sampling, not a lifetime total: work between samples, after a process's last sample, or by processes no sample saw is not in it",
+ "sample_interval_seconds": 0.25,
+ "sampled_peak_memory_bytes": 18374656,
+ "sampled_threads_max": 10,
+ "descendants_seen_still_running": 0,
+ "processes_seen": 2,
+ "samples": 92,
+ "machine": {
+  "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "cores": 4,
+  "threads": 8,
+  "ram_bytes": 16993112064,
+  "os": "Windows-10-10.0.26300-SP0",
+  "python": "3.10.6",
+  "psutil": "7.0.0"
+ },
+ "energy_kwh_measured": null,
+ "energy_kwh_estimated": 0.0,
+ "energy_kwh_estimated_bounds": {
+  "5W": 0.0,
+  "15W": 0.0
+ },
+ "assumption": "ESTIMATE, not a measurement: observed_cpu_seconds x 10 W per busy thread (5 W and 15 W bounds given), meant to cover the CPU share, memory, power supply and cooling. One wall-meter reading would replace it. One fully busy thread that is sampled counts as one second per second; CPU the samples missed is missing from the estimate too.",
+ "result_sha256": {
+  "D:/dot-replays/B/diff.txt": "01580f87bc7a33c6463bbcb969a365a8653b0f3cef45fae693250bf2d88d4913",
+  "D:/dot-replays/B/L5-source-matrix.rerun.md": "38ce8ed99707bc284c2102a7c879092d10714a7d903f5cc4c6445624a8abe2bf"
+ },
+ "limits": "Sampled every 0.25 s (nominal): observed_cpu_seconds is only what the samples saw, with no bound on what they missed; sampled_peak_memory_bytes and sampled_threads_max can miss short spikes; summed resident sizes count shared pages once per process."
+}

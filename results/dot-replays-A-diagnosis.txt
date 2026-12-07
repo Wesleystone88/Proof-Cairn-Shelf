@@ -1,0 +1,7 @@
+files: 55 listed, 53 with the expected bytes
+  HASH FAIL workbook.pdf expected a5101a567792ff26e3d4c12ce515e842c594d8e93faa399df6f9e3481b3b60c0 got 988fb6a2ccd5a329f06061e820dfcb01156d1adba3cbca6772fcac38bb1311ea (8172714 bytes) https://ultronozm.github.io/grh-workbook/grh-via-exercises.pdf
+  HASH FAIL clay expected 5a81f433a9e0d54108f1b4a0ac1d69f5e7c1cf5ede94a6a962782b7445d30609 got 8b6c997d89fc527aedc8a9c5b7876ca539cde484c5d55a83539f4bed81c7829d (179487 bytes) https://www.claymath.org/news/millennium-prize-problems-update/
+anchors: 68 listed, 67 found at their lines or pages
+  ANCHOR FAIL workbook.pdf 44-44 'Theorem 5.4.3'; found at [45, 46, 53, 54, 56]
+anchors in files whose bytes differ: 1
+  workbook.pdf 44-44 'Theorem 5.4.3': NOT found
