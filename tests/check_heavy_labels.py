@@ -56,6 +56,7 @@ def numbered(x, pre, n):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # it prints Lean text; a redirected Windows output is not UTF-8
     try:
         import lean_statement as LS
     except ImportError as e:
