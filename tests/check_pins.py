@@ -76,6 +76,7 @@ def main():
                   + row("b", u + "#L1-L2", "`src.lean:1-2`", "Gadgets are square.")
                   + row("c", u + "#L5", "`src.lean:5`", "gadgets are Square")
                   + row("d", u + "#L5", "`src.lean:5`", "Gadgets are round.")
+                  + row("g", u + "#L2", "`src.lean:5`", "Gadgets are square.")
                   + (row("e", p + "#page=2", "`doc.pdf` p. 2", "Lifts are long") if shutil.which("pdftotext") else "")
                   + (row("f", p + "#page=1", "`doc.pdf` p. 1", "Lifts are long") if shutil.which("pdftotext") else "")
                   + "\n## B. Open steps\n\n### Source SHA-256\n\n```text\n"
@@ -107,6 +108,12 @@ def main():
               "a difference of case is a near-match and is named: %s %s" % (c["verdict"], c["pins"][0]["differs"]))
         check(rows["`d`"]["verdict"] == "not found" and rows["`d`"]["pins"][0]["elsewhere"] == [],
               "words from two places are not a quote: %s" % rows["`d`"])
+        g = rows["`g`"]
+        check(g["verdict"] == "match" and g["pins"][0].get("pin_disagrees_with_its_url") is True,
+              "written line 5 holds the quote while the link goes to line 2: %s" % g["pins"][0])
+        said = [x for x in r.stdout.splitlines() if "link" in x]
+        check(len(said) == 1 and "written lines 5" in said[0] and "link says 2" in said[0],
+              "and the checker reports that mismatch, though the quote holds: %s" % said)
         if "`e`" in rows:
             check(rows["`e`"]["verdict"] == "match", "a quote on the pinned page: %s" % rows["`e`"])
             check(rows["`f`"]["verdict"] == "not found" and rows["`f`"]["pins"][0]["elsewhere"] == ["2"],

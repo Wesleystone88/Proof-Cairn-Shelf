@@ -110,7 +110,8 @@ def main():
             row("`N.first`", "a REFERENCES.md", "Someone", pin("https://example.org/REFERENCES.md"), "Literature pointers"),
             row("`N.first`", "a guide", "not there", pin("https://example.org/GUIDE.md", "not found")),
             row("`_private.Some.File.0.N.second`", "a declaration docstring", "Only mine.", pin(lean_url)),
-            row("The first region", "a paper", "somewhere", pin("https://example.org/p.pdf", kind="pages"))]}
+            row("The first region", "a paper", "somewhere", dict(pin("https://example.org/GUIDE.md#L2"),
+                written=[5, 5], fragment=[2, 2], pin_disagrees_with_its_url=True))]}
         config = {"urls": [{"prefix": lean_url, "file": src}], "hashes": {}}
         paths = {n: os.path.join(tmp, n) for n in ("pins.json", "sources.json", "out.json", "out.md")}
         for name, value in (("pins.json", pins), ("sources.json", config)):
@@ -138,6 +139,8 @@ def main():
         check(second["in_cone"] and second["external_label"] is False and second["docstring"] == "/-- Only mine. -/",
               "only its own docstring: %s" % second)
         check([x["declaration"] for x in res["region_rows"]] == ["The first region"], "a region row is not placed")
+        check("written line 5" in md and "[link goes to line 2](https://example.org/GUIDE.md#L2)" in md,
+              "a held pin whose link goes elsewhere shows both, apart")
         check(md.startswith("Descriptive. Labels and citations are their authors'; this file only places them on our map.\n")
               and "no external label found" in md and "not there" not in md.split("## The pin check")[0],
               "the report's first line, the words for no outside label, and no unheld label among the placed")
