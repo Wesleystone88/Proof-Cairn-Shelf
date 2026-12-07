@@ -1,4 +1,4 @@
-# Reading-list fingerprints on the ladder (stone 2a)
+# Reading-list fingerprints on the ladder (Framework experiment 2a)
 
 2026-11-30. FRAMEWORK.md Addendum 6, gap 2. Tool: `tools/reading_list_fingerprint.py`.
 

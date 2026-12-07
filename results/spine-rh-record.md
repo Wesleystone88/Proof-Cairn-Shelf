@@ -1,4 +1,4 @@
-# Stone 1b: the spine of `riemannHypothesis`
+# Framework experiment 1b · the spine of `riemannHypothesis`
 
 2026-11-30, as written in [FRAMEWORK.md](../FRAMEWORK.md), Addendum 6. Reference index
 `5a4ed377f562862271d3628ad5d7ac5f7b1e7c9e2d22821e25efca322f59fc54`. Reports:

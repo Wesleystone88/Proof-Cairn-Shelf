@@ -1,4 +1,6 @@
 > **Name:** this project is **Proof-Cairn-Shelf** (named 2026-11-26, the same day as the idea). The text below was written under the working name "Proof Shelf" and is kept as written. See Addendum 1 at the end.
+>
+> **Current credit policy, 7 December 2026.** Early addenda use “stone” as a planned experiment name. Current human and AI credit is recorded separately in STONES.md and AI-CAIRN.md.
 
 # Proof Shelf: a shared, checkable workshop for huge formal proofs
 

@@ -21,7 +21,7 @@ and answers you can check.
 - **The spine.** On the Lean RH proof, one step below the theorem, `rhOfAll` has 96.5% of the 1,468,389 declarations under it. This is dependency structure, not a mathematical argument.
 - **Kernel-ready cuts.** Six small theorems cut out of two exports, three of them from inside the RH proof, each at most about 1% of the declarations. Both nanoda and Lean's own kernel accept all six, so the catalogue reads them LEAN-CONFIRMED, which here means checked by their maker. No cut of `riemannHypothesis` itself has been kernel-checked.
 - **The catalogue.** Two shelves, 16 items, each with its fingerprint, any checks run on it, and where copies are. Four of its six pre-written expectations held. Fourteen items are checked by their maker, one is waiting and one is a file supplied from outside.
-- **A stricter stone rule.** A stone now counts only when another person has checked it. By that rule the project has none yet. The first one could be yours: STONES.md.
+- **Credit.** Human stones: 0 · AI stones: 11 as of 7 December 2026. STONES.md gives the rules for each cairn.
 - **Proof Microscope.** Look inside the Odd Ladder's proof level by level (in the repository; not yet a web page).
 
 Known limit: the portable fingerprints are stable when an export is renumbered, but not between exports with different contents, because exports do not keep the names of bound variables. Found after the work above and written up in results/clause-watch-rehearsal.md. A second, binder-blind fingerprint (`--binder-blind`) ignores those names and the binder kinds; strict stays the default. Binder-blind matched all 9,223 declarations the two exports share, in a comparison made after the fact; it cannot tell an explicit binder from an implicit one.

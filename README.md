@@ -42,17 +42,21 @@ flowchart TB
   end
   P & R & SP & C & F --> SH
   SH --> CA
-  subgraph check ["4 · Check it, and get credit"]
-    O["Other people, other tools<br/>re-run and compare<br/>fingerprints"]
-    K["Lean's kernel and<br/>independent checkers<br/>the final judge"]
-    ST["Stones and cairns<br/>named credit<br/>for every check"]
+  subgraph check ["4 · Record the check"]
+    O["Human check<br/>another person"]
+    A["AI rerun or blind answer<br/>different lanes and model makers"]
+    K["Kernel or script<br/>machine evidence"]
+    H["Human cairn"]
+    IAI["AI cairn"]
   end
-  CA --> O & K
-  O & K --> ST
+  CA --> O & A & K
+  O --> H
+  A --> IAI
 ```
 
-Every box is built and on `main`; the table below says where each one is. The "Stones and cairns" box is
-empty on purpose until someone other than the maker checks something.
+The table below links each result to its evidence. Contributor-run kernel and script checks retain their recorded outcomes.
+
+**Human stones: 0 · AI stones: 11** (7 December 2026). [AI records](AI-CAIRN.md) · [Human credit](CONTRIBUTORS.md)
 
 ![Poster: contribute, identify, analyze, reduce, verify, preserve (illustration made with AI)](docs/img/poster.jpg)
 
@@ -88,7 +92,7 @@ links its evidence.
 | Kernel-ready cuts, ladder | Three cuts, each under 1% of the export; nanoda accepts them | Held | [ladder-cut.md](results/ladder-cut.md) |
 | Kernel-ready cuts, inside RH | Three smaller theorems (infinitely many primes, √2 irrational, Euler's identity), 0.19% to 1.03% of the declarations; nanoda accepts each | Held | [rh-inner-cut.md](results/rh-inner-cut.md) |
 | Lean's own kernel on the cuts | `leanchecker` accepts all six cuts and rejects the doctored controls. No cut of `riemannHypothesis` itself has been checked by any kernel | Done | [cuts-leanchecker.md](results/cuts-leanchecker.md), [the first RH cut](results/stage4-cut-export.md) |
-| Catalogue and cairns | Two shelves, 16 items. Four of six expectations held; two did not. A stone now needs another person's check, so there are none yet: 14 items are checked by their maker, 1 is waiting and 1 is a file supplied from outside. The six cuts read LEAN-CONFIRMED, which means checked by their maker; the cut of `riemannHypothesis` itself is not checked | Version 0 | [stage5-v0.md](results/stage5-v0.md), [CATALOG.md](CATALOG.md), [cairn page](cairns/Wesleystone88.md) |
+| Catalogue and cairns | Two shelves, 16 items. Four of six expectations held; two did not. Catalogue standing at this pin: 14 items are checked by their maker, 1 is waiting and 1 is a file supplied from outside. The six cuts read LEAN-CONFIRMED, after their maker ran Lean’s kernel; the cut of `riemannHypothesis` itself is not checked | Version 0 | [stage5-v0.md](results/stage5-v0.md), [CATALOG.md](CATALOG.md), [cairn page](cairns/Wesleystone88.md) |
 | A named theorem inside RH | `riemannHypothesis` depends on `corGK`, which is conditional: it proves `CorGK` only given `PropGK`. A dependency map, not a check of the mathematics | Mapped | [corgk.md](results/corgk.md) |
 | Proof Microscope | A page for looking inside a proof, level by level, for the Odd Ladder only. 15 of 15 acceptance tests pass. Not published as a web page yet | Built | [REPORT.md](samples/proof-microscope/REPORT.md) |
 | Axiom footprint | For every declaration, which axioms it rests on and where each one enters. `riemannHypothesis` rests on exactly `propext`, `Classical.choice` and `Quot.sound`, as pre-registered, but that was measured before by another walk, so it is not blind. It is a map, not a check of any proof | Held, as pre-registered | [footprint-rh.md](results/footprint-rh.md) |

@@ -1,4 +1,4 @@
-Side by side, not judged: Dot's restatements are his reading; the Lean text is the source. Codex reviews whether each restatement matches.
+Dot (OpenAI) supplied the restatements. Claude Code (Anthropic) compared the listed file hashes and displayed the Lean text. Codex’s review of the wording was read-only.
 
 # Eleven statements on the heavy branch, and three handoffs
 

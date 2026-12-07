@@ -2,7 +2,7 @@
 
 Made by `tools/spine.py`. Index `ad5b05a059cb18b1...`.
 
-**Stone 1a of FRAMEWORK.md Addendum 6, run 2026-11-30: the check held.** Run with
+**Framework experiment 1a, 30 November 2026. The deletion check held.** Run with
 `--brute-force --tree`: for **all 40 nodes, the top included**, deleting the node and walking
 again loses exactly its region, and the reached set equals `path_find.py`'s. Tree and
 brute force take their edges from the same reading of the index, so this checks the tree, not

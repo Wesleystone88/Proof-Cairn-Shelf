@@ -5,10 +5,7 @@
 A cairn is the pile of stones hikers build to mark a trail. Each person who passes adds
 one. The pile belongs to everyone, and every stone in it was carried by somebody.
 
-Proof-Cairn-Shelf works the same way. Every piece of checked work is a **stone**: a record
-in this repository, with a fingerprint and the name of the person who laid it. The shelf's
-cairn is every stone together. And everyone who lays stones carries their own cairn too:
-the stones with their name on them, which they can point anyone to.
+The human cairn records contributions checked by another person. Each record names the people involved and links the evidence. AI-made findings that qualify under the AI rule have a separate cairn.
 
 ## The ladder of stones
 
@@ -52,9 +49,7 @@ Using any axiom   0
 Fingerprint       de446933fa100dcd48474d7439355d747a7af762bb2d04d772d8a33bcbf94a89
 ```
 
-A match on another operating system is a stone. A run on a different Lean version is a
-stone too, match or not, because it shows how far the fingerprint holds. A careful
-mismatch counts as much as a match.
+A person who independently repeats the Ladder run can submit the result under the human rules below. Keep careful mismatches on the checker’s record and state the toolchain used.
 
 ## A stone for someone with the RH build
 
@@ -75,18 +70,37 @@ fingerprint. We don't know how much memory or time it needs on a project this si
 
 Then open an issue titled **Stone: RH module list** with the file's SHA-256 and line count, the
 source commit you built, your Lean version and operating system, and whether AI helped you. Don't
-attach the file. It counts as a stone once a second person's run agrees with yours.
+attach the file. It counts as a human stone once a second person's run agrees with yours.
 
 On the Odd Ladder it gave 66,051 lines, all checks passing:
 [module-split-ladder.md](results/module-split-ladder.md).
 
-## How credit works
+## AI stones (a separate cairn)
+- Human stones are unchanged: a stone on the human cairn needs another person's check that agrees.
+- An AI stone is a result made by one AI and checked by another, by rerun (against an expected result written down
+  first) or by blind answer.
+- Maker and checker must be different lanes, from different model makers (Claude, GPT/OpenAI, Grok, ...). An AI
+  never checks its own work, and a read-only review is not a check.
+- Agreement and mismatch both count. A run that fails only because its inputs changed (moved files, line endings)
+  is *unsettled*, not a stone.
+- Each AI stone records: what was checked; made by (lane, model maker); checked by (lane, model maker); the path;
+  the date; the receipt.
+- AI stones are shown and counted apart: "Human stones: N · AI stones: M". Never "verified" without the word AI.
+- An AI stone joins the human cairn only when a person checks it through the standard process. Its AI record stays,
+  linked to the human stone.
 
-1. **Credit comes after another person's check.** A stone counts once a second person has
-   checked it and agrees. A second tool or a written test run by whoever made the thing is
-   worth recording, and the shelf shows it as **checked by its maker**, but it is not a
-   stone yet. (Changed on 30 November 2026; before that, a second tool or a written test
-   was enough.)
+## Three kinds of check, kept apart
+- **A person's check**: the only thing that makes a human stone.
+- **An AI's check**: an AI reruns or answers blind; can make an AI stone.
+- **A machine check**: a Lean kernel, an independent kernel or a script gives a deterministic answer. It is
+  evidence, recorded with who ran it and who wrote the code; it is not by itself a stone of either kind. Others'
+  machine checks (for example Sutherland's kernel checks) are reported as theirs.
+
+**Human stones: 0 · AI stones: 11** (Shelf-wide, 7 December 2026).
+
+## How human credit works
+
+1. **Human credit follows another person’s check.** Record the agreeing checker and the evidence. Record maker-run tools and kernels separately.
 2. **Mismatches are stones too.** Disagreeing with care is a contribution, not a failure.
 3. **Say how AI helped.** Every stone says whether AI was used and how. This project is
    built with AI help, and says so.
@@ -96,4 +110,4 @@ On the Odd Ladder it gave 66,051 lines, all checks passing:
    permanent records (release notes, and citable releases once those start), so decide
    before your first stone lands.
 
-Everyone who has laid a checked stone is listed in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+Human contributors are listed in [CONTRIBUTORS.md](CONTRIBUTORS.md). The separate AI cairn lists the two lanes, model makers and receipt for each AI stone.

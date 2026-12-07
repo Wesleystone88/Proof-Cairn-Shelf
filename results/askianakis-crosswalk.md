@@ -219,7 +219,7 @@ the largest child while it holds at least half of its parent's region:
 
 The full arXiv `operations.csv` was not in the inbox and was not used.
 
-## Notes added after the run (written by hand, not by the tool)
+## Claude Code’s notes added after the tool run
 
 The receipt's sha256 for this file is that of the tool's own output, as committed just before these notes.
 
@@ -227,7 +227,7 @@ The receipt's sha256 for this file is that of the tool's own output, as committe
   `Deduction.zeroFree_of_rpow_window`.
 - **Dot's two claims hold on our rerun:** 58 of 58 paper links equal the ledger's producers, and the 58 rows are
   56 distinct ordered pairs. As a check on the row join, the IDs printed on pages 19-21 (read with `pdftotext`,
-  a check made once by hand) are the same 58 in the same order.
+  a separate reading by Claude Code) are the same 58 in the same order.
 - **Outside `riemannHypothesis`'s cone:** seven anchors, five declarations: `Claim.factor_ne_zero`,
   `Claim.prim_zero`, `Claim.gamma_ne_zero`, `Claim.prim_reflect` (rows A17-A19, and A21's consumer is
   `LFunction_ne_zero_of_half_lt_re`, another of the export's headline theorems). Not being in this cone says
