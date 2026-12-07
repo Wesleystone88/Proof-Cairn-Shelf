@@ -286,6 +286,12 @@ def main(argv=None):
         for r in items:
             tally[r["verdict"]] = tally.get(r["verdict"], 0) + 1
         print(key, len(items), tally)
+    for r in rows:
+        for p in r["pins"]:
+            if p.get("pin_disagrees_with_its_url"):
+                shown = lambda v: "%d" % v[0] if v[0] == v[-1] else "%d-%d" % (v[0], v[-1])
+                print("report line %d: written %s %s, link says %s (%s)" % (
+                    r["report_line"], p["kind"], shown(p["written"]), shown(p["fragment"]), p["verdict"]))
     return 0
 
 

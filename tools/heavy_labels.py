@@ -54,8 +54,16 @@ def shown_pin(p):
         if p.get("not_on"):
             where += " (not on p. %s)" % ", ".join(str(n) for n in p["not_on"])
     else:
-        where = "line%s %s" % (("", str(want[0])) if want[0] == want[1] else ("s", "%d-%d" % tuple(want)))
+        where = lines(want)
+    if p.get("pin_disagrees_with_its_url"):
+        # what is written and where the link goes are two things: show them apart (review C29)
+        target = "p. %d" % p["fragment"][0] if p["kind"] == "pages" else lines(p["fragment"])
+        return "%s, written %s ([link goes to %s](%s))" % (name, where, target, p["url"])
     return "[%s, %s](%s)" % (name, where, p["url"])
+
+
+def lines(want):
+    return "line %d" % want[0] if want[0] == want[1] else "lines %d-%d" % tuple(want)
 
 
 def entry(row):
