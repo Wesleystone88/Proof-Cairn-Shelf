@@ -1,0 +1,301 @@
+{
+ "urls": [
+  {
+   "prefix": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/",
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    ""
+   ]
+  },
+  {
+   "prefix": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/",
+   "dir": "D:/l5-pins/community/"
+  },
+  {
+   "prefix": "https://github.com/nasqret/riemann-rev/blob/b44615af90e35c91d20138ca96b43fed674b274a/",
+   "dir": "D:/l5-pins/nasqret/"
+  },
+  {
+   "prefix": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/EnoughInjectives.lean",
+   "file": "D:/l5-pins/mathlib/EnoughInjectives.lean"
+  },
+  {
+   "prefix": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf",
+   "file": "D:/l5-pins/rubinstein/rh-outline.pdf"
+  },
+  {
+   "prefix": "https://arxiv.org/pdf/2612.00887v1",
+   "file": "D:/askianakis/pdf/2612.00887v1.pdf"
+  }
+ ],
+ "hashes": {
+  "community/CONTENTS.md": {
+   "file": "D:/l5-pins/community/CONTENTS.md"
+  },
+  "community/GUIDE.md": {
+   "file": "D:/l5-pins/community/GUIDE.md"
+  },
+  "community/INDEX.md": {
+   "file": "D:/l5-pins/community/INDEX.md"
+  },
+  "community/REFERENCES.md": {
+   "file": "D:/l5-pins/community/REFERENCES.md"
+  },
+  "sernau/grh/CONTENTS.md": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/CONTENTS.md"
+   ]
+  },
+  "sernau/grh/GUIDE.md": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/GUIDE.md"
+   ]
+  },
+  "sernau/grh/INDEX.md": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/INDEX.md"
+   ]
+  },
+  "sernau/grh/REFERENCES.md": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/REFERENCES.md"
+   ]
+  },
+  "sernau/grh/src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean"
+   ]
+  },
+  "sernau/grh/src/Lib/GaloisRep/Main/AllRanks.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/src/Lib/GaloisRep/Main/AllRanks.lean"
+   ]
+  },
+  "sernau/grh/src/Lib/GaloisRep/Main/OddRank.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/src/Lib/GaloisRep/Main/OddRank.lean"
+   ]
+  },
+  "sernau/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean"
+   ]
+  },
+  "sernau/grh/src/Lib/GaloisRep/Main/SplitCase.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/src/Lib/GaloisRep/Main/SplitCase.lean"
+   ]
+  },
+  "sernau/grh/src/Lib/Shimura/Eigenspace.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/src/Lib/Shimura/Eigenspace.lean"
+   ]
+  },
+  "sernau/grh/src/New/Congruences/FitTwistsExist.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/src/New/Congruences/FitTwistsExist.lean"
+   ]
+  },
+  "sernau/grh/src/New/Determinant/Twist/LongForms.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/src/New/Determinant/Twist/LongForms.lean"
+   ]
+  },
+  "shelf-spine.md": {
+   "git": [
+    ".",
+    "93078c4edece517f474e1419aede8d6e10272ddc",
+    "results/sernau-spine.md"
+   ]
+  },
+  "sernau/grh/src/Lib/Cyclotomic/OddSha.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/src/Lib/Cyclotomic/OddSha.lean"
+   ]
+  },
+  "sernau/grh/src/Lib/GaloisRep/Main/QuadraticStep.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/src/Lib/GaloisRep/Main/QuadraticStep.lean"
+   ]
+  },
+  "sernau/grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean"
+   ]
+  },
+  "sernau/grh/src/Lib/Shimura/Transfer/WeightOccurs.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/src/Lib/Shimura/Transfer/WeightOccurs.lean"
+   ]
+  },
+  "sernau/grh/src/New/Congruences/FirstOrder/DenominatorBound.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/src/New/Congruences/FirstOrder/DenominatorBound.lean"
+   ]
+  },
+  "sernau/grh/src/New/Determinant/Exchange/TheoremForPartners.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/src/New/Determinant/Exchange/TheoremForPartners.lean"
+   ]
+  },
+  "sernau/grh/src/New/OneLift/LiftVolumeHeight.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh/src/New/OneLift/LiftVolumeHeight.lean"
+   ]
+  },
+  "operations.csv": {
+   "file": "D:/askianakis/ledger/operations.csv"
+  },
+  "ask.pdf": {
+   "file": "D:/askianakis/pdf/2612.00887v1.pdf"
+  },
+  "nasqret-guide.pdf": {
+   "file": "D:/l5-pins/nasqret/guide/proof-guide.pdf"
+  },
+  "nasqret-tour.pdf": {
+   "file": "D:/l5-pins/nasqret/writeup/paper/tour.pdf"
+  },
+  "rubinstein.pdf": {
+   "file": "D:/l5-pins/rubinstein/rh-outline.pdf"
+  },
+  "exchange-theorem.pdf": {
+   "file": "D:/l5-pins/nasqret/writeup/browse/notes/exchange-theorem.pdf"
+  },
+  "lift-volume-height.pdf": {
+   "file": "D:/l5-pins/nasqret/writeup/browse/notes/lift-volume-height.pdf"
+  },
+  "fit-twists.pdf": {
+   "file": "D:/l5-pins/nasqret/writeup/browse/notes/fit-twists.pdf"
+  },
+  "EnoughInjectives.lean": {
+   "file": "D:/l5-pins/mathlib/EnoughInjectives.lean"
+  },
+  "JustRH/main.pdf": {
+   "file": "D:/l5-pins/justrh/JustRH/main.pdf"
+  },
+  "JustRH/sec2_criterion.tex": null,
+  "JustRH/sec6_arithmetic_bound.tex": {
+   "file": "D:/l5-pins/justrh/JustRH/sec6_arithmetic_bound.tex"
+  },
+  "JustRH/sec8_inert_kernel.tex": {
+   "file": "D:/l5-pins/justrh/JustRH/sec8_inert_kernel.tex"
+  },
+  "JustRH/sec10_chain_divisibility.tex": null,
+  "JustRH/sec11_integral_lifts.tex": null,
+  "JustRH/sec12_inert_gain.tex": null,
+  "JustRH/sec13_period_slopes.tex": null,
+  "JustRH/sec14_bessel_periods.tex": {
+   "file": "D:/l5-pins/justrh/JustRH/sec14_bessel_periods.tex"
+  },
+  "JustRH/sec15_heights.tex": null,
+  "JustRH/sec17_twisted_defect.tex": null,
+  "JustRH/sec18_assembly.tex": null,
+  "JustRH/docs/Lean_Pinning_Ledger_Sernau.md": null,
+  "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/JointWinOfCounts.lean": {
+   "file": "D:/rh-archive-peek/askianakis-c27/lean/src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/JointWinOfCounts.lean"
+  },
+  "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/SumOut.lean": {
+   "file": "D:/rh-archive-peek/askianakis-c27/lean/src/Development/AutomorphicArithmetic/AutomorphicVarieties/HeightAndVanishing/SumOut.lean"
+  },
+  "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/FPropGKU.lean": {
+   "file": "D:/rh-archive-peek/askianakis-c27/lean/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/FPropGKU.lean"
+  },
+  "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/LinkedUnlE.lean": {
+   "file": "D:/rh-archive-peek/askianakis-c27/lean/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/LinkedUnlE.lean"
+  },
+  "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean": {
+   "file": "D:/rh-archive-peek/askianakis-c27/lean/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean"
+  },
+  "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/HostOfField.lean": {
+   "file": "D:/rh-archive-peek/askianakis-c27/lean/src/Development/AutomorphicArithmetic/CharacterBoxes/HostOfField.lean"
+  },
+  "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean": {
+   "file": "D:/rh-archive-peek/askianakis-c27/lean/src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean"
+  },
+  "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean": {
+   "file": "D:/rh-archive-peek/askianakis-c27/lean/src/Development/AutomorphicArithmetic/ShortNorms/supplyOfAdmOf.lean"
+  },
+  "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/WeilBound/CoreStatements/PublishedTheorems/PoitouTateDuality/PoitouTateNineTerm/PoitouTateNormalisedHolds.lean": {
+   "file": "D:/rh-archive-peek/askianakis-c27/lean/src/Development/WeilBound/CoreStatements/PublishedTheorems/PoitouTateDuality/PoitouTateNineTerm/PoitouTateNormalisedHolds.lean"
+  },
+  "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GlobalSchurBounds/TieGlobal.lean": {
+   "file": "D:/rh-archive-peek/askianakis-c27/lean/src/Formalism/SharpRestriction/GlobalSchurBounds/TieGlobal.lean"
+  },
+  "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SizeWindowBrackets/SChain.lean": {
+   "file": "D:/rh-archive-peek/askianakis-c27/lean/src/Formalism/SizeWindowBrackets/SChain.lean"
+  },
+  "https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh-compact/src/New/Endgame/LongForms.lean"
+   ]
+  },
+  "https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh-compact/src/New/Endgame/ShortAndEnough.lean"
+   ]
+  },
+  "https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean": {
+   "git": [
+    "D:/grh-lean-check",
+    "pinned",
+    "grh-compact/src/New/Main.lean"
+   ]
+  },
+  "https://arxiv.org/src/2612.00887v1/anc/operations.csv": null,
+  "Shelf/results/sernau-spine.md": {
+   "git": [
+    ".",
+    "93078c4edece517f474e1419aede8d6e10272ddc",
+    "results/sernau-spine.md"
+   ]
+  },
+  "https://arxiv.org/pdf/2612.03144v1": {
+   "file": "D:/l5-pins/holtz/2612.03144v1.pdf"
+  },
+  "JustRH-Lean/JustRHLean/Criterion.lean": null,
+  "JustRH-Lean/JustRHLean.lean": null
+ }
+}
