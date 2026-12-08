@@ -120,6 +120,15 @@ def main():
             check("the statement is verbatim, from the keyword to its own `:=`",
                   d0["statement"] == "theorem here_it_is (n : Nat) (h : n = (let m := n; m)) :\n    n = n :="
                   and d0["lines"] == [3, 4])
+            sys.path.insert(0, os.path.join(REPO, "tools"))
+            import lean_statement as LS
+            head = "lemma bars (a b : Int) :\n    0 ≤ a +\n      |a - b| + |b| := by"
+            got_head = LS.find(head + "\n  sorry\n", "A.lean", "bars")
+            check("a line that opens with an absolute value does not end the statement",
+                  got_head["statement"] == head[:-len(" by")])
+            arms = LS.find("def pick : Nat → Nat\n  | 0 => 1\n  | _ => 0\n", "A.lean", "pick")
+            check("a definition by cases still stops before its first case",
+                  arms["statement"] == "def pick : Nat → Nat")
             r = row["here_it_is"]["restatement"]
             check("the restatement is quoted whole, bare pipes and all, with a note",
                   r["text"] == "\\(|n|=n\\) holds." and any("|" in n for n in row["here_it_is"]["notes"]))
