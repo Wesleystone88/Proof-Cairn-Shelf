@@ -1,4 +1,6 @@
-Side by side, not judged: Dot's restatements are his reading; the Lean text is the source. Codex reviews whether each restatement matches.
+Dot (OpenAI) supplied the restatements. Claude Code (Anthropic) compared the listed file hashes and displayed the Lean text. Codex’s review of the wording was read-only.
+
+The [recorded output digest](heavy-branch-statements.receipt.json) applies to [the generated sheet at dbe7aec](https://github.com/Wesleystone88/Proof-Cairn-Shelf/blob/dbe7aec/results/heavy-branch-statements.md). This copy includes a later attribution edit.
 
 # Eleven statements on the heavy branch, and three handoffs
 

@@ -17,7 +17,7 @@ MUSTs in the document check (`docs.md`) are the README and credit wording, done 
 | Clause watch 2: a collision on one shelf | `clause-watch-rehearsal` | `tests/check_clause_watch.py` 2, both ways | reproduced: the name was not listed | names are collected from both shelves; a name printed by two lines on either is set aside, its lines counted by shelf |
 | Footprint: type-only set of an axiom | `footprint` | `tests/check_axiom_footprint.py` 3c: `axiom A : Prop`, `axiom h : A` through the command line | reproduced: `statement(A)` was `{A}` and `statement(h)` `{A, h}` | an axiom's statement set is only what its type reaches |
 
-## Codex's checks
+## Claude Code’s runs of Codex’s proposed controls
 
 1. **Intake:** the original fixtures pass (27 of 27); both mutated copies fail specifically (controls above).
 2. **Module lookup on the ladder:** the fixed tool's output is **byte for byte** the committed one: 66,051

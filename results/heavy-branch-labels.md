@@ -463,11 +463,11 @@ Rows that did not hold at their pin:
 - not fetched: `JustRH-Lean/JustRHLean/Criterion.lean`
 - not fetched: `JustRH-Lean/JustRHLean.lean`
 
-## Notes added after the run (written by hand, not by the tool)
+## Claude Code’s notes added after the tool run
 
 The receipt's sha256 for this file is that of the tool's own output, as committed just before these notes.
 
-- **Dot's pins, on our check:** 154 of 155 pins hold as exact quotations. The one that does not is the source-file
+- **Claude Code’s AI check of Dot’s exact quotations and locations:** 154 of 155 pins hold as exact quotations. The one that does not is the source-file
   pin of report line 168: it writes lines 598-635, its link says 596-635, and the words are at line 597, inside the
   link's range and just above the written one. The row's second pin, PDF page 9, holds.
 - **The trunk:** ten of the declarations are on our trunk. `New.Variety.Model.exists_galois_rep`, which the report

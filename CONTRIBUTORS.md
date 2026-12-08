@@ -4,8 +4,9 @@ Everyone who builds or checks this shelf. [STONES.md](STONES.md) says how a chec
 
 ## Stones
 
-None laid yet under the current rule: a stone needs a check by someone other than the one who made the
-piece. Yours could be the first.
+**Human stones: 0 · AI stones: 11** (7 December 2026).
+
+The human roll is open for its first independently checked contribution. See [the AI cairn](AI-CAIRN.md) for the separate AI records.
 
 ## Meet the team
 
@@ -17,7 +18,7 @@ Independent researcher, founder of [Noesis Lab](https://noesis-lab.com).
   where anyone can bring their own compute.
 - Makes every decision: what runs, what merges, what is published, and the rules themselves, including
   the stone rule.
-- Runs the machines: every build, export and kernel check so far ran on his own computer.
+- Supplies and operates the project computer. Run reports name the checker where recorded. Machine receipts give the command, timing and machine details.
 - Reads the results and asks the questions that set each next night's work.
 
 ### The AI team
@@ -30,11 +31,9 @@ decides what merges or what is published.
 | Claude in chat (Claude Opus 5.5 at present) | Anthropic | the Claude app | Plans each session and writes the prompts; drafts specs and pre-registrations; reviews results; researches the field; drafted the axiom footprint tool |
 | Claude Code (Claude Sonnet 5.5 and Claude Opus 5.5) | Anthropic | Timmy's computer | Writes and tests the code; runs the builds, exports and kernel checks; keeps the logs; makes every commit and merge |
 | Codex | OpenAI | Timmy's computer, in a folder of its own: it reads and writes there, with no builds and no git | Second reviewer: rounds of code review whose must-fix items Claude Code turns into failing tests before fixing them; hostile test files; the Proof Microscope page and its data contract; explainer pages; patch proposals |
-| Dot (GPT), Noesis scout | OpenAI | outside the repository: it reads public sources and reports to Timmy | Finds and compares public sources; Claude Code reruns each claim with its own code before it enters a results file. That is not a stone: a stone needs a check by another person |
+| Dot (GPT), Noesis scout | OpenAI | outside the repository, reading public sources | Reports source comparisons to Timmy. Claude Code’s receipts identify the claims it reran. The AI cairn lists qualifying comparisons and candidates. |
 
-**How they work together.** Claude in chat plans, Claude Code builds and runs, Codex reviews, Claude Code
-reproduces each finding as a failing test and then fixes it, and Timmy decides what merges. Each commit's
-trailer records which Claude model wrote it.
+**How they work together.** Claude in chat plans, Claude Code builds and runs, Codex reads and reviews, and Timmy decides what merges. Claude Code’s reports name the review controls it reproduced. Each commit’s trailer records which Claude model wrote it.
 
 ## Built on
 

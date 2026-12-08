@@ -3,6 +3,8 @@
 2026-11-30, branch `stage5-catalog`. Plan and expectations: [STAGE5.md](../STAGE5.md), committed
 and pushed to `main` (`97bd02b`) before anything here was built.
 
+**Credit note, 7 December 2026.** Human stones: 0 · AI stones: 11. All counts and uses of “stone” in the dated runs below use the rule in force at the time.
+
 **Built:** [CATALOG.md](../CATALOG.md) (with `CATALOG.json`), the records under `shelves/`,
 [one cairn page](../cairns/Wesleystone88.md), `tools/catalog.py`, `schema/`, and
 `tests/check_catalog.py`. 2 shelves, 16 items.

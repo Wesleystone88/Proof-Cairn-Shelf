@@ -45,7 +45,7 @@ Eliminator users:
 
 The declarations behind every line-1 number are listed in the JSON.
 
-## Notes added after the run (written by hand, not by the tool)
+## Claude Code’s notes added after the tool run
 
 The receipt's sha256 for this file is that of the tool's own output, as committed just before these notes.
 
@@ -81,7 +81,7 @@ original, and said he would not build the original.
 meta-codex on 4 December, after we had told him, so his confirmation is not blind. He says the structure exists
 only in `grh-compact/`. Dot, Noesis scout, reported on 5 December that the exact name appears in neither edition.
 
-**Our rerun of that, 5 December.** `lsernau/grh-lean` at `72fead102f663d5c7a407964a13dc0cf9d977207`, fetched at
+**Claude Code’s exact-name search following Dot’s report, 5 December.** `lsernau/grh-lean` at `72fead102f663d5c7a407964a13dc0cf9d977207`, fetched at
 depth 1 into a new folder and not checked out; `git grep -nF OpenLiteratureStatements` on that commit.
 
 | folder | tracked files | of them `.lean` | exit code | matching lines |

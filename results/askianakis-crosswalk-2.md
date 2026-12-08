@@ -219,7 +219,7 @@ the largest child while it holds at least half of its parent's region:
 
 The full arXiv `operations.csv` was not in the inbox and was not used.
 
-## Notes added after the run (written by hand, not by the tool)
+## Claude Code’s notes added after the tool run
 
 The receipt's sha256 for this file is that of the tool's own output, as committed just before these notes.
 

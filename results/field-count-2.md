@@ -58,7 +58,7 @@ Eliminator users:
 
 The declarations behind every line-1 number are listed in the JSON.
 
-## Notes added after the run (written by hand, not by the tool)
+## Claude Code’s notes added after the tool run
 
 The receipt's sha256 for this file is that of the tool's own output, as committed just before these notes.
 

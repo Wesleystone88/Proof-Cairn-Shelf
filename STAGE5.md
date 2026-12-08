@@ -1,5 +1,7 @@
 # Proof-Cairn-Shelf, stage 5 (plan): many shelves, one catalogue
 
+**Historical plan.** The expectations below retain their original wording. STONES.md gives the current rules and the two cairn totals.
+
 | | |
 |---|---|
 | Date | 2026-11-30 (early morning) |

@@ -38,4 +38,4 @@ All six rejected, exit 1. In the two doctored cuts the changed declaration is no
 
 ## The catalogue
 
-The six cuts now carry a `lean kernel` check and read **LEAN-CONFIRMED** (the rule of 2026-11-30: only Lean's own kernel gives a cut that level). The `riemannHypothesis` cut stays SINGLE-RUN. Their standing is still "checked by its maker": a level says what was checked, a stone needs another person.
+The six cuts now carry a `lean kernel` check and read **LEAN-CONFIRMED** (the rule of 2026-11-30: only Lean's own kernel gives a cut that level). The `riemannHypothesis` cut stays SINGLE-RUN. Their standing is still "checked by its maker": the level records acceptance by Lean’s kernel on the maker’s run. Human and AI credit are recorded separately.
