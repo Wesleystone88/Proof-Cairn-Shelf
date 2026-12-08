@@ -18,7 +18,7 @@ Independent researcher, founder of [Noesis Lab](https://noesis-lab.com).
   where anyone can bring their own compute.
 - Makes every decision: what runs, what merges, what is published, and the rules themselves, including
   the stone rule.
-- Supplies and operates the project computer. The build and kernel receipts identify the lane or operator for each run.
+- Supplies and operates the project computer. Run reports name the checker where recorded. Machine receipts give the command, timing and machine details.
 - Reads the results and asks the questions that set each next night's work.
 
 ### The AI team

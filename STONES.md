@@ -101,6 +101,7 @@ On the Odd Ladder it gave 66,051 lines, all checks passing:
 ## How human credit works
 
 1. **Human credit follows another person’s check.** Record the agreeing checker and the evidence. Record maker-run tools and kernels separately.
+   Rule history (30 November 2026). Before this change, the maker’s own second tool or written test could qualify a contribution as a stone. From that date, an agreeing check by another person was required for the maker’s human stone.
 2. **Mismatches are stones too.** Disagreeing with care is a contribution, not a failure.
 3. **Say how AI helped.** Every stone says whether AI was used and how. This project is
    built with AI help, and says so.

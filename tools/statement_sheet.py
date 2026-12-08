@@ -20,7 +20,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lean_statement as LS  # noqa: E402
 
 FIRST = ("Dot (OpenAI) supplied the restatements. Claude Code (Anthropic) compared the listed file hashes "
-         "and displayed the Lean text. Codex’s review of the wording was read-only.")
+         "and displayed the Lean text. Codex’s review of the wording was read-only.\n\n"
+         "The [recorded output digest](heavy-branch-statements.receipt.json) applies to "
+         "[the generated sheet at dbe7aec](https://github.com/Wesleystone88/Proof-Cairn-Shelf/blob/dbe7aec/results/heavy-branch-statements.md). "
+         "This copy includes a later attribution edit.")
 SERNAU = "72fead102f663d5c7a407964a13dc0cf9d977207"
 WEB = "https://github.com/lsernau/grh-lean/blob/%s/" % SERNAU
 SRC = "grh/src/"

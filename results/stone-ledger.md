@@ -3,11 +3,11 @@ Drafted by Codex (OpenAI), applied by Claude Code (Anthropic), 7 December 2026.
 # C35 · Shelf findings ledger
 
 **Human stones: 0 · AI stones: 11**  
-Main snapshot `4732b84da04d8112e24df5063ec42bc232cd6eed` (7 December 2026). The two replay records specifically requested for comparison are on the separate frozen branch `efe467dcb675989609ec1a371746c4df43706377`; they are not represented as merged into this main snapshot. See `SNAPSHOT.md:3–4` and lane `snapshot-dec11/SNAPSHOT.md:3–10`.
+Main-file locators use [the 7 December 2026 main snapshot](https://github.com/Wesleystone88/Proof-Cairn-Shelf/tree/4732b84da04d8112e24df5063ec42bc232cd6eed). For replay locators beginning with `snapshot-dec11/dot-replays/`, open [the pinned replay revision](https://github.com/Wesleystone88/Proof-Cairn-Shelf/tree/efe467dcb675989609ec1a371746c4df43706377) and follow the remaining path beginning with `results/`.
 
 The unit of credit is a **documented comparison**. One review’s controls exercised in one recorded series earn one entry, including its exceptions. A report can contain both an AI-checked observation and a much larger unchecked interpretation. The first table separates them. Subsequent tables expose individual outcomes and repeated appearances without awarding credit for the same comparison twice. Counts of ordinary work are counts of ledger records, not mathematical theorems.
 
-“Checked by” names a second lane where one is documented. A script or kernel run by the originating lane belongs in “how.” The team’s division of work is recorded at `CONTRIBUTORS.md:16–36` and `README.md:150–156`. Older ledgers sometimes give only a machine label or the contributor handle. “Shelf / Claude” is project-level attribution in those cases, not a claim to know the individual operator or model version. An independent kernel, another computer, a paper author’s published number and an independent human checker are different observations. The classification rule is workspace `specs/ai-stones-rule.md:8–27`.
+“Checked by” names a second lane where one is documented. A script or kernel run by the originating lane belongs in “how.” The team’s division of work is recorded at `CONTRIBUTORS.md:16–36` and `README.md:150–156`. Older ledgers sometimes give only a machine label or the contributor handle. “Shelf / Claude” is project-level attribution in those cases, not a claim to know the individual operator or model version. An independent kernel, another computer, a paper author’s published number and an independent human checker are different observations. The classification rule is in [STONES.md](../STONES.md#ai-stones-a-separate-cairn).
 
 ## Cross-lane and external findings
 
@@ -563,4 +563,4 @@ One row per accompanying file. The “record” column identifies the claim abov
 | results/sernau-build/STOP_GATE | Empty stop marker · sernau-check | results/sernau-build/MANIFEST.md:20 |
 | results/sernau-build/STOP_WATCH | Empty stop marker · sernau-check | results/sernau-build/MANIFEST.md:21 |
 
-The archive match is indexed as P01 at `results/source-check.md:3–47`. The dated public human-credit count is at `CONTRIBUTORS.md:5–8`. Class totals and the publication changes appear in `DONE.md` and `edits.md`.
+The archive match is indexed as P01 at `results/source-check.md:3–47`. The dated public human-credit count is at `CONTRIBUTORS.md:5–8`. The [AI cairn](../AI-CAIRN.md) records the 11 AI stones, three candidates and unsettled comparisons. The human roll has zero stones.

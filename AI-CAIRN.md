@@ -4,9 +4,9 @@ Drafted by Codex (OpenAI), applied by Claude Code (Anthropic), 7 December 2026.
 
 **Human stones: 0 · AI stones: 11**
 
-A stone here covers the specific comparison on its receipt. An observed discrepancy on fixed inputs can qualify. Eleven named comparisons qualify under the adopted rule. Three further comparisons have documented AI reruns but lack a traceable copy of the full written expectation from before the run. Those three stay out of the counter. Governance: `specs/ai-stones-rule.md:8–27`. Team and model makers: `CONTRIBUTORS.md:23–37`.
+A stone here covers the specific comparison on its receipt. An observed discrepancy on fixed inputs can qualify. Eleven named comparisons qualify under the adopted rule. Three further comparisons have documented AI reruns but lack a traceable copy of the full written expectation from before the run. Those three stay out of the counter. See the [approved rule](STONES.md#ai-stones-a-separate-cairn). Team and model makers: `CONTRIBUTORS.md:23–37`.
 
-The path and receipt fields are relative to main `4732b84da04d8112e24df5063ec42bc232cd6eed` unless prefixed with `snapshot-dec11/`, which is relative to the Codex lane. A dated report that records an actual control run is identified as a narrative receipt when it has no separate process receipt. A prescribed test or a read-only approval alone is insufficient. Named control series are counted once, regardless of the number of observations in their tables.
+Ordinary citations use [the reviewed main revision](https://github.com/Wesleystone88/Proof-Cairn-Shelf/tree/4732b84da04d8112e24df5063ec42bc232cd6eed). In the replay records, `snapshot-dec11/dot-replays/` denotes the root of [the separately pinned replay revision](https://github.com/Wesleystone88/Proof-Cairn-Shelf/tree/efe467dcb675989609ec1a371746c4df43706377). A dated report that records an actual control run is identified as a narrative receipt when it has no separate process receipt. A prescribed test or a read-only approval alone is insufficient. Named control series are counted once, regardless of the number of observations in their tables.
 
 ## AI stones
 
@@ -38,7 +38,7 @@ The path and receipt fields are relative to main `4732b84da04d8112e24df5063ec42b
 - **Method and expectation.** Dot’s earlier hashed report contains the expected digest list. Scope ends at file identity. Eleven restatements and three handoffs were presented for reading.
 - **Path.** results/heavy-branch-statements.md:5–18,20–36; tools/statement_sheet.py:83–90.
 - **Date.** 5 Dec 2026.
-- **Receipt.** results/heavy-branch-statements.receipt.json:9,21,54.
+- **Receipt.** results/heavy-branch-statements.receipt.json:9,21,54. The digest on line 55 is for [the generated sheet at dbe7aec](https://github.com/Wesleystone88/Proof-Cairn-Shelf/blob/dbe7aec/results/heavy-branch-statements.md). The current sheet carries revised attribution.
 
 ### A04 · A01, A19 and G23 sample records
 
@@ -179,6 +179,6 @@ The path and receipt fields are relative to main `4732b84da04d8112e24df5063ec42b
 
 The prior archive count at `results/anygeometry-pin.md:24–30` is dated 3 December. The subsequent source-check receipt starts at 11:09:03 EST on 4 December. The source-check report names both model makers’ lanes and the independent implementations. It does not identify a pre-run written expected all-files comparison. A preserved, dated communication can settle P01 without running anything. A new run would be a new record.
 
-The two overnight replay verdicts stay **NOT HELD**. Each run used the prior commitment. Changing input bytes or line endings explains the recorded mismatch. Under this rule both are **unsettled**. They contribute zero AI stones and establish nothing about a mathematical comparison. `snapshot-dec11/dot-replays/results/dot-replays.md:3–16,29–44`.
+The two overnight replays remain **NOT HELD**. Changed source bytes affected replay A. Line endings account for replay B’s ordinary diff. Both are unsettled. See [the original rules](https://github.com/Wesleystone88/Proof-Cairn-Shelf/blob/efe467dcb675989609ec1a371746c4df43706377/results/dot-replays-prereg.md#L13-L43) and [the recorded outcomes](https://github.com/Wesleystone88/Proof-Cairn-Shelf/blob/efe467dcb675989609ec1a371746c4df43706377/results/dot-replays.md#L9-L44). The [ledger](results/stone-ledger.md) also lists a separate unsettled field-count comparison. Its counters used different trees and no numerical comparison was possible. All three contribute zero stones.
 
 A human using the standard process can later add a linked human record. The original AI record remains in this cairn.
