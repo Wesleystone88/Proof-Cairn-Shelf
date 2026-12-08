@@ -236,7 +236,7 @@ def main(argv=None):
             " (%d declarations in it could not be named by the reader)" % unread if unread else "")
             for n, p, pin, why, unread in misses] or ["None."]
     out += ["", "## How to read a row", "",
-            "- The statement is the file's own text from the line of the declaration's keyword to its `:=`.",
+            "- The statement is the file's own text from the line of the declaration's keyword to its `:=` (or `where`).",
             "  Section variables are not part of that text: each row lists the lines above it that start with",
             "  `variable`, `include` or `omit` (which of them are in scope is not worked out).",
             "- Dot's words are quoted in a code block so that no symbol is lost to Markdown.",
