@@ -20,7 +20,8 @@ def header_end(clean, at):
     """the offset just past the header that starts at `at`: past its own `:=` or `where`, or before the first
     pattern line; None if the text ends first"""
     depth, lets, i, n = 0, 0, at, len(clean)
-    token = re.compile(r":=|[(\[{⦃⟨]|[)\]}⦄⟩]|(?<![\w.'])(?:let|letI|have|haveI|where)(?![\w'])|\n[ \t]*\|")
+    # a pattern line is `| pattern`, with space after the bar; `|x - y|` opening a line is an absolute value
+    token = re.compile(r":=|[(\[{⦃⟨]|[)\]}⦄⟩]|(?<![\w.'])(?:let|letI|have|haveI|where)(?![\w'])|\n[ \t]*\|(?=\s)")
     while i < n:
         m = token.search(clean, i)
         if not m:

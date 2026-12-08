@@ -1,0 +1,1500 @@
+{
+ "verdict": "NOT HELD",
+ "sernau_found": 28,
+ "sernau_total": 28,
+ "community_found": 26,
+ "community_total": 27,
+ "restated": 18,
+ "rows_with_notes": [
+  "primeRemainder_le",
+  "exchange_identity"
+ ],
+ "restatements_whose_link_misses_the_statement": [],
+ "inputs": {
+  "atlas_sha256": "9fa26637f1f367e2dd6d1b9d32772ca0aba8adedfcdcc141445dc754e3481f65",
+  "nodes_sha256": "d633764e81a610b53da531a225abfb115a447df62f56f02d364bcf6eaa1caedf",
+  "sernau": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "community": "60ec51a6d9b038e15970cc32f0a131a8a98a03f8",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "mathlib_in_sernau_manifest": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+ },
+ "rows": [
+  {
+   "name": "riemannHypothesis",
+   "path": "src/Main.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "riemannHypothesis",
+      "statement": "theorem riemannHypothesis : RiemannHypothesis :=",
+      "lines": [
+       9,
+       9
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Main.lean",
+    "sha256": "e4d325c79161a56f015d4f327000644e1af4ff7a293d138fb069cc34ce0a990e",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "riemannHypothesis",
+      "statement": "theorem riemannHypothesis : RiemannHypothesis :=",
+      "lines": [
+       5,
+       5
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean",
+    "sha256": "40da180aea415129d3f2c2f374c6ba4606be91a199871efc84a1d19a67a17c6d",
+    "why": null
+   },
+   "restatement": {
+    "section": 1,
+    "title": "GRH half-plane and RH",
+    "column": "What the source states and uses",
+    "text": "The one-sided criterion, applied after inducing the character to modulus \\(18480q\\), rules out Dirichlet \\(L\\)-zeros for \\(\\Re s>1/2\\), with the principal pole excluded. The endpoint then invokes the zeta-specific symmetry result to put the nontrivial zeros on the line.",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L237-L268",
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L1-L5"
+    ],
+    "placement_column": null,
+    "placement": null
+   },
+   "notes": [],
+   "earlier_row": null
+  },
+  {
+   "name": "grh",
+   "path": "src/New/Reduction/OneSidedBound.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.grh",
+      "statement": "theorem grh : DirichletLNonvanishingRightOfHalf :=",
+      "lines": [
+       230,
+       230
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Reduction/OneSidedBound.lean",
+    "sha256": "e2b9419e9ab7bece5b4a2ac1b4fdc5ec96bcf76d4b957503879c465b50e7ebc7",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.grh",
+      "statement": "theorem grh : DirichletLNonvanishingRightOfHalf :=",
+      "lines": [
+       239,
+       239
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean",
+    "sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004",
+    "why": null
+   },
+   "restatement": {
+    "section": 1,
+    "title": "GRH half-plane and RH",
+    "column": "What the source states and uses",
+    "text": "The one-sided criterion, applied after inducing the character to modulus \\(18480q\\), rules out Dirichlet \\(L\\)-zeros for \\(\\Re s>1/2\\), with the principal pole excluded. The endpoint then invokes the zeta-specific symmetry result to put the nontrivial zeros on the line.",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L237-L268",
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L1-L5"
+    ],
+    "placement_column": null,
+    "placement": null
+   },
+   "notes": [],
+   "earlier_row": null
+  },
+  {
+   "name": "eventually_primeRemainder_le_rpow",
+   "path": "src/New/Reduction/OneSidedBound.lean",
+   "community": {
+    "found": false,
+    "declarations": [],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Reduction/OneSidedBound.lean",
+    "sha256": "e2b9419e9ab7bece5b4a2ac1b4fdc5ec96bcf76d4b957503879c465b50e7ebc7",
+    "why": "no declaration of that name in the file"
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.eventually_primeRemainder_le_rpow",
+      "statement": "theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 18480 ∣ q₀) {d : ℕ}\n    [hd_prime : Fact d.Prime] (hd : d ≡ q₀ / 2 - 1 [MOD q₀]) {ε : ℝ} (hε : 0 < ε) :\n    ∀ᶠ y : ℝ in atTop, primeRemainder d q₀ y ≤ y ^ (-1 / 2 + ε) :=",
+      "lines": [
+       200,
+       202
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean",
+    "sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004",
+    "why": null
+   },
+   "restatement": {
+    "section": 1,
+    "title": "Large real bound",
+    "column": "What the source states and uses",
+    "text": "For \\(18480\\mid q_0>0\\), prime \\(d\\equiv q_0/2-1\\pmod{q_0}\\), and every \\(\\varepsilon>0\\), eventually \\(R_{q_0}(y)\\le y^{-1/2+\\varepsilon}\\). The floor loss and constant are absorbed by slack in the exponent.",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L197-L235"
+    ],
+    "placement_column": null,
+    "placement": null
+   },
+   "notes": [],
+   "earlier_row": null
+  },
+  {
+   "name": "eventually_primeRemainder_natCast_le",
+   "path": "src/New/Reduction/OneSidedBound.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.eventually_primeRemainder_natCast_le",
+      "statement": "lemma eventually_primeRemainder_natCast_le (P : Parameters) {ε : ℝ} (hε : 0 < ε)\n    (hε_lt : ε < 1 / 100) :\n    ∀ᶠ x : ℕ in atTop,\n      primeRemainder P.d P.q₀ x ≤ (64 * P.q₀.totient + 3) * (x : ℝ) ^ (-1 / 2 + 6 * ε) :=",
+      "lines": [
+       126,
+       129
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Reduction/OneSidedBound.lean",
+    "sha256": "e2b9419e9ab7bece5b4a2ac1b4fdc5ec96bcf76d4b957503879c465b50e7ebc7",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.eventually_primeRemainder_natCast_le",
+      "statement": "lemma eventually_primeRemainder_natCast_le (P : Parameters) {ε : ℝ} (hε : 0 < ε)\n    (hε_lt : ε < 1 / 100) :\n    ∀ᶠ x : ℕ in atTop,\n      primeRemainder P.d P.q₀ x ≤ (64 * P.q₀.totient + 3) * (x : ℝ) ^ (-1 / 2 + 6 * ε) :=",
+      "lines": [
+       125,
+       128
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean",
+    "sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004",
+    "why": null
+   },
+   "restatement": {
+    "section": 1,
+    "title": "Large integer bound",
+    "column": "What the source states and uses",
+    "text": "For \\(0<\\varepsilon<1/100\\), admissible scales give \\(m\\ge\\sqrt{x}\\), \\(B\\le2x^\\varepsilon\\), and the prime number theorem makes each auxiliary error at most \\(x^{-2}\\). For all sufficiently large integer \\(x\\), \\(R_{q_0}(x)\\le(64\\varphi(q_0)+3)x^{-1/2+6\\varepsilon}\\).",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L119-L155"
+    ],
+    "placement_column": null,
+    "placement": null
+   },
+   "notes": [],
+   "earlier_row": null
+  },
+  {
+   "name": "primeRemainder_le",
+   "path": "src/New/Reduction/OneSidedBound.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Data.primeRemainder_le",
+      "statement": "lemma Data.primeRemainder_le {P : Parameters} (D : Data P) :\n    primeRemainder P.d P.q₀ D.x ≤ P.q₀.totient * D.logB ^ 6 / D.m +\n      |primeRemainder P.d P.q₀ D.x₁| + D.logB * |primeRemainder P.d 1 D.x₁| :=",
+      "lines": [
+       51,
+       53
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Reduction/OneSidedBound.lean",
+    "sha256": "e2b9419e9ab7bece5b4a2ac1b4fdc5ec96bcf76d4b957503879c465b50e7ebc7",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Data.primeRemainder_le",
+      "statement": "lemma Data.primeRemainder_le {P : Parameters} (D : Data P) :\n    primeRemainder P.d P.q₀ D.x ≤ P.q₀.totient * D.logB ^ 6 / D.m +\n      |primeRemainder P.d P.q₀ D.x₁| + D.logB * |primeRemainder P.d 1 D.x₁| :=",
+      "lines": [
+       33,
+       35
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean",
+    "sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004",
+    "why": null
+   },
+   "restatement": {
+    "section": 1,
+    "title": "Admissible-data remainder",
+    "column": "What the source states and uses",
+    "text": "For fixed admissible data, \\(R_{q_0}(x)=\\mathrm{rem}/(a\\#\\Phi_b)+R_{q_0}(x_1)-(\\#\\Phi_a/\\#\\Phi_b)R_1(x_1)\\). The upper bound is \\(\\varphi(q_0)B^6/m+|R_{q_0}(x_1)|+B|R_1(x_1)|\\). The absolute values are on errors at the auxiliary cutoff, not on the target remainder.",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L27-L67"
+    ],
+    "placement_column": null,
+    "placement": null
+   },
+   "notes": [
+    "a `|` in Dot's table cell is not escaped, so GitHub's view of that table cuts the cell there; the quotation here is whole"
+   ],
+   "earlier_row": null
+  },
+  {
+   "name": "star_inequality",
+   "path": "src/New/Reduction/MainInequality.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.star_inequality",
+      "statement": "theorem star_inequality {P : Parameters} (D : Data P) :\n    D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5 :=",
+      "lines": [
+       93,
+       94
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Reduction/MainInequality.lean",
+    "sha256": "32389455824bd26d97a4790f901479f8fd42e5a313c2465e8f208ee4f446eb43",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.star_inequality",
+      "statement": "theorem star_inequality {P : Parameters} (D : Data P) :\n    D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5 :=",
+      "lines": [
+       87,
+       88
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean",
+    "sha256": "521a8a669cc7f6d35b74ffe1e1bbec432c9012285a927b01e7047c4c161ea452",
+    "why": null
+   },
+   "restatement": {
+    "section": 1,
+    "title": "Main inequality",
+    "column": "What the source states and uses",
+    "text": "Construct the **same** nearly full independent family from short normalized Poincaré images. The upper bounds on \\(c\\) and \\(\\delta\\) are \\(n(M_*-m\\mathrm{rem}+L)\\) and \\(10d_*\\log(1+2b^2)faB^3\\). Compare with C: \\(m\\,\\mathrm{rem}\\le faB^5\\).",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean#L82-L156"
+    ],
+    "placement_column": null,
+    "placement": null
+   },
+   "notes": [],
+   "earlier_row": null
+  },
+  {
+   "name": "integral_forms_long",
+   "path": "src/New/Determinant/Twist/LongForms.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Data.integral_forms_long",
+      "statement": "theorem integral_forms_long (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)\n    (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :\n    D.targetDim * (D.mainAmount - 3 * (D.f * D.a * D.logB ^ 4)) ≤ c + 2 * δ :=",
+      "lines": [
+       306,
+       308
+      ],
+      "scope_lines": [
+       48,
+       231,
+       232
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Determinant/Twist/LongForms.lean",
+    "sha256": "b3228fcca4f65a80bfe0c3da6b118210d91936d2718973033feac72edd98d346",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Data.integral_forms_long",
+      "statement": "theorem integral_forms_long {n : ℕ} {y : Fin n → D.targetForms} {δ c : ℝ}\n    (hy : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)\n    (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :\n    D.targetDim * (D.mainAmount - 3 * (D.f * D.a * D.logB ^ 4)) ≤ c + 2 * δ :=",
+      "lines": [
+       214,
+       217
+      ],
+      "scope_lines": [
+       35
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean",
+    "sha256": "5362af78145743ae817599d98ecd64fe8de952c6493b255ddb17385bbed9d55a",
+    "why": null
+   },
+   "restatement": {
+    "section": 1,
+    "title": "Theorem C",
+    "column": "What the source states and uses",
+    "text": "If \\(n\\ge(1-4/b^2)d_*\\) independent target forms have index at most \\(\\delta\\) and log Gram determinant of their untwisted lifts at most \\(c\\) at every conjugate, then \\(c+2\\delta\\ge d_*(M_*-3L)\\).",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean#L208-L248"
+    ],
+    "placement_column": null,
+    "placement": null
+   },
+   "notes": [],
+   "earlier_row": null
+  },
+  {
+   "name": "exists_hasSmallRatios_heightLe_liftDeterminant_div",
+   "path": "src/New/Determinant/Twist/LongForms.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div",
+      "statement": "theorem exists_hasSmallRatios_heightLe_liftDeterminant_div :\n    ∃ θ : PrimePadicIso → D.MFoldTwist, D.HasSmallRatios θ ∧ ∀ j ∈ Icc 1 D.m,\n      HeightLe (fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j)\n        (D.targetDim * (D.f * D.a * D.logB ^ 4 / D.m - D.k * D.directionAmount)) :=",
+      "lines": [
+       159,
+       162
+      ],
+      "scope_lines": [
+       48
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Determinant/Twist/LongForms.lean",
+    "sha256": "b3228fcca4f65a80bfe0c3da6b118210d91936d2718973033feac72edd98d346",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div",
+      "statement": "theorem exists_hasSmallRatios_heightLe_liftDeterminant_div :\n    ∃ θ : PrimePadicIso → D.MFoldTwist, D.HasSmallRatios θ ∧ ∀ j ∈ Icc 1 D.m,\n      HeightLe (D.targetDim * (D.f * D.a * D.logB ^ 4 / D.m - D.k * D.directionAmount))\n        fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j :=",
+      "lines": [
+       139,
+       142
+      ],
+      "scope_lines": [
+       35
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean",
+    "sha256": "5362af78145743ae817599d98ecd64fe8de952c6493b255ddb17385bbed9d55a",
+    "why": null
+   },
+   "restatement": null,
+   "notes": [],
+   "earlier_row": 2
+  },
+  {
+   "name": "exists_isRegularFamily",
+   "path": "src/New/Congruences/FitTwistsExist.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.exists_isRegularFamily",
+      "statement": "lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :\n    ∃ θ : PrimePadicIso → D.MFoldTwist, D.IsRegularFamily θ :=",
+      "lines": [
+       542,
+       543
+      ],
+      "scope_lines": [
+       101,
+       105,
+       425
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Congruences/FitTwistsExist.lean",
+    "sha256": "ddfd56965a44b509b6b5cd1bfd651c495a5a3d7b6df64cdbe3377294bfd48d08",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.exists_isRegularFamily",
+      "statement": "lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :\n    ∃ θ : PrimePadicIso → D.MFoldTwist, D.IsRegularFamily θ :=",
+      "lines": [
+       517,
+       518
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean",
+    "sha256": "64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c",
+    "why": null
+   },
+   "restatement": null,
+   "notes": [],
+   "earlier_row": 3
+  },
+  {
+   "name": "exists_mFoldTwist_hasDenominatorsLe",
+   "path": "src/New/Congruences/FitTwistsExist.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Selmer.exists_mFoldTwist_hasDenominatorsLe",
+      "statement": "lemma exists_mFoldTwist_hasDenominatorsLe (D : Data P) {ℓ : ℕ} [ThePrime ℓ] (ι : PadicIso ℓ) :\n    ∃ τ : D.MFoldTwist, ℓ.Coprime τ.normQ ∧\n      (∀ (j : D.LiftIndex) (p : D.CriticalPair) (s : ℤˣ), p.IsRamified →\n        ‖ι.ιℓ (p.ratio (τ.powTwist j) s)⁻¹‖ ≤ exp (twistError ℓ D * log ℓ)) ∧\n      ∀ j : D.LiftIndex, D.HasDenominatorsLe ι.ιℓ (τ.powTwist j) j (clearingBound D ℓ * log ℓ +\n        padicValNat ℓ (Nat.card (StdClasses (n := Unit) D.chosenLevel)) * log ℓ) :=",
+      "lines": [
+       498,
+       503
+      ],
+      "scope_lines": [
+       101,
+       105,
+       425
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Congruences/FitTwistsExist.lean",
+    "sha256": "ddfd56965a44b509b6b5cd1bfd651c495a5a3d7b6df64cdbe3377294bfd48d08",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Selmer.exists_mFoldTwist_hasDenominatorsLe",
+      "statement": "lemma New.Selmer.exists_mFoldTwist_hasDenominatorsLe {P : Parameters} (D : Data P) {ℓ : ℕ}\n    [ThePrime ℓ] (ι : PadicIso ℓ) :\n    ∃ τ : D.MFoldTwist, ℓ.Coprime τ.normQ ∧\n      (∀ (j : D.LiftIndex) (p : D.CriticalPair) (s : ℤˣ), p.IsRamified →\n        ‖ι.ιℓ (p.ratio (τ.powTwist j) s)⁻¹‖ ≤ exp (twistError ℓ D * log ℓ)) ∧\n      ∀ j : D.LiftIndex, D.HasDenominatorsLe ι.ιℓ (τ.powTwist j) j (clearingBound D ℓ * log ℓ +\n        padicValNat ℓ (Nat.card (StdClasses (n := Unit) D.chosenLevel)) * log ℓ) :=",
+      "lines": [
+       475,
+       481
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean",
+    "sha256": "64d85cb6a065cc3bf1ef442472956240b60f61ca3aac0f504fba18c6130d144c",
+    "why": null
+   },
+   "restatement": null,
+   "notes": [],
+   "earlier_row": 4
+  },
+  {
+   "name": "sphericalCompat_of_odd",
+   "path": "src/Lib/GaloisRep/Main/OddRank.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.GaloisRep.sphericalCompat_of_odd",
+      "statement": "lemma New.GaloisRep.sphericalCompat_of_odd {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E]\n    [EmbeddedNumberField E] [CMType E] [HasPrimitiveRoot5040 E] {a : ℕ} (ha : Odd a)\n    (w : FinPlace E) :\n    SphericalCompat (ℓ := ℓ) E (Fin a) a w :=",
+      "lines": [
+       563,
+       566
+      ],
+      "scope_lines": [
+       86,
+       94,
+       350
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/OddRank.lean",
+    "sha256": "b142bb9837e04d9ff3bb0a59cc771fd2c647c45d98deff3e91ac6042c3023ecc",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.GaloisRep.sphericalCompat_of_odd",
+      "statement": "lemma New.GaloisRep.sphericalCompat_of_odd {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E]\n    [EmbeddedNumberField E] [CMType E] [HasPrimitiveRoot5040 E] {a : ℕ} (ha : Odd a)\n    (w : FinPlace E) :\n    SphericalCompat (ℓ := ℓ) E (Fin a) a w :=",
+      "lines": [
+       418,
+       421
+      ],
+      "scope_lines": [
+       70
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean",
+    "sha256": "2133bad98bf9b5088339a20f85a5ac959194e289cbed8db17cd91037524ce9de",
+    "why": null
+   },
+   "restatement": null,
+   "notes": [],
+   "earlier_row": 5
+  },
+  {
+   "name": "sphericalCompat_of_split",
+   "path": "src/Lib/GaloisRep/Main/SplitCase.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.GaloisRep.sphericalCompat_of_split",
+      "statement": "lemma New.GaloisRep.sphericalCompat_of_split {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ] [PadicIso ℓ]\n    [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E] (ha : Odd a)\n    [HasQuadSubfield D E] {u : FinPlace E}\n    (hsp : ∀ v : FinPlace E,\n      ↑ℓ ∈ v.asIdeal ∨ v = u → IsSplitPrimeToDisc (v.below (QuadField D))) :\n    SphericalCompat (ℓ := ℓ) E (Fin a) a u :=",
+      "lines": [
+       750,
+       755
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SplitCase.lean",
+    "sha256": "144b372643f0b86ef212bdc584c669efa49b005afc3538972d53cd30724ca806",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.GaloisRep.sphericalCompat_of_split",
+      "statement": "lemma New.GaloisRep.sphericalCompat_of_split {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ] [PadicIso ℓ]\n    [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E] (ha : Odd a)\n    [HasQuadSubfield D E] {u : FinPlace E}\n    (hsp : ∀ v : FinPlace E,\n      ↑ℓ ∈ v.asIdeal ∨ v = u → IsSplitPrimeToDisc (v.below (QuadField D))) :\n    SphericalCompat (ℓ := ℓ) E (Fin a) a u :=",
+      "lines": [
+       567,
+       572
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean",
+    "sha256": "0f8efbc46b46097867412483847e6462ce9cbcd7b6fc734140f4549fc2b98c73",
+    "why": null
+   },
+   "restatement": null,
+   "notes": [],
+   "earlier_row": 6
+  },
+  {
+   "name": "exists_rep_of_free_weight",
+   "path": "src/Lib/GaloisRep/Main/SplitCase.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "_private.Lib.GaloisRep.Main.SplitCase.0.New.GaloisRep.exists_rep_of_free_weight",
+      "statement": "private lemma New.GaloisRep.exists_rep_of_free_weight {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ]\n    [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E]\n    [HasQuadSubfield D E] (ha : Odd a) {z u v x : FinPlace E} {θ θ' : Ω →+* PadicAlgCl ℓ}\n    (hv : IsPlaceApart D z u u v θ') (hx : IsPlaceApart D z v u x θ)\n    (u_split : IsSplitPrimeToDisc (u.below (QuadField D))) (huz : ↑ℓ ∈ u.asIdeal → u = z)\n    {κ μ : Weight E}\n    (μ_eq : ∀ τ : NumberField.InfinitePlace E,\n      InducesPlacePair (l := ℓ) u τ → μ.1 τ = κ.1 τ ∧ μ.2 τ = κ.2 τ)\n    (μ_free : ∀ τ : NumberField.InfinitePlace E, ¬InducesPlacePair (l := ℓ) u τ →\n      HasNoSmallRelations fun j : Fin a ↦ -∑ h ∈ Finset.Ioo ↑j a, (μ.1 τ h + 1))\n    {v_split : v.IsSplit} {ϑ : localCongruence (Fin a) v 0 →* ℂ}\n    (ϑ_type : Variety.IsCuspidalType (localCongruence (Fin a) v 0) ϑ)\n    {H K : Subgroup (Gf E (Fin a))} {χ : K →* ℂ} {U : Finset (FinPlace E)}\n    (hK : IsTypeLevel v_split ϑ x H K χ U) {g : (stdSpace E (Fin a)).forms μ}\n    (hg : g ∈ levelSpace ((stdSpace E (Fin a)).formTranslation μ) K χ) {Q : FinPlace E → ℂ[X]}\n    (hQ : IsSphericalOff U g.val Q) :\n    ∃ r : GalRep ℓ E (Fin a),\n      Continuous r ∧\n      (∀ᶠ p : FrobeniusDatum E in mostFrobenii E, (r p.frob).val.charpoly = (Q p.place).map ιℓ) ∧\n      (u ∉ U ∧ star u ∉ U → IsSphericalAbove r Eq (jumps κ a) u ((Q u).map ιℓ)) :=",
+      "lines": [
+       487,
+       506
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SplitCase.lean",
+    "sha256": "144b372643f0b86ef212bdc584c669efa49b005afc3538972d53cd30724ca806",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "_private.Lib.GaloisRep.Main.SplitCase.0.New.GaloisRep.exists_rep_of_free_weight",
+      "statement": "private lemma New.GaloisRep.exists_rep_of_free_weight {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ]\n    [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E]\n    [HasQuadSubfield D E] (ha : Odd a) {z u v x : FinPlace E} {θ θ' : Ω →+* PadicAlgCl ℓ}\n    (hv : IsPlaceApart D z u u v θ') (hx : IsPlaceApart D z v u x θ)\n    (u_split : IsSplitPrimeToDisc (u.below (QuadField D))) (huz : ↑ℓ ∈ u.asIdeal → u = z)\n    {κ μ : Weight E}\n    (μ_eq : ∀ τ : NumberField.InfinitePlace E,\n      InducesPlacePair (l := ℓ) u τ → μ.1 τ = κ.1 τ ∧ μ.2 τ = κ.2 τ)\n    (μ_free : ∀ τ : NumberField.InfinitePlace E, ¬InducesPlacePair (l := ℓ) u τ →\n      HasNoSmallRelations fun j : Fin a ↦ -∑ h ∈ Finset.Ioo ↑j a, (μ.1 τ h + 1))\n    {v_split : v.IsSplit} {ϑ : localCongruence (Fin a) v 0 →* ℂ}\n    (ϑ_type : Variety.IsCuspidalType (localCongruence (Fin a) v 0) ϑ)\n    {H K : Subgroup (Gf E (Fin a))} {χ : K →* ℂ} {U : Finset (FinPlace E)}\n    (hK : IsTypeLevel v_split ϑ x H K χ U) {g : (stdSpace E (Fin a)).forms μ}\n    (hg : g ∈ levelSpace ((stdSpace E (Fin a)).formTranslation μ) K χ) {Q : FinPlace E → ℂ[X]}\n    (hQ : IsSphericalOff U g.val Q) :\n    ∃ r : GalRep ℓ E (Fin a),\n      Continuous r ∧\n      (∀ᶠ p : FrobeniusDatum E in mostFrobenii E, (r p.frob).val.charpoly = (Q p.place).map ιℓ) ∧\n      (u ∉ U ∧ star u ∉ U → IsSphericalAbove r Eq (jumps κ a) u ((Q u).map ιℓ)) :=",
+      "lines": [
+       463,
+       482
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean",
+    "sha256": "0f8efbc46b46097867412483847e6462ce9cbcd7b6fc734140f4549fc2b98c73",
+    "why": null
+   },
+   "restatement": null,
+   "notes": [],
+   "earlier_row": 7
+  },
+  {
+   "name": "exists_rep_of_cuspidal_type",
+   "path": "src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.GaloisRep.exists_rep_of_cuspidal_type",
+      "statement": "lemma New.GaloisRep.exists_rep_of_cuspidal_type {ℓ : ℕ} {E : Type} {a d : ℕ} [ThePrime ℓ]\n    [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]\n    [HasPrimitiveRoot5040 E]\n    (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}\n    (hf : f ∈ (stdSpace E (Fin a)).forms κ) {S : Finset (FinPlace E)}\n    {P : FinPlace E → Polynomial ℂ} (hP : IsSphericalOff S f P) {w₀ v : FinPlace E} (hS : w₀ ∈ S)\n    (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))\n    {χ : localCongruence (Fin a) w₀ 0 →* ℂ}\n    (hχ_type : IsCuspidalType (localCongruence (Fin a) w₀ 0) χ)\n    (hχ : ∀ j : localCongruence (Fin a) w₀ 0,\n      rightRegular ℂ (Gf E (Fin a)) (WeylIndex (Fin a) κ.1 → ℂ)\n        (ofSplitPlace hw₀_split.isSplit_of_below j.val) f = χ j • f)\n    (hv : v ∉ S ∧ star v ∉ S ∧ v.below (QuadField d) = w₀.below (QuadField d))\n    {ε : Ω →+* PadicAlgCl ℓ} (hε : placeOfEmb (ε.comp (algebraMap E Ω)) = v) {e : Fin a → ℤ}\n    (he_free : HasNoSmallRelations e)\n    (he_jumps : ∀ i : Fin a, e i ∈ jumps κ a (RingHom.comp ιℓ.symm (ε.comp (algebraMap E Ω))))\n    (w' : FinPlace E) (hw' : IsSplitPrimeToDisc (w'.below (QuadField d)) ∧\n      (↑ℓ ∈ w'.asIdeal → w'.below (QuadField d) = w₀.below (QuadField d))) :\n    ∃ r : GalRep ℓ E (Fin a),\n      Continuous r ∧\n      -- (a) characteristic polynomials along the filter `mostFrobenii E`\n      (∀ᶠ y : FrobeniusDatum E in mostFrobenii E, (r y.frob).val.charpoly = (P y.place).map ιℓ) ∧\n      -- (b) local behaviour at `w'`\n      (w' ∉ S ∧ star w' ∉ S → IsSphericalAbove r Eq (jumps κ a) w' ((P w').map ιℓ)) :=",
+      "lines": [
+       891,
+       914
+      ],
+      "scope_lines": [
+       92,
+       97
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+    "sha256": "7d6b76c4dfcf18360e84c5f069fd209f29ccf8736f831b598814891981160c26",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.GaloisRep.exists_rep_of_cuspidal_type",
+      "statement": "lemma New.GaloisRep.exists_rep_of_cuspidal_type {ℓ : ℕ} {E : Type} {a d : ℕ} [ThePrime ℓ]\n    [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]\n    [HasPrimitiveRoot5040 E]\n    (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}\n    (hf : f ∈ (stdSpace E (Fin a)).forms κ) {S : Finset (FinPlace E)}\n    {P : FinPlace E → Polynomial ℂ} (hP : IsSphericalOff S f P) {w₀ v : FinPlace E} (hS : w₀ ∈ S)\n    (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))\n    {χ : localCongruence (Fin a) w₀ 0 →* ℂ}\n    (hχ_type : IsCuspidalType (localCongruence (Fin a) w₀ 0) χ)\n    (hχ : ∀ j : localCongruence (Fin a) w₀ 0,\n      rightRegular ℂ (Gf E (Fin a)) (WeylIndex (Fin a) κ.1 → ℂ)\n        (ofSplitPlace hw₀_split.isSplit_of_below j.val) f = χ j • f)\n    (hv : v ∉ S ∧ star v ∉ S ∧ v.below (QuadField d) = w₀.below (QuadField d))\n    {ε : Ω →+* PadicAlgCl ℓ} (hε : placeOfEmb (ε.comp (algebraMap E Ω)) = v) {e : Fin a → ℤ}\n    (he_free : HasNoSmallRelations e)\n    (he_jumps : ∀ i : Fin a, e i ∈ jumps κ a (RingHom.comp ιℓ.symm (ε.comp (algebraMap E Ω))))\n    (w' : FinPlace E) (hw' : IsSplitPrimeToDisc (w'.below (QuadField d)) ∧\n      (↑ℓ ∈ w'.asIdeal → w'.below (QuadField d) = w₀.below (QuadField d))) :\n    ∃ r : GalRep ℓ E (Fin a),\n      Continuous r ∧\n      -- (a) characteristic polynomials along the filter `mostFrobenii E`\n      (∀ᶠ y : FrobeniusDatum E in mostFrobenii E, (r y.frob).val.charpoly = (P y.place).map ιℓ) ∧\n      -- (b) local behaviour at `w'`\n      (w' ∉ S ∧ star w' ∉ S → IsSphericalAbove r Eq (jumps κ a) w' ((P w').map ιℓ)) :=",
+      "lines": [
+       822,
+       845
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+    "sha256": "21879ce0e2935e1a1c1a57116f7b66c8c0a5ee0d22195c3bb78ee7ccc71731c0",
+    "why": null
+   },
+   "restatement": null,
+   "notes": [],
+   "earlier_row": 8
+  },
+  {
+   "name": "exists_padicRep_of_cuspidal_type_at_embedding",
+   "path": "src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding",
+      "statement": "private lemma New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding {ℓ : ℕ} {E : Type}\n    {a d : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E]\n    [HasQuadSubfield d E] [HasPrimitiveRoot5040 E]\n    (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}\n    (hf : f ∈ (stdSpace E (Fin a)).forms κ) {S : Finset (FinPlace E)}\n    {P : FinPlace E → Polynomial ℂ} (hP : IsSphericalOff S f P) {w₀ v : FinPlace E} (hS : w₀ ∈ S)\n    (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))\n    {χ : localCongruence (Fin a) w₀ 0 →* ℂ}\n    (hχ_type : IsCuspidalType (localCongruence (Fin a) w₀ 0) χ)\n    (hχ : ∀ j : localCongruence (Fin a) w₀ 0,\n      rightRegular ℂ (Gf E (Fin a)) (WeylIndex (Fin a) κ.1 → ℂ)\n        (ofSplitPlace hw₀_split.isSplit_of_below j.val) f = χ j • f)\n    (hv : v ∉ S ∧ star v ∉ S ∧ v.below (QuadField d) = w₀.below (QuadField d))\n    {ε : Ω →+* PadicAlgCl ℓ} (hε : placeOfEmb (ε.comp (algebraMap E Ω)) = v) (w' : FinPlace E)\n    (hw' : IsSplitPrimeToDisc (w'.below (QuadField d)) ∧\n      (↑ℓ ∈ w'.asIdeal → w'.below (QuadField d) = w₀.below (QuadField d))) (τ₀ : E →+* ℂ) :\n    ∃ ρ : PadicRep Gal(Ω/E) ℓ,\n      Continuous ρ.rep ∧\n      ∀ᶠ w : FinPlace E in (mostFrobenii E).map (fun y : FrobeniusDatum E ↦ y.place) ⊔\n          (pure v ⊔ Filter.principal {w : FinPlace E | w' = w ∧ w' ∉ S ∧ star w' ∉ S}),\n        IsSphericalAbove ρ.rep OccursIn (Set.indicator {τ₀} (jumps κ a)) w ((P w).map ιℓ) :=",
+      "lines": [
+       764,
+       784
+      ],
+      "scope_lines": [
+       92,
+       97
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+    "sha256": "7d6b76c4dfcf18360e84c5f069fd209f29ccf8736f831b598814891981160c26",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding",
+      "statement": "private lemma New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding {ℓ : ℕ} {E : Type}\n    {a d : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E]\n    [HasQuadSubfield d E] [HasPrimitiveRoot5040 E]\n    (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}\n    (hf : f ∈ (stdSpace E (Fin a)).forms κ) {S : Finset (FinPlace E)}\n    {P : FinPlace E → Polynomial ℂ} (hP : IsSphericalOff S f P) {w₀ v : FinPlace E} (hS : w₀ ∈ S)\n    (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))\n    {χ : localCongruence (Fin a) w₀ 0 →* ℂ}\n    (hχ_type : IsCuspidalType (localCongruence (Fin a) w₀ 0) χ)\n    (hχ : ∀ j : localCongruence (Fin a) w₀ 0,\n      rightRegular ℂ (Gf E (Fin a)) (WeylIndex (Fin a) κ.1 → ℂ)\n        (ofSplitPlace hw₀_split.isSplit_of_below j.val) f = χ j • f)\n    (hv : v ∉ S ∧ star v ∉ S ∧ v.below (QuadField d) = w₀.below (QuadField d))\n    {ε : Ω →+* PadicAlgCl ℓ} (hε : placeOfEmb (ε.comp (algebraMap E Ω)) = v) (w' : FinPlace E)\n    (hw' : IsSplitPrimeToDisc (w'.below (QuadField d)) ∧\n      (↑ℓ ∈ w'.asIdeal → w'.below (QuadField d) = w₀.below (QuadField d))) (τ₀ : E →+* ℂ) :\n    ∃ ρ : PadicRep Gal(Ω/E) ℓ,\n      Continuous ρ.rep ∧\n      ∀ᶠ w : FinPlace E in (mostFrobenii E).map (fun y : FrobeniusDatum E ↦ y.place) ⊔\n          (pure v ⊔ Filter.principal {w : FinPlace E | w' = w ∧ w' ∉ S ∧ star w' ∉ S}),\n        IsSphericalAbove ρ.rep OccursIn (Set.indicator {τ₀} (jumps κ a)) w ((P w).map ιℓ) :=",
+      "lines": [
+       682,
+       702
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+    "sha256": "21879ce0e2935e1a1c1a57116f7b66c8c0a5ee0d22195c3bb78ee7ccc71731c0",
+    "why": null
+   },
+   "restatement": null,
+   "notes": [],
+   "earlier_row": 9
+  },
+  {
+   "name": "exists_padicRep_of_pel",
+   "path": "src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_pel",
+      "statement": "private lemma New.GaloisRep.exists_padicRep_of_pel {ℓ : ℕ} {E : Type} {d : ℕ}\n    [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMBase E] [EmbeddedNumberField E] [HasQuadSubfield d E]\n    {D : PEL E} [NeZero D.rank] (h_neat : IsNeat (Fin D.rank) D.level)\n    (hD_β : D.β = algebraMap (𝓞 (QuadField d)) (𝓞 E) (QuadField.betaK d))\n    (hD_good : ∀ w : FinPlace E, IsSafe D.level w → D.IsGoodAt w.asIdeal) {v : FinPlace E}\n    (hv_safe : IsSafe D.level v) (ν : ℕ) (θ : SafePlace D.level → ℕ → ℂ) (J : Multiset ℤ)\n    (hJ_nonneg : ∀ u ∈ J, 0 ≤ u)\n    (hJ_occurs : ∀ h : ℕ, (h : ℤ) ∈ J → OccursInWeight D.rank ν.succ θ h) :\n    ∃ ρ : PadicRep Gal(Ω/E) ℓ,\n      Continuous ρ.rep ∧\n      ∀ w : SafePlace D.level,\n        IsSphericalAbove ρ.rep OccursIn\n          (fun τ : E →+* ℂ ↦ if algebraMap E ℂ = τ then J else 0) w.val.val\n          (heckePoly w.val.val.q D.rank fun j : ℕ ↦ ιℓ (θ w j)) :=",
+      "lines": [
+       536,
+       549
+      ],
+      "scope_lines": [
+       92,
+       97
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+    "sha256": "7d6b76c4dfcf18360e84c5f069fd209f29ccf8736f831b598814891981160c26",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_pel",
+      "statement": "private lemma New.GaloisRep.exists_padicRep_of_pel {ℓ : ℕ} {E : Type} {d : ℕ}\n    [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMBase E] [EmbeddedNumberField E] [HasQuadSubfield d E]\n    [HasPrimitiveRoot5040 E] {D : PEL E} [NeZero D.rank] (h_neat : IsNeat (Fin D.rank) D.level)\n    (hD_β : D.β = algebraMap (𝓞 (QuadField d)) (𝓞 E) (QuadField.betaK d))\n    (hD_good : ∀ w : FinPlace E, IsSafe D.level w → D.IsGoodAt w.asIdeal) {v : FinPlace E}\n    (hv_safe : IsSafe D.level v) (ν : ℕ) (θ : SafePlace D.level → ℕ → ℂ) (J : Multiset ℤ)\n    (hJ_nonneg : ∀ u ∈ J, 0 ≤ u)\n    (hJ_occurs : ∀ h : ℕ, (h : ℤ) ∈ J → OccursInWeight D.rank ν.succ θ h) :\n    ∃ ρ : PadicRep Gal(Ω/E) ℓ,\n      Continuous ρ.rep ∧\n      ∀ w : SafePlace D.level,\n        IsSphericalAbove ρ.rep OccursIn\n          (fun τ : E →+* ℂ ↦ if algebraMap E ℂ = τ then J else 0) w.val.val\n          (heckePoly w.val.val.q D.rank fun j : ℕ ↦ ιℓ (θ w j)) :=",
+      "lines": [
+       514,
+       527
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+    "sha256": "21879ce0e2935e1a1c1a57116f7b66c8c0a5ee0d22195c3bb78ee7ccc71731c0",
+    "why": null
+   },
+   "restatement": null,
+   "notes": [],
+   "earlier_row": 10
+  },
+  {
+   "name": "exists_galois_rep",
+   "path": "src/Lib/Shimura/Eigenspace.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Variety.Model.exists_galois_rep",
+      "statement": "lemma New.Variety.Model.exists_galois_rep {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}\n    [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν : ℕ} {R : Subalgebra (𝓞 E) E}\n    (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [NeZero a] (hN : IsNeat (Fin a) 𝔑) [ThePrime ℓ]\n    [Algebra E Ω] (M : Submonoid (𝓞 E))\n    (hM : ∀ w : FinPlace E, IsSafe 𝔑 w → M ≤ w.asIdeal.primeCompl) [IsLocalization M R]\n    [PadicIso ℓ] (θ : SafePlace 𝔑 → ℕ → ℂ) (J : Multiset ℤ) (hJ_nonneg : ∀ u ∈ J, 0 ≤ u)\n    (hJ_occurs : ∀ h : ℕ, (h : ℤ) ∈ J → OccursInWeight a ν θ h) :\n    ∃ ρ : PadicRep Gal(Ω/E) ℓ,\n      Continuous ρ.rep ∧\n      ∀ w : SafePlace 𝔑,\n        IsSphericalAbove ρ.rep OccursIn\n          (fun τ : E →+* ℂ ↦ if algebraMap E ℂ = τ then J else 0) w.val.val\n          (heckePoly w.val.val.q a fun j : ℕ ↦ ιℓ (θ w j)) :=",
+      "lines": [
+       763,
+       775
+      ],
+      "scope_lines": [
+       144,
+       168,
+       333,
+       336,
+       625,
+       637
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/Shimura/Eigenspace.lean",
+    "sha256": "d34d1a81eb1e85dbee661f9168a207bbd6bd304f8a18df0be73b0f1c03b51f78",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Variety.Model.exists_galois_rep",
+      "statement": "lemma New.Variety.Model.exists_galois_rep {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}\n    [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν : ℕ} {R : Subalgebra (𝓞 E) E}\n    (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [NeZero a] (hN : IsNeat (Fin a) 𝔑) [ThePrime ℓ]\n    [Algebra E Ω] (M : Submonoid (𝓞 E))\n    (hM : ∀ w : FinPlace E, IsSafe 𝔑 w → M ≤ w.asIdeal.primeCompl) [IsLocalization M R]\n    [PadicIso ℓ] (θ : SafePlace 𝔑 → ℕ → ℂ) (J : Multiset ℤ) (hJ_nonneg : ∀ u ∈ J, 0 ≤ u)\n    (hJ_occurs : ∀ h : ℕ, (h : ℤ) ∈ J → OccursInWeight a ν θ h) :\n    ∃ ρ : PadicRep Gal(Ω/E) ℓ,\n      Continuous ρ.rep ∧\n      ∀ w : SafePlace 𝔑,\n        IsSphericalAbove ρ.rep OccursIn\n          (fun τ : E →+* ℂ ↦ if algebraMap E ℂ = τ then J else 0) w.val.val\n          (heckePoly w.val.val.q a fun j : ℕ ↦ ιℓ (θ w j)) :=",
+      "lines": [
+       689,
+       701
+      ],
+      "scope_lines": [
+       122,
+       146,
+       211,
+       214
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Eigenspace.lean",
+    "sha256": "da34f10eeef2d7f21f394022c6e2d789a1231406ff285362775c1828665dfbe4",
+    "why": null
+   },
+   "restatement": null,
+   "notes": [],
+   "earlier_row": 11
+  },
+  {
+   "name": "denominatorLe_clearingBound",
+   "path": "src/New/Congruences/FirstOrder/DenominatorBound.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Selmer.denominatorLe_clearingBound",
+      "statement": "theorem denominatorLe_clearingBound {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]\n    (ι : PadicIso ℓ) (ϑ : D.Twist)\n    (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D))\n    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}\n    {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}\n    (h_span : Z ≤ span ℂ {y : O.FormV | IsLiftGenerator ϑ O E Z (twistError ℓ D) y}) :\n    DenominatorLe ι.ιℓ O E Z (clearingBound D ℓ * log ℓ) :=",
+      "lines": [
+       1289,
+       1295
+      ],
+      "scope_lines": [
+       482
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Congruences/FirstOrder/DenominatorBound.lean",
+    "sha256": "77c5a8f9b92fdbd755cb49ce00a2306835ce469d1c6221993730bdc32e8871d4",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Selmer.denominatorLe_clearingBound",
+      "statement": "theorem denominatorLe_clearingBound {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]\n    (ι : PadicIso ℓ) (ϑ : D.Twist)\n    (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D))\n    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}\n    {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}\n    (h_span : Z ≤ span ℂ {y : O.FormV | IsLiftGenerator ϑ O E Z (twistError ℓ D) y}) :\n    DenominatorLe ι.ιℓ O E Z (clearingBound D ℓ * log ℓ) :=",
+      "lines": [
+       1321,
+       1327
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/DenominatorBound.lean",
+    "sha256": "7fc890a7d72698cd8601e5fcc9d2c24b95477a6c30997a12a9f2fd8d4e74025a",
+    "why": null
+   },
+   "restatement": {
+    "section": 2,
+    "title": "denominatorLe_clearingBound",
+    "column": "Input → mathematical output",
+    "text": "Given the auxiliary twist and a subspace \\(Z\\) spanned as required by the controlled lift generators, there is a clearing operator with local determinant norm at least \\(\\exp[-\\dim(Z)\\,(\\#r)\\,\\mathrm{clearingBound}(D,\\ell)\\log\\ell]\\). The projection of an integral test form becomes integral and pairs integrally against the specified forms.",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/DenominatorBound.lean#L1308-L1331"
+    ],
+    "placement_column": "Where to place it when reading",
+    "placement": "This is not a bound on individual matrix entries. The two projections (full lifted space and rank-one line) are treated in the [caller](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FitTwistsExist.lean#L500-L512). Compact [`denominatorLe_rowBudget`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/DenominatorBound.lean#L42-L55) takes explicit finite-level Selmer length and uses its own budget; same role, not the same proposition."
+   },
+   "notes": [],
+   "earlier_row": null
+  },
+  {
+   "name": "heightLe_liftDeterminant_ratio",
+   "path": "src/New/OneLift/LiftVolumeHeight.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Data.heightLe_liftDeterminant_ratio",
+      "statement": "lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegularFamily θ)\n    (j : D.LiftIndex) :\n    HeightLe (fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j)\n      (D.targetDim * (D.k * (D.logB * D.denominatorBudget - D.directionAmount))) :=",
+      "lines": [
+       767,
+       770
+      ],
+      "scope_lines": [
+       99,
+       135,
+       239,
+       615,
+       617
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/OneLift/LiftVolumeHeight.lean",
+    "sha256": "e4360b779bb9ba80727d96688c9ef971ff220aa45edef06a4824bb498e4d380c",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Data.heightLe_liftDeterminant_ratio",
+      "statement": "lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegularFamily θ)\n    (j : D.LiftIndex) :\n    HeightLe (D.targetDim * (D.k * (D.logB * D.denominatorBudget - D.directionAmount)))\n      fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j :=",
+      "lines": [
+       729,
+       732
+      ],
+      "scope_lines": [
+       166,
+       267
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean",
+    "sha256": "1e21d272619650067be57b0967309a2ac76a3eb98fb607358137e48c6efe627d",
+    "why": null
+   },
+   "restatement": {
+    "section": 2,
+    "title": "heightLe_liftDeterminant_ratio",
+    "column": "Input → mathematical output",
+    "text": "Given a regular family, \\(Z_j(1)/Z_j(\\theta_\\iota^j)\\) has height at most \\(d_* k(B\\beta-S)\\), where \\(\\beta=faB^3/(mk)\\) and \\(S=D.\\mathrm{directionAmount}\\). The ratio equals the comparison-compression determinant ratio times the inverse Hecke-value ratio to power \\(d_*\\).",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean#L722-L779"
+    ],
+    "placement_column": "Where to place it when reading",
+    "placement": "The bridge from the local denominator budgets to the signed height of a single lift. Compact [single-lift volume counterpart](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean#L97-L127) retains the determinant-compression and Hecke factors; do not identify the volume normalization without checking it."
+   },
+   "notes": [],
+   "earlier_row": null
+  },
+  {
+   "name": "exchange_identity",
+   "path": "src/New/Determinant/Exchange/TheoremForPartners.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Exchange.exchange_identity",
+      "statement": "theorem exchange_identity (σ : b ⊕ a ≃ n) (h_signs : negCount s = negCount t + negCount t')\n    {e : ℕ} (h_rank : card a = card b + 2 * e) (h_few_neg : 2 * negCount s + 2 ≤ card n)\n    {μ : NumberField.InfinitePlace E → ℤ}\n    (hμ : ∀ τ : NumberField.InfinitePlace E, card n ≤ 2 * μ τ + 2 * negCount s)\n    {v : PairFock E t' s} (hv : IsSchwartzVector v) :\n    ∃ C : ℝ, 0 < C ∧ ∃ x : PairFock E s t, IsSchwartzVector x ∧\n      ∀ (𝔪 : Modulus E) (ν : AutChar E) (χ : MulChar 𝔪.ResidueRing ℂ), IsTameFor 𝔪 ν μ χ →\n      ∃ c : ℂ,\n        ‖c‖ ^ 2 = C * lValueProd 𝔪.places ν e ∧\n        C * lValueProd 𝔪.places ν e ≠ 0 ∧\n        ∀ α α' : AutChar E,\n          α.spaceChar (card a) * α'.spaceChar (card b) = ν.baseChange⁻¹ →\n          ∀ (Φ : Matrix a n 𝔪.ResidueRing → ℂ) (Ψ : Matrix n b 𝔪.ResidueRing → ℂ),\n            AreMatched ⊤ σ χ Φ Ψ →\n            ∀ g : G E s,\n              thetaIntegral W V (rankTwist ν⁻¹ n) α (modDatum W V 𝔪 Φ x) g =\n                c * ∫ h : G E t',\n                  pairTheta V' W α' (rankTwist ν⁻¹ n) (modDatum V' W 𝔪 Ψ v) (h, g)\n                  ∂V'.quotMeasure :=",
+      "lines": [
+       1094,
+       1112
+      ],
+      "scope_lines": [
+       99,
+       174,
+       269,
+       459,
+       543,
+       651,
+       655,
+       971
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/New/Determinant/Exchange/TheoremForPartners.lean",
+    "sha256": "f70b9d89325fee198dbd51ce9944bbae3957dfb5bcfbb233459d2b0e60674440",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Exchange.exchange_identity",
+      "statement": "theorem exchange_identity (σ : b ⊕ a ≃ n) (h_signs : negCount s = negCount t + negCount t')\n    {e : ℕ} (h_rank : card a = card b + 2 * e) (h_few_neg : 2 * negCount s + 2 ≤ card n)\n    {μ : NumberField.InfinitePlace E → ℤ}\n    (hμ : ∀ τ : NumberField.InfinitePlace E, card n ≤ 2 * μ τ + 2 * negCount s)\n    {v : PairFock E t' s} (hv : IsSchwartzVector v) :\n    ∃ C : ℝ, 0 < C ∧ ∃ x : PairFock E s t, IsSchwartzVector x ∧\n      ∀ (𝔪 : Modulus E) (ν : AutChar E) (χ : MulChar 𝔪.ResidueRing ℂ), IsTameFor 𝔪 ν μ χ →\n      ∃ c : ℂ,\n        ‖c‖ ^ 2 = C * lValueProd 𝔪.places ν e ∧\n        C * lValueProd 𝔪.places ν e ≠ 0 ∧\n        ∀ α α' : AutChar E,\n          α.spaceChar (card a) * α'.spaceChar (card b) = ν.baseChange⁻¹ →\n          ∀ (Φ : Matrix a n 𝔪.ResidueRing → ℂ) (Ψ : Matrix n b 𝔪.ResidueRing → ℂ),\n            AreMatched ⊤ σ χ Φ Ψ →\n            ∀ g : G E s,\n              thetaIntegral W V (rankTwist ν⁻¹ n) α (modDatum W V 𝔪 Φ x) g =\n                c * ∫ h : G E t',\n                  pairTheta V' W α' (rankTwist ν⁻¹ n) (modDatum V' W 𝔪 Ψ v) (h, g)\n                  ∂V'.quotMeasure :=",
+      "lines": [
+       1051,
+       1069
+      ],
+      "scope_lines": [
+       80,
+       405,
+       489,
+       872
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/TheoremForPartners.lean",
+    "sha256": "f91196d8ace91c861738992c2937641ec5b23502a6453555e7fcbd332251c948",
+    "why": null
+   },
+   "restatement": {
+    "section": 2,
+    "title": "exchange_identity",
+    "column": "Input → mathematical output",
+    "text": "For complementary ranks \\(n=a+b\\), \\(a=b+2e\\), matching negative signatures, suitable weight and matched test functions, two theta integrals on the same \\(U(W)\\) differ by scalar \\(c\\), with \\(|c|^2=C\\mathcal L\\ne0\\); \\(C>0\\) and an auxiliary Schwartz vector are chosen before the tame modulus and character; \\(\\mathcal L\\) is the pinned `lValueProd`.",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/TheoremForPartners.lean#L1041-L1072"
+    ],
+    "placement_column": "Where to place it when reading",
+    "placement": "This is an identity of functions, not a size bound for arbitrary data. Compact [`exchange_theorem`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ExchangeTheorem.lean#L11-L21) makes a specific splitting-character choice, rather than quantifying over the pair as the readable theorem does."
+   },
+   "notes": [
+    "a `|` in Dot's table cell is not escaped, so GitHub's view of that table cuts the cell there; the quotation here is whole"
+   ],
+   "earlier_row": null
+  },
+  {
+   "name": "enoughInjectives",
+   "path": "-",
+   "community": null,
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "CategoryTheory.IsGrothendieckAbelian.enoughInjectives",
+      "statement": "instance enoughInjectives : EnoughInjectives C where",
+      "lines": [
+       380,
+       380
+      ],
+      "scope_lines": [
+       72,
+       94,
+       101,
+       105,
+       107,
+       152,
+       198,
+       215,
+       270,
+       290,
+       309,
+       322
+      ]
+     }
+    ],
+    "unread": 6,
+    "url": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/EnoughInjectives.lean",
+    "sha256": "e2c8acd7499ef6ccc4710d8a7a9ca88633669d186214e19e767b6e90afb8b4e3",
+    "why": null
+   },
+   "restatement": {
+    "section": 2,
+    "title": "enoughInjectives",
+    "column": "Input → mathematical output",
+    "text": "Every object in a Grothendieck abelian category has a monomorphism into an injective object.",
+    "links": [
+     "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/EnoughInjectives.lean#L373-L381"
+    ],
+    "placement_column": "Where to place it when reading",
+    "placement": "A general homological-algebra dependency, not an RH-specific hypothesis. Same instance statement and immediate construction in [the community Mathlib pin](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/EnoughInjectives.lean#L375-L378); files differ."
+   },
+   "notes": [],
+   "earlier_row": null
+  },
+  {
+   "name": "nonempty_universalFamily",
+   "path": "src/Lib/Shimura/ThetaModuli/UniversalFamily.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Variety.ThetaNull.nonempty_universalFamily",
+      "statement": "theorem nonempty_universalFamily {M : Submonoid (𝓞 E)} [IsLocalization M R]\n    (hM_le : M ≤ nonZeroDivisors (𝓞 E)) (hR_good : IsGoodOver D R) :\n    Nonempty (UniversalFamily D R) :=",
+      "lines": [
+       528,
+       530
+      ],
+      "scope_lines": [
+       62,
+       130,
+       264,
+       298,
+       384,
+       429
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean",
+    "sha256": "b1b5d912102c21e4ab6f3d089dae190ea414b2e907f874b747b72d3214d84b4c",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Variety.ThetaNull.nonempty_universalFamily",
+      "statement": "theorem nonempty_universalFamily {M : Submonoid (𝓞 E)} [IsLocalization M R]\n    (hM_le : M ≤ nonZeroDivisors (𝓞 E)) (hR_good : IsGoodOver D R) :\n    Nonempty (UniversalFamily D R) :=",
+      "lines": [
+       503,
+       505
+      ],
+      "scope_lines": [
+       189,
+       239,
+       273,
+       359,
+       404
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean",
+    "sha256": "495bf700ef14ee6ff1f071e4677279e07daabfdd39af769c5812b87ffba94bfe",
+    "why": null
+   },
+   "restatement": {
+    "section": 2,
+    "title": "nonempty_universalFamily",
+    "column": "Input → mathematical output",
+    "text": "Good reduction of the PEL data at all maximal ideals of the localization gives a theta family over a smooth projective base of relative dimension \\(\\#D.\\mathrm{Index}-1\\), with complex fibers uniformized on the family specified in the source.",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean#L496-L524"
+    ],
+    "placement_column": "Where to place it when reading",
+    "placement": "Supplies the geometric model before extracting a representation, not the representation itself. Its [compact namesake](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Shimura/ThetaModuli/UniversalFamily.lean#L152-L166) has the same construction role."
+   },
+   "notes": [],
+   "earlier_row": null
+  },
+  {
+   "name": "exists_length_shaOdd_le",
+   "path": "src/Lib/Cyclotomic/OddSha.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.exists_length_shaOdd_le",
+      "statement": "lemma New.exists_length_shaOdd_le (N t : ℕ) [NeZero N] (E : Type) [Field E] [NumberField E]\n    [IsCMField E] [Algebra E Ω] (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N) :\n    ∃ X : ℕ, X ≠ 0 ∧\n      X ≤ 2 ^ (4 * (N + t + 3) ^ 27) * classNumber E ∧\n      ∀ (l : ℕ) [ThePrime l] (O : Type) [CommRing O] [PadicIntegerRing O l],\n        HasEnoughRootsOfUnity O (Monoid.exponent (ZMod N)ˣ) →\n        ∀ e : ℕ, e < t → ∀ n : ℕ, length O (shaOdd l E O e n) ≤ addVal O X :=",
+      "lines": [
+       638,
+       644
+      ],
+      "scope_lines": [
+       151,
+       153
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/Cyclotomic/OddSha.lean",
+    "sha256": "e67cdb0bc955c13656422fee3ef4ddfcc525024e02e0d570ca5453b2b5e05177",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.exists_length_shaOdd_le",
+      "statement": "lemma New.exists_length_shaOdd_le (N t : ℕ) [NeZero N] (E : Type) [Field E] [NumberField E]\n    [IsCMField E] [Algebra E Ω] (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N) :\n    ∃ X : ℕ, X ≠ 0 ∧\n      X ≤ 2 ^ (4 * (N + t + 3) ^ 27) * classNumber E ∧\n      ∀ (l : ℕ) [ThePrime l] (O : Type) [CommRing O] [PadicIntegerRing O l],\n        HasEnoughRootsOfUnity O (Monoid.exponent (ZMod N)ˣ) →\n        ∀ e : ℕ, e < t → ∀ n : ℕ, length O (shaOdd l E O e n) ≤ addVal O X :=",
+      "lines": [
+       645,
+       651
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/OddSha.lean",
+    "sha256": "26ba33da866ad6d208b6450f13c750706222ae0f33a04d6c035ff3205ca1a709",
+    "why": null
+   },
+   "restatement": {
+    "section": 2,
+    "title": "exists_length_shaOdd_le",
+    "column": "Input → mathematical output",
+    "text": "If the CM field embeds in the \\(N\\)th cyclotomic field, there is **one** nonzero integer \\(X\\le2^{4(N+t+3)^{27}}h_E\\) with \\(\\operatorname{length}_O\\mathrm{shaOdd}(\\ell,E,O,e,n)\\le\\operatorname{addVal}_O(X)\\) at every coefficient prime, for the specified coefficient rings, \\(e<t\\), and every depth \\(n\\). For nonzero \\(e\\) the source bounds a module of cocycles, not its quotient by coboundaries. At zero twist it uses everywhere unramified homomorphisms.",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/OddSha.lean#L633-L651"
+    ],
+    "placement_column": "Where to place it when reading",
+    "placement": "Lets local lengths share an integer budget. [Compact counterpart](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Cyclotomic/OddSha/OddShaBound.lean#L61-L77) displays the same exponent, class number and quantifiers; compact [fit-family proof uses it](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Selmer/FitTwistsExist.lean#L35-L54). This does not identify the module with the original Askianakis G13 object."
+   },
+   "notes": [],
+   "earlier_row": null
+  },
+  {
+   "name": "exists_place_above_ne",
+   "path": "src/Lib/GaloisRep/Main/QuadraticStep.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.GaloisRep.IsSplitPrimeToDisc.exists_place_above_ne",
+      "statement": "lemma IsSplitPrimeToDisc.exists_place_above_ne [U : HasPrimitiveRoot5040 E]\n    {u : FinPlace (QuadField d)} (hu : IsSplitPrimeToDisc u) (a b : FinPlace E) :\n    ∃ v : FinPlace E, v.below (QuadField d) = u ∧ v ≠ a ∧ star v ≠ a ∧ v ≠ b ∧ star v ≠ b :=",
+      "lines": [
+       103,
+       105
+      ],
+      "scope_lines": [
+       48
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/QuadraticStep.lean",
+    "sha256": "106c2dfc47d3720053cb179ab70440a43f95577d567b09fcb2113fb3f144a018",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.GaloisRep.IsSplitPrimeToDisc.exists_place_above_ne",
+      "statement": "lemma IsSplitPrimeToDisc.exists_place_above_ne [U : HasPrimitiveRoot5040 E]\n    {u : FinPlace (QuadField d)} (hu : IsSplitPrimeToDisc u) (a b : FinPlace E) :\n    ∃ v : FinPlace E, v.below (QuadField d) = u ∧ v ≠ a ∧ star v ≠ a ∧ v ≠ b ∧ star v ≠ b :=",
+      "lines": [
+       73,
+       75
+      ],
+      "scope_lines": [
+       52
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/QuadraticStep.lean",
+    "sha256": "a7c65f43e9ac7891f5993fb097b34896bc5ef9f3d9193080567348456beac4e0",
+    "why": null
+   },
+   "restatement": {
+    "section": 2,
+    "title": "IsSplitPrimeToDisc.exists_place_above_ne",
+    "column": "Input → mathematical output",
+    "text": "Above the chosen split place of the quadratic field, find a place whose conjugate pair avoids the two forbidden places. The primitive 5040th root of unity supplies room.",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/QuadraticStep.lean#L70-L89"
+    ],
+    "placement_column": "Where to place it when reading",
+    "placement": "Place selection for the split case, not an unqualified assertion that every prime splits. [Compact counterpart](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/Main/SplitPlaceCount.lean#L18-L29) gives the same avoidance role."
+   },
+   "notes": [],
+   "earlier_row": null
+  },
+  {
+   "name": "exists_isCoefficientSystem",
+   "path": "src/Lib/Shimura/Transfer/WeightOccurs.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Variety.exists_isCoefficientSystem",
+      "statement": "lemma exists_isCoefficientSystem {d₀ : ℕ} [HasQuadSubfield d₀ E] (ha : Odd a)\n    (i : QuadField d₀ →+* E) (s₀ : QuadField d₀ →+* ℂ) (κ : Weight E) :\n    ∃ (ξ : Representation ℂ (GL (Fin a) E) (WeylIndex (Fin a) κ.1 → ℂ)) (μ N : ℕ)\n      (A : (QuadField d₀ →+* ℂ) → ℤ), IsCoefficientSystem i s₀ κ ξ μ N A :=",
+      "lines": [
+       649,
+       652
+      ],
+      "scope_lines": [
+       477,
+       510
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/Shimura/Transfer/WeightOccurs.lean",
+    "sha256": "6c8575869096ccc13c47e7e9071769691fd5b698ecc0bfbf86d191fd8b4a5d2d",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.Variety.exists_isCoefficientSystem",
+      "statement": "lemma New.Variety.exists_isCoefficientSystem {E : Type} [Field E] [CMType E] {a d₀ : ℕ}\n    [HasQuadSubfield d₀ E] (ha : Odd a) (i : QuadField d₀ →+* E) (s₀ : QuadField d₀ →+* ℂ)\n    (κ : Weight E) :\n    ∃ (ξ : Representation ℂ (GL (Fin a) E) (WeylIndex (Fin a) κ.1 → ℂ)) (μ N : ℕ)\n      (A : (QuadField d₀ →+* ℂ) → ℤ), IsCoefficientSystem i s₀ κ ξ μ N A :=",
+      "lines": [
+       638,
+       642
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Transfer/WeightOccurs.lean",
+    "sha256": "c27e912566f8273c22e174d4641336c54fd3861e96668e868266a3f71571bdb2",
+    "why": null
+   },
+   "restatement": {
+    "section": 2,
+    "title": "exists_isCoefficientSystem",
+    "column": "Input → mathematical output",
+    "text": "In odd rank and for the specified quadratic embeddings, extend the weight to a coefficient representation with prescribed scalar exponents and occurrence of test eigenvalues at shifted weights \\(z+\\mu\\) for the chosen jumps \\(z\\).",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/Transfer/WeightOccurs.lean#L629-L646"
+    ],
+    "placement_column": "Where to place it when reading",
+    "placement": "Supplies occurrence in cohomology; it is not local–global compatibility. The source documents a direct trace comparison, with a literature route through the description of automorphic representations. No compact same-name declaration found."
+   },
+   "notes": [],
+   "earlier_row": null
+  },
+  {
+   "name": "exists_weak_baseChange",
+   "path": "src/Lib/GaloisRep/Main/OddRank.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.GaloisRep.exists_weak_baseChange",
+      "statement": "lemma New.GaloisRep.exists_weak_baseChange {E E' n : Type} [Field E] [CMType E] [Field E']\n    [Algebra E E'] [CMTypeOver E E'] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E']\n    {μ : (𝔸f E)ˣ →* ℂˣ} (hμ : IsStep (E := E) E' μ) {κ : Weight E}\n    {f : Gf E n → WeylIndex n κ.1 → ℂ} (hf : f ∈ (stdSpace E n).forms κ) (hf_ne : f ≠ 0) :\n    ∃ (F : (stdSpace E' n).forms κ.baseChange) (P' : FinPlace E' → Polynomial ℂ),\n      IsEigenform F.val P' ∧ IsWeakBaseChange μ ∅ f F.val :=",
+      "lines": [
+       288,
+       293
+      ],
+      "scope_lines": [
+       86,
+       94
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/OddRank.lean",
+    "sha256": "b142bb9837e04d9ff3bb0a59cc771fd2c647c45d98deff3e91ac6042c3023ecc",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.GaloisRep.exists_weak_baseChange",
+      "statement": "lemma New.GaloisRep.exists_weak_baseChange {E E' n : Type} [Field E] [CMType E] [Field E']\n    [Algebra E E'] [CMTypeOver E E'] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E']\n    {μ : (𝔸f E)ˣ →* ℂˣ} (hμ : IsStep (E := E) E' μ) {κ : Weight E}\n    {f : Gf E n → WeylIndex n κ.1 → ℂ} (hf : f ∈ (stdSpace E n).forms κ) (hf_ne : f ≠ 0) :\n    ∃ (F : (stdSpace E' n).forms κ.baseChange) (P' : FinPlace E' → Polynomial ℂ),\n      IsEigenform F.val P' ∧ IsWeakBaseChange μ ∅ f F.val :=",
+      "lines": [
+       272,
+       277
+      ],
+      "scope_lines": [
+       70
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean",
+    "sha256": "2133bad98bf9b5088339a20f85a5ac959194e289cbed8db17cd91037524ce9de",
+    "why": null
+   },
+   "restatement": {
+    "section": 2,
+    "title": "exists_weak_baseChange",
+    "column": "Input → mathematical output",
+    "text": "For the specified CM step \\(E'/E\\) with prime degree and the primitive-root condition upstairs, a nonzero form supplies an eigenform upstairs of pulled-back weight with weak base change at empty exceptional set in the pinned predicate.",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/OddRank.lean#L268-L295"
+    ],
+    "placement_column": "Where to place it when reading",
+    "placement": "This is the base change of forms in the odd-rank route; extending their Galois representations back down is a separate step."
+   },
+   "notes": [],
+   "earlier_row": null
+  },
+  {
+   "name": "exists_galRep_charpoly_eq_of_forall_embedding",
+   "path": "src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding",
+      "statement": "lemma New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding {ℓ : ℕ} {E : Type} {a : ℕ}\n    [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [NeZero a] (κ : Weight E)\n    {P : FinPlace E → Polynomial (PadicAlgCl ℓ)}\n    (h_monic : ∀ᶠ y : FrobeniusDatum E in mostFrobenii E,\n      ↑ℓ ∉ y.place.asIdeal ∧ (P y.place).IsMonicOfDegree a)\n    {ε : Ω →+* PadicAlgCl ℓ} {e : Fin a → ℤ} (he_free : HasNoSmallRelations e)\n    (he_jumps : ∀ i : Fin a, e i ∈ jumps κ a (RingHom.comp ιℓ.symm (ε.comp (algebraMap E Ω))))\n    {F : Filter (FinPlace E)} (hF : pure (placeOfEmb (ε.comp (algebraMap E Ω))) ≤ F)\n    (h_one : ∀ τ₀ : E →+* ℂ, ∃ ρ : PadicRep Gal(Ω/E) ℓ,\n      Continuous ρ.rep ∧\n      ∀ᶠ w : FinPlace E in (mostFrobenii E).map (fun y : FrobeniusDatum E ↦ y.place) ⊔ F,\n        IsSphericalAbove ρ.rep OccursIn (Set.indicator {τ₀} (jumps κ a)) w (P w)) :\n    ∃ r : GalRep ℓ E (Fin a),\n      Continuous r ∧\n      (∀ᶠ y : FrobeniusDatum E in mostFrobenii E, (r y.frob).val.charpoly = P y.place) ∧\n      ∀ᶠ w : FinPlace E in F, IsSphericalAbove r Eq (jumps κ a) w (P w) :=",
+      "lines": [
+       344,
+       359
+      ],
+      "scope_lines": [
+       92,
+       97
+      ]
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+    "sha256": "7d6b76c4dfcf18360e84c5f069fd209f29ccf8736f831b598814891981160c26",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding",
+      "statement": "lemma New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding {ℓ : ℕ} {E : Type} {a : ℕ}\n    [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [NeZero a] (κ : Weight E)\n    {P : FinPlace E → Polynomial (PadicAlgCl ℓ)}\n    (h_monic : ∀ᶠ y : FrobeniusDatum E in mostFrobenii E,\n      ↑ℓ ∉ y.place.asIdeal ∧ (P y.place).IsMonicOfDegree a)\n    {ε : Ω →+* PadicAlgCl ℓ} {e : Fin a → ℤ} (he_free : HasNoSmallRelations e)\n    (he_jumps : ∀ i : Fin a, e i ∈ jumps κ a (RingHom.comp ιℓ.symm (ε.comp (algebraMap E Ω))))\n    {F : Filter (FinPlace E)} (hF : pure (placeOfEmb (ε.comp (algebraMap E Ω))) ≤ F)\n    (h_one : ∀ τ₀ : E →+* ℂ, ∃ ρ : PadicRep Gal(Ω/E) ℓ,\n      Continuous ρ.rep ∧\n      ∀ᶠ w : FinPlace E in (mostFrobenii E).map (fun y : FrobeniusDatum E ↦ y.place) ⊔ F,\n        IsSphericalAbove ρ.rep OccursIn (Set.indicator {τ₀} (jumps κ a)) w (P w)) :\n    ∃ r : GalRep ℓ E (Fin a),\n      Continuous r ∧\n      (∀ᶠ y : FrobeniusDatum E in mostFrobenii E, (r y.frob).val.charpoly = P y.place) ∧\n      ∀ᶠ w : FinPlace E in F, IsSphericalAbove r Eq (jumps κ a) w (P w) :=",
+      "lines": [
+       317,
+       332
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+    "sha256": "21879ce0e2935e1a1c1a57116f7b66c8c0a5ee0d22195c3bb78ee7ccc71731c0",
+    "why": null
+   },
+   "restatement": {
+    "section": 2,
+    "title": "exists_galRep_charpoly_eq_of_forall_embedding",
+    "column": "Input → mathematical output",
+    "text": "Monic degree-\\(a\\) Hecke polynomials on the stated Frobenius filter, \\(a\\) free jumps at a specified embedding, and per-embedding continuous representations that contain the prescribed jumps and are annihilated by the Hecke polynomials yield **one** continuous rank-\\(a\\) representation with characteristic polynomial **equal** to the Hecke polynomial on that filter and exact jumps eventually on \\(F\\).",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SeedRepresentation.lean#L308-L348"
+    ],
+    "placement_column": "Where to place it when reading",
+    "placement": "The precise jump from annihilation and inclusion to equality. An annihilating polynomial alone does not establish the characteristic polynomial."
+   },
+   "notes": [],
+   "earlier_row": null
+  },
+  {
+   "name": "exists_mem_jumps",
+   "path": "src/Lib/GaloisRep/Main/SplitCase.lean",
+   "community": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.HasNoSmallRelations.exists_mem_jumps",
+      "statement": "lemma New.HasNoSmallRelations.exists_mem_jumps {E : Type} {a : ℕ} [Field E] [CMType E]\n    {κ : Weight E} {σ : E →+* ℂ}\n    (h_free : HasNoSmallRelations fun j : Fin a ↦\n      -∑ h ∈ Finset.Ioo ↑j a, (κ.1 (NumberField.InfinitePlace.mk σ) h + 1)) :\n    ∃ e : Fin a → ℤ, HasNoSmallRelations e ∧ ∀ i : Fin a, e i ∈ jumps κ a σ :=",
+      "lines": [
+       260,
+       264
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/60ec51a6d9b038e15970cc32f0a131a8a98a03f8/src/Lib/GaloisRep/Main/SplitCase.lean",
+    "sha256": "144b372643f0b86ef212bdc584c669efa49b005afc3538972d53cd30724ca806",
+    "why": null
+   },
+   "sernau": {
+    "found": true,
+    "declarations": [
+     {
+      "printed": "New.HasNoSmallRelations.exists_mem_jumps",
+      "statement": "lemma New.HasNoSmallRelations.exists_mem_jumps {E : Type} {a : ℕ} [Field E] [CMType E]\n    {κ : Weight E} {σ : E →+* ℂ}\n    (h_free : HasNoSmallRelations fun j : Fin a ↦\n      -∑ h ∈ Finset.Ioo ↑j a, (κ.1 (NumberField.InfinitePlace.mk σ) h + 1)) :\n    ∃ e : Fin a → ℤ, HasNoSmallRelations e ∧ ∀ i : Fin a, e i ∈ jumps κ a σ :=",
+      "lines": [
+       239,
+       243
+      ],
+      "scope_lines": []
+     }
+    ],
+    "unread": 0,
+    "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean",
+    "sha256": "0f8efbc46b46097867412483847e6462ce9cbcd7b6fc734140f4549fc2b98c73",
+    "why": null
+   },
+   "restatement": {
+    "section": 2,
+    "title": "HasNoSmallRelations.exists_mem_jumps",
+    "column": "Input → mathematical output",
+    "text": "If the negative partial sums \\(-\\sum_{j<h<a}(\\kappa_h+1)\\) form a free family, the jumps contain a free family of size \\(a\\). Here [free](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/MatrixPolynomials.lean#L73-L76) means the weighted sum distinguishes nonnegative integer multiplicity vectors of the same total degree \\(\\le(a+1)^2\\).",
+    "links": [
+     "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SplitCase.lean#L236-L256"
+    ],
+    "placement_column": "Where to place it when reading",
+    "placement": "This is a finite combinatorial property of the jumps, not linear independence of integers over the rationals."
+   },
+   "notes": [],
+   "earlier_row": null
+  }
+ ]
+}

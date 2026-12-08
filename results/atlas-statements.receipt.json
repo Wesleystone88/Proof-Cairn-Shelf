@@ -1,0 +1,66 @@
+{
+ "schema": "pcs-receipt/2",
+ "command": [
+  "python",
+  "-I",
+  "tools/atlas_sheet.py",
+  "../inbox/dot-public-research/Proof-Cairn-Shelf-Public-Research/research/03-cross-edition-atlas.md",
+  "../inbox/dot-public-research/Proof-Cairn-Shelf-Public-Research/checks/atlas/nodes.tsv",
+  "--sernau",
+  "D:/grh-lean-check",
+  "--ref",
+  "pinned",
+  "--community",
+  "D:/atlas-pins/community",
+  "--community-tree",
+  "D:/atlas-pins/community-tree.txt",
+  "--mathlib",
+  "D:/atlas-pins/EnoughInjectives.lean",
+  "--earlier",
+  "results/heavy-branch-statements.md",
+  "--md",
+  "results/atlas-statements.md",
+  "--json",
+  "results/atlas-statements.json"
+ ],
+ "cwd": "c:\\Users\\timmy\\OneDrive\\Desktop\\XPostCode\\proof-cairn-shelf",
+ "started": {
+  "local": "2026-12-08T03:30:37-05:00",
+  "utc": "2026-12-08T08:30:37+00:00"
+ },
+ "finished": {
+  "local": "2026-12-08T03:31:05-05:00",
+  "utc": "2026-12-08T08:31:05+00:00"
+ },
+ "wall_seconds": 28.25,
+ "exit_code": 0,
+ "observed_cpu_seconds": 27.266,
+ "cpu_accounting": "observed by sampling, not a lifetime total: work between samples, after a process's last sample, or by processes no sample saw is not in it",
+ "sample_interval_seconds": 0.25,
+ "sampled_peak_memory_bytes": 28344320,
+ "sampled_threads_max": 10,
+ "descendants_seen_still_running": 0,
+ "processes_seen": 2,
+ "samples": 108,
+ "machine": {
+  "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "cores": 4,
+  "threads": 8,
+  "ram_bytes": 16993112064,
+  "os": "Windows-10-10.0.26300-SP0",
+  "python": "3.10.6",
+  "psutil": "7.0.0"
+ },
+ "energy_kwh_measured": null,
+ "energy_kwh_estimated": 7.6e-05,
+ "energy_kwh_estimated_bounds": {
+  "5W": 3.8e-05,
+  "15W": 0.000114
+ },
+ "assumption": "ESTIMATE, not a measurement: observed_cpu_seconds x 10 W per busy thread (5 W and 15 W bounds given), meant to cover the CPU share, memory, power supply and cooling. One wall-meter reading would replace it. One fully busy thread that is sampled counts as one second per second; CPU the samples missed is missing from the estimate too.",
+ "result_sha256": {
+  "results/atlas-statements.md": "8dd7627007295be45ebabf75eabea1ad5aad01810a75670e96f34810c39f726b",
+  "results/atlas-statements.json": "0ed9efd4a46c2608d9fdc7462c245be6288bf10478f61cb05d45db499b62ed72"
+ },
+ "limits": "Sampled every 0.25 s (nominal): observed_cpu_seconds is only what the samples saw, with no bound on what they missed; sampled_peak_memory_bytes and sampled_threads_max can miss short spikes; summed resident sizes count shared pages once per process."
+}
