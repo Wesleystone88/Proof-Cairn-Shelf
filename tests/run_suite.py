@@ -72,6 +72,7 @@ def steps(stamp, export, folder):
         ("hostile", "tests/check_hostile.py", [], None),
         ("footprint", "tests/check_axiom_footprint.py", [], None),
         ("statementcheck", "tests/check_statement_check.py", [], None),
+        ("atlassheet", "tests/check_atlas_sheet.py", [], None),
         ("modulelookup", "tests/check_module_of.py", [], None),
         ("clausewatch", "tests/check_clause_watch.py", [], None),
         ("runsuite", "tests/check_run_suite.py", [], None),
