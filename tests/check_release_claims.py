@@ -4,9 +4,9 @@
     python -I tests/check_release_claims.py
 
 Codex's batch 4 document check (docs.md) adds: the README says the same about the 2,448
-entries; neither document credits a stone that the stone rule has not earned (zero so far: a
-human stone needs a check by another person; AI stones are counted apart, 7 December
-2026); the README says the six cuts read
+entries; neither document credits a stone that the stone rule has not earned (zero human
+stones so far: a human stone needs a check by another person; AI stones are counted apart,
+7 December 2026, and CONTRIBUTORS.md must print both counts, 0 human and 11 AI); the README says the six cuts read
 LEAN-CONFIRMED as checked by their maker; the release notes say v0.1.0 was folded in.
 
 Codex's fourth review: the sentence about the 2,448 entries must compare with the by-kind
@@ -25,6 +25,18 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def read(rel):
     with open(os.path.join(REPO, rel), encoding="utf-8") as f:
         return f.read()
+
+
+def contributor_problems(contributors):
+    problems = []
+    if "Every stage so far" in contributors or "Stones |" in contributors:
+        problems.append("CONTRIBUTORS.md credits a stone column or 'every stage so far'")
+    if "**Human stones: 0 · AI stones: 11**" not in contributors:
+        problems.append("CONTRIBUTORS.md must print the whole counter: Human stones: 0, AI stones: 11")
+    if ("open for its first independently checked contribution" not in contributors
+            or "Founder" not in contributors.replace("founder", "Founder")):
+        problems.append("CONTRIBUTORS.md must say no human stone is laid yet, and keep the founder's credit")
+    return problems
 
 
 def main():
@@ -61,11 +73,12 @@ def main():
     if not (len(cat) == 1 and "LEAN-CONFIRMED" in cat[0] and "checked by their maker" in cat[0]):
         problems.append("the README's catalogue row does not say the six cuts are LEAN-CONFIRMED, checked by their maker")
     contributors = read("CONTRIBUTORS.md")
-    if "Every stage so far" in contributors or "Stones |" in contributors:
-        problems.append("CONTRIBUTORS.md credits a stone column or 'every stage so far'")
-    if ("**Human stones: 0 · " not in contributors or "open for its first independently checked contribution" not in
-            contributors or "Founder" not in contributors.replace("founder", "Founder")):
-        problems.append("CONTRIBUTORS.md must say no human stone is laid yet, and keep the founder's credit")
+    problems += contributor_problems(contributors)
+    # control: a copy with only the AI count changed must be refused
+    for wrong in ("99", "111"):
+        copy = contributors.replace("AI stones: 11**", "AI stones: %s**" % wrong)
+        if copy == contributors or not contributor_problems(copy):
+            problems.append("control: this check accepts a contributor page that says AI stones: %s" % wrong)
     if "v0.1.0 was never published" not in notes:
         problems.append("the release notes do not say v0.1.0 was folded in")
     for problem in problems:
