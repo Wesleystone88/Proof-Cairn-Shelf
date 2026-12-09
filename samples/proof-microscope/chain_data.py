@@ -46,7 +46,8 @@ LINK_LIMIT = 7500
 TOOL_FILES = B.TOOL_FILES + ("atlas_sheet.py", "lean_statement.py", "askianakis_crosswalk.py")
 DOT_HEADING = "Dot's restatement, reported by Dot, not yet rerun"
 INPUTS = ("results/atlas-statements.json", "results/heavy-branch-labels.json",
-          "results/heavy-branch-statements.md", "samples/proof-microscope/codex-verdicts.json")
+          "results/heavy-branch-statements.md", "samples/proof-microscope/codex-verdicts.json",
+          "samples/proof-microscope/codex-limits.json")
 
 
 def text_of(path):
@@ -141,23 +142,62 @@ def codex_of(verdicts, key, short):
             "codex_url": SHELF_FILE + REVIEW_FILES[key] + ("#L%d" % why["line"] if why else "") if word else None}
 
 
+def limit_of(limits, name, link):
+    """Codex's BATCH-20 limitation for this declaration's restatement, if it asked for one: its words, where they
+    are in its review, and the source lines it names."""
+    one = limits["limits"].get(name)
+    if one is None:
+        return {}
+    first, last = one["source_lines"]
+    return {"limit": {"text": one["text"], "by": "Codex, in its review of this page (BATCH-20, must item M1)",
+                      "review_url": SHELF_FILE + limits["review"] + "#L%d" % one["review_line"],
+                      "source_url": link.split("#")[0] + "#L%d-L%d" % (first, last)}}
+
+
 def check_link(name, source_url, statement, statement_note):
     """(the link that opens a pre-filled issue, whether the statement is in it)."""
+    found = re.match(r"https://github\.com/([^/]+/[^/]+)/blob/([0-9a-f]{40})/", source_url or "")
+    edition = "lsernau/grh-lean at `%s`, the readable edition" % SERNAU
+
     def make(shown):
-        lines = ["**Step:** `%s`" % name,
-                 "**Source:** %s" % (source_url or "no source link for this declaration"),
-                 "**Pin:** lsernau/grh-lean `%s`, readable edition" % SERNAU, ""]
+        lines = ["This is a report of a check, not an award of a stone. Please report what you found, including "
+                 "uncertainty or disagreement. A copied statement or an AI answer alone is not a check.", "",
+                 "**Step (full declaration name):**", "`%s`" % name, "",
+                 "**Source repository and commit:**",
+                 "%s at `%s`" % found.groups() if found else "no source link for this declaration", "",
+                 "**Source lines:**", source_url or "no source link for this declaration", "",
+                 "**Proof edition repository and commit (if different):**",
+                 "same" if found and found.group(1) == "lsernau/grh-lean" else edition, ""]
         if shown and statement:
-            lines += ["**Statement as written there:**", "", "```lean", statement, "```"]
+            lines += ["**Statement fragment:**", "```lean", statement, "```", "",
+                      "This is a source fragment. Earlier variables, assumptions, notation and definitions may be "
+                      "needed to read it. They are in the linked source."]
         elif statement:
-            lines += ["The statement is too long for this link. It is at the source link above."]
+            lines += ["**Statement fragment:**", "Left out: the statement is too long for this link. It is at the "
+                      "source link above. Do not guess it."]
         else:
-            lines += [statement_note]
-        lines += ["", "**What does this step state, in your own words?**", "", "",
-                  "**Does it follow from the declarations it uses? (Yes, no, or could not tell.)**", "", "",
-                  "**What did you open or run to find out?**", "", "",
-                  "**Credit me as:** (a name, a handle, or \"no credit\")", "",
-                  "**Did AI help? How?**", ""]
+            lines += ["**Statement fragment:**", statement_note + " Do not guess it."]
+        lines += ["", "## Your own reading", "",
+                  "**Before writing this report, had you seen any summary, label, verdict or verdict reason for "
+                  "this step, here or elsewhere?**", "Yes / No / Unsure. If yes, say what you saw and when.", "",
+                  "**What did you check?**",
+                  "Statement meaning / One proof step / Whole declaration / Other (describe).", "",
+                  "**What does the statement say in your own words?**",
+                  "Separate the assumptions from the conclusion. Say which definitions or earlier context you "
+                  "needed. Mark any part you could not interpret.", "",
+                  "**Does the claimed conclusion follow from the stated assumptions and the proof or preceding "
+                  "step you examined?**",
+                  "Supported within the scope I checked / I found a gap or mismatch / I could not determine.",
+                  "Explain your reasoning. Identify the exact source lines, definitions or proof transition you "
+                  "examined. A dependency line in a map alone does not establish this.", "",
+                  "**What evidence supports your report?**",
+                  "List the files and pinned revisions you opened. If you ran a checker, give its name and version, "
+                  "the exact command, exit result and relevant output or a link to it. If you only read the "
+                  "source, say so. Do not paste secrets or private paths.", "",
+                  "**What did you leave unchecked or remain unsure about?**", "",
+                  "**Operating system (if you ran anything):**", "",
+                  "**Did AI help? Which tool, and how? What did you check yourself?**", "",
+                  "**Credit me as:**", "A name, a handle, or no credit.", ""]
         query = [("template", TEMPLATE), ("title", "Check a step: %s" % public(name).split(".")[-1]),
                  ("body", "\n".join(lines))]
         return SHELF_WEB + "/issues/new?" + urlencode(query, quote_via=quote)
@@ -176,6 +216,7 @@ def build_chain(index_dir, roots_file, sources_dir, modules_file, mathlib_file, 
     labels = {d["declaration"]: d for d in json.loads(text_of(os.path.join(REPO, INPUTS[1])))["declarations"]}
     earlier = dot_rows(text_of(os.path.join(REPO, INPUTS[2])).decode("utf-8"))
     verdicts = json.loads(text_of(os.path.join(REPO, INPUTS[3])))
+    limits = json.loads(text_of(os.path.join(REPO, INPUTS[4])))
     if [r["name"] for r in atlas["rows"]] != [public(r["name"]).split(".")[-1] for r in roots]:
         raise B.Refused("the roots are not the atlas's nodes, in order")
 
@@ -290,7 +331,7 @@ def build_chain(index_dir, roots_file, sources_dir, modules_file, mathlib_file, 
             said.append({"heading": DOT_HEADING, "text": r["text"],
                          "from": "Atlas, section %d, row \"%s\"" % (r["section"], r["title"]),
                          "from_url": SHELF_FILE + "results/atlas-statements.md",
-                         **codex_of(verdicts, "C37", short)})
+                         **codex_of(verdicts, "C37", short), **limit_of(limits, name, link)})
         if name in earlier:
             number, report_lines, body = earlier[name]
             said.append({"heading": DOT_HEADING, "text": body,

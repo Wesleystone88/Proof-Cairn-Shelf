@@ -229,6 +229,13 @@
           link(why,"Read the review",r.codex_url);
           part.append(why);
         }
+        if (r.limit) {
+          const lim=el("div"); lim.className="limit";
+          lim.append(el("h5","A limit of this summary"), el("p",r.limit.by + ":"), el("blockquote",r.limit.text));
+          const more=el("p"); link(more,"The Lean lines it points to",r.limit.source_url);
+          more.append(el("span"," · ")); link(more,"Read the review",r.limit.review_url);
+          lim.append(more); part.append(lim);
+        }
         if (r.codex === "matches with a difference")
           part.append(el("p","Something is left out or changed. Go by the Lean statement above."));
       }

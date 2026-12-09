@@ -104,6 +104,10 @@ async function main() {
         if (reasons.length!==c.restatements.filter(r=>r.codex_reason).length) bad.push(n.name+': reasons shown');
         c.restatements.filter(r=>r.codex_reason).forEach((r,i)=>{ const q=reasons[i]?.querySelector('q'), a=reasons[i]?.querySelector('a');
           if (!q || q.textContent!==r.codex_reason || !a || a.getAttribute('href')!==r.codex_url) bad.push(n.name+': reason text or link'); });
+        const limits=[...said.querySelectorAll('.limit')], wanted=c.restatements.filter(r=>r.limit);
+        if (limits.length!==wanted.length) bad.push(n.name+': limits shown');
+        wanted.forEach((r,i)=>{ const hrefs=[...(limits[i]?.querySelectorAll('a')??[])].map(a=>a.getAttribute('href'));
+          if (limits[i]?.querySelector('blockquote')?.textContent!==r.limit.text || hrefs[0]!==r.limit.source_url || hrefs[1]!==r.limit.review_url) bad.push(n.name+': limit text or links'); });
         if (!c.restatements.length && !said.textContent.includes('None for this declaration')) bad.push(n.name+': silent about none');
         if (document.getElementById('statement').textContent!==(n.statement??c.statement_note)) bad.push(n.name+': statement');
         if (document.querySelectorAll('#labels li').length!==c.labels.length) bad.push(n.name+': labels');

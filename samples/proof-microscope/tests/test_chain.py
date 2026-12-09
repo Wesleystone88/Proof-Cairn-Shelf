@@ -12,6 +12,7 @@ installed; without them those checks are skipped.
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -29,6 +30,17 @@ import build_data as B            # noqa: E402
 import chain_data as C            # noqa: E402
 import index_read as IR           # noqa: E402
 from test_microscope import Walker, row, read   # noqa: E402
+
+# what every check link's body must hold, and the template too; none of it may be cut to fit a length limit
+QUESTIONS = (
+    "This is a report of a check, not an award of a stone.", "**Source repository and commit:**",
+    "**Source lines:**", "**Proof edition repository and commit (if different):**", "**Statement fragment:**",
+    "**Before writing this report, had you seen any summary, label, verdict or verdict reason for this step, "
+    "here or elsewhere?**", "**What did you check?**", "**What does the statement say in your own words?**",
+    "**Does the claimed conclusion follow from the stated assumptions and the proof or preceding step you "
+    "examined?**", "**What evidence supports your report?**",
+    "**What did you leave unchecked or remain unsure about?**", "**Operating system (if you ran anything):**",
+    "**Did AI help? Which tool, and how? What did you check yourself?**", "**Credit me as:**")
 
 INDEX = os.environ.get("PCS_SERNAU_INDEX", r"D:\sernau-export\index")
 EXPORT = os.environ.get("PCS_SERNAU_EXPORT", r"D:\sernau-export\grh.ndjson")
@@ -118,10 +130,21 @@ class Page(unittest.TestCase):
             q = parse_qs(url.query)
             self.assertEqual(q["template"], ["step-check.md"])
             body = q["body"][0]
-            self.assertIn("**Step:** `%s`" % n["name"], body)
+            self.assertIn("**Step (full declaration name):**\n`%s`\n" % n["name"], body)
             self.assertIn(C.SERNAU, body)
+            for heading in QUESTIONS:                            # the questions and the pin are never cut
+                self.assertIn(heading, body, n["name"])
             if c["source_url"]:
                 self.assertIn(c["source_url"], body)
+                repo, commit = re.match(r"https://github\.com/([^/]+/[^/]+)/blob/([0-9a-f]{40})/",
+                                        c["source_url"]).groups()
+                self.assertIn("**Source repository and commit:**\n%s at `%s`\n" % (repo, commit), body)
+                edition = body.split("**Proof edition repository and commit (if different):**\n")[1].split("\n")[0]
+                if repo == "lsernau/grh-lean":
+                    self.assertEqual(edition, "same")
+                else:                                            # a library statement: the edition is its own line
+                    self.assertIn("lsernau/grh-lean at `%s`" % C.SERNAU, edition)
+                    self.assertNotEqual(commit, C.SERNAU)
             self.assertLessEqual(len(c["check_url"]), 7500)
             self.assertLess(len(c["check_url"]), 8000)
             self.assertEqual(q["title"], ["Check a step: %s" % c["title"].split(".")[-1]])
@@ -137,14 +160,34 @@ class Page(unittest.TestCase):
             self.assertNotIn("matches", body)
         template = read(os.path.join(REPO, ".github", "ISSUE_TEMPLATE", "step-check.md")).decode("utf-8")
         self.assertTrue(os.path.isfile(os.path.join(REPO, ".github", "ISSUE_TEMPLATE", "stone-1.md")))
-        for heading in ("**Step:**", "**Source:**", "**Pin:**", "**What does this step state, in your own words?**",
-                        "**Does it follow from the declarations it uses?", "**What did you open or run to find out?**",
-                        "**Credit me as:**", "**Did AI help? How?**"):
+        for heading in QUESTIONS:
             self.assertIn(heading, template)
-            self.assertIn(heading, body)                         # the last node's link has every heading too
-        self.assertIn(C.SERNAU, template)
-        for banned in ("Codex", "verdict", "matches", "first stone"):
+        self.assertTrue(template.startswith("---\nname:"))
+        self.assertIn('labels: ""', template)                    # opening a report awards no label
+        for banned in ("Codex", "matches", "first stone", "stone-1"):
             self.assertNotIn(banned, template)
+
+    def test_the_one_limitation_codex_asked_for(self):
+        limits = json.loads(read(os.path.join(APP, "codex-limits.json")))
+        raw = read(os.path.join(REPO, limits["review"]))
+        self.assertEqual(B.sha(raw), limits["sha256"])
+        review = raw.decode("utf-8-sig")
+        self.assertEqual(list(limits["limits"]), ["New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding"])
+        shown = 0
+        for n in self.nodes.values():
+            for r in n["captions"]["restatements"]:
+                one = limits["limits"].get(n["name"])
+                if one is None:
+                    self.assertNotIn("limit", r)
+                    continue
+                shown += 1
+                self.assertIn("Proposed visible limitation: “" + one["text"] + "”", review)
+                self.assertEqual(r["limit"]["text"], one["text"])
+                self.assertEqual(r["limit"]["review_url"], C.SHELF_FILE + limits["review"] + "#L%d" % one["review_line"])
+                self.assertTrue(review.split("\n")[one["review_line"] - 1].startswith("1. **exists_galRep"))
+                self.assertTrue(r["limit"]["source_url"].endswith("/SeedRepresentation.lean#L324-L328"))
+                self.assertIn("hF", r["limit"]["text"])
+        self.assertEqual(shown, 1)
 
     def test_codex_reasons_are_sentences_of_the_reviews(self):
         for key, rel in C.REVIEW_FILES.items():
