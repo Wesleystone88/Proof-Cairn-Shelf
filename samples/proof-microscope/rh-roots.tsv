@@ -1,0 +1,30 @@
+# atlas number, trunk or side, full name, immediate dominator, region size
+# from results/sernau-spine.md, results/heavy-branch-labels.md and results/atlas-statements.json
+1	trunk	riemannHypothesis	-	216559
+2	trunk	New.grh	riemannHypothesis	163622
+3	trunk	New.eventually_primeRemainder_le_rpow	New.grh	142284
+4	trunk	New.eventually_primeRemainder_natCast_le	New.eventually_primeRemainder_le_rpow	141994
+5	trunk	New.Data.primeRemainder_le	New.eventually_primeRemainder_natCast_le	92275
+6	trunk	New.star_inequality	New.Data.primeRemainder_le	92147
+7	trunk	New.Data.integral_forms_long	New.star_inequality	54710
+8	trunk	New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div	New.Data.integral_forms_long	49424
+9	trunk	New.exists_isRegularFamily	New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div	45792
+10	trunk	New.Selmer.exists_mFoldTwist_hasDenominatorsLe	New.exists_isRegularFamily	44632
+11	trunk	New.GaloisRep.sphericalCompat_of_odd	New.Selmer.exists_mFoldTwist_hasDenominatorsLe	32974
+12	trunk	New.GaloisRep.sphericalCompat_of_split	New.GaloisRep.sphericalCompat_of_odd	32693
+13	trunk	_private.Lib.GaloisRep.Main.SplitCase.0.New.GaloisRep.exists_rep_of_free_weight	New.GaloisRep.sphericalCompat_of_split	32106
+14	trunk	New.GaloisRep.exists_rep_of_cuspidal_type	_private.Lib.GaloisRep.Main.SplitCase.0.New.GaloisRep.exists_rep_of_free_weight	32096
+15	trunk	_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding	New.GaloisRep.exists_rep_of_cuspidal_type	31880
+16	trunk	_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_pel	_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding	31114
+17	side	New.Variety.Model.exists_galois_rep	_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_pel	13708
+18	side	New.Selmer.denominatorLe_clearingBound	New.Selmer.exists_mFoldTwist_hasDenominatorsLe	3626
+19	side	New.Data.heightLe_liftDeterminant_ratio	New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div	2539
+20	side	New.Exchange.exchange_identity	New.Data.integral_forms_long	2155
+21	side	CategoryTheory.IsGrothendieckAbelian.enoughInjectives	New.Variety.Model.exists_galois_rep	2072
+22	side	New.Variety.ThetaNull.nonempty_universalFamily	_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_pel	1784
+23	side	New.exists_length_shaOdd_le	New.exists_isRegularFamily	598
+24	side	New.GaloisRep.IsSplitPrimeToDisc.exists_place_above_ne	New.GaloisRep.sphericalCompat_of_split	345
+25	side	New.Variety.exists_isCoefficientSystem	_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding	268
+26	side	New.GaloisRep.exists_weak_baseChange	New.GaloisRep.sphericalCompat_of_odd	261
+27	side	New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding	New.GaloisRep.exists_rep_of_cuspidal_type	109
+28	side	New.HasNoSmallRelations.exists_mem_jumps	_private.Lib.GaloisRep.Main.SplitCase.0.New.GaloisRep.exists_rep_of_free_weight	3
