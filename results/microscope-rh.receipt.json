@@ -1,0 +1,61 @@
+{
+ "schema": "pcs-receipt/2",
+ "command": [
+  "python",
+  "-u",
+  "-I",
+  "samples/proof-microscope/build_data.py",
+  "--index",
+  "D:/sernau-export/index",
+  "--roots",
+  "samples/proof-microscope/rh-roots.tsv",
+  "--sources",
+  "D:/grh-lean-check",
+  "--modules",
+  "D:/sernau-spine/sernau-modules.tsv",
+  "--mathlib",
+  "D:/atlas-pins/EnoughInjectives.lean",
+  "--export",
+  "D:/sernau-export/grh.ndjson"
+ ],
+ "cwd": "C:\\Users\\timmy\\OneDrive\\Desktop\\XPostCode\\proof-cairn-shelf",
+ "started": {
+  "local": "2026-12-08T20:23:11-05:00",
+  "utc": "2026-12-09T01:23:11+00:00"
+ },
+ "finished": {
+  "local": "2026-12-08T20:25:04-05:00",
+  "utc": "2026-12-09T01:25:04+00:00"
+ },
+ "wall_seconds": 112.515,
+ "exit_code": 0,
+ "observed_cpu_seconds": 109.734,
+ "cpu_accounting": "observed by sampling, not a lifetime total: work between samples, after a process's last sample, or by processes no sample saw is not in it",
+ "sample_interval_seconds": 0.25,
+ "sampled_peak_memory_bytes": 1301032960,
+ "sampled_threads_max": 10,
+ "descendants_seen_still_running": 0,
+ "processes_seen": 6,
+ "samples": 424,
+ "machine": {
+  "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "cores": 4,
+  "threads": 8,
+  "ram_bytes": 16993112064,
+  "os": "Windows-10-10.0.26300-SP0",
+  "python": "3.10.6",
+  "psutil": "7.0.0"
+ },
+ "energy_kwh_measured": null,
+ "energy_kwh_estimated": 0.000305,
+ "energy_kwh_estimated_bounds": {
+  "5W": 0.000152,
+  "15W": 0.000457
+ },
+ "assumption": "ESTIMATE, not a measurement: observed_cpu_seconds x 10 W per busy thread (5 W and 15 W bounds given), meant to cover the CPU share, memory, power supply and cooling. One wall-meter reading would replace it. One fully busy thread that is sampled counts as one second per second; CPU the samples missed is missing from the estimate too.",
+ "result_sha256": {
+  "samples/proof-microscope/data/rh-main-chain.json": "1802b7f09448ab96f66a151ba0764f68fd26a4ff40f96e5998918f8a839d903e",
+  "samples/proof-microscope/data/rh-main-chain.js": "06051fac6df0c8aa497b49e210c25e6583b591fd3cbf61bd86b71cf1bad5a236"
+ },
+ "limits": "Sampled every 0.25 s (nominal): observed_cpu_seconds is only what the samples saw, with no bound on what they missed; sampled_peak_memory_bytes and sampled_threads_max can miss short spikes; summed resident sizes count shared pages once per process."
+}

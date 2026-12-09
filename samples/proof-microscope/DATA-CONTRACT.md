@@ -38,3 +38,36 @@ All fields below are literal JSON keys. Each record has the keys listed unless d
 `groups` in a view lists group ids for that target. `reading` maps inspected node ids to arrays of node ids from `reading_list`, with known empty [] and null or absent for unavailable. `routes` maps node ids to `{nodes, edges, folded}` or null. Use one shortest path from `path_find` in dependency-to-target order. Each edge id names the original opposite-facing user→dependency edge. A target route is a singleton with no hops. `folded` is the display-name sequence from `path_find_readable` on that same route, or null. Retain canonical ids even if folding merges labels. Same-block names share their declaration row; suppress within-row identity hops in the canonical route. No route or boundary is calculated by the browser.
 
 **Serialization.** Emit arrays in index row order where the input is a set (edges by from then to; groups by target then head; receipts by line). Keep original order for moves, expression children, folded labels and routes. Sort object keys deterministically. Preserve empty versus unavailable values. Never inject clocks, local paths, sample records or hardcoded benchmark counts. Validate all references, counts, source joins, boundary sets and edge witnesses against the frozen inputs before publishing.
+
+## Optional fields for a chain of a large proof
+
+Added 8 December 2026 (`chain_data.py`; `data/rh-main-chain.js`, read by `rh.html`). The format string is unchanged,
+and the ladder data has none of these fields.
+
+**What the data holds.** The roots listed in `rh-roots.tsv` and the declarations on one shortest route from the first
+root to each of them, nothing else. `edges` is every direct use between two of those. `groups` is empty: regions are
+not built, and a root's region size is quoted from the committed results. There is one view. Its `reading` is empty,
+and `required_ladder_theorems` and `unreached_ladder_theorems` are null, as are the source's `ladder_sha256`,
+`theorems` and `moves`; `lean_version` is the export's own. Nodes have `status: null` and `expression: null`;
+`origin` is `library` for a declaration outside the proof's own modules (by the module list) and null otherwise.
+`statement` is the source's text from the keyword to `:=` or `where`, and `source_line` its first line.
+
+**`page`** (its presence makes the viewer a chain page): `walk` (node ids of the trunk, top first), `sides` (a trunk
+node id to the side heads whose immediate dominator it is), `pin`, `inputs` (SHA-256 of each input file, LF line
+ends) and `links` (`text`, `url`).
+
+**`captions`** on every node. All are quotations or facts of the graph; none is a check.
+
+| Field | Meaning |
+|---|---|
+| `title` | the name without a `_private` marking, for display |
+| `role`, `atlas`, `region` | `trunk`, `side` or `between`; the atlas's node number and region size, null for `between` |
+| `module` | the module that defines it |
+| `source_url`, `lines` | the file at the pinned commit, with the statement's lines when they are known; a library file without lines otherwise; null for a package with no link |
+| `scope_note` | true if the file has `variable`, `include` or `omit` lines above the statement |
+| `statement_note` | why no statement was copied, or null |
+| `labels` | `source`, `label`, `url`, `found_at_pin`, from `results/heavy-branch-labels.json` |
+| `restatements` | `heading`, `text` (Dot's, verbatim), `from`, `from_url`, `codex` (the verdict word or null), `codex_review` |
+| `check_url`, `check_has_statement` | a link that opens a GitHub issue from `.github/ISSUE_TEMPLATE/stone-1.md` with the name, pin and statement; the statement is left out if the link would pass 7,500 characters |
+
+Links are opened only if their scheme is `https:`.

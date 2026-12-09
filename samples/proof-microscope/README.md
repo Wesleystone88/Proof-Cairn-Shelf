@@ -24,6 +24,30 @@ python -I samples/proof-microscope/tests/test_microscope.py
 
 `--export` also checks every receipt against the original file.
 
+## The main chain of the readable edition (`rh.html`)
+
+A second view: 28 declarations of the main chain of the Lean proof of the Riemann Hypothesis in L. Sernau's readable
+edition (the trunk and the atlas's side heads), with the declarations in between. A map of what uses what, with
+quoted captions. **Not published, not reviewed.** Expected beforehand:
+[microscope-rh-prereg.md](../../results/microscope-rh-prereg.md).
+
+Rebuild (needs the edition's index, export, sources, module list and one Mathlib file, none in the repository;
+about two minutes and 1.3 GB of memory here):
+
+```
+python -I samples/proof-microscope/build_data.py --index D:\sernau-export\index --roots samples/proof-microscope/rh-roots.tsv --sources D:\grh-lean-check --modules D:\sernau-spine\sernau-modules.tsv --mathlib D:\atlas-pins\EnoughInjectives.lean --export D:\sernau-export\grh.ndjson
+python -I samples/proof-microscope/tests/test_chain.py
+```
+
+| File | What it is |
+|---|---|
+| `rh.html` | the page; shares `microscope.js` and `microscope.css` |
+| `chain_data.py` | the chain mode of `build_data.py` |
+| `rh-roots.tsv` | the 28 roots, from the committed results |
+| `codex_verdicts.py`, `codex-verdicts.json` | Codex's verdict words on Dot's restatements, copied from two reviews that are not in this repository |
+| `data/rh-main-chain.json`, `.js` | the data |
+| `tests/test_chain.py`, `tests/chain_browser_check.js` | its tests |
+
 ## Files
 
 | File | What it is | Written by |

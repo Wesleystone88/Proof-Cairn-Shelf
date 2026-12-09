@@ -15,6 +15,9 @@ region, route and receipt comes from the repository's own tools:
     tools/reading_list_fingerprint.py   which export line holds an expression
     samples/ladder/ladder-data.json     Lean's statements, moves, terms, axioms
 
+With --roots, the data is instead data/rh-main-chain.json and .js: a chain of
+declarations of a large index with captions, built by chain_data.py.
+
 With --export, every receipt's SHA-256 is also checked against that line of the
 original export file. Output depends only on the inputs: no clock, no paths.
 Standard library only.
@@ -29,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 TOOLS = os.path.join(REPO, "tools")
 sys.path.insert(0, TOOLS)
+sys.path.insert(0, HERE)
 import index_read as IR                 # noqa: E402
 import path_find as PF                  # noqa: E402
 import path_find_readable as PR         # noqa: E402
@@ -440,12 +444,12 @@ def check_receipts(data, export):
         raise Refused("the export is not the one this index was built from")
 
 
-def write(data, out):
+def write(data, out, stem="ladder"):
     os.makedirs(out, exist_ok=True)
     text = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
-    with open(os.path.join(out, "ladder.json"), "wb") as f:
+    with open(os.path.join(out, stem + ".json"), "wb") as f:
         f.write((text + "\n").encode("utf-8"))
-    with open(os.path.join(out, "ladder.js"), "wb") as f:
+    with open(os.path.join(out, stem + ".js"), "wb") as f:
         f.write(("window.MICROSCOPE_DATA = " + text + ";\n").encode("utf-8"))
 
 
@@ -454,7 +458,25 @@ def main(argv=None):
     ap.add_argument("--index", default=DEFAULT_INDEX)
     ap.add_argument("--export", help="the original export, to check every receipt against it")
     ap.add_argument("--out", default=os.path.join(HERE, "data"))
+    chain = ap.add_argument_group("a chain of a large index (chain_data.py)")
+    chain.add_argument("--roots", help="the list of roots; the first is the top")
+    chain.add_argument("--sources", help="a git copy of the sources with the pinned commit as `pinned`")
+    chain.add_argument("--modules", help="constant<TAB>module, one a line")
+    chain.add_argument("--mathlib", help="the one Mathlib file a root comes from")
     a = ap.parse_args(argv)
+    if a.roots:
+        if not (a.sources and a.modules and a.mathlib and a.index != DEFAULT_INDEX):
+            ap.error("--roots needs --index, --sources, --modules and --mathlib")
+        import chain_data
+        try:
+            data = chain_data.build_chain(a.index, a.roots, a.sources, a.modules, a.mathlib, a.export,
+                                          log=lambda text: print(text, flush=True))
+        except (Refused, IR.BadIndex) as e:
+            sys.stderr.write("REFUSED: %s\n" % e)
+            return 2
+        write(data, a.out, "rh-main-chain")
+        print("%d nodes, %d edges, %d receipts" % (len(data["nodes"]), len(data["edges"]), len(data["receipts"])))
+        return 0
     try:
         data = build(a.index, a.export)
     except (Refused, IR.BadIndex) as e:
@@ -472,4 +494,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    sys.modules.setdefault("build_data", sys.modules[__name__])   # chain_data imports this file: one copy
     sys.exit(main())

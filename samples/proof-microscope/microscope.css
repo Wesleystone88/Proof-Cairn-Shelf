@@ -45,3 +45,17 @@ ul,ol { padding-left:1.4rem } li { overflow-wrap:anywhere }
 summary { display:list-item; background:var(--wash) } details { margin-top:.65rem }
 #notice:empty { display:none }
 @media(min-width:54rem) { .layout { grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) } article { border-top:0; border-left:1px solid var(--rule); padding:0 0 0 1.5rem } }
+/* the chain page (rh.html) */
+[hidden] { display:none !important }
+.standing { border:2px solid var(--ink); border-radius:.35rem; padding:.9rem 1rem; margin-bottom:1rem }
+.standing ul { margin:.3rem 0 .6rem }
+#links ul { margin:0 }
+a { color:var(--slate) }
+.walk { background:var(--wash); border-radius:.35rem; padding:.9rem 1rem; margin-bottom:1rem }
+button:disabled { opacity:.45; cursor:default }
+.trunk { border-left:7px solid var(--slate) }
+.side { border-left:7px dashed var(--earth) }
+.between { border-left:3px solid var(--rule); color:var(--muted) }
+a.check { display:inline-block; min-height:44px; padding:.55rem 1rem; margin:.8rem 0 .3rem; background:var(--slate); color:white; border-radius:.35rem }
+.restatement { border-left:3px solid var(--rule); padding-left:.8rem; margin-bottom:.8rem }
+.restatement h4 { margin:.4rem 0 }

@@ -36,7 +36,7 @@
     box.append(ul);
   }
   try {
-    requireFact(data && data.format === "pcs-microscope/0.1", "Missing or unsupported data/ladder.js");
+    requireFact(data && data.format === "pcs-microscope/0.1", "Missing or unsupported data file");
     const nodes = index(data.nodes), edges = index(data.edges), groups = index(data.groups);
     const receipts = index(data.receipts), views = index(data.views);
     const refs = (ids, map) => { for (const id of ids) requireFact(map.has(id), "Unknown reference " + id); };
@@ -69,11 +69,19 @@
     for (const n of nodes.values()) {
       for (const r of n.expression?.rows ?? []) if (r.declaration != null) refs([r.declaration],nodes);
     }
-    const name = id => nodes.get(id).name;
-    let v, selected, history, branches, collapsed, highlight;
+    // optional, for a chain of a large proof (DATA-CONTRACT.md): captions on nodes, and a walk
+    const chain = data.page ?? null;
+    if (chain) {
+      refs(chain.walk, nodes);
+      for (const [id,ids] of Object.entries(chain.sides)) refs([id,...ids], nodes);
+      for (const n of nodes.values()) requireFact(n.captions, "A declaration without captions");
+    }
+    const name = id => nodes.get(id).captions?.title ?? nodes.get(id).name;
+    let v, selected, history, branches, collapsed, highlight, step = 0;
     function choose(id, scroll=true) {
       if (history.at(-1) !== id) history.push(id);
       selected=id; highlight=false; $("expr").open=false;
+      if (chain && chain.walk.includes(id)) step=chain.walk.indexOf(id);
       draw();
       if (scroll) $("inspection").focus();
     }
@@ -83,7 +91,7 @@
       $("expr").open=false; $("depth").replaceChildren();
       const depths=[...new Set(Object.values(v.hops).filter(Number.isInteger))].sort((a,b)=>a-b);
       for (const d of depths) option($("depth"),d,d);
-      $("depth").value=String(depths.includes(1)?1:0); draw();
+      step=0; $("depth").value=String(chain?depths.at(-1):depths.includes(1)?1:0); draw();
     }
     function openBranch(id) {
       const parents = branches.filter(path=>outgoing.get(path.at(-1)).some(e=>e.to===id) && !path.includes(id));
@@ -158,6 +166,67 @@
         field(li,"Referenced name",r.name); if (r.declaration!=null) button(name(r.declaration),()=>choose(r.declaration),li);
       });
     }
+    // a link out, only ever to a secure web address
+    function link(box, title, url, cls) {
+      requireFact(new URL(url).protocol === "https:", "A link that is not secure");
+      const a = el("a", title);
+      a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; if (cls) a.className = cls;
+      box.append(a); return a;
+    }
+    function walkPanel() {
+      const box=$("walk"); box.replaceChildren();
+      const here=chain.walk[step], next=chain.walk[step+1];
+      box.append(el("h2","Walk the trunk: step " + (step+1) + " of " + chain.walk.length));
+      const row=el("p"); row.className="buttons"; box.append(row);
+      const back=button("Previous step",()=>choose(chain.walk[step-1],false),row,"back");
+      const on=button("Next step",()=>choose(next,false),row,"next");
+      button("Start at the top",()=>choose(chain.walk[0],false),row,"start");
+      back.disabled=step===0; on.disabled=next===undefined;
+      field(box,"This step:",name(here));
+      if (selected!==here) field(box,"You are looking at:",name(selected) + " (not a trunk step)");
+      if (next===undefined) box.append(el("p","The trunk stops here: no single declaration below holds half of what is left."));
+      else {
+        field(box,"Next:",name(next));
+        const path=v.routes[next].nodes, between=path.slice(1,path.indexOf(here));
+        if (!between.length) box.append(el("p",name(here) + " uses the next step directly."));
+        else {
+          const p=el("p"); p.append(el("span","The code gets there through: ")); box.append(p);
+          for (const id of between.reverse()) button(name(id),()=>choose(id,false),p,"peg");
+        }
+      }
+      const branches_=chain.sides[here] ?? [];
+      if (branches_.length) {
+        const p=el("p"); p.append(el("span","Side branches that hang from this step: ")); box.append(p);
+        for (const id of branches_) button(name(id),()=>choose(id,false),p,"peg");
+      }
+    }
+    function captions(n) {
+      const c=n.captions;
+      const sl=$("source-link"); sl.replaceChildren();
+      if (c.source_url) link(sl, c.lines ? "Open lines " + c.lines[0] + " to " + c.lines[1] + " in the source" : "Open the file it is declared in", c.source_url);
+      if (c.scope_note) sl.append(el("p","This statement uses variables declared earlier in its file. They are not copied here."));
+      const ck=$("check"); ck.replaceChildren();
+      link(ck,"Check this step",c.check_url,"check");
+      ck.append(el("p","Opens a new GitHub issue filled with this declaration's name, the pinned commit and " +
+        (c.check_has_statement ? "its statement." : "a link to its source.") + " It needs a GitHub account."));
+      const lb=$("labels"); lb.replaceChildren();
+      list(lb,c.labels,(li,m)=>{
+        li.append(el("q",m.label), el("span"," in "));
+        link(li,m.source,m.url);
+        if (!m.found_at_pin) li.append(el("span"," (these words were not found at the link)"));
+      });
+      const rs=$("restatements"); rs.replaceChildren();
+      if (!c.restatements.length) rs.append(el("p","None for this declaration."));
+      for (const r of c.restatements) {
+        const part=el("div"); part.className="restatement"; rs.append(part);
+        part.append(el("h4",r.heading));
+        const from=el("p"); link(from,r.from,r.from_url); part.append(from);
+        part.append(el("pre",r.text));
+        field(part,"Codex's verdict (an AI comparing by reading; not a check):", r.codex ?? "none");
+        if (r.codex === "matches with a difference")
+          part.append(el("p","Something is left out or changed. Go by the Lean statement above."));
+      }
+    }
     let lines=[];
     function drawLines() {
       const graph=$("graph"); graph.querySelector("svg")?.remove();
@@ -182,7 +251,7 @@
     window.addEventListener("resize",()=>{ if (data) drawLines(); });
     const keys=["node","group","edge"];
     function focusMark() {
-      const a=document.activeElement, box=a?.closest("#graph,#connections,#regions,#trail,#actions,#route,#reading");
+      const a=document.activeElement, box=a?.closest("#walk,#graph,#connections,#regions,#trail,#actions,#route,#reading");
       if (!box || a.tagName!=="BUTTON") return null;
       return {box:box.id, key:keys.find(k=>a.dataset[k]), value:a.dataset[keys.find(k=>a.dataset[k])],
               region:a.closest("[data-region]")?.dataset.region, text:a.textContent};
@@ -227,7 +296,8 @@
         const depthOf=layerOf(id);
         if (!layers.has(depthOf)) {
           const row=el("div"); row.className="layer";
-          row.append(el("small",depthOf===0?"Target":depthOf===Infinity?"Outside the target's reach":depthOf+(depthOf===1?" hop":" hops")+" below the target"));
+          row.append(el("small",depthOf===0?(chain?"The theorem":"Target"):depthOf===Infinity?"Outside the target's reach":
+            chain?depthOf+(depthOf===1?" use":" uses")+" below the theorem":depthOf+(depthOf===1?" hop":" hops")+" below the target"));
           graph.append(row); layers.set(depthOf,row);
         }
         const b=button(gid?name(groups.get(gid).head)+" · "+groupLabel:name(id),()=>{
@@ -236,7 +306,7 @@
           p.open=true; p.querySelector("summary").focus();
         },layers.get(depthOf),"peg");
         if (gid) b.dataset.group=gid; else b.dataset.node=id;
-        b.classList.add(gid?"structural":nodes.get(id).status==null?"unexamined":"checked");
+        b.classList.add(gid?"structural":chain?nodes.get(id).captions.role:nodes.get(id).status==null?"unexamined":"checked");
         b.setAttribute("aria-current",String(gid?owner.get(selected)===gid:id===selected));
         if (highlight && route?.nodes.some(k=>gid?owner.get(k)===gid:k===id)) b.classList.add("onroute");
       }
@@ -259,16 +329,29 @@
       regions(active);
       const trail=$("trail"); trail.replaceChildren();
       history.forEach((id,i)=>button(name(id),()=>{history=history.slice(0,i+1);choose(id);},trail));
-      $("name").textContent=n.name; $("name").dataset.node=selected; $("statement").textContent=label(n.statement);
-      const summary=$("summary"); summary.replaceChildren(); field(summary,"Kind",n.kind); field(summary,"Origin",n.origin);
-      field(summary,"Notation",n.notation); field(summary,"Verification",n.status);
-      summary.lastElementChild.className=n.status==null?"verification unexamined":"verification checked";
-      field(summary,"Reachability",v.hops[selected]===null?"Outside target reach":Number.isInteger(v.hops[selected])?"Reached":"Unavailable");
-      field(summary,"Reachable declarations excluding the target",v.reached_excluding_target);
-      field(summary,"Ladder theorems required, excluding target",v.required_ladder_theorems);
-      field(summary,"Other ladder theorems outside reach",v.unreached_ladder_theorems);
-      field(summary,"Theorems in the source file",data.source.theorems);
-      field(summary,"Proof moves in the source file",data.source.moves);
+      $("name").textContent=name(selected); $("name").dataset.node=selected;
+      $("statement").textContent=chain?n.statement??n.captions.statement_note:label(n.statement);
+      const summary=$("summary"); summary.replaceChildren();
+      if (chain) {
+        const c=n.captions;
+        field(summary,"What it is here:", c.role==="trunk" ? "step " + (chain.walk.indexOf(selected)+1) + " of the trunk"
+          : c.role==="side" ? "the head of a side branch" : "a declaration in between, on a shortest route");
+        field(summary,"Kind:",n.kind==="thm"?"theorem":n.kind);
+        if (c.region!=null) field(summary,"Region:",c.region.toLocaleString("en-US") +
+          " declarations, counting this one, are reached only through it (a count of the graph, not of mathematical steps)");
+        field(summary,"Full name:",n.name); field(summary,"Module:",c.module);
+        captions(n); walkPanel();
+      } else {
+        field(summary,"Kind",n.kind); field(summary,"Origin",n.origin);
+        field(summary,"Notation",n.notation); field(summary,"Verification",n.status);
+        summary.lastElementChild.className=n.status==null?"verification unexamined":"verification checked";
+        field(summary,"Reachability",v.hops[selected]===null?"Outside target reach":Number.isInteger(v.hops[selected])?"Reached":"Unavailable");
+        field(summary,"Reachable declarations excluding the target",v.reached_excluding_target);
+        field(summary,"Ladder theorems required, excluding target",v.required_ladder_theorems);
+        field(summary,"Other ladder theorems outside reach",v.unreached_ladder_theorems);
+        field(summary,"Theorems in the source file",data.source.theorems);
+        field(summary,"Proof moves in the source file",data.source.moves);
+      }
       const actions=$("actions"); actions.replaceChildren();
       if (expanded.has(selected)) button("Collapse this branch",()=>closeBranch(selected),actions);
       else button("Expand direct dependencies",()=>openBranch(selected),actions);
@@ -286,12 +369,15 @@
       const reading=$("reading"); reading.replaceChildren(); showMembers(reading,v.reading[selected]??null);
       const ev=$("evidence"); ev.replaceChildren();
       field(ev,"Export SHA-256",data.source.export_fingerprint); field(ev,"Index SHA-256",data.source.index_fingerprint);
-      field(ev,"Tool SHA-256",data.source.tool_fingerprint); field(ev,"Ladder source SHA-256",data.source.ladder_sha256);
+      field(ev,"Tool SHA-256",data.source.tool_fingerprint);
+      if (!chain) field(ev,"Ladder source SHA-256",data.source.ladder_sha256);
       field(ev,"Lean version",data.source.lean_version); field(ev,"Exporter",data.source.exporter);
-      field(ev,"Checker result",n.status);
-      field(ev,"Byte offset and length","Unavailable (not in version 0.1 data)");
-      field(ev,"Page fingerprint","Unavailable (the ladder export has no shelf pages)");
-      field(ev,"Dependency receipt","Unavailable (no checker receipt; each use's export lines are under Dependencies)");
+      if (!chain) {
+        field(ev,"Checker result",n.status);
+        field(ev,"Byte offset and length","Unavailable (not in version 0.1 data)");
+        field(ev,"Page fingerprint","Unavailable (the ladder export has no shelf pages)");
+        field(ev,"Dependency receipt","Unavailable (no checker receipt; each use's export lines are under Dependencies)");
+      }
       showReceipts(ev,n.receipts); expressions();
       restoreFocus(mark);
     }
@@ -300,6 +386,11 @@
     $("target").onchange=()=>reset($("target").value); $("reset").onclick=()=>reset(v.id);
     for (const id of ["library","outside","depth"]) $(id).onchange=draw;
     $("search").oninput=draw; $("expr").ontoggle=expressions;
+    if (chain) {
+      $("shown").textContent="This page holds " + nodes.size.toLocaleString("en-US") + " of the " +
+        (views.get(data.target).reached_excluding_target+1).toLocaleString("en-US") + " declarations the theorem reaches.";
+      list($("links"),chain.links,(li,x)=>link(li,x.text,x.url));
+    }
     reset(data.target); $("notice").textContent=data.fake?"FAKE: layout only":"";
   } catch (e) {
     $("notice").textContent="Microscope unavailable. "+e.message;

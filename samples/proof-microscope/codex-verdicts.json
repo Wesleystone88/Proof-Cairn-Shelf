@@ -1,0 +1,41 @@
+{
+ "C30": {
+  "sha256": "45f0d4f79001996635bece0a5f0c7f4f585931985011af47f471a2831df2ab1e",
+  "verdicts": {
+   "exists_galois_rep": "matches with a difference",
+   "exists_hasSmallRatios_heightLe_liftDeterminant_div": "matches with a difference",
+   "exists_isRegularFamily": "matches with a difference",
+   "exists_mFoldTwist_hasDenominatorsLe": "matches with a difference",
+   "exists_padicRep_of_cuspidal_type_at_embedding": "matches",
+   "exists_padicRep_of_pel": "matches with a difference",
+   "exists_rep_of_cuspidal_type": "matches with a difference",
+   "exists_rep_of_free_weight": "matches with a difference",
+   "integral_forms_long": "matches with a difference",
+   "sphericalCompat_of_odd": "matches",
+   "sphericalCompat_of_split": "matches with a difference"
+  }
+ },
+ "C37": {
+  "sha256": "7f16b2fadfe1005ff39e0a51fe590de5d1856711707ed7a29b40954997cb1a72",
+  "verdicts": {
+   "denominatorLe_clearingBound": "matches with a difference",
+   "enoughInjectives": "matches",
+   "eventually_primeRemainder_le_rpow": "matches",
+   "eventually_primeRemainder_natCast_le": "matches",
+   "exchange_identity": "matches with a difference",
+   "exists_galRep_charpoly_eq_of_forall_embedding": "matches with a difference",
+   "exists_isCoefficientSystem": "matches with a difference",
+   "exists_length_shaOdd_le": "matches with a difference",
+   "exists_mem_jumps": "matches",
+   "exists_place_above_ne": "matches with a difference",
+   "exists_weak_baseChange": "matches",
+   "grh": "matches",
+   "heightLe_liftDeterminant_ratio": "matches with a difference",
+   "integral_forms_long": "matches with a difference",
+   "nonempty_universalFamily": "matches with a difference",
+   "primeRemainder_le": "matches",
+   "riemannHypothesis": "matches",
+   "star_inequality": "matches"
+  }
+ }
+}
