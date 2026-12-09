@@ -116,18 +116,58 @@ class Page(unittest.TestCase):
             self.assertEqual((url.scheme, url.netloc, url.path),
                              ("https", "github.com", "/Wesleystone88/Proof-Cairn-Shelf/issues/new"))
             q = parse_qs(url.query)
-            self.assertEqual(q["template"], ["stone-1.md"])
+            self.assertEqual(q["template"], ["step-check.md"])
             body = q["body"][0]
             self.assertIn("**Step:** `%s`" % n["name"], body)
             self.assertIn(C.SERNAU, body)
             if c["source_url"]:
                 self.assertIn(c["source_url"], body)
             self.assertLessEqual(len(c["check_url"]), 7500)
+            self.assertLess(len(c["check_url"]), 8000)
+            self.assertEqual(q["title"], ["Check a step: %s" % c["title"].split(".")[-1]])
+            self.assertEqual(set(q), {"template", "title", "body"})
+            for m in c["labels"]:
+                self.assertNotIn(m["label"], body)             # answer-blind: no label of ours or anyone's
+            for r in c["restatements"]:
+                self.assertNotIn(r["codex_reason"] or "no reason", body)
             self.assertEqual(c["check_has_statement"], bool(n["statement"]) and n["statement"] in body)
             for text in said:
                 self.assertNotIn(text, body)
             self.assertNotIn("matches", body)
+        template = read(os.path.join(REPO, ".github", "ISSUE_TEMPLATE", "step-check.md")).decode("utf-8")
         self.assertTrue(os.path.isfile(os.path.join(REPO, ".github", "ISSUE_TEMPLATE", "stone-1.md")))
+        for heading in ("**Step:**", "**Source:**", "**Pin:**", "**What does this step state, in your own words?**",
+                        "**Does it follow from the declarations it uses?", "**What did you open or run to find out?**",
+                        "**Credit me as:**", "**Did AI help? How?**"):
+            self.assertIn(heading, template)
+            self.assertIn(heading, body)                         # the last node's link has every heading too
+        self.assertIn(C.SERNAU, template)
+        for banned in ("Codex", "verdict", "matches", "first stone"):
+            self.assertNotIn(banned, template)
+
+    def test_codex_reasons_are_sentences_of_the_reviews(self):
+        for key, rel in C.REVIEW_FILES.items():
+            raw = read(os.path.join(REPO, rel))                  # the copy kept in this repository
+            self.assertEqual(B.sha(raw), self.verdicts[key]["sha256"], key)
+            lines = raw.decode("utf-8").split("
+")
+            plain = raw.decode("utf-8").replace("**", "")
+            for short, why in self.verdicts[key]["reasons"].items():
+                self.assertIn(why["text"], plain, (key, short))
+                self.assertIn("`%s`" % short, lines[why["line"] - 1], (key, short))   # the row it was read from
+        seen = 0
+        for n in self.nodes.values():
+            short = n["captions"]["title"].split(".")[-1]
+            for r in n["captions"]["restatements"]:
+                why = self.verdicts[r["codex_review"]]["reasons"][short]
+                self.assertEqual(r["codex_reason"], why["text"])
+                self.assertEqual(r["codex_url"], C.SHELF_FILE + C.REVIEW_FILES[r["codex_review"]] + "#L%d" % why["line"])
+                seen += 1
+        self.assertEqual(seen, 29)
+        one = [r for n in self.nodes.values() for r in n["captions"]["restatements"]
+               if n["name"].endswith("exists_galRep_charpoly_eq_of_forall_embedding")]
+        self.assertEqual([r["codex"] for r in one], ["matches with a difference"])
+        self.assertIn("Missing from the input are", one[0]["codex_reason"])
 
     def test_the_page_itself_asks_for_nothing_outside(self):
         for name in ("rh.html", "microscope.js", "microscope.css"):

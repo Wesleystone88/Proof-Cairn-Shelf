@@ -39,6 +39,8 @@ MATHLIB_WEB = "https://github.com/leanprover-community/mathlib4/blob/%s/" % MATH
 LEAN_WEB = "https://github.com/leanprover/lean4/blob/%s/src/"
 SHELF_WEB = "https://github.com/Wesleystone88/Proof-Cairn-Shelf"
 SHELF_FILE = SHELF_WEB + "/blob/main/"
+REVIEW_FILES = {"C30": "results/codex-reviews/C30.md", "C37": "results/codex-reviews/C37-atlas-review.md"}
+TEMPLATE = "step-check.md"
 OWN = ("Main", "Statements", "New", "Lib")
 LINK_LIMIT = 7500
 TOOL_FILES = B.TOOL_FILES + ("atlas_sheet.py", "lean_statement.py", "askianakis_crosswalk.py")
@@ -129,6 +131,16 @@ def dot_rows(markdown):
     return out
 
 
+def codex_of(verdicts, key, short):
+    """Codex's verdict word for a declaration, its sentence of reason, and where that sits in its review."""
+    review = verdicts[key]
+    word = review["verdicts"].get(short)
+    why = review["reasons"].get(short)
+    return {"codex": word, "codex_review": key,
+            "codex_reason": why["text"] if why else None,
+            "codex_url": SHELF_FILE + REVIEW_FILES[key] + ("#L%d" % why["line"] if why else "") if word else None}
+
+
 def check_link(name, source_url, statement, statement_note):
     """(the link that opens a pre-filled issue, whether the statement is in it)."""
     def make(shown):
@@ -141,11 +153,12 @@ def check_link(name, source_url, statement, statement_note):
             lines += ["The statement is too long for this link. It is at the source link above."]
         else:
             lines += [statement_note]
-        lines += ["", "**What does this statement say, in your own words?**", "", "",
-                  "**What did you open or run to check it?**", "", "",
-                  "**Operating system:**", "", "**Credit me as:** (a name, a handle, or \"no credit\")", "",
+        lines += ["", "**What does this step state, in your own words?**", "", "",
+                  "**Does it follow from the declarations it uses? (Yes, no, or could not tell.)**", "", "",
+                  "**What did you open or run to find out?**", "", "",
+                  "**Credit me as:** (a name, a handle, or \"no credit\")", "",
                   "**Did AI help? How?**", ""]
-        query = [("template", "stone-1.md"), ("title", "Check a step: %s" % public(name).split(".")[-1]),
+        query = [("template", TEMPLATE), ("title", "Check a step: %s" % public(name).split(".")[-1]),
                  ("body", "\n".join(lines))]
         return SHELF_WEB + "/issues/new?" + urlencode(query, quote_via=quote)
 
@@ -277,13 +290,13 @@ def build_chain(index_dir, roots_file, sources_dir, modules_file, mathlib_file, 
             said.append({"heading": DOT_HEADING, "text": r["text"],
                          "from": "Atlas, section %d, row \"%s\"" % (r["section"], r["title"]),
                          "from_url": SHELF_FILE + "results/atlas-statements.md",
-                         "codex": verdicts["C37"]["verdicts"].get(short), "codex_review": "C37"})
+                         **codex_of(verdicts, "C37", short)})
         if name in earlier:
             number, report_lines, body = earlier[name]
             said.append({"heading": DOT_HEADING, "text": body,
                          "from": "Earlier report, row %d (some symbols arrived damaged)" % number,
                          "from_url": SHELF_FILE + "results/heavy-branch-statements.md",
-                         "codex": verdicts["C30"]["verdicts"].get(short), "codex_review": "C30"})
+                         **codex_of(verdicts, "C30", short)})
 
         nodes.append({
             "id": node_ids[d], "name": name, "kind": IR.DECL_KINDS[ix.decl(d)[0]],

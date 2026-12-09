@@ -1,0 +1,58 @@
+# C37 · Dot’s atlas beside the pinned Lean statements
+
+Of the 18 restated nodes, **9 match**, **9 match with a difference**, and **0 do not match**. The clearest consequential omission is in row 27. Lean restricts the filter at the specified embedding and puts the input local condition on a particular joined filter. The atlas gives the output on (F) without those restrictions. The separate name-location claim is **NOT HELD**.
+
+## Evidence and reading convention
+
+“Sheet” means `codex-lane/snapshot-dec13/atlas-statements/results/atlas-statements.md`. The numerical citations below point to the Lean header and Dot’s words in that same frozen file. Each row there also links to the original declaration and gives its original line range. Sheet 9–13 identifies Sernau `72fead10`, community `60ec51a6` and Mathlib `56a00585`. The comparison uses the printed Sernau or Mathlib header. The task compares mathematical statements. A separate sentence about a proof or a caller is identified where relevant and carries no independent verdict. A header returning a named predicate can confirm its arguments without confirming an English expansion of its definition. Section-variable locators in the sheet do not establish which variables Lean included (sheet 24–32).
+
+## Section 1
+
+| Atlas row and verdict | What the comparison supports |
+|---|---|
+| 1. `riemannHypothesis` — **matches** | The RH endpoint is the second sentence of the shared cell. The unconditional header asserts `RiemannHypothesis`. The induction to modulus `18480q` and the appeal to symmetry describe a route. Neither is an input to this declaration. The header does not unfold the definition of a nontrivial zero. Sheet 48–61. |
+| 2. `grh` — **matches** | The first sentence of the shared cell states Dirichlet nonvanishing to the right of one half, with the principal pole excluded. The header asserts `DirichletLNonvanishingRightOfHalf` without a displayed premise. The named proposition is not unfolded here, so the precise pole convention and character induction cannot be checked from this header. The zeta endpoint belongs to row 1. Sheet 68–81. |
+| 3. `eventually_primeRemainder_le_rpow` — **matches** | The positive natural modulus is divisible by 18480, the prime satisfies the given congruence, and every positive real ε gives the eventual upper bound at real (y). The exponent and coefficient one agree. The threshold can depend on the fixed data and ε. Dot’s last sentence describes the proof. Sheet 90–103. |
+| 4. `eventually_primeRemainder_natCast_le` — **matches** | For parameters `P` and (0<ε<1/100), Lean quantifies eventually over **natural** (x) and takes its real power. Dot gives the same eventual inequality, coefficient `64 * P.q₀.totient + 3` and exponent `−1/2 + 6ε`. The estimates for (m,B) and the auxiliary errors are proof commentary. Sheet 112–126. |
+| 5. `primeRemainder_le` — **matches** | For `D : Data P`, the target remainder at `D.x` has a one-sided upper bound. Both auxiliary remainders at `D.x₁` take absolute values, and only the modulus-one term gets the extra `D.logB`. Dot also gives a decomposition that the header does not assert. The unescaped vertical bar truncates the rendered atlas cell; the frozen quotation preserves both absolute values. Sheet 37, 135–151. |
+| 6. `star_inequality` — **matches** | With the opening notation, the concluding inequality is exactly `D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5`. Its displayed input is a datum `D`. The common family and the two intermediate budgets concern the derivation. Sheet 37, 157–169. |
+| 7. `integral_forms_long` — **matches with a difference** | Dot preserves the same family, the size cutoff, the two budgets and the direction of the inequality, including the factors 3 and 2. The header specifies **complex** linear independence of `y : Fin n → D.targetForms`. Dot leaves the scalar field implicit. Lean requires `IndexLe y δ` and `CovolumeLe y c` for that family. The description of the latter by an untwisted log Gram determinant at every conjugate is an expansion that the header alone does not supply. Sheet 37, 178–192. |
+
+## Section 2
+
+| Atlas row and verdict | What the comparison supports |
+|---|---|
+| 18. `denominatorLe_clearingBound` — **matches with a difference** | The budget in `DenominatorLe ι.ιℓ O E Z (clearingBound D ℓ * log ℓ)` agrees. “Spanned as required” abbreviates the actual hypothesis **in one direction**, `Z ≤ span ℂ {y ∣ IsLiftGenerator … y}`. Lean fixes a prime, p-adic isomorphism, descent pair and algebra element, and tests the twist at `badPlaces D ℓ` with the specified error. The displayed header does not unpack the determinant norm or integrality assertions Dot attributes to the predicate. Sheet 446–469. |
+| 19. `heightLe_liftDeterminant_ratio` — **matches with a difference** | Lean fixes any lift index `j`. Its height bound is on the **function of** `ι` with value `D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j`. Dot gives the same order and signed budget, but the printed denominator uses a superscript (j) on the twist. The visible Lean argument is `θ ι`, with `j` supplied separately. A power convention or the expansion of `denominatorBudget` cannot be inferred from this header. The factorization is additional commentary. Sheet 478–498. |
+| 20. `exchange_identity` — **matches with a difference** | The order of witnesses and the scalar identity agree. For given Schwartz `v`, one positive `C` and one Schwartz `x` precede all tame triples. Then `c` precedes the compatible `α,α′`, matched functions and every `g`. “Matching negative signatures” misses the separate inequality `2 * negCount s + 2 ≤ card n`. “Suitable weight” covers a bound required at **every** infinite place. The header also uses a chosen equivalence `σ` and a specific product condition on the two characters. The rendered cell breaks at a vertical bar; the complete quotation preserves the squared norm and nonzero product. Sheet 507–545. |
+| 21. `enoughInjectives` — **matches** | Dot gives the ordinary meaning of `EnoughInjectives C`: each object admits a monomorphism into an injective object. This is a Mathlib instance in `CategoryTheory.IsGrothendieckAbelian`. The header ends at `where`; the instance fields, section parameters and construction are not displayed. Sheet 549–566. |
+| 22. `nonempty_universalFamily` — **matches with a difference** | Dot gives existence over a good localization. Lean separately requires the inverted submonoid to satisfy `M ≤ nonZeroDivisors (𝓞 E)`. “Localization” alone omits that restriction. The conclusion is `Nonempty (UniversalFamily D R)`. Its dimension, projectivity and complex fibers are described in Dot’s expansion, not displayed as separate conclusions. Sheet 575–594. |
+| 23. `exists_length_shaOdd_le` — **matches with a difference** | The same witness precedes every coefficient prime, eligible ring, (e<t) and depth (n). The numerical bound and valuation inequality agree. Lean gives a nonzero **natural** (X), requires `[NeZero N]`, and requires the image of the **given** algebra map into Ω to lie in `cycloField N`. Dot says “integer” and “embeds.” The displayed ring condition includes roots of unity of exponent `Monoid.exponent (ZMod N)ˣ`. The cocycle description is additional to the header. Sheet 603–620. |
+| 24. `exists_place_above_ne` — **matches with a difference** | The place lies above the chosen (u). Both it and its conjugate avoid each of two arbitrary places, and Dot mentions the primitive 5040th root. Dot calls (u) “split.” The header requires the specific predicate `IsSplitPrimeToDisc u`, whose prime-to-discriminant qualification is not spelled out in the prose. No inequality between the two forbidden places is required. Sheet 635–654. |
+| 25. `exists_isCoefficientSystem` — **matches with a difference** | The odd rank, input weight and two quadratic embeddings correspond to explicit inputs. The output quantifies over a representation on the specified Weyl-indexed space, **two naturals** `μ,N` and **a function** `A : (QuadField d₀ →+* ℂ) → ℤ`, jointly satisfying `IsCoefficientSystem i s₀ κ ξ μ N A`. Dot names a shift and exponents but leaves the witness `N` and the quantification of `A` implicit. Their defining properties and the shifted-weight occurrence are not unfolded here. Sheet 663–684. |
+| 26. `exists_weak_baseChange` — **matches** | Under the specified CM step `IsStep … E′ μ`, with the primitive 5040th root upstairs, Lean takes a nonzero form of the indicated weight and space. It produces an upstairs form at `κ.baseChange` and a polynomial system `P′` witnessing its eigenform property, with `IsWeakBaseChange μ ∅ f F.val`. This is Dot’s eigenform and empty exceptional set. “Prime degree” describes the step and is not independently visible in the folded predicate. Sheet 693–715. |
+| 27. `exists_galRep_charpoly_eq_of_forall_embedding` — **matches with a difference** | Dot preserves the change from one representation per embedding to one continuous rank-(a) representation, with eventual characteristic-polynomial equality. Missing from the input are the eventual clause `↑ℓ ∉ y.place.asIdeal`, the restriction `pure (placeOfEmb …) ≤ F`, and the **joined filter** for each per-embedding local condition. Without the second restriction a reader could choose arbitrary (F). Lean’s final local conclusion is the full `IsSphericalAbove r Eq (jumps κ a) w (P w)` eventually in (F); Dot mentions exact jumps. Sheet 724–756. |
+| 28. `exists_mem_jumps` — **matches** | The negative partial sums run over the strict interval (j<h<a) at the fixed embedding. Under `HasNoSmallRelations` for that indexed family, Lean produces `e : Fin a → ℤ` with the same property and membership in the jumps for every index. Dot uses “free” for that named property. The header does not unfold the bounded-multiplicity definition or claim rational linear independence. Sheet 765–786. |
+
+## Ten nodes already covered by C30
+
+These rows point back to `results/heavy-branch-statements.md` and the numbered entries under “Eleven declarations” in `codex-lane/reviews-11/C30.md`. They contribute no new verdict to the 18 above.
+
+| Atlas row | Node | C30 row | Sheet pointer line |
+|---|---|---|---|
+| 8 | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | 2 | 212 |
+| 9 | `exists_isRegularFamily` | 3 | 227 |
+| 10 | `exists_mFoldTwist_hasDenominatorsLe` | 4 | 247 |
+| 11 | `sphericalCompat_of_odd` | 5 | 264 |
+| 12 | `sphericalCompat_of_split` | 6 | 283 |
+| 13 | `exists_rep_of_free_weight` | 7 | 316 |
+| 14 | `exists_rep_of_cuspidal_type` | 8 | 353 |
+| 15 | `exists_padicRep_of_cuspidal_type_at_embedding` | 9 | 387 |
+| 16 | `exists_padicRep_of_pel` | 10 | 414 |
+| 17 | `exists_galois_rep` | 11 | 440 |
+
+## NOTE · Pre-registered decision
+
+`results/atlas-statements-prereg.md:25–35` in the same snapshot requires declaration of the listed name in the listed file at all 28 Sernau/Mathlib locations **and** all 27 applicable community locations. Sheet 15–22 reports 28/28 and 26/27. The missing name is `eventually_primeRemainder_le_rpow` at community `src/New/Reduction/OneSidedBound.lean`. The anticipated alternative name `eventually_primeRemainder_le_mul_rpow` has a different final component (preregistration 37–44). **NOT HELD** follows even though the miss was anticipated. This decision concerns declaration locations and is independent of the 18 wording verdicts.
+
+**MUST items:** none for the comparison sheet, which explicitly presents the quotations side by side without certifying equivalence (sheet 1–7). **SHOULD:** preserve the explicit hypotheses above wherever the atlas prose is reused as a theorem statement.

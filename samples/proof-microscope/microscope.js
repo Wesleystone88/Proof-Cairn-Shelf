@@ -223,6 +223,12 @@
         const from=el("p"); link(from,r.from,r.from_url); part.append(from);
         part.append(el("pre",r.text));
         field(part,"Codex's verdict (an AI comparing by reading; not a check):", r.codex ?? "none");
+        if (r.codex_reason) {
+          const why=el("p"); why.className="reason";
+          why.append(el("span","Codex's words: "), el("q",r.codex_reason), el("span"," "));
+          link(why,"Read the review",r.codex_url);
+          part.append(why);
+        }
         if (r.codex === "matches with a difference")
           part.append(el("p","Something is left out or changed. Go by the Lean statement above."));
       }

@@ -1,5 +1,62 @@
 {
  "C30": {
+  "reasons": {
+   "exists_galois_rep": {
+    "line": 19,
+    "sentence": 2,
+    "text": "Lean takes a model `X`, nonzero rank, neat level, a localization prime to every safe place, and a multiset `J` satisfying both nonnegativity and occurrence in weight `ν`."
+   },
+   "exists_hasSmallRatios_heightLe_liftDeterminant_div": {
+    "line": 10,
+    "sentence": 6,
+    "text": "The extra explanation of a single multiplier and finite-prime budgets expands `HeightLe`; its full definition is absent here, so its precise quantifiers cannot be certified from this excerpt."
+   },
+   "exists_isRegularFamily": {
+    "line": 11,
+    "sentence": 3,
+    "text": "Dot leaves “for every datum” implicit and expands the predicate to a ramified-pair/sign height bound and a budget over every finite prime set for each power."
+   },
+   "exists_mFoldTwist_hasDenominatorsLe": {
+    "line": 12,
+    "sentence": 4,
+    "text": "Dot's “three tests” omits the ramification guard and the signs here and can make coprimality sound like a separate condition on every power."
+   },
+   "exists_padicRep_of_cuspidal_type_at_embedding": {
+    "line": 17,
+    "sentence": 1,
+    "text": "For each specified complex embedding there exists a continuous representation; the witness may depend on that embedding."
+   },
+   "exists_padicRep_of_pel": {
+    "line": 18,
+    "sentence": 2,
+    "text": "Dot omits the prescribed `D.β` equality, nonzero rank, the given safe place `v`, and occurrence in weight `ν.succ`."
+   },
+   "exists_rep_of_cuspidal_type": {
+    "line": 16,
+    "sentence": 2,
+    "text": "“Matching auxiliary places” leaves out `w₀ ∈ S`, `v, star v ∉ S`, the place below them and the relation to the embedding."
+   },
+   "exists_rep_of_free_weight": {
+    "line": 15,
+    "sentence": 3,
+    "text": "The local conclusion is the full `IsSphericalAbove … Eq …` predicate, guarded by both `u ∉ U` and `star u ∉ U`."
+   },
+   "integral_forms_long": {
+    "line": 9,
+    "sentence": 4,
+    "text": "Dot omits the nonnegativity and compresses that last condition to “clearing.”"
+   },
+   "sphericalCompat_of_odd": {
+    "line": 13,
+    "sentence": 1,
+    "text": "The odd rank, CM field, primitive 5040th root and local conclusion agree with the header and docstring."
+   },
+   "sphericalCompat_of_split": {
+    "line": 14,
+    "sentence": 2,
+    "text": "Lean additionally requires `HasQuadSubfield D E`; the docstring specifies `D ≡ 3 mod 4`."
+   }
+  },
   "sha256": "45f0d4f79001996635bece0a5f0c7f4f585931985011af47f471a2831df2ab1e",
   "verdicts": {
    "exists_galois_rep": "matches with a difference",
@@ -16,6 +73,98 @@
   }
  },
  "C37": {
+  "reasons": {
+   "denominatorLe_clearingBound": {
+    "line": 25,
+    "sentence": 2,
+    "text": "“Spanned as required” abbreviates the actual hypothesis in one direction, `Z ≤ span ℂ {y ∣ IsLiftGenerator … y}`."
+   },
+   "enoughInjectives": {
+    "line": 28,
+    "sentence": 1,
+    "text": "Dot gives the ordinary meaning of `EnoughInjectives C`: each object admits a monomorphism into an injective object."
+   },
+   "eventually_primeRemainder_le_rpow": {
+    "line": 15,
+    "sentence": 1,
+    "text": "The positive natural modulus is divisible by 18480, the prime satisfies the given congruence, and every positive real ε gives the eventual upper bound at real (y)."
+   },
+   "eventually_primeRemainder_natCast_le": {
+    "line": 16,
+    "sentence": 2,
+    "text": "Dot gives the same eventual inequality, coefficient `64 * P.q₀.totient + 3` and exponent `−1/2 + 6ε`."
+   },
+   "exchange_identity": {
+    "line": 27,
+    "sentence": 4,
+    "text": "“Matching negative signatures” misses the separate inequality `2 * negCount s + 2 ≤ card n`."
+   },
+   "exists_galRep_charpoly_eq_of_forall_embedding": {
+    "line": 34,
+    "sentence": 2,
+    "text": "Missing from the input are the eventual clause `↑ℓ ∉ y.place.asIdeal`, the restriction `pure (placeOfEmb …) ≤ F`, and the joined filter for each per-embedding local condition."
+   },
+   "exists_isCoefficientSystem": {
+    "line": 32,
+    "sentence": 3,
+    "text": "Dot names a shift and exponents but leaves the witness `N` and the quantification of `A` implicit."
+   },
+   "exists_length_shaOdd_le": {
+    "line": 30,
+    "sentence": 3,
+    "text": "Lean gives a nonzero natural (X), requires `[NeZero N]`, and requires the image of the given algebra map into Ω to lie in `cycloField N`."
+   },
+   "exists_mem_jumps": {
+    "line": 35,
+    "sentence": 2,
+    "text": "Under `HasNoSmallRelations` for that indexed family, Lean produces `e : Fin a → ℤ` with the same property and membership in the jumps for every index."
+   },
+   "exists_place_above_ne": {
+    "line": 31,
+    "sentence": 4,
+    "text": "The header requires the specific predicate `IsSplitPrimeToDisc u`, whose prime-to-discriminant qualification is not spelled out in the prose."
+   },
+   "exists_weak_baseChange": {
+    "line": 33,
+    "sentence": 1,
+    "text": "Under the specified CM step `IsStep … E′ μ`, with the primitive 5040th root upstairs, Lean takes a nonzero form of the indicated weight and space."
+   },
+   "grh": {
+    "line": 14,
+    "sentence": 2,
+    "text": "The header asserts `DirichletLNonvanishingRightOfHalf` without a displayed premise."
+   },
+   "heightLe_liftDeterminant_ratio": {
+    "line": 26,
+    "sentence": 3,
+    "text": "Dot gives the same order and signed budget, but the printed denominator uses a superscript (j) on the twist."
+   },
+   "integral_forms_long": {
+    "line": 19,
+    "sentence": 2,
+    "text": "The header specifies complex linear independence of `y : Fin n → D.targetForms`."
+   },
+   "nonempty_universalFamily": {
+    "line": 29,
+    "sentence": 2,
+    "text": "Lean separately requires the inverted submonoid to satisfy `M ≤ nonZeroDivisors (𝓞 E)`."
+   },
+   "primeRemainder_le": {
+    "line": 17,
+    "sentence": 1,
+    "text": "For `D : Data P`, the target remainder at `D.x` has a one-sided upper bound."
+   },
+   "riemannHypothesis": {
+    "line": 13,
+    "sentence": 2,
+    "text": "The unconditional header asserts `RiemannHypothesis`."
+   },
+   "star_inequality": {
+    "line": 18,
+    "sentence": 1,
+    "text": "With the opening notation, the concluding inequality is exactly `D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5`."
+   }
+  },
   "sha256": "7f16b2fadfe1005ff39e0a51fe590de5d1856711707ed7a29b40954997cb1a72",
   "verdicts": {
    "denominatorLe_clearingBound": "matches with a difference",
