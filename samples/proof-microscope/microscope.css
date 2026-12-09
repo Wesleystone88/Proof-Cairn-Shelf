@@ -59,3 +59,4 @@ button:disabled { opacity:.45; cursor:default }
 a.check { display:inline-block; min-height:44px; padding:.55rem 1rem; margin:.8rem 0 .3rem; background:var(--slate); color:white; border-radius:.35rem }
 .restatement { border-left:3px solid var(--rule); padding-left:.8rem; margin-bottom:.8rem }
 .restatement h4 { margin:.4rem 0 }
+.reason { margin:.3rem 0 .8rem }

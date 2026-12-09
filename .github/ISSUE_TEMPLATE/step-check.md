@@ -1,6 +1,6 @@
 ---
 name: "Step check: what it states, and whether it follows"
-about: Check one step of the main chain in the RH Microscope. You see the Lean statement, not our label or anyone's verdict.
+about: Check one step of the main chain in the RH Microscope, from the Lean statement alone.
 title: "Check a step: "
 labels: ["step check"]
 ---

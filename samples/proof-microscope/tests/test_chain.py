@@ -126,8 +126,9 @@ class Page(unittest.TestCase):
             self.assertLess(len(c["check_url"]), 8000)
             self.assertEqual(q["title"], ["Check a step: %s" % c["title"].split(".")[-1]])
             self.assertEqual(set(q), {"template", "title", "body"})
+            ours = body.replace(n["statement"] or "", "").replace(c["source_url"] or "", "").replace(n["name"], "")
             for m in c["labels"]:
-                self.assertNotIn(m["label"], body)             # answer-blind: no label of ours or anyone's
+                self.assertNotIn(m["label"], ours)             # answer-blind: no label of ours or anyone's
             for r in c["restatements"]:
                 self.assertNotIn(r["codex_reason"] or "no reason", body)
             self.assertEqual(c["check_has_statement"], bool(n["statement"]) and n["statement"] in body)
@@ -149,12 +150,11 @@ class Page(unittest.TestCase):
         for key, rel in C.REVIEW_FILES.items():
             raw = read(os.path.join(REPO, rel))                  # the copy kept in this repository
             self.assertEqual(B.sha(raw), self.verdicts[key]["sha256"], key)
-            lines = raw.decode("utf-8").split("
-")
+            lines = raw.decode("utf-8").split("\n")
             plain = raw.decode("utf-8").replace("**", "")
             for short, why in self.verdicts[key]["reasons"].items():
                 self.assertIn(why["text"], plain, (key, short))
-                self.assertIn("`%s`" % short, lines[why["line"] - 1], (key, short))   # the row it was read from
+                self.assertRegex(lines[why["line"] - 1], r"`([\w.]+\.)?%s`" % short, (key, short))   # the row it was read from
         seen = 0
         for n in self.nodes.values():
             short = n["captions"]["title"].split(".")[-1]

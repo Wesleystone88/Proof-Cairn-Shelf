@@ -44,7 +44,7 @@ python -I samples/proof-microscope/tests/test_chain.py
 | `rh.html` | the page; shares `microscope.js` and `microscope.css` |
 | `chain_data.py` | the chain mode of `build_data.py` |
 | `rh-roots.tsv` | the 28 roots, from the committed results |
-| `codex_verdicts.py`, `codex-verdicts.json` | Codex's verdict words on Dot's restatements, copied from two reviews that are not in this repository |
+| `codex_verdicts.py`, `codex-verdicts.json` | Codex's verdict words on Dot's restatements, each with one sentence of its reason, copied from the two reviews kept unchanged in `results/codex-reviews/` |
 | `data/rh-main-chain.json`, `.js` | the data |
 | `tests/test_chain.py`, `tests/chain_browser_check.js` | its tests |
 

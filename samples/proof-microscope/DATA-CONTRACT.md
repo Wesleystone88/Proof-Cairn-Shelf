@@ -67,7 +67,7 @@ ends) and `links` (`text`, `url`).
 | `scope_note` | true if the file has `variable`, `include` or `omit` lines above the statement |
 | `statement_note` | why no statement was copied, or null |
 | `labels` | `source`, `label`, `url`, `found_at_pin`, from `results/heavy-branch-labels.json` |
-| `restatements` | `heading`, `text` (Dot's, verbatim), `from`, `from_url`, `codex` (the verdict word or null), `codex_review` |
-| `check_url`, `check_has_statement` | a link that opens a GitHub issue from `.github/ISSUE_TEMPLATE/stone-1.md` with the name, pin and statement; the statement is left out if the link would pass 7,500 characters |
+| `restatements` | `heading`, `text` (Dot's, verbatim), `from`, `from_url`, `codex` (the verdict word or null), `codex_review`, `codex_reason` (one sentence of Codex's own text, unchanged, or null), `codex_url` (the review at the row it came from, or null) |
+| `check_url`, `check_has_statement` | a link that opens a GitHub issue from `.github/ISSUE_TEMPLATE/step-check.md` with the name, pin and statement, and none of the labels, restatements or Codex's words; the statement is left out if the link would pass 7,500 characters |
 
 Links are opened only if their scheme is `https:`.

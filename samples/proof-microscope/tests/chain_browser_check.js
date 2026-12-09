@@ -100,6 +100,10 @@ async function main() {
         if (document.getElementById('name').textContent!==c.title) bad.push(n.name+': title');
         if (!check || check.getAttribute('href')!==c.check_url || check.rel!=='noopener noreferrer') bad.push(n.name+': check link');
         if (heads.length!==c.restatements.length || heads.some(h=>h.textContent!=="Dot's restatement, reported by Dot, not yet rerun")) bad.push(n.name+': restatement heading');
+        const reasons=[...said.querySelectorAll('.reason')];
+        if (reasons.length!==c.restatements.filter(r=>r.codex_reason).length) bad.push(n.name+': reasons shown');
+        c.restatements.filter(r=>r.codex_reason).forEach((r,i)=>{ const q=reasons[i]?.querySelector('q'), a=reasons[i]?.querySelector('a');
+          if (!q || q.textContent!==r.codex_reason || !a || a.getAttribute('href')!==r.codex_url) bad.push(n.name+': reason text or link'); });
         if (!c.restatements.length && !said.textContent.includes('None for this declaration')) bad.push(n.name+': silent about none');
         if (document.getElementById('statement').textContent!==(n.statement??c.statement_note)) bad.push(n.name+': statement');
         if (document.querySelectorAll('#labels li').length!==c.labels.length) bad.push(n.name+': labels');
