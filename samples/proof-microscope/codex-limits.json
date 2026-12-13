@@ -1,0 +1,14 @@
+{
+ "limits": {
+  "New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding": {
+   "review_line": 80,
+   "source_lines": [
+    324,
+    328
+   ],
+   "text": "The quoted summary leaves out a hypothesis on F: hF requires pure (placeOfEmb (ε.comp (algebraMap E Ω))) ≤ F. Its per-embedding representations are required to satisfy the stated local condition eventually on the combined filter written in h_one, not without that scope. Read these hypotheses together with the conclusion. This is a reading comparison, not a proof check."
+  }
+ },
+ "review": "results/codex-reviews/batch-20/template_and_reasons.md",
+ "sha256": "65d6ba9a19b48b7f55846c63c398cc4d10aa9188c2dd606fdb4bf1115efe6d1f"
+}

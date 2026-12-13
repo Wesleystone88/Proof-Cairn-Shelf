@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof Microscope · the main chain of the Riemann Hypothesis proof</title>
+<link rel="stylesheet" href="microscope.css">
+<script defer src="data/rh-main-chain.js"></script><script defer src="microscope.js"></script>
+</head>
+<body class="chain">
+<a class="skip" href="#inspection">Skip to declaration</a>
+<header><div><h1>Proof Microscope</h1><p>The main chain of a Lean proof of the Riemann Hypothesis, in L. Sernau's readable edition</p></div>
+<p id="notice" role="status">Waiting for the local data.</p></header>
+<main>
+<section class="standing" aria-labelledby="standing-title">
+<h2 id="standing-title">Read this first</h2>
+<p>This is a map of how a computer proof hangs together. It does not explain the mathematics. Each box is one <em>declaration</em> (a definition or a theorem written in Lean). A line means that the Lean code of the upper one uses the lower one. <span id="shown"></span></p>
+<ul>
+<li><strong>Statements</strong> are the authors' own Lean text, copied from the pinned source.</li>
+<li><strong>Machine check:</strong> on our machine Lean built this edition, and two checkers accepted its export. A machine check is not a stone, and it says nothing about the names and plain words on this page.</li>
+<li><strong>Labels</strong> are other people's names for a declaration, quoted.</li>
+<li><strong>Restatements</strong> were written by Dot, an AI made by OpenAI. They have not been rerun. Codex, another OpenAI AI, compared them with the Lean text by reading. None of this is checked mathematics.</li>
+<li><strong>No human stone</strong> has been laid on any step shown here.</li>
+</ul>
+<div id="links"></div>
+</section>
+<section id="walk" class="walk" aria-label="Walk the trunk"></section>
+<section aria-label="Investigation controls" class="controls">
+<label hidden>Target theorem <select id="target"></select></label>
+<label>How far down to show <select id="depth"></select></label>
+<label>Find a declaration <input id="search" type="search" placeholder="Name or name fragment"></label>
+<button id="reset">Reset view</button>
+<label><input id="library" type="checkbox" checked> Include library</label>
+<label hidden><input id="outside" type="checkbox"> Include unreached</label>
+</section>
+<nav id="trail" aria-label="Investigation breadcrumbs"></nav>
+<div class="layout">
+<section aria-labelledby="graph-title"><h2 id="graph-title">The map</h2>
+<p class="hint">The theorem is at the top. Rows count how many uses away from it a declaration is. The dot on a line marks the one being used.</p>
+<p class="legend"><span class="key trunk">Trunk step</span> <span class="key side">Head of a side branch</span> <span class="key between">In between</span></p>
+<div id="graph"></div>
+<details><summary>Every use shown, with its receipts</summary><div id="connections"></div></details>
+<div id="regions" hidden></div>
+</section>
+<article id="inspection" tabindex="-1" aria-label="Selected declaration">
+<h2 id="name"></h2><div id="summary"></div>
+<h3>Statement, in Lean</h3><pre id="statement"></pre><div id="source-link"></div>
+<div id="check"></div>
+<h3>What other people call it</h3><div id="labels"></div>
+<h3>In plain words</h3><p class="hint">Formulas appear as they were written, in LaTeX notation.</p><div id="restatements"></div>
+<div id="actions"></div>
+<h3>Route up to the theorem</h3><div id="route"></div>
+<div id="reading" hidden></div>
+<details id="expr" hidden><summary>Expressions</summary><div id="expressions"></div></details>
+<details><summary>Evidence: fingerprints and export lines</summary><div id="evidence"></div></details>
+</article></div>
+</main><noscript>JavaScript is required to inspect the local data.</noscript>
+</body></html>
