@@ -28,7 +28,9 @@ python -I samples/proof-microscope/tests/test_microscope.py
 
 A second view: 28 declarations of the main chain of the Lean proof of the Riemann Hypothesis in L. Sernau's readable
 edition (the trunk and the atlas's side heads), with the declarations in between. A map of what uses what, with
-quoted captions. **Not published, not reviewed.** Expected beforehand:
+quoted captions. **Published at [the website](https://wesleystone88.github.io/Proof-Cairn-Shelf/rh/)** as a byte-for-byte
+copy in `docs/rh/` (`tests/check_website_rh.py` checks the copy). It is a map, not a check: no human stone has been laid on
+any step, and Codex's review read the 8 December version, not this one. Expected beforehand:
 [microscope-rh-prereg.md](../../results/microscope-rh-prereg.md).
 
 Rebuild (needs the edition's index, export, sources, module list and one Mathlib file, none in the repository;
