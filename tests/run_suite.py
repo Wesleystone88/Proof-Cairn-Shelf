@@ -68,6 +68,7 @@ def steps(stamp, export, folder):
         ("microscope", "samples/proof-microscope/tests/test_microscope.py", [], None),
         ("kernelcut", "tests/check_kernel_closure.py", [], None),
         ("catalog", "tests/check_catalog.py", [], None),
+        ("mathlibnames", "tests/check_mathlib_names.py", [], None),
         ("spinefast", "tests/check_spine_fast.py", [index, "Ladder.odd_meets_gauss"], no_export),
         ("hostile", "tests/check_hostile.py", [], None),
         ("footprint", "tests/check_axiom_footprint.py", [], None),

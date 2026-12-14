@@ -40,6 +40,11 @@ elsewhere and brought in ("origin": "external") are nobody's stone. Everything
 else a person made is "laid, waiting for a check". Changed on 2026-11-30; before,
 the maker's own second tool or written test made a stone.
 
+A LIST OF NAMES (item kind "names", added 2026-12-14) says which declarations a library holds and nothing more. It
+must say "listed by name only: no export, no fingerprint, no check", is marked brought in (the names were made
+elsewhere), has no checks and reads SINGLE-RUN. CATALOG.md shows the digest of its list file, not a fingerprint.
+A shelf of such lists may be named name@<source commit> instead of name@lean-<version>.
+
 `check` hashes local files, index folders (MANIFEST.json and every file it
 lists) and paged stores. URLs are listed, never fetched. An index folder must
 hold a pcs-index/1 manifest naming exactly that format's tables (INDEX.md);
@@ -60,7 +65,8 @@ sys.path.insert(0, HERE)
 import index_read as IR  # noqa: E402
 
 LEVELS = ("VOID", "SINGLE-RUN", "POINT-CHECKED", "REPLICATED", "LEAN-CONFIRMED", "DISPUTED", "CITED")
-ITEM_KINDS = ("export", "index", "question", "answer", "run", "check", "dispute", "cut", "sample", "other")
+ITEM_KINDS = ("export", "index", "question", "answer", "run", "check", "dispute", "cut", "sample", "names", "other")
+NAMES_ONLY = "listed by name only: no export, no fingerprint, no check"
 METHODS = ("same tool", "second tool", "written test", "kernel", "lean kernel", "receipt check", "reported")
 OTHER_METHOD = ("second tool", "written test", "kernel", "lean kernel")
 KERNELS = ("kernel", "lean kernel")
@@ -72,7 +78,7 @@ ITEM_REQUIRED = ("schema", "kind", "shelf", "item_kind", "payload", "title", "si
 ITEM_OPTIONAL = ("origin", "derived_from", "checks")
 CHECK_REQUIRED = ("contributor", "date", "method", "outcome", "evidence")
 CHECK_OPTIONAL = ("scope", "blind")
-SLUG = re.compile(r"^[a-z0-9][a-z0-9.-]*@lean-[0-9][0-9a-z.\-]*$")
+SLUG = re.compile(r"^[a-z0-9][a-z0-9.-]*@(lean-[0-9][0-9a-z.\-]*|[0-9a-f]{12,40})$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 HANDLE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -180,6 +186,11 @@ def check_item(it, where):
         need(c["method"] == "reported" or HANDLE.match(c["contributor"]), where, "a run check needs a handle")
         need(isinstance(c["date"], str) and DATE.match(c["date"]), where, "bad check date")
     check_level(it, where)
+    if it["item_kind"] == "names":
+        need(it["context"].startswith(NAMES_ONLY), where, "a list of names must begin its context: %s" % NAMES_ONLY)
+        need(it["level"] == "SINGLE-RUN" and not it.get("checks"), where, "a list of names has no check and reads "
+             "SINGLE-RUN")
+        need(it.get("origin") == "external", where, "a list of names is marked brought in")
 
 
 def check_level(it, where):
@@ -210,10 +221,16 @@ def load(root):
         s = read_json(path, where)
         fields(s, SHELF_REQUIRED, SHELF_OPTIONAL, where)
         need(s["schema"] == 1 and s["kind"] == "shelf", where, "not a schema-1 shelf record")
-        need(isinstance(s["slug"], str) and SLUG.match(s["slug"]), where, "slug is not name@lean-<version>")
+        need(isinstance(s["slug"], str) and SLUG.match(s["slug"]), where,
+             "slug is not name@lean-<version> or name@<commit>")
         need(s["slug"] == folder, where, "slug %r does not match its folder %r" % (s["slug"], folder))
         need(s["slug"] not in slugs, where, "two shelves share the slug %r" % s["slug"])
         need(text(s["title"]) and text(s["toolchain"]) and isinstance(s["source"], dict), where, "bad fields")
+        named = s["slug"].split("@")[1]
+        if not named.startswith("lean-"):
+            commit = s["source"].get("commit")
+            need(isinstance(commit, str) and re.match(r"^[0-9a-f]{40}$", commit) and commit.startswith(named), where,
+                 "a shelf named by a commit must give that commit, all 40 digits, in its source")
         roots = s.get("roots", [])
         need(isinstance(roots, list) and all(text(r) for r in roots), where, "bad roots")
         h = sha_bytes(canon(s))
@@ -320,7 +337,10 @@ def markdown(cat):
             if it.get("derived_from"):
                 title += " (derived from `%s`)" % it["derived_from"]["piece"][:12]
             maker = it["contributor"] + (" (brought in)" if it.get("origin") else "")
-            row = (title, it["item_kind"], "`%s`" % it["payload"][:12], size, it["level"], it["standing"],
+            print_ = "`%s`" % it["payload"][:12]
+            if it["item_kind"] == "names":
+                print_ = "none (list file %s)" % print_
+            row = (title, it["item_kind"], print_, size, it["level"], it["standing"],
                    maker, checks_text(it), mirrors(it))
             out.append("| %s |" % " | ".join(cell(v) for v in row))
     return "\n".join(out) + "\n"

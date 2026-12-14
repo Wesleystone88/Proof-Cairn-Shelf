@@ -10,7 +10,7 @@
     "schema": {"const": 1},
     "kind": {"const": "manifest"},
     "shelf": {"$ref": "#/$defs/hash"},
-    "item_kind": {"enum": ["export", "index", "question", "answer", "run", "check", "dispute", "cut", "sample", "other"]},
+    "item_kind": {"enum": ["export", "index", "question", "answer", "run", "check", "dispute", "cut", "sample", "names", "other"]},
     "payload": {"$ref": "#/$defs/hash"},
     "title": {"type": "string", "minLength": 1},
     "size_bytes": {"type": ["integer", "null"], "minimum": 0},

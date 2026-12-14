@@ -1,0 +1,195 @@
+{
+ "commit": "8c740df8d725e8bfa3274974892f27f0d4e6b6cf",
+ "commit_date": "2026-12-13T22:49:16Z",
+ "H1": {
+  "modules_in_data": 8781,
+  "lean_files_at_commit": 8781,
+  "only_in_data": [],
+  "only_at_commit": []
+ },
+ "H2": {
+  "lean_toolchain": "leanprover/lean4:v4.37.0-rc2"
+ },
+ "H3": [
+  {
+   "module": "Mathlib",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib.html",
+   "last_modified": "Mon, 14 Dec 2026 00:43:33 GMT",
+   "links": 1,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.Algebra.Group.PNatPowAssoc",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/PNatPowAssoc.html",
+   "last_modified": "Mon, 14 Dec 2026 00:43:32 GMT",
+   "links": 11,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.Algebra.Module.Submodule.Invariant",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/Invariant.html",
+   "last_modified": "Mon, 14 Dec 2026 00:43:28 GMT",
+   "links": 34,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.Algebra.Ring.Hom.InjSurj",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Hom/InjSurj.html",
+   "last_modified": "Mon, 14 Dec 2026 00:43:28 GMT",
+   "links": 2,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.Analysis.Asymptotics.Prod",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Asymptotics/Prod.html",
+   "last_modified": "Mon, 14 Dec 2026 00:43:31 GMT",
+   "links": 32,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.Analysis.LocallyConvex.Bounded",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/LocallyConvex/Bounded.html",
+   "last_modified": "Mon, 14 Dec 2026 00:43:31 GMT",
+   "links": 68,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Monomorphisms",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/Monomorphisms.html",
+   "last_modified": "Mon, 14 Dec 2026 00:43:28 GMT",
+   "links": 2,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.CategoryTheory.Limits.Presentation",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Limits/Presentation.html",
+   "last_modified": "Mon, 14 Dec 2026 00:46:09 GMT",
+   "links": 43,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.CategoryTheory.Products.Basic",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Products/Basic.html",
+   "last_modified": "Mon, 14 Dec 2026 00:46:10 GMT",
+   "links": 138,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.Computability.MyhillNerode",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/MyhillNerode.html",
+   "last_modified": "Mon, 14 Dec 2026 00:43:28 GMT",
+   "links": 15,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.Data.NNRat.Floor",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/NNRat/Floor.html",
+   "last_modified": "Mon, 14 Dec 2026 00:43:31 GMT",
+   "links": 17,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.Geometry.Convex.ConvexSpace.Prod",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/ConvexSpace/Prod.html",
+   "last_modified": "Mon, 14 Dec 2026 00:43:32 GMT",
+   "links": 34,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.LinearAlgebra.CliffordAlgebra.EvenEquiv",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/CliffordAlgebra/EvenEquiv.html",
+   "last_modified": "Mon, 14 Dec 2026 00:43:28 GMT",
+   "links": 29,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.MeasureTheory.Function.EssSup",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Function/EssSup.html",
+   "last_modified": "Mon, 14 Dec 2026 00:45:51 GMT",
+   "links": 62,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.NumberTheory.ModularForms.EisensteinSeries.Defs",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/EisensteinSeries/Defs.html",
+   "last_modified": "Mon, 14 Dec 2026 00:45:50 GMT",
+   "links": 28,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.Order.SuccPred.InitialSeg",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/InitialSeg.html",
+   "last_modified": "Mon, 14 Dec 2026 00:45:56 GMT",
+   "links": 17,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.RingTheory.HahnSeries.Valuation",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/HahnSeries/Valuation.html",
+   "last_modified": "Mon, 14 Dec 2026 00:46:04 GMT",
+   "links": 5,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.RingTheory.TensorProduct.Nontrivial",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/Nontrivial.html",
+   "last_modified": "Mon, 14 Dec 2026 00:43:28 GMT",
+   "links": 2,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.Tactic.NormNum.IsSquare",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Tactic/NormNum/IsSquare.html",
+   "last_modified": "Mon, 14 Dec 2026 00:46:19 GMT",
+   "links": 14,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  },
+  {
+   "module": "Mathlib.Topology.Connected.TotallyDisconnected",
+   "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Connected/TotallyDisconnected.html",
+   "last_modified": "Mon, 14 Dec 2026 00:43:32 GMT",
+   "links": 61,
+   "commits": [
+    "8c740df8d725e8bfa3274974892f27f0d4e6b6cf"
+   ]
+  }
+ ]
+}

@@ -9,3 +9,6 @@ samples/proof-engine write-up and prototype with GPT (OpenAI).
 This product includes an example export made with lean4export
 (https://github.com/leanprover/lean4export), licensed under Apache-2.0;
 see fixtures/lean4export-example/.
+
+shelves/mathlib-names@8c740df8d725/ lists declaration names, module names and kinds of Mathlib
+(https://github.com/leanprover-community/mathlib4), licensed under Apache-2.0.

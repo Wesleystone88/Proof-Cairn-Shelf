@@ -26,7 +26,11 @@ Builds throwaway repositories with two shelves and checks:
 11. a literally repeated check earns nothing extra: the record is refused, while two
     checks that differ are both counted (Codex's second review, catalogue);
 12. a folder whose MANIFEST.json lists no files is never OK as an index, even when
-    the item claims exactly those bytes (same review).
+    the item claims exactly those bytes (same review);
+14. a shelf may be named by a source commit instead of a Lean version, and then its source must name that commit;
+15. a list of names says so: it is refused without "listed by name only: no export, no fingerprint, no check", with
+    a check, at another level or unless marked brought in; CATALOG.md gives it no fingerprint;
+16. the schema files allow exactly the item kinds and shelf names the tool does.
 Cases 4 to 9 include the inputs of Codex's review (2026-11-30).
 """
 import hashlib
@@ -394,8 +398,66 @@ def t13(box):
     return True
 
 
+ONLY = "listed by name only: no export, no fingerprint, no check"
+COMMIT = "0123456789abcdef0123456789abcdef01234567"
+
+
+def commit_shelf(slug, commit):
+    s = shelf(slug, slug)
+    s["source"] = {"commit": commit} if commit else {"repo": "https://example.org/x"}
+    return s
+
+
+def t14(box):
+    good = "lib-names@0123456789ab"
+    root, _ = box.new()
+    put(root, "shelves/%s/shelf.json" % good, commit_shelf(good, COMMIT))
+    C.load(root)
+    where = "shelves/%s/shelf.json" % good
+    return (box.refuses(where, commit_shelf(good, None)) and box.refuses(where, commit_shelf(good, "f" * 40))
+            and box.refuses("shelves/lib-names@0123/shelf.json", commit_shelf("lib-names@0123", COMMIT))
+            and box.refuses("shelves/lib-names@main/shelf.json", commit_shelf("lib-names@main", COMMIT)))
+
+
+def names_item(**changes):
+    payload = hashlib.sha256(b"the list").hexdigest()
+    it = item(TOY, "names", payload, "Lib.A: " + ONLY, "alice", context=ONLY + ". synthetic", origin="external",
+              locations=[{"path": "payloads/names.gz"}])
+    it.update(changes)
+    return {k: v for k, v in it.items() if v is not None or k in ("size_bytes", "run")}
+
+
+def t15(box):
+    where = "shelves/%s/items/names.json" % TOY
+    for bad in (names_item(context="a list"), names_item(checks=[chk("bob", "second tool")]),
+                names_item(level="CITED", checks=[chk("bob", "reported")]), names_item(level="VOID"),
+                names_item(origin=None)):
+        if not box.refuses(where, bad):
+            return False
+    root, _ = box.new()
+    put_bytes(root, "payloads/names.gz", b"the list")
+    put(root, where, names_item())
+    cat = C.build(root)
+    with open(os.path.join(root, "CATALOG.md"), encoding="utf-8") as f:
+        row = next(x for x in f.read().split("\n") if "Lib.A: " in x)
+    with open(os.path.join(root, "cairns", "alice.md"), encoding="utf-8") as f:
+        page = sections(f.read())
+    _, text = checked(root)
+    return (cat is not None and "| none (list file `%s`) |" % names_item()["payload"][:12] in row
+            and "brought in" in row and "Lib.A: " in page["Brought"] and "Lib.A: " not in page["Laid"])
+
+
+def t16(box):
+    def load(name):
+        with open(os.path.join(REPO, "schema", name), encoding="utf-8") as f:
+            return json.load(f)
+    s, m = load("shelf.json"), load("manifest.json")
+    return (set(m["properties"]["item_kind"]["enum"]) == set(C.ITEM_KINDS)
+            and s["properties"]["slug"]["pattern"] == C.SLUG.pattern)
+
+
 def main():
-    tests = [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13]
+    tests = [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16]
     box = Box()
     ok = True
     try:
