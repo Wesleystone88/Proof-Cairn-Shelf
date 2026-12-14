@@ -1,10 +1,10 @@
-Drafted by Codex (OpenAI), applied by Claude Code (Anthropic), 7 December 2026.
+Drafted by Codex (OpenAI), applied by Claude Code (Anthropic), 7 December 2026. A12 to A14 moved up by Claude Code, 14 December 2026.
 
-# AI cairn · 7 December 2026
+# AI cairn · 7 December 2026, updated 14 December
 
-**Human stones: 0 · AI stones: 11**
+**Human stones: 0 · AI stones: 14**
 
-A stone here covers the specific comparison on its receipt. An observed discrepancy on fixed inputs can qualify. Eleven named comparisons qualify under the adopted rule. Three further comparisons have documented AI reruns but lack a traceable copy of the full written expectation from before the run. Those three stay out of the counter. See the [approved rule](STONES.md#ai-stones-a-separate-cairn). Team and model makers: `CONTRIBUTORS.md:23–37`.
+A stone here covers the specific comparison on its receipt. An observed discrepancy on fixed inputs can qualify. Fourteen named comparisons qualify under the adopted rule. A12 to A14 were candidates until 14 December, when writing from before each run was located. It is in job files kept outside this repository, so their dates cannot be checked from the repository alone; see [the dated record](results/p01-03-evidence.md). See the [approved rule](STONES.md#ai-stones-a-separate-cairn). Team and model makers: `CONTRIBUTORS.md:23–37`.
 
 Ordinary citations use [the reviewed main revision](https://github.com/Wesleystone88/Proof-Cairn-Shelf/tree/4732b84da04d8112e24df5063ec42bc232cd6eed). In the replay records, `snapshot-dec11/dot-replays/` denotes the root of [the separately pinned replay revision](https://github.com/Wesleystone88/Proof-Cairn-Shelf/tree/efe467dcb675989609ec1a371746c4df43706377). A dated report that records an actual control run is identified as a narrative receipt when it has no separate process receipt. A prescribed test or a read-only approval alone is insufficient. Named control series are counted once, regardless of the number of observations in their tables.
 
@@ -120,40 +120,39 @@ Ordinary citations use [the reviewed main revision](https://github.com/Wesleysto
 - **Date.** 3 Dec 2026.
 - **Receipt.** results/literature-bundles.md:103–105 (control results); results/literature-bundles-direct-batch8.receipt.json (follow-up).
 
-## AI stone candidates
+### A12 · Archive versus mirror 40e56bab
 
-### P01 · Archive versus mirror 40e56bab
-
-- **What was checked.** Archive versus mirror 40e56bab. All 175,190 files matched by path, Git blob ID and executable bit. No executable files on either side.
+- **What was checked.** Archive versus mirror 40e56bab. All 175,190 files matched by path, Git blob ID and executable bit. No executable files on either side. Listed as candidate P01 until 14 December.
 - **Made by.** Dot (GPT, OpenAI).
 - **Checked by.** Claude Code (Anthropic).
-- **Method and expectation.** Distinct implementations and makers are documented. The Dec 3 archive listing already recorded 175,190 entries. The report of the real comparison explicitly says descriptive and not pre-registered. Commit 9730b9a concerns a three-file control.
+- **Method and expectation.** Distinct implementations and makers are documented. Before the run, a job file relaying Dot’s report recorded the exact all-files comparison expected ([the dated record](results/p01-03-evidence.md); found 14 December). That file is outside this repository. The run’s own report says descriptive and not pre-registered. The 3 December archive listing had already recorded 175,190 entries. Commit 9730b9a concerns a three-file control.
 - **Path.** results/source-check.md:3–4,12–21,27–32,41–47; results/anygeometry-pin.md:11–13,24–30.
 - **Date.** 4 Dec 2026.
-- **Receipt.** results/source-check.receipt.json:15,48; results/source-check-fetch.receipt.json; results/source-check.json.
-- **Missing evidence.** Locate Dot’s original written all-files prediction or a dated run instruction recording the exact expected comparison before 11:09:03 EST on Dec 4. The frozen evidence establishes the prior report, but not the written expectation’s provenance at that time.
+- **Receipt.** results/source-check.receipt.json:15,48; results/source-check-fetch.receipt.json; results/source-check.json; results/p01-03-evidence.md.
 
-### P02 · Askianakis A01 declaration and aggregate crosswalk
+### A13 · Askianakis A01 declaration and aggregate crosswalk
 
-- **What was checked.** Askianakis A01 declaration and aggregate crosswalk. Claude Code reports 58/58 producer links and 56 distinct ordered pairs.
+- **What was checked.** Askianakis A01 declaration and aggregate crosswalk. Claude Code reports 58/58 producer links and 56 distinct ordered pairs. Listed as candidate P02 until 14 December.
 - **Made by.** Dot (GPT, OpenAI).
 - **Checked by.** Claude Code (Anthropic).
-- **Method and expectation.** The later report describes Dot’s example and prior claims. The two three-row files do not encode the full expected aggregate.
+- **Method and expectation.** Before the run, a job file relaying Dot’s report recorded the A01 declaration, 58 of 58 producer links and 56 distinct ordered pairs ([the dated record](results/p01-03-evidence.md); found 14 December). That file is outside this repository. The sample-row comparison is A04 and is not counted again here.
 - **Path.** results/askianakis-crosswalk.md:5–8,20–24,211–230.
 - **Date.** 4 Dec 2026.
-- **Receipt.** results/askianakis-crosswalk.receipt.json:29–36,69.
-- **Missing evidence.** Locate the dated pre-run text of the A01 and aggregate expectations. The sample-cell check is A04.
+- **Receipt.** results/askianakis-crosswalk.receipt.json:29–36,69; results/p01-03-evidence.md.
 
-### P03 · Exact-name absence in both Sernau trees at 72fead10
+### A14 · Exact-name absence in both Sernau trees at 72fead10
 
-- **What was checked.** Exact-name absence in both Sernau trees at 72fead10. The search recorded zero matching lines in each tree, with a positive control.
+- **What was checked.** Exact-name absence in both Sernau trees at 72fead10. The search recorded zero matching lines in each tree, with a positive control. Listed as candidate P03 until 14 December.
 - **Made by.** Dot (GPT, OpenAI).
 - **Checked by.** Claude Code (Anthropic).
-- **Method and expectation.** Dot is named as reporting the two-tree result before Claude Code’s search. The recorded receipt is for the search. James’s earlier non-blind confirmation concerns the readable edition only.
+- **Method and expectation.** Before the run, a job file relaying Dot’s report recorded no match in either edition, the pin 72fead102f663d5c7a407964a13dc0cf9d977207 and 818 and 807 tracked files ([the dated record](results/p01-03-evidence.md); found 14 December). That file is outside this repository. James’s earlier non-blind confirmation concerns the readable edition only.
 - **Path.** results/field-count.md:79–96,144–146.
 - **Date.** 5 Dec 2026.
-- **Receipt.** results/field-count-close.receipt.json:12,45; results/field-count.md:84–96.
-- **Missing evidence.** Locate the pre-run written two-edition expectation and the pin it specified. The frozen closeout recounts it after the run.
+- **Receipt.** results/field-count-close.receipt.json:12,45; results/field-count.md:84–96; results/p01-03-evidence.md.
+
+## AI stone candidates
+
+None on 14 December 2026. P01, P02 and P03 are now A12, A13 and A14.
 
 ## Unsettled replays
 
@@ -177,7 +176,7 @@ Ordinary citations use [the reviewed main revision](https://github.com/Wesleysto
 - **Date.** 7 Dec 2026.
 - **Receipt.** snapshot-dec11/dot-replays/results/dot-replays-B.receipt.json:17–18,43–46.
 
-The prior archive count at `results/anygeometry-pin.md:24–30` is dated 3 December. The subsequent source-check receipt starts at 11:09:03 EST on 4 December. The source-check report names both model makers’ lanes and the independent implementations. It does not identify a pre-run written expected all-files comparison. A preserved, dated communication can settle P01 without running anything. A new run would be a new record.
+The prior archive count at `results/anygeometry-pin.md:24–30` is dated 3 December. The subsequent source-check receipt starts at 11:09:03 EST on 4 December. The source-check report names both model makers’ lanes and the independent implementations. It does not identify a pre-run written expected all-files comparison. A job file written before the run does; it settled P01, now A12, on 14 December without a new run ([the dated record](results/p01-03-evidence.md)).
 
 The two overnight replays remain **NOT HELD**. Changed source bytes affected replay A. Line endings account for replay B’s ordinary diff. Both are unsettled. See [the original rules](https://github.com/Wesleystone88/Proof-Cairn-Shelf/blob/efe467dcb675989609ec1a371746c4df43706377/results/dot-replays-prereg.md#L13-L43) and [the recorded outcomes](https://github.com/Wesleystone88/Proof-Cairn-Shelf/blob/efe467dcb675989609ec1a371746c4df43706377/results/dot-replays.md#L9-L44). The [ledger](results/stone-ledger.md) also lists a separate unsettled field-count comparison. Its counters used different trees and no numerical comparison was possible. All three contribute zero stones.
 

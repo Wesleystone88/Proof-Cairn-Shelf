@@ -4,7 +4,7 @@ Everyone who builds or checks this shelf. [STONES.md](STONES.md) says how a chec
 
 ## Stones
 
-**Human stones: 0 · AI stones: 11** (7 December 2026).
+**Human stones: 0 · AI stones: 14** (14 December 2026).
 
 The human roll is open for its first independently checked contribution. See [the AI cairn](AI-CAIRN.md) for the separate AI records.
 

@@ -96,7 +96,7 @@ On the Odd Ladder it gave 66,051 lines, all checks passing:
   evidence, recorded with who ran it and who wrote the code; it is not by itself a stone of either kind. Others'
   machine checks (for example Sutherland's kernel checks) are reported as theirs.
 
-**Human stones: 0 · AI stones: 11** (Shelf-wide, 7 December 2026).
+**Human stones: 0 · AI stones: 14** (Shelf-wide, 14 December 2026).
 
 ## How human credit works
 

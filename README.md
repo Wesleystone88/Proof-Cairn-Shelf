@@ -56,7 +56,7 @@ flowchart TB
 
 The table below links each result to its evidence. Contributor-run kernel and script checks retain their recorded outcomes.
 
-**Human stones: 0 · AI stones: 11** (7 December 2026). [AI records](AI-CAIRN.md) · [Human credit](CONTRIBUTORS.md)
+**Human stones: 0 · AI stones: 14** (14 December 2026). [AI records](AI-CAIRN.md) · [Human credit](CONTRIBUTORS.md)
 
 ![Poster: contribute, identify, analyze, reduce, verify, preserve (illustration made with AI)](docs/img/poster.jpg)
 

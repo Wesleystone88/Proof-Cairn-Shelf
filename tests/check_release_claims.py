@@ -6,7 +6,7 @@
 Codex's batch 4 document check (docs.md) adds: the README says the same about the 2,448
 entries; neither document credits a stone that the stone rule has not earned (zero human
 stones so far: a human stone needs a check by another person; AI stones are counted apart,
-7 December 2026, and CONTRIBUTORS.md must print both counts, 0 human and 11 AI); the README says the six cuts read
+7 December 2026, and CONTRIBUTORS.md must print both counts, 0 human and 14 AI since 14 December); the README says the six cuts read
 LEAN-CONFIRMED as checked by their maker; the release notes say v0.1.0 was folded in.
 
 Codex's fourth review: the sentence about the 2,448 entries must compare with the by-kind
@@ -31,8 +31,8 @@ def contributor_problems(contributors):
     problems = []
     if "Every stage so far" in contributors or "Stones |" in contributors:
         problems.append("CONTRIBUTORS.md credits a stone column or 'every stage so far'")
-    if "**Human stones: 0 · AI stones: 11**" not in contributors:
-        problems.append("CONTRIBUTORS.md must print the whole counter: Human stones: 0, AI stones: 11")
+    if "**Human stones: 0 · AI stones: 14**" not in contributors:
+        problems.append("CONTRIBUTORS.md must print the whole counter: Human stones: 0, AI stones: 14")
     if ("open for its first independently checked contribution" not in contributors
             or "Founder" not in contributors.replace("founder", "Founder")):
         problems.append("CONTRIBUTORS.md must say no human stone is laid yet, and keep the founder's credit")
@@ -75,8 +75,8 @@ def main():
     contributors = read("CONTRIBUTORS.md")
     problems += contributor_problems(contributors)
     # control: a copy with only the AI count changed must be refused
-    for wrong in ("99", "111"):
-        copy = contributors.replace("AI stones: 11**", "AI stones: %s**" % wrong)
+    for wrong in ("99", "141"):
+        copy = contributors.replace("AI stones: 14**", "AI stones: %s**" % wrong)
         if copy == contributors or not contributor_problems(copy):
             problems.append("control: this check accepts a contributor page that says AI stones: %s" % wrong)
     if "v0.1.0 was never published" not in notes:

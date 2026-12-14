@@ -61,4 +61,4 @@ above, not that number.
 
 This compares **source files only**: the archive on this machine against one Git tree. It says nothing about how the
 exporter got its files (in particular, not that it built from a Git checkout of this commit), and nothing about the
-correctness of any proof. Dot (OpenAI) made the comparison and Claude Code (Anthropic) reran it. No Lean was built or run. AI stone candidate P01 awaits the dated written expectation for the full comparison.
+correctness of any proof. Dot (OpenAI) made the comparison and Claude Code (Anthropic) reran it. No Lean was built or run. AI stone candidate P01 awaits the dated written expectation for the full comparison. (14 December 2026: that writing was located and P01 is now AI stone A12; see [p01-03-evidence.md](p01-03-evidence.md).)

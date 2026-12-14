@@ -83,6 +83,7 @@ def steps(stamp, export, folder):
         ("literaturedirect", "tests/check_literature_direct.py", [], None),
         ("factaudit", "tests/check_fact_audit.py", [], None),
         ("sourcecheck", "tests/check_source_check.py", [], None),
+        ("aicairn", "tests/check_ai_cairn.py", [], None),
         ("fieldcount", "tests/check_field_count.py", [], None),
         ("askianakis", "tests/check_askianakis_crosswalk.py", [], None),
         ("pins", "tests/check_pins.py", [], None),
