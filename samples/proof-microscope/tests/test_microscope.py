@@ -29,6 +29,8 @@ REPO = os.path.dirname(os.path.dirname(APP))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 sys.path.insert(0, APP)
 import build_data as B            # noqa: E402
+sys.path.insert(0, os.path.join(APP, "tests"))
+import recorded                     # noqa: E402
 import index_read as IR           # noqa: E402
 import path_find as PF            # noqa: E402
 import path_find_readable as PR   # noqa: E402
@@ -278,8 +280,7 @@ class Microscope(unittest.TestCase):
         outs = []
         for _ in range(2):
             out = tempfile.mkdtemp(prefix="pcs-data-")
-            subprocess.run([sys.executable, "-I", os.path.join(APP, "build_data.py"), "--index", INDEX,
-                            "--out", out], check=True, capture_output=True, timeout=600)
+            recorded.build("ladder-test", ["--index", INDEX, "--out", out], 600)
             outs.append((read(os.path.join(out, "ladder.json")), read(os.path.join(out, "ladder.js"))))
             shutil.rmtree(out)
         self.assertEqual(outs[0], outs[1])

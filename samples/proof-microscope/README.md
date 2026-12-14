@@ -41,11 +41,15 @@ python -I samples/proof-microscope/build_data.py --index D:\sernau-export\index 
 python -I samples/proof-microscope/tests/test_chain.py
 ```
 
+Run every build, of either page, under `python -I tools/receipt.py --out NAME.receipt.json --`, so that its time and
+memory are on record. The tests do this for the builds they make (`tests/recorded.py`; `PCS_RECEIPTS` names the folder).
+
 | File | What it is |
 |---|---|
 | `rh.html` | the page; shares `microscope.js` and `microscope.css` |
 | `chain_data.py` | the chain mode of `build_data.py` |
 | `rh-roots.tsv` | the 28 roots, from the committed results |
+| `cited-files.json` | cited files with no fixed version: the digest, date and pages of the copy read and of a later one |
 | `codex_limits.py`, `codex-limits.json` | the one limitation Codex's BATCH-20 review asked the page to show, copied unchanged |
 | `codex_verdicts.py`, `codex-verdicts.json` | Codex's verdict words on Dot's restatements, each with one sentence of its reason, copied from the two reviews kept unchanged in `results/codex-reviews/` |
 | `data/rh-main-chain.json`, `.js` | the data |

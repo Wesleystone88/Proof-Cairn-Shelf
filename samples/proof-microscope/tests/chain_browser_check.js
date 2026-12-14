@@ -109,6 +109,12 @@ async function main() {
         wanted.forEach((r,i)=>{ const hrefs=[...(limits[i]?.querySelectorAll('a')??[])].map(a=>a.getAttribute('href'));
           if (limits[i]?.querySelector('blockquote')?.textContent!==r.limit.text || hrefs[0]!==r.limit.source_url || hrefs[1]!==r.limit.review_url) bad.push(n.name+': limit text or links'); });
         if (!c.restatements.length && !said.textContent.includes('None for this declaration')) bad.push(n.name+': silent about none');
+        const kinds=[...said.querySelectorAll('.quoted')];
+        if (kinds.length!==c.restatements.length || kinds.some(k=>k.textContent!=='Quoted AI summary (technical; unverified)')) bad.push(n.name+': quoted-summary label');
+        const copies=[...document.querySelectorAll('#labels .copy')], old=c.labels.filter(l=>l.copy);
+        if (copies.length!==old.length || old.some((l,i)=>!copies[i].textContent.includes(l.copy.read.sha256) || !copies[i].textContent.includes(l.copy.again.sha256))) bad.push(n.name+': file copy note');
+        const act=document.querySelector('#actions button').textContent;
+        if (act!=='Show what this uses, on this map' && act!=='Collapse this branch') bad.push(n.name+': button '+act);
         if (document.getElementById('statement').textContent!==(n.statement??c.statement_note)) bad.push(n.name+': statement');
         if (document.querySelectorAll('#labels li').length!==c.labels.length) bad.push(n.name+': labels');
       }
@@ -116,6 +122,8 @@ async function main() {
     checks["every declaration shows its statement, link, labels and restatements"] = panels.length === 0;
     notes.panelProblems = panels;
     checks["nothing is coloured as checked"] = await run("document.querySelectorAll('#graph .checked').length") === 0;
+    checks["links the pre-registrations and results"] = await run(
+      "JSON.stringify([...document.querySelectorAll('#record a')].map(a=>a.getAttribute('href')))===JSON.stringify(window.MICROSCOPE_DATA.page.record.map(x=>x.url))");
     await run("document.querySelector('details > summary').parentElement.open=false");
 
     await open(page);
@@ -133,6 +141,13 @@ async function main() {
     await run("document.getElementById('inspection').scrollIntoView()"); await sleep(300);
     await shot("rh-phone-captions.png");
     checks["390 px at step 7: no sideways scrolling"] = await run(noSideScroll);
+
+    await send("Emulation.setScriptExecutionDisabled", { value: true });
+    await open(page);
+    checks["without JavaScript: says so, and no loading message"] = await run(
+      "document.body.innerText.includes('This page needs JavaScript') && getComputedStyle(document.getElementById('notice')).display==='none'");
+    await shot("rh-phone-no-javascript.png");
+    await send("Emulation.setScriptExecutionDisabled", { value: false });
 
     const bare = fs.mkdtempSync(path.join(os.tmpdir(), "pcs-bare-"));
     for (const f of ["rh.html", "microscope.css", "microscope.js"]) fs.copyFileSync(path.join(page, f), path.join(bare, f));

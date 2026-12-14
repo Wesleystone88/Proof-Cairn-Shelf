@@ -3,25 +3,29 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Proof Microscope · the main chain of the Riemann Hypothesis proof</title>
+<noscript><style>#notice{display:none}</style></noscript>
 <link rel="stylesheet" href="microscope.css">
 <script defer src="data/rh-main-chain.js"></script><script defer src="microscope.js"></script>
 </head>
 <body class="chain">
 <a class="skip" href="#inspection">Skip to declaration</a>
 <header><div><h1>Proof Microscope</h1><p>The main chain of a Lean proof of the Riemann Hypothesis, in L. Sernau's readable edition</p></div>
-<p id="notice" role="status">Waiting for the local data.</p></header>
+<p id="notice" role="status">Loading the map's data.</p>
+<noscript><p><strong>This page needs JavaScript.</strong> Without it you can read the introduction below, but the map, the statements and the links stay empty.</p></noscript></header>
 <main>
 <section class="standing" aria-labelledby="standing-title">
 <h2 id="standing-title">Read this first</h2>
 <p>This is a map of how a computer proof hangs together. It does not explain the mathematics. Each box is one <em>declaration</em> (a definition or a theorem written in Lean). A line means that the Lean code of the upper one uses the lower one. <span id="shown"></span></p>
 <ul>
 <li><strong>Statements</strong> are the authors' own Lean text, copied from the pinned source.</li>
-<li><strong>Machine check:</strong> on our machine Lean built this edition, and two checkers accepted its export. A machine check is not a stone, and it says nothing about the names and plain words on this page.</li>
+<li><strong>Machine check:</strong> on our machine Lean built this edition, and two checkers accepted its export. A machine check is not a stone, and it says nothing about the names and summaries on this page.</li>
 <li><strong>Labels</strong> are other people's names for a declaration, quoted.</li>
-<li><strong>Restatements</strong> were written by Dot, an AI made by OpenAI. They have not been rerun. Codex, another OpenAI AI, compared them with the Lean text by reading. None of this is checked mathematics.</li>
-<li><strong>No human stone</strong> has been laid on any step shown here.</li>
+<li><strong>Quoted AI summaries</strong> (restatements) were written by Dot, an AI made by OpenAI. They have not been rerun or verified. Codex, another OpenAI AI, compared them with the Lean text by reading. None of this is checked mathematics.</li>
+<li><strong>No human stone</strong> has been laid on any step shown here. A stone is this project's credit for a contribution that another person has checked and agrees with. An AI reading a step, or a machine running it, does not earn one.</li>
 </ul>
+<p><strong>How the boxes were chosen.</strong> A declaration's <em>region</em> is everything the theorem reaches only through it. The trunk has 16 steps: the theorem, then the declaration under it with the largest region, then the largest one inside that region, and so on while it holds at least half of the region above. Twelve more declarations head side branches. They were picked from earlier reports by Dot, an AI, not by a size rule, and of each side region only this head is shown. The other boxes lie on one shortest route from the theorem to a chosen box. Everything else, and every other route, is left out.</p>
 <div id="links"></div>
+<details><summary>What was written down before each build, and what happened</summary><div id="record"></div></details>
 </section>
 <section id="walk" class="walk" aria-label="Walk the trunk"></section>
 <section aria-label="Investigation controls" class="controls">
@@ -46,12 +50,12 @@
 <h3>Statement, in Lean</h3><pre id="statement"></pre><div id="source-link"></div>
 <div id="check"></div>
 <h3>What other people call it</h3><div id="labels"></div>
-<h3>In plain words</h3><p class="hint">Formulas appear as they were written, in LaTeX notation.</p><div id="restatements"></div>
+<h3>What an AI wrote about it</h3><p class="hint">Dot wrote these for readers who already know the mathematics. They are copied word for word, so formulas are in LaTeX notation and some symbols are damaged. Nobody has checked them. To see what is claimed, read the Lean statement above: broadly, the items in brackets after the name are what it assumes, and what follows the colon after them is what it concludes.</p><div id="restatements"></div>
 <div id="actions"></div>
 <h3>Route up to the theorem</h3><div id="route"></div>
 <div id="reading" hidden></div>
 <details id="expr" hidden><summary>Expressions</summary><div id="expressions"></div></details>
 <details><summary>Evidence: fingerprints and export lines</summary><div id="evidence"></div></details>
 </article></div>
-</main><noscript>JavaScript is required to inspect the local data.</noscript>
+</main>
 </body></html>

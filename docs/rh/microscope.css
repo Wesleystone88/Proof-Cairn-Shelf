@@ -59,6 +59,8 @@ button:disabled { opacity:.45; cursor:default }
 a.check { display:inline-block; min-height:44px; padding:.55rem 1rem; margin:.8rem 0 .3rem; background:var(--slate); color:white; border-radius:.35rem }
 .restatement { border-left:3px solid var(--rule); padding-left:.8rem; margin-bottom:.8rem }
 .restatement h4 { margin:.4rem 0 }
+.quoted { margin:.2rem 0; font-weight:bold }
+.copy { font-size:.85rem; margin:.15rem 0 .4rem; overflow-wrap:anywhere }
 .reason { margin:.3rem 0 .8rem }
 .limit { border:1px solid var(--rule); padding:.4rem .8rem; margin:.3rem 0 .8rem }
 .limit h5 { margin:.2rem 0 }

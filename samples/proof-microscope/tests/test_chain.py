@@ -28,6 +28,7 @@ sys.path.insert(0, APP)
 sys.path.insert(0, HERE)
 import build_data as B            # noqa: E402
 import chain_data as C            # noqa: E402
+import recorded                     # noqa: E402
 import index_read as IR           # noqa: E402
 from test_microscope import Walker, row, read   # noqa: E402
 
@@ -183,7 +184,7 @@ class Page(unittest.TestCase):
                 shown += 1
                 self.assertIn("Proposed visible limitation: “" + one["text"] + "”", review)
                 self.assertEqual(r["limit"]["text"], one["text"])
-                self.assertEqual(r["limit"]["review_url"], C.SHELF_FILE + limits["review"] + "#L%d" % one["review_line"])
+                self.assertEqual(r["limit"]["review_url"], C.SHELF_PINNED + limits["review"] + "#L%d" % one["review_line"])
                 self.assertTrue(review.split("\n")[one["review_line"] - 1].startswith("1. **exists_galRep"))
                 self.assertTrue(r["limit"]["source_url"].endswith("/SeedRepresentation.lean#L324-L328"))
                 self.assertIn("hF", r["limit"]["text"])
@@ -204,13 +205,68 @@ class Page(unittest.TestCase):
             for r in n["captions"]["restatements"]:
                 why = self.verdicts[r["codex_review"]]["reasons"][short]
                 self.assertEqual(r["codex_reason"], why["text"])
-                self.assertEqual(r["codex_url"], C.SHELF_FILE + C.REVIEW_FILES[r["codex_review"]] + "#L%d" % why["line"])
+                self.assertEqual(r["codex_url"], C.SHELF_PINNED + C.REVIEW_FILES[r["codex_review"]] + "#L%d" % why["line"])
                 seen += 1
         self.assertEqual(seen, 29)
         one = [r for n in self.nodes.values() for r in n["captions"]["restatements"]
                if n["name"].endswith("exists_galRep_charpoly_eq_of_forall_embedding")]
         self.assertEqual([r["codex"] for r in one], ["matches with a difference"])
         self.assertIn("Missing from the input are", one[0]["codex_reason"])
+
+    def test_shelf_links_are_at_a_commit_that_holds_the_file(self):
+        def git(*args):
+            return subprocess.run(["git", "-c", "safe.directory=" + REPO.replace("\\", "/"), "-C", REPO]
+                                  + list(args), capture_output=True)
+
+        found = set(re.findall(re.escape(C.SHELF_WEB) + r"/blob/([^/\s\"]+)/([^\s\"#]+)", read(DATA).decode("utf-8")))
+        self.assertEqual({path for commit, path in found if commit == "main"},
+                         {"STONES.md", "results/microscope-rh-plain.md"})
+        self.assertTrue(os.path.isfile(os.path.join(REPO, "results", "microscope-rh-plain.md")))
+        pinned = sorted((commit, path) for commit, path in found if commit != "main")
+        self.assertGreaterEqual(len(pinned), 14)
+        if git("rev-parse", "--git-dir").returncode:
+            self.skipTest("not a git checkout")
+        for commit, path in pinned:
+            self.assertRegex(commit, r"^[0-9a-f]{40}$")
+            self.assertEqual(git("cat-file", "-e", "%s:%s" % (commit, path)).returncode, 0, (commit, path))
+        sheets = {r["from_url"] for n in self.nodes.values() for r in n["captions"]["restatements"]}
+        self.assertEqual(len(sheets), 2)
+        for url in sheets:
+            path = url.split("/blob/%s/" % C.SHELF_PIN)[1]
+            then = git("show", "%s:%s" % (C.SHELF_PIN, path)).stdout.replace(b"\r\n", b"\n")
+            self.assertEqual(then, C.text_of(os.path.join(REPO, path)), path)
+
+    def test_a_file_with_no_fixed_version_is_named_by_its_digest(self):
+        cited = json.loads(read(os.path.join(REPO, C.CITED)))
+        self.assertEqual(len(cited["files"]), 1)
+        one = cited["files"][0]
+        marked = []
+        for n in self.nodes.values():
+            for m in n["captions"]["labels"]:
+                base, _, page = m["url"].partition("#page=")
+                if base != one["url"]:
+                    self.assertNotIn("copy", m)
+                    continue
+                copy = m["copy"]
+                self.assertEqual((copy["read"], copy["again"]), (one["read"], one["fetched_again"]))
+                self.assertEqual((copy["page"], copy["page_again"]),
+                                 (int(page), one["words_now_on_page"][m["label"]]))
+                for when in ("read", "again"):
+                    self.assertRegex(copy[when]["sha256"], r"^[0-9a-f]{64}$")
+                    self.assertRegex(copy[when]["date"], r"^\d{4}-\d\d-\d\d$")
+                marked.append(m["label"])
+        self.assertEqual(sorted(marked), sorted(one["words_now_on_page"]))
+
+    def test_the_page_says_what_it_shows(self):
+        page = read(os.path.join(APP, "rh.html")).decode("utf-8")
+        walk, sides = self.data["page"]["walk"], self.data["page"]["sides"]
+        self.assertIn("The trunk has %d steps" % len(walk), page)
+        self.assertEqual((len(walk), sum(map(len, sides.values()))), (16, 12))
+        for words in ("Twelve more declarations head side branches", "only this head is shown",
+                      "checked and agrees with", "This page needs JavaScript"):
+            self.assertIn(words, page)
+        self.assertNotIn("In plain words", page)
+        self.assertEqual(len(self.data["page"]["record"]), len(C.RECORD))
 
     def test_the_page_itself_asks_for_nothing_outside(self):
         for name in ("rh.html", "microscope.js", "microscope.css"):
@@ -303,9 +359,8 @@ class Source(unittest.TestCase):
         outs = []
         for _ in range(2):
             out = tempfile.mkdtemp(prefix="pcs-data-")
-            subprocess.run([sys.executable, "-I", os.path.join(APP, "build_data.py"), "--index", INDEX,
-                            "--roots", ROOTS, "--sources", SOURCES, "--modules", MODULES, "--mathlib", MATHLIB,
-                            "--out", out], check=True, capture_output=True, timeout=3600)
+            recorded.build("rh-chain-test", ["--index", INDEX, "--roots", ROOTS, "--sources", SOURCES,
+                                             "--modules", MODULES, "--mathlib", MATHLIB, "--out", out], 3600)
             outs.append(tuple(hashlib.sha256(read(os.path.join(out, "rh-main-chain." + x))).hexdigest()
                               for x in ("json", "js")))
             shutil.rmtree(out)

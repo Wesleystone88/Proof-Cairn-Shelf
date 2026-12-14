@@ -214,12 +214,24 @@
         li.append(el("q",m.label), el("span"," in "));
         link(li,m.source,m.url);
         if (!m.found_at_pin) li.append(el("span"," (these words were not found at the link)"));
+        if (m.copy) {
+          const c_=m.copy, p=el("div"); p.className="copy";
+          p.append(el("span","This link has no fixed version, and the file changed after it was read, so it may open " +
+            "the wrong page. The words were on page " + c_.page + " of the copy of " + c_.read.date +
+            ", and are on page " + c_.page_again + " of the copy of " + c_.again.date + "."));
+          const d=details(p,"The two files");
+          for (const f of [c_.read,c_.again]) {
+            const line=el("p",f.date + ": " + f.pages + " pages, SHA-256 "); line.append(el("code",f.sha256)); d.append(line);
+          }
+          li.append(p);
+        }
       });
       const rs=$("restatements"); rs.replaceChildren();
       if (!c.restatements.length) rs.append(el("p","None for this declaration."));
       for (const r of c.restatements) {
         const part=el("div"); part.className="restatement"; rs.append(part);
         part.append(el("h4",r.heading));
+        const kind=el("p","Quoted AI summary (technical; unverified)"); kind.className="quoted"; part.append(kind);
         const from=el("p"); link(from,r.from,r.from_url); part.append(from);
         part.append(el("pre",r.text));
         field(part,"Codex's verdict (an AI comparing by reading; not a check):", r.codex ?? "none");
@@ -367,7 +379,7 @@
       }
       const actions=$("actions"); actions.replaceChildren();
       if (expanded.has(selected)) button("Collapse this branch",()=>closeBranch(selected),actions);
-      else button("Expand direct dependencies",()=>openBranch(selected),actions);
+      else button(chain?"Show what this uses, on this map":"Expand direct dependencies",()=>openBranch(selected),actions);
       const rb=$("route"); rb.replaceChildren();
       if (!route) rb.textContent=missing;
       else {
@@ -403,6 +415,7 @@
       $("shown").textContent="This page holds " + nodes.size.toLocaleString("en-US") + " of the " +
         (views.get(data.target).reached_excluding_target+1).toLocaleString("en-US") + " declarations the theorem reaches.";
       list($("links"),chain.links,(li,x)=>link(li,x.text,x.url));
+      list($("record"),chain.record,(li,x)=>link(li,x.text,x.url));
     }
     reset(data.target); $("notice").textContent=data.fake?"FAKE: layout only":"";
   } catch (e) {

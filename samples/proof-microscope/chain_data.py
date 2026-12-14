@@ -39,6 +39,21 @@ MATHLIB_WEB = "https://github.com/leanprover-community/mathlib4/blob/%s/" % MATH
 LEAN_WEB = "https://github.com/leanprover/lean4/blob/%s/src/"
 SHELF_WEB = "https://github.com/Wesleystone88/Proof-Cairn-Shelf"
 SHELF_FILE = SHELF_WEB + "/blob/main/"
+SHELF_PIN = "6229250d43ad0e6e0d55c7bd9ff141fe442d6b01"      # the published commit the quoted sheets and reports are read at
+SHELF_PINNED = SHELF_WEB + "/blob/%s/" % SHELF_PIN
+PREREG_PIN = "ddd21499653d212f000d10e949742f8f7ef9ac46"     # the commit that adds this update's pre-registration
+CITED = "samples/proof-microscope/cited-files.json"         # cited files that have no fixed version
+RECORD = (  # (what the link says, file in results/, commit or None for main)
+    ("The first build: written before it", "microscope-rh-prereg.md", SHELF_PIN),
+    ("The first build: what happened", "microscope-rh.md", SHELF_PIN),
+    ("Fixes after Codex's review: written before them", "microscope-rh-fixes-prereg.md", SHELF_PIN),
+    ("Fixes after Codex's review: what happened", "microscope-rh-fixes.md", SHELF_PIN),
+    ("Second fixes: written before them", "microscope-rh-fixes2-prereg.md", SHELF_PIN),
+    ("Second fixes: what happened", "microscope-rh-fixes2.md", SHELF_PIN),
+    ("Publishing the page: what happened", "microscope-rh-publish.md", SHELF_PIN),
+    ("The plainer wording: written before it", "microscope-rh-plain-prereg.md", PREREG_PIN),
+    ("The plainer wording: what happened", "microscope-rh-plain.md", None),
+)
 REVIEW_FILES = {"C30": "results/codex-reviews/C30.md", "C37": "results/codex-reviews/C37-atlas-review.md"}
 TEMPLATE = "step-check.md"
 OWN = ("Main", "Statements", "New", "Lib")
@@ -47,7 +62,7 @@ TOOL_FILES = B.TOOL_FILES + ("atlas_sheet.py", "lean_statement.py", "askianakis_
 DOT_HEADING = "Dot's restatement, reported by Dot, not yet rerun"
 INPUTS = ("results/atlas-statements.json", "results/heavy-branch-labels.json",
           "results/heavy-branch-statements.md", "samples/proof-microscope/codex-verdicts.json",
-          "samples/proof-microscope/codex-limits.json")
+          "samples/proof-microscope/codex-limits.json", CITED)
 
 
 def text_of(path):
@@ -139,7 +154,7 @@ def codex_of(verdicts, key, short):
     why = review["reasons"].get(short)
     return {"codex": word, "codex_review": key,
             "codex_reason": why["text"] if why else None,
-            "codex_url": SHELF_FILE + REVIEW_FILES[key] + ("#L%d" % why["line"] if why else "") if word else None}
+            "codex_url": SHELF_PINNED + REVIEW_FILES[key] + ("#L%d" % why["line"] if why else "") if word else None}
 
 
 def limit_of(limits, name, link):
@@ -150,8 +165,19 @@ def limit_of(limits, name, link):
         return {}
     first, last = one["source_lines"]
     return {"limit": {"text": one["text"], "by": "Codex, in its review of this page (BATCH-20, must item M1)",
-                      "review_url": SHELF_FILE + limits["review"] + "#L%d" % one["review_line"],
+                      "review_url": SHELF_PINNED + limits["review"] + "#L%d" % one["review_line"],
                       "source_url": link.split("#")[0] + "#L%d-L%d" % (first, last)}}
+
+
+def copy_of(cited, label, url):
+    """For a label that quotes a file with no fixed version: which copy the words were read from, what the address
+    held later, and on which page the words were in each. {} for every other label."""
+    base, _, fragment = url.partition("#page=")
+    for one in cited["files"]:
+        if one["url"] == base:
+            return {"copy": {"read": one["read"], "again": one["fetched_again"], "page": int(fragment),
+                             "page_again": one["words_now_on_page"][label]}}
+    return {}
 
 
 def check_link(name, source_url, statement, statement_note):
@@ -217,6 +243,7 @@ def build_chain(index_dir, roots_file, sources_dir, modules_file, mathlib_file, 
     earlier = dot_rows(text_of(os.path.join(REPO, INPUTS[2])).decode("utf-8"))
     verdicts = json.loads(text_of(os.path.join(REPO, INPUTS[3])))
     limits = json.loads(text_of(os.path.join(REPO, INPUTS[4])))
+    cited = json.loads(text_of(os.path.join(REPO, CITED)))
     if [r["name"] for r in atlas["rows"]] != [public(r["name"]).split(".")[-1] for r in roots]:
         raise B.Refused("the roots are not the atlas's nodes, in order")
 
@@ -322,7 +349,8 @@ def build_chain(index_dir, roots_file, sources_dir, modules_file, mathlib_file, 
         link = url if lines is None else "%s#L%d-L%d" % (url, lines[0], lines[1])
         check_url, with_statement = check_link(name, link, statement, note)
 
-        marks = [{"source": x["source"], "label": x["label"], "url": x["url"], "found_at_pin": x["verdict"] == "match"}
+        marks = [{"source": x["source"], "label": x["label"], "url": x["url"], "found_at_pin": x["verdict"] == "match",
+                  **copy_of(cited, x["label"], x["url"])}
                  for x in labels.get(name, {}).get("labels", [])]
         said = []
         short = public(name).split(".")[-1]
@@ -330,13 +358,13 @@ def build_chain(index_dir, roots_file, sources_dir, modules_file, mathlib_file, 
             r = atlas_of[name]["restatement"]
             said.append({"heading": DOT_HEADING, "text": r["text"],
                          "from": "Atlas, section %d, row \"%s\"" % (r["section"], r["title"]),
-                         "from_url": SHELF_FILE + "results/atlas-statements.md",
+                         "from_url": SHELF_PINNED + "results/atlas-statements.md",
                          **codex_of(verdicts, "C37", short), **limit_of(limits, name, link)})
         if name in earlier:
             number, report_lines, body = earlier[name]
             said.append({"heading": DOT_HEADING, "text": body,
                          "from": "Earlier report, row %d (some symbols arrived damaged)" % number,
-                         "from_url": SHELF_FILE + "results/heavy-branch-statements.md",
+                         "from_url": SHELF_PINNED + "results/heavy-branch-statements.md",
                          **codex_of(verdicts, "C30", short)})
 
         nodes.append({
@@ -399,9 +427,11 @@ def build_chain(index_dir, roots_file, sources_dir, modules_file, mathlib_file, 
             "links": [{"text": "The Lean source, at the pinned commit",
                        "url": "https://github.com/lsernau/grh-lean/tree/%s/grh" % SERNAU},
                       {"text": "The machine check of this edition (1 and 2 December 2026)",
-                       "url": SHELF_FILE + "results/sernau-check.md"},
-                      {"text": "The spine: how the trunk was found", "url": SHELF_FILE + "results/sernau-spine.md"},
+                       "url": SHELF_PINNED + "results/sernau-check.md"},
+                      {"text": "The spine: how the trunk was found", "url": SHELF_PINNED + "results/sernau-spine.md"},
                       {"text": "How a stone is laid and counted", "url": SHELF_FILE + "STONES.md"}],
+            "record": [{"text": text, "url": (SHELF_WEB + "/blob/%s/results/%s" % (pin, name)) if pin else
+                        SHELF_FILE + "results/" + name} for text, name, pin in RECORD],
         },
     }
     B.validate(data, ix)

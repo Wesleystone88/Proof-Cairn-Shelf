@@ -1,0 +1,16 @@
+{
+ "what": "Cited files that have no fixed version. The labels were read from the copy under read.",
+ "files": [
+  {
+   "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf",
+   "read": {"date": "2026-12-05", "pages": 49, "bytes": 695740, "sha256": "b12aadc904568f7d8c15f68b5b9d1d4a944c411eb4cd947cf031b2088802ca14"},
+   "fetched_again": {"date": "2026-12-14", "pages": 61, "bytes": 780597, "sha256": "c08021f3f1b783434a44d60baae8232a83a571992ac28e9ea47b2723479fd7d6"},
+   "words_now_on_page": {
+    "Integral forms are long: Theorem C": 46,
+    "One lift and Hecke L-values": 47,
+    "The choice of twists": 47,
+    "Denominators": 47
+   }
+  }
+ ]
+}
