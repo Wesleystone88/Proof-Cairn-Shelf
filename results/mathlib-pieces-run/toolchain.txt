@@ -1,0 +1,4 @@
+Lean (version 4.37.0-rc2, x86_64-unknown-linux-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542  /home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc2/bin/leanexport
+437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0  /home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc2/bin/leanchecker
+5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe  /home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc2/bin/nanoda_bin

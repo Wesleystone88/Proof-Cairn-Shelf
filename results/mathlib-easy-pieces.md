@@ -1,6 +1,6 @@
 # Mathlib's easy pieces: twenty modules that pull in little
 
-Made by `tools/mathlib_closure.py` from the source at `8c740df8d725e8bfa3274974892f27f0d4e6b6cf`, without building anything. It is a list, not a check: nothing here is exported, fingerprinted or checked by the shelf. Mathlib's maintainers reviewed these files into Mathlib (others' check, reported; not a shelf stone).
+Made by `tools/mathlib_closure.py` from the source at `8c740df8d725e8bfa3274974892f27f0d4e6b6cf`, without building anything. It is a list, not a check: nothing here is exported, fingerprinted or checked by the shelf. Mathlib's maintainers reviewed these files into Mathlib (others' check, reported; not a shelf stone). (Added later on 14 December 2026: one theorem from each of five of these modules was then exported and checked: [what the run found](mathlib-easy-pieces-run.md).)
 
 - **Closure** is the number of modules the file imports, directly or through them, in Mathlib and in the packages Mathlib depends on. Lean's own library is not counted.
 - **Written** counts the public `theorem` and `lemma` commands in the file. **Listed** counts what the documentation site calls theorems in that module, which includes generated ones.

@@ -1,0 +1,9 @@
+Linux ip-10-0-139-59 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+4
+               total        used        free      shared  buff/cache   available
+Mem:     16464269312   963514368 14865993728    46694400   970780672 15500754944
+Swap:     3221221376           0  3221221376
+Filesystem              1B-blocks        Used   Available Use% Mounted on
+/dev/mapper/cow-root 154894188544 60492034048 94385377280  40% /
+Python 3.12.3
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0

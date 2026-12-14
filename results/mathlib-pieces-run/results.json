@@ -1,0 +1,163 @@
+{
+ "pieces": [
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "cut_bytes": 2255833,
+   "cut_sha256": "b39d572378f243d276e5ef95004c9e02567bd3bfdcc505a44c74d5d4e1fc9182",
+   "export_bytes": 2255833,
+   "export_seconds": 0.8,
+   "export_sha256": "b39d572378f243d276e5ef95004c9e02567bd3bfdcc505a44c74d5d4e1fc9182",
+   "held": {
+    "axioms_allowed": true,
+    "both_builders_same": true,
+    "cut_again_same": true,
+    "exported": true,
+    "lean_kernel_accepts": true,
+    "lean_kernel_rejects_damaged": true,
+    "nanoda_accepts": true,
+    "nanoda_rejects_damaged": true,
+    "same_statements": true
+   },
+   "kept_declarations": 688,
+   "lean_kernel_accepts_said": "Lean default kernel accepts the solution",
+   "lean_kernel_accepts_seconds": 0.2,
+   "lean_kernel_rejects_damaged_said": "Lean default kernel rejects the solution: while replaying declaration 'List.Palindrome.reverse_eq':\n(kernel) declaration type mismatch, 'List.Palindrome.reverse_eq' has type\n  Prop\nbut it is expected to have type\n  ∀ {α : Type u_1} {l : List α}, l.Palindrome → Eq l.reverse l",
+   "lean_kernel_rejects_damaged_seconds": 0.2,
+   "module": "Mathlib.Data.List.Palindrome",
+   "name": "List.Palindrome.reverse_eq",
+   "nanoda_accepts_said": "/1-List.Palindrome.reverse_eq/cut.ndjson\",\n \"export_bytes\": 2255833,\n \"strict\": true,\n \"also_permitted\": [],\n \"exit_code\": 0,\n \"seconds\": 0.0,\n \"peak_working_set\": null,\n \"output\": \"Checked 796 declarations with no typechecker errors, 1 pretty printer errors: [\\n    \\\"Unable to print axioms\\\",\\n]\"\n}",
+   "nanoda_accepts_seconds": 0.1,
+   "nanoda_rejects_damaged_said": "\": 2255833,\n \"strict\": true,\n \"also_permitted\": [],\n \"exit_code\": 101,\n \"seconds\": 0.0,\n \"peak_working_set\": null,\n \"output\": \"thread 'thread_3' (5231) panicked at src/tc.rs:985:71:\\nassertion failed: self.def_eq(u, v)\\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\"\n}",
+   "nanoda_rejects_damaged_seconds": 0.1
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "cut_bytes": 612426,
+   "cut_sha256": "1325197e3ae6832c96b7aca59232437dc08aabc83ab69212ca25a49e9cf85bd8",
+   "export_bytes": 612426,
+   "export_seconds": 0.7,
+   "export_sha256": "1325197e3ae6832c96b7aca59232437dc08aabc83ab69212ca25a49e9cf85bd8",
+   "held": {
+    "axioms_allowed": true,
+    "both_builders_same": true,
+    "cut_again_same": true,
+    "exported": true,
+    "lean_kernel_accepts": true,
+    "lean_kernel_rejects_damaged": true,
+    "nanoda_accepts": true,
+    "nanoda_rejects_damaged": true,
+    "same_statements": true
+   },
+   "kept_declarations": 273,
+   "lean_kernel_accepts_said": "Lean default kernel accepts the solution",
+   "lean_kernel_accepts_seconds": 0.1,
+   "lean_kernel_rejects_damaged_said": "Lean default kernel rejects the solution: while replaying declaration 'Nat.two_mul_ne_two_mul_add_one':\n(kernel) declaration type mismatch, 'Nat.two_mul_ne_two_mul_add_one' has type\n  Prop\nbut it is expected to have type\n  ∀ {m n : Nat}, Ne (HMul.hMul 2 n) (HAdd.hAdd (HMul.hMul 2 m) 1)",
+   "lean_kernel_rejects_damaged_seconds": 0.1,
+   "module": "Mathlib.Data.Nat.Init",
+   "name": "Nat.two_mul_ne_two_mul_add_one",
+   "nanoda_accepts_said": "Nat.two_mul_ne_two_mul_add_one/cut.ndjson\",\n \"export_bytes\": 612426,\n \"strict\": true,\n \"also_permitted\": [],\n \"exit_code\": 0,\n \"seconds\": 0.0,\n \"peak_working_set\": null,\n \"output\": \"Checked 327 declarations with no typechecker errors, 1 pretty printer errors: [\\n    \\\"Unable to print axioms\\\",\\n]\"\n}",
+   "nanoda_accepts_seconds": 0.0,
+   "nanoda_rejects_damaged_said": "s\": 612426,\n \"strict\": true,\n \"also_permitted\": [],\n \"exit_code\": 101,\n \"seconds\": 0.0,\n \"peak_working_set\": null,\n \"output\": \"thread 'thread_2' (5598) panicked at src/tc.rs:985:71:\\nassertion failed: self.def_eq(u, v)\\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\"\n}",
+   "nanoda_rejects_damaged_seconds": 0.0
+  },
+  {
+   "axioms": [],
+   "cut_bytes": 648849,
+   "cut_sha256": "bcc23b5054bd7acf23fa9a01d8763d252e1b373dd54f1438e3722acb9960fecc",
+   "export_bytes": 648849,
+   "export_seconds": 0.7,
+   "export_sha256": "bcc23b5054bd7acf23fa9a01d8763d252e1b373dd54f1438e3722acb9960fecc",
+   "held": {
+    "axioms_allowed": true,
+    "both_builders_same": true,
+    "cut_again_same": true,
+    "exported": true,
+    "lean_kernel_accepts": true,
+    "lean_kernel_rejects_damaged": true,
+    "nanoda_accepts": true,
+    "nanoda_rejects_damaged": true,
+    "same_statements": true
+   },
+   "kept_declarations": 312,
+   "lean_kernel_accepts_said": "Lean default kernel accepts the solution",
+   "lean_kernel_accepts_seconds": 0.1,
+   "lean_kernel_rejects_damaged_said": "Lean default kernel rejects the solution: while replaying declaration 'lt_of_lt_of_le':\n(kernel) declaration type mismatch, 'lt_of_lt_of_le' has type\n  Prop\nbut it is expected to have type\n  ∀ {α : Type u_1} [inst : Preorder α] {a b c : α}, LT.lt a b → LE.le b c → LT.lt a c",
+   "lean_kernel_rejects_damaged_seconds": 0.1,
+   "module": "Mathlib.Order.Defs.PartialOrder",
+   "name": "lt_of_lt_of_le",
+   "nanoda_accepts_said": "/piece-3/work/1-lt_of_lt_of_le/cut.ndjson\",\n \"export_bytes\": 648849,\n \"strict\": true,\n \"also_permitted\": [],\n \"exit_code\": 0,\n \"seconds\": 0.0,\n \"peak_working_set\": null,\n \"output\": \"Checked 421 declarations with no typechecker errors, 1 pretty printer errors: [\\n    \\\"Unable to print axioms\\\",\\n]\"\n}",
+   "nanoda_accepts_seconds": 0.0,
+   "nanoda_rejects_damaged_said": "s\": 648849,\n \"strict\": true,\n \"also_permitted\": [],\n \"exit_code\": 101,\n \"seconds\": 0.0,\n \"peak_working_set\": null,\n \"output\": \"thread 'thread_2' (5971) panicked at src/tc.rs:985:71:\\nassertion failed: self.def_eq(u, v)\\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\"\n}",
+   "nanoda_rejects_damaged_seconds": 0.0
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "cut_bytes": 1852560,
+   "cut_sha256": "331085eae05c90506e14f91cd77710cfd6ac566ddad535adef69d55f7132e45d",
+   "export_bytes": 1852560,
+   "export_seconds": 0.7,
+   "export_sha256": "331085eae05c90506e14f91cd77710cfd6ac566ddad535adef69d55f7132e45d",
+   "held": {
+    "axioms_allowed": true,
+    "both_builders_same": true,
+    "cut_again_same": true,
+    "exported": true,
+    "lean_kernel_accepts": true,
+    "lean_kernel_rejects_damaged": true,
+    "nanoda_accepts": true,
+    "nanoda_rejects_damaged": true,
+    "same_statements": true
+   },
+   "kept_declarations": 608,
+   "lean_kernel_accepts_said": "Lean default kernel accepts the solution",
+   "lean_kernel_accepts_seconds": 0.1,
+   "lean_kernel_rejects_damaged_said": "Lean default kernel rejects the solution: while replaying declaration 'List.length_lookmap':\n(kernel) declaration type mismatch, 'List.length_lookmap' has type\n  Prop\nbut it is expected to have type\n  ∀ {α : Type u_1} (f : α → Option α) (l : List α), Eq (List.lookmap f l).length l.length",
+   "lean_kernel_rejects_damaged_seconds": 0.1,
+   "module": "Mathlib.Data.List.Lookmap",
+   "name": "List.length_lookmap",
+   "nanoda_accepts_said": "-4/work/1-List.length_lookmap/cut.ndjson\",\n \"export_bytes\": 1852560,\n \"strict\": true,\n \"also_permitted\": [],\n \"exit_code\": 0,\n \"seconds\": 0.0,\n \"peak_working_set\": null,\n \"output\": \"Checked 762 declarations with no typechecker errors, 1 pretty printer errors: [\\n    \\\"Unable to print axioms\\\",\\n]\"\n}",
+   "nanoda_accepts_seconds": 0.1,
+   "nanoda_rejects_damaged_said": "\": 1852560,\n \"strict\": true,\n \"also_permitted\": [],\n \"exit_code\": 101,\n \"seconds\": 0.0,\n \"peak_working_set\": null,\n \"output\": \"thread 'thread_0' (6336) panicked at src/tc.rs:985:71:\\nassertion failed: self.def_eq(u, v)\\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\"\n}",
+   "nanoda_rejects_damaged_seconds": 0.1
+  },
+  {
+   "axioms": [],
+   "cut_bytes": 32502,
+   "cut_sha256": "1fcb6747ae91e2813b6cfaa29069b21f00178ff13671bf5e63a0135316d37d39",
+   "export_bytes": 32502,
+   "export_seconds": 0.7,
+   "export_sha256": "1fcb6747ae91e2813b6cfaa29069b21f00178ff13671bf5e63a0135316d37d39",
+   "held": {
+    "axioms_allowed": true,
+    "both_builders_same": true,
+    "cut_again_same": true,
+    "exported": true,
+    "lean_kernel_accepts": true,
+    "lean_kernel_rejects_damaged": true,
+    "nanoda_accepts": true,
+    "nanoda_rejects_damaged": true,
+    "same_statements": true
+   },
+   "kept_declarations": 14,
+   "lean_kernel_accepts_said": "Lean default kernel accepts the solution",
+   "lean_kernel_accepts_seconds": 0.0,
+   "lean_kernel_rejects_damaged_said": "Lean default kernel rejects the solution: while replaying declaration 'PLift.down_inj':\n(kernel) declaration type mismatch, 'PLift.down_inj' has type\n  Prop\nbut it is expected to have type\n  ∀ {α : Sort u_1} {a b : PLift α}, Iff (Eq a.down b.down) (Eq a b)",
+   "lean_kernel_rejects_damaged_seconds": 0.0,
+   "module": "Mathlib.Logic.Function.ULift",
+   "name": "PLift.down_inj",
+   "nanoda_accepts_said": "es/piece-5/work/1-PLift.down_inj/cut.ndjson\",\n \"export_bytes\": 32502,\n \"strict\": true,\n \"also_permitted\": [],\n \"exit_code\": 0,\n \"seconds\": 0.0,\n \"peak_working_set\": null,\n \"output\": \"Checked 20 declarations with no typechecker errors, 1 pretty printer errors: [\\n    \\\"Unable to print axioms\\\",\\n]\"\n}",
+   "nanoda_accepts_seconds": 0.0,
+   "nanoda_rejects_damaged_said": "es\": 32502,\n \"strict\": true,\n \"also_permitted\": [],\n \"exit_code\": 101,\n \"seconds\": 0.0,\n \"peak_working_set\": null,\n \"output\": \"thread 'thread_3' (6707) panicked at src/tc.rs:985:71:\\nassertion failed: self.def_eq(u, v)\\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\"\n}",
+   "nanoda_rejects_damaged_seconds": 0.0
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+List.Palindrome.reverse_eq: all held
+Nat.two_mul_ne_two_mul_add_one: all held
+lt_of_lt_of_le: all held
+List.length_lookmap: all held
+PLift.down_inj: all held
