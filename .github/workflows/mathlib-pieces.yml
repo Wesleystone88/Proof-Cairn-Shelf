@@ -1,0 +1,97 @@
+# The verified step for five small Mathlib theorems (results/mathlib-easy-pieces-prereg.md).
+# It does not run on a push of the branch that holds it. It runs only when the branch run/mathlib-pieces is pushed,
+# which needs Timmy's approval of the run memo first (or by hand once the file is on main).
+name: Mathlib pieces
+
+on:
+  push:
+    branches: [run/mathlib-pieces]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+env:
+  MATHLIB: 8c740df8d725e8bfa3274974892f27f0d4e6b6cf
+
+jobs:
+  pieces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Record the machine, and watch memory and disk until the job ends
+        run: |
+          mkdir -p out
+          { uname -a; nproc; free -b; df -B1 .; python3 --version; gcc --version | head -1; } > out/machine.txt
+          nohup bash -c '
+            while true; do
+              mem=$(awk "/MemAvailable/{print \$2}" /proc/meminfo)
+              disk=$(df --output=avail -k . | tail -1)
+              echo "$(date -u +%FT%TZ) mem_available_kb=$mem disk_available_kb=$disk" >> out/resources.log
+              if [ "$mem" -lt 524288 ] || [ "$disk" -lt 2097152 ]; then
+                echo "STOPPED: under 512 MB of memory or 2 GB of disk left" >> out/resources.log
+                pkill -f mathlib_pieces.py
+                for p in lake lean leantar leanexport leanchecker nanoda_bin; do pkill -x "$p"; done
+              fi
+              sleep 5
+            done' > /dev/null 2>&1 &
+
+      - name: Install elan (checked by digest) and psutil
+        run: |
+          curl -sSfL -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum -c -
+          tar -xzf elan.tar.gz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet psutil==7.0.0
+
+      - name: Get Mathlib's source at the pinned commit
+        run: |
+          git init -q mathlib
+          git -C mathlib fetch -q --depth 1 https://github.com/leanprover-community/mathlib4 "$MATHLIB"
+          git -C mathlib checkout -q FETCH_HEAD
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+
+      - name: Download Mathlib's prebuilt files for the five modules
+        run: |
+          files=$(python3 -c "import json; print(' '.join(p['module'].replace('.', '/') + '.lean' for p in json.load(open('results/mathlib-easy-pieces.json'))))")
+          cd mathlib
+          ../.venv/bin/python -I ../tools/receipt.py --out ../out/cache-get.receipt.json -- lake exe cache get $files
+
+      - name: Record the toolchain and its checkers
+        run: |
+          prefix=$(cd mathlib && lake env lean --print-prefix)
+          echo "BIN=$prefix/bin" >> "$GITHUB_ENV"
+          (cd mathlib && lake env lean --version) > out/toolchain.txt
+          for t in leanexport leanchecker nanoda_bin; do
+            test -x "$prefix/bin/$t" || { echo "the toolchain has no $t" | tee -a out/toolchain.txt; exit 1; }
+            sha256sum "$prefix/bin/$t" >> out/toolchain.txt
+          done
+
+      - name: Export, cut and check the five pieces
+        run: |
+          .venv/bin/python -I tools/receipt.py --out out/pieces.receipt.json -- \
+            .venv/bin/python -I tools/mathlib_pieces.py \
+              --pieces results/mathlib-easy-pieces.json --out out/pieces --project mathlib \
+              --exporter "lake env $BIN/leanexport" \
+              --leanchecker "$BIN/leanchecker" --nanoda "$BIN/nanoda_bin" | tee out/summary.txt
+          status=${PIPESTATUS[0]}
+          cat out/summary.txt >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mathlib-pieces
+          path: |
+            out/*
+            !out/pieces/*/index
+            !out/pieces/*/work/**/index-python
+            !out/pieces/*/work/**/index-compiled
+            !out/pieces/*/work/**/marks

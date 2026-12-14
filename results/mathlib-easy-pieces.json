@@ -1,0 +1,7 @@
+[
+ {"name": "List.Palindrome.reverse_eq", "module": "Mathlib.Data.List.Palindrome"},
+ {"name": "Nat.two_mul_ne_two_mul_add_one", "module": "Mathlib.Data.Nat.Init"},
+ {"name": "lt_of_lt_of_le", "module": "Mathlib.Order.Defs.PartialOrder"},
+ {"name": "List.length_lookmap", "module": "Mathlib.Data.List.Lookmap"},
+ {"name": "PLift.down_inj", "module": "Mathlib.Logic.Function.ULift"}
+]
